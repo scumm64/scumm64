@@ -1,0 +1,993 @@
+{
+  "ui_font": "ui_font.txt",
+  "_ui_font_note": "MI1's proportional font (recipes/reference/ui_font.txt, a copy of data/mi1-ega's): talk text, the pause menu and every bmptext_string text go through gfx/proptext.s in Bank 4. Loom has no verb panel; the distaff strip's print(254) glyph labels keep charset 0 (label_font).",
+  "id": "loom-ega",
+  "title": "Loom (EGA, DOS)",
+  "scumm_version": 3,
+  "scummvm_class": "ScummEngine_v3old",
+  "graphics": "ega",
+  "ui_personality": "loom",
+  "ui_strip": "script",
+  "wait_for_queued_walkobj": {
+    "_note": "plan M5: WaitForActor(ego) also holds while a walkActorToObject(ego) is still queued (ScummVM's walk starts inside the opcode). Loom's SC_006 walks then waits, and SC_007 measures getDist right after. MI1's SC_002 has the same shape and uses it too, since its click router stopped pre-walking the ego in C (2026-10-15)."
+  },
+  "key_input": {
+    "_note": "plan M5.7: the Loom personality (src/game/pers/loom/ui_click.s ui_poll_keys) scans the keys SC_5's area-4 branch tests (notes qwertyui / cdefgabC, RUN/STOP = ESC, SHIFT+,/. = < >, F1/F3 = Loom's F6/F7) and posts them as input area 4 while userput is on. F5 stays SCUMM64's save menu (Q4)."
+  },
+  "cursor": {
+    "charset": 0,
+    "glyph": 1,
+    "hotspot": [
+      0,
+      0
+    ],
+    "_note": "plan M5.6: SC_1's cursorCommand SetCursorImg(1,1) + SetCursorHotspot(1,0,0) = glyph 1 of CH_000 (the arrow), hotspot at its tip (ScummVM redefineBuiltinCursorFromChar). tools/build/gen_game_limits.py renders it into sprite 0."
+  },
+  "menu_load": {
+    "_note": "plan M9.3: SCUMM64's F5 menu replaces Loom's room-70 save screen (decision Q4). That screen leaves Var[100] (distaff drawn: SC_18 sets it to its argument) at 0, so on re-entry SC_14 runs SC_18(2) and redraws the distaff with its note letters and thread pieces. A menu load restores Var[100] = 2 instead and SC_14 skips it: the image verbs come back (verbimg_redraw_all) but the glyphs did not. Zeroing it is ScummVM's post-load fix for Loom DOS (scumm.cpp, the fake pass through room 70, bugs #6011/#13369). Var[102]/[103] (hover/selection) are already cleared by the exit hook SC_15.",
+    "zero_vars": [
+      100
+    ]
+  },
+  "menu_resume": {
+    "_note": "Closing SCUMM64's F5 menu without a load: the menu draws over the strip, which Loom's scripts own (ui_strip \"script\"), so pause_menu.c clears it and, when Var[100] != 0 (the distaff is up: SC_18 stores its argument there, SC_19 zeroes it on hiding), re-runs SC_18(Var[100]) to paint the distaff, note letters and thread pieces back. Var[100] = 0 (before the distaff, title screen, cutscenes) leaves the strip blank.",
+    "script": 18,
+    "arg_var": 100
+  },
+  "text": {
+    "_note": "plan M5.9. v3 has no automatic word wrap (ScummVM addLinebreaks is version > 3; string.cpp clamps at the screen edge): Loom breaks its lines itself (^). SCUMM64's cells are 8 px, so lines over 40 still need a break: the converter breaks those at the last space that fits and the runtime wrap (MI1: first space past column 25) is off. charinc_var: the dismiss timer is ScummVM's 60 + len * VAR_CHARINC jiffies; SC_5's < / > keys set VAR_CHARINC (Var[37]) = 9 - text speed.",
+    "wrap_column": 40,
+    "charinc_var": 37,
+    "_position_note": "Honour Pos/Center/Left on slot-0 (actor) prints; Overhead stays screen-centred.",
+    "position": "pos"
+  },
+  "label_font": {
+    "charset": 0,
+    "_note": "plan M5.4/M5.5: print(254) labels (the distaff note glyphs and thread pieces at pixel y 168-188, getName under the icon, room 69's words) and drawBox render pixel-exact from CH_000 through OP_PRINT_GLYPH / OP_DRAW_BOX (tools/convert/scumm2mi64/glyph_print.py, game/ui_verbimg.s svc_glyph); tools/build/build_crt.py packs the charset and points to it from bank 8 ROMH $BF03."
+  },
+  "_ui_strip_note": "plan M5.8: the distaff strip (rows 18-24) is drawn and hidden by Loom's own scripts (SC_14 entry hook -> SC_18; SC_2/SC_3 cutscene hooks -> SC_19/SC_18), as ScummVM never clears the verb screen itself. MI1 (default \"engine\") keeps SCUMM64's hide-at-cutscene / redraw-after policy.",
+  "x_scale": 0.5,
+  "ego": {
+    "costume": 1,
+    "stand_anim": 6,
+    "_note": "PROVISIONAL (M1). Loom's ego changes costume during play (scripts set 1, 6, 17, 145); CO_001 is Bobbin per the formats audit. stand_anim follows MI1's convention; verify both when the actor pipeline runs (plan M6)."
+  },
+  "object_scan": {
+    "backend": "reader",
+    "talk_verb": null,
+    "give_fallback_verb": null,
+    "_note": "gen_object_defs_wholegame.py's script scan: the dialect reader (0 desyncs). Loom has no talk or give verbs (OC verbs are 54-86)."
+  },
+  "extract": {
+    "tool": "tools/unpack/unpack_v3.py",
+    "invocation": "make GAME=loom-ega unpack  (= python3 tools/unpack/unpack_v3.py --game loom-ega [--src DIR] [--check-scummrp DUMP])",
+    "source_hint": "00.LFL (index) + NN.LFL per-room files (XOR 0xFF) + 99.LFL charset (plain); SCUMM v3old GF_OLD_BUNDLE",
+    "inputs": {
+      "loom-ega-en": {"00.LFL": "37f56ceb13e401a7ac7d9e6b37fecaf7", "lang": "en"},
+      "loom-ega-de": {"00.LFL": "fa127d7c4bb47d05bb1c33ddcaa9f767", "lang": "de", "charset": "cp437"}
+    },
+    "_inputs_note": "docs/recipes.md section 5. The German release prints CP437 letters (ae 0x84, oe 0x94, ue 0x81, Ae 0x8E, Oe 0x99, Ue 0x9A, sharp s 0xE1); the recipe stack's ui_font glyph layer draws them (recipes/de).",
+    "reproducible": "yes: deterministic, ~3 s; data/loom-ega/unpacked/ is NOT committed (regenerate it). Unlike MI1, whose ScummPacker step cannot be re-run.",
+    "verified": "2026-10-03: 76 rooms, 832 objects (590 images), 479 local + 115 global scripts, 159 costumes, 31 sounds (all with AdLib), 18 stale index entries rejected, 32 MT-32 variants skipped; cross-check vs `scummrp -g loom` (object-image ownership, WA bytes) PASS in 76/76 rooms.",
+    "scummrp_note": "scummrp (~/Downloads/scummtr/build/bin/scummrp -g loom) drops LS numbers, the AD half of each sound and the room preload lists, and names room 53 @38130 COv3_0172 where the index says CO_7 -- use it only as a cross-check."
+  },
+  "gscript_first_bank": 34,
+  "_gscript_first_bank_note": "Engine cart layout (global scripts start at EF bank 34, as for MI1); PROVISIONAL until the M4 cart manifest.",
+  "default_cart": "cart1",
+  "carts": [
+    {
+      "id": "viewer",
+      "description": "Room-viewer cart (plan_loom_ega_v3.md M4.5): boots the viewer_boot global blob, whose SC_1 is a stub (patches.json global_script_replacements[1], when viewer_boot) that puts the ego in room 17 and hands over input. Walking the ego out of room 17's box 8 and back in (LS_200) starts the Master Goodmold scene, which cuts to room 56 (the close-up) and back twice, so 56 is on the cart too (verified in VICE); room 1 is visited first by the stub so LS_211 binds the distaff image verbs (M5.1); any other room a script asks for is refused by game_change_room (stays put). Links the Loom personality (M5.7): a scene click goes to Loom's own input script SC_5, whose SC_6 walks the ego. audio:false (Format B / Loom timing are M8).",
+      "global_blob": "global_scripts_viewerboot",
+      "audio": false,
+      "rooms": [
+        {
+          "scumm_id": 1,
+          "dir": "room_001_room001",
+          "bank": 0,
+          "type": "single",
+          "name": "room001"
+        },
+        {
+          "scumm_id": 17,
+          "dir": "room_017_room017",
+          "bank": 0,
+          "type": "single",
+          "name": "room017"
+        },
+        {
+          "scumm_id": 56,
+          "dir": "room_056_room056",
+          "bank": 0,
+          "type": "single",
+          "name": "room056"
+        }
+      ]
+    },
+    {
+      "id": "tour",
+      "description": "Room-tour cart (plan M4.5, visual check): like the viewer, but its global_scripts_tourboot SC_1 stub (patches.json global_script_replacements[1], when tour_boot) cycles the ego through 11 rooms, delay(1200) each (~27 s observed), forever. Scene clicks go to Loom's input script SC_5 (Loom personality, M5.7), whose SC_6 walks the ego. Rooms a room's scripts ask for that are not on the cart are refused. audio:false.",
+      "global_blob": "global_scripts_tourboot",
+      "audio": false,
+      "rooms": [
+        {
+          "scumm_id": 17,
+          "dir": "room_017_room017",
+          "bank": 0,
+          "type": "single",
+          "name": "room017"
+        },
+        {
+          "scumm_id": 3,
+          "dir": "room_003_room003",
+          "bank": 0,
+          "type": "single",
+          "name": "room003"
+        },
+        {
+          "scumm_id": 5,
+          "dir": "room_005_room005",
+          "bank": 0,
+          "type": "wide",
+          "name": "room005",
+          "mask_bpr": 44
+        },
+        {
+          "scumm_id": 10,
+          "dir": "room_010_room010",
+          "bank": 0,
+          "type": "single",
+          "name": "room010"
+        },
+        {
+          "scumm_id": 16,
+          "dir": "room_016_room016",
+          "bank": 0,
+          "type": "wide",
+          "name": "room016",
+          "mask_bpr": 39
+        },
+        {
+          "scumm_id": 23,
+          "dir": "room_023_room023",
+          "bank": 0,
+          "type": "wide",
+          "name": "room023",
+          "mask_bpr": 30
+        },
+        {
+          "scumm_id": 24,
+          "dir": "room_024_room024",
+          "bank": 0,
+          "type": "wide",
+          "name": "room024",
+          "mask_bpr": 48
+        },
+        {
+          "scumm_id": 34,
+          "dir": "room_034_room034",
+          "bank": 0,
+          "type": "wide",
+          "name": "room034",
+          "mask_bpr": 39
+        },
+        {
+          "scumm_id": 36,
+          "dir": "room_036_room036",
+          "bank": 0,
+          "type": "wide",
+          "name": "room036",
+          "mask_bpr": 30
+        },
+        {
+          "scumm_id": 41,
+          "dir": "room_041_room041",
+          "bank": 0,
+          "type": "wide",
+          "name": "room041",
+          "mask_bpr": 21
+        },
+        {
+          "scumm_id": 43,
+          "dir": "room_043_room043",
+          "bank": 0,
+          "type": "single",
+          "name": "room043"
+        }
+      ]
+    },
+    {
+      "id": "cart1",
+      "description": "Loom, part one (plan_loom_ega_v3.md M10.2): the Island, Crystalgard and the shepherds' forest, from the difficulty room (69) and the intro through the dragon (the meadow 24, the flight 27, the lair 28 and its close-up 79) to the hole in the lair. Boots the default global blob (Loom's own SC_1). The seam is SC_72 (Bobbin climbs into the hole, room 28; it was SC_70, the dragon, until 2026-12-11): on this blob it saves to slot 0, verifies, and halts on 'Insert cartridge two' (patches.json global_script_appends, unless cart2_boot). Rooms 27, 28 and 79 never appear again after it: the dragon has gone (Var[202] == 2 for good), and the two ways back (objects 507 and 827, SC_77) are cut by source patches. Room set from tools/convert/room_graph.py --seam 72 --phase-bit 3451 --phase1-scripts 104: everything reachable from SC_1 before SC_72 or the endgame (Bit[3451], and SC_104, the Loom's unmaking, which a draft learned only in the endgame starts). audio on since M8 (2026-11-17).",
+      "audio": true,
+      "pool_exclude": [87, 103, 104, 112, 121, 130, 133, 156, 158, 172],
+      "_pool_exclude_note": "Costumes only cart-2 scripts dress an actor in (descumm of every SC/LS/EN/EX/OC). 103/104 = the wood-collector look and its small figure: Var[119]/[120] set to them only by room 34's LS_202; 103 also SC_085 (34) and SC_106 (66). 172 = 103 without the distaff. 112: SC_085, SC_087, room 34 LS_202/LS_216. 121: SC_087. 156: SC_090 (43). 158: SC_095 (44). 133: SC_096 (45), Bobbin pushed off the wall (ego pool costume). 130 (Chaos): SC_095, SC_099, room 51 LS_201, and in room 9 only the endgame (Bit[3451]/3500-3503: object 268 -> LS_214 -> SC_101, Hetchel -> LS_223, LS_217). 87: the ending's flying swans (SC_106 only), planted on cart 2, sprite dropped. They reach cart 1 through ego.pool_costumes or the costume lists of rooms both carts share (2, 9, 11, 20).",
+      "_og_index_note": "Object-image (OG) index moved out of bank 8 ROMH into bank 63 ROML (as MI1's carts): the planted-animation RA table had outgrown its 512 B at $AA00 (547 B with the room 10/12 log, 2026-11-30); with the OG index gone, RA takes the freed $B000 home (128 rows) and SQ $B800.  Bank 63 was wholly free in build/loom-ega/cart1.freemap.json.",
+      "og_index": {"bank": 63, "offset": 0, "size": 5120},
+      "rooms": [
+        {
+          "scumm_id": 69,
+          "dir": "room_069_room069",
+          "bank": 0,
+          "type": "single",
+          "name": "room069"
+        },
+        {
+          "scumm_id": 1,
+          "dir": "room_001_room001",
+          "bank": 0,
+          "type": "single",
+          "name": "room001",
+          "objimg_drop": ["100-151"]
+        },
+        {
+          "scumm_id": 2,
+          "dir": "room_002_room002",
+          "bank": 0,
+          "type": "wide",
+          "name": "room002",
+          "mask_bpr": 60
+        },
+        {
+          "scumm_id": 3,
+          "dir": "room_003_room003",
+          "bank": 0,
+          "type": "single",
+          "name": "room003"
+        },
+        {
+          "scumm_id": 4,
+          "dir": "room_004_room004",
+          "bank": 0,
+          "type": "wide",
+          "name": "room004",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 5,
+          "dir": "room_005_room005",
+          "bank": 0,
+          "type": "wide",
+          "name": "room005",
+          "mask_bpr": 44
+        },
+        {
+          "scumm_id": 6,
+          "dir": "room_006_room006",
+          "bank": 0,
+          "type": "single",
+          "name": "room006"
+        },
+        {
+          "scumm_id": 7,
+          "dir": "room_007_room007",
+          "bank": 0,
+          "type": "wide",
+          "name": "room007",
+          "mask_bpr": 28
+        },
+        {
+          "scumm_id": 8,
+          "dir": "room_008_room008",
+          "bank": 0,
+          "type": "wide",
+          "name": "room008",
+          "mask_bpr": 57
+        },
+        {
+          "scumm_id": 9,
+          "dir": "room_009_room009",
+          "bank": 0,
+          "type": "single",
+          "name": "room009"
+        },
+        {
+          "scumm_id": 10,
+          "dir": "room_010_room010",
+          "bank": 0,
+          "type": "single",
+          "name": "room010"
+        },
+        {
+          "scumm_id": 11,
+          "dir": "room_011_room011",
+          "bank": 0,
+          "type": "wide",
+          "name": "room011",
+          "mask_bpr": 28
+        },
+        {
+          "scumm_id": 12,
+          "dir": "room_012_room012",
+          "bank": 0,
+          "type": "single",
+          "name": "room012"
+        },
+        {
+          "scumm_id": 13,
+          "dir": "room_013_room013",
+          "bank": 0,
+          "type": "single",
+          "name": "room013"
+        },
+        {
+          "scumm_id": 14,
+          "dir": "room_014_room014",
+          "bank": 0,
+          "type": "single",
+          "name": "room014"
+        },
+        {
+          "scumm_id": 15,
+          "dir": "room_015_room015",
+          "bank": 0,
+          "type": "wide",
+          "name": "room015",
+          "mask_bpr": 26
+        },
+        {
+          "scumm_id": 16,
+          "dir": "room_016_room016",
+          "bank": 0,
+          "type": "wide",
+          "name": "room016",
+          "mask_bpr": 39
+        },
+        {
+          "scumm_id": 17,
+          "dir": "room_017_room017",
+          "bank": 0,
+          "type": "single",
+          "name": "room017"
+        },
+        {
+          "scumm_id": 18,
+          "dir": "room_018_room018",
+          "bank": 0,
+          "type": "single",
+          "name": "room018"
+        },
+        {
+          "scumm_id": 19,
+          "dir": "room_019_room019",
+          "bank": 0,
+          "type": "single",
+          "name": "room019"
+        },
+        {
+          "scumm_id": 20,
+          "dir": "room_020_room020",
+          "bank": 0,
+          "type": "single",
+          "name": "room020"
+        },
+        {
+          "scumm_id": 22,
+          "dir": "room_022_room022",
+          "bank": 0,
+          "type": "single",
+          "name": "room022"
+        },
+        {
+          "scumm_id": 23,
+          "dir": "room_023_room023",
+          "bank": 0,
+          "type": "wide",
+          "name": "room023",
+          "mask_bpr": 30
+        },
+        {
+          "scumm_id": 24,
+          "dir": "room_024_room024",
+          "bank": 0,
+          "type": "wide",
+          "name": "room024",
+          "mask_bpr": 48
+        },
+        {
+          "scumm_id": 25,
+          "dir": "room_025_room025",
+          "bank": 0,
+          "type": "single",
+          "name": "room025"
+        },
+        {
+          "scumm_id": 53,
+          "dir": "room_053_room053",
+          "bank": 0,
+          "type": "single",
+          "name": "room053"
+        },
+        {
+          "scumm_id": 54,
+          "dir": "room_054_room054",
+          "bank": 0,
+          "type": "single",
+          "name": "room054"
+        },
+        {
+          "scumm_id": 55,
+          "dir": "room_055_room055",
+          "bank": 0,
+          "type": "single",
+          "name": "room055"
+        },
+        {
+          "scumm_id": 56,
+          "dir": "room_056_room056",
+          "bank": 0,
+          "type": "single",
+          "name": "room056"
+        },
+        {
+          "scumm_id": 62,
+          "dir": "room_062_room062",
+          "bank": 0,
+          "type": "single",
+          "name": "room062"
+        },
+        {
+          "scumm_id": 63,
+          "dir": "room_063_room063",
+          "bank": 0,
+          "type": "single",
+          "name": "room063"
+        },
+        {
+          "scumm_id": 64,
+          "dir": "room_064_room064",
+          "bank": 0,
+          "type": "single",
+          "name": "room064"
+        },
+        {
+          "scumm_id": 67,
+          "dir": "room_067_room067",
+          "bank": 0,
+          "type": "single",
+          "name": "room067"
+        },
+        {
+          "scumm_id": 81,
+          "dir": "room_081_room081",
+          "bank": 0,
+          "type": "single",
+          "name": "room081"
+        },
+        {
+          "scumm_id": 27,
+          "dir": "room_027_room027",
+          "bank": 0,
+          "type": "single",
+          "name": "room027"
+        },
+        {
+          "scumm_id": 28,
+          "dir": "room_028_room028",
+          "bank": 0,
+          "type": "wide",
+          "name": "room028",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 79,
+          "dir": "room_079_room079",
+          "bank": 0,
+          "type": "single",
+          "name": "room079"
+        }
+      ]
+    },
+    {
+      "id": "cart2",
+      "description": "Loom, part two (M10.2): from the hole in the dragon's lair to the end. Boots global_scripts_cart2boot, whose SC_1 visits room 1 (binds the distaff verbs), loads slot 0 state-only and starts SC_72, which on this blob resumes at its branch to the cave mouth (65) or the dark tunnel (30) (the seam moved there from SC_70 on 2026-12-11; rooms 27, 28 and 79 went to cart 1). Rooms from tools/convert/room_graph.py --seam 72: everything reachable from SC_72, plus the endgame (Bit[3451]) revisits of the Island (7, 8, 9, and 11 and 14 as views) and Crystalgard (20 as a view: Goodmold's scythe story, SC_99; 19: the sphere's vision, SC_94), the ending montage's views (2, 23), and room 1 for the verb binding. Room 18 is not on this cart (dropped 2026-12-11): every way in (rooms 16/22's exits, room 18's sphere SC_65, room 20's bells SC_58/60) is cart-1 only, and no cart-2 script loads it. audio on since M8 (2026-11-17).",
+      "global_blob": "global_scripts_cart2boot",
+      "audio": true,
+      "pool_exclude": [15, 16, 17, 18, 55, 62, 87, 177, 178],
+      "_view_only_note": "Rooms 2, 20 and 23 are only SHOWN on this cart (view_only): 2 and 23 in the ending montage (SC_106 loadRoom), 20 in Goodmold's story (SC_99; tools/convert/room_graph.py --seam 72 marks it view only); the ego reaches 2 only through the intro (SC_044/SC_049, cart 1). Nobody can click their objects, so build_crt leaves their verb images (Var[104] icons set by their OC handlers: 158, 159, 397-399, 428; 1,800 B) out of the catalog. Room 9 verb_image_drop [276, 278]: the egg (270) and distaff (271) icons; room 9 is entered on this cart only in the endgame (Bit[3451]), whose EN branch sets both objects untouchable (class 24) on every entry, and only the non-endgame branch (LS_203/LS_204) clears it.",
+      "_pool_exclude_note": "Ego costumes (actor_config ego.pool_costumes, global) no cart-2 script dresses Bobbin in: 15/16/18 only in room 10 (the dive and the climb back onto the dock, LS_200 / SC_107), 62 only in room 15 (SC_054), 17 only in rooms 10/12 and SC_53 (cart 1; SC_53 is in prune_gscripts' cart-2 drop list), 55 only in room 13's entry. Room-row costumes need no list: the pool keeps only this cart's rooms (build_crt render_npc_costume_pool). 87 = the ending's flying swans with the torn Pattern (SC_106, rooms 2/23/34): planted as glides instead (actor_animations rows for actor 12), the sprite is never wanted.",
+      "_og_index_note": "As cart 1: OG index out of bank 8 ROMH into bank 63 ROML, so the RA table takes $B000 (128 rows). Cart 2's RA outgrew its 512 B at $AA00 on 2026-12-08 (515 B: the room 28 cave dragon's gold and straw rows). Bank 63 was wholly free in build/loom-ega/cart2.freemap.json.",
+      "og_index": {"bank": 63, "offset": 0, "size": 5120},
+      "rooms": [
+        {
+          "scumm_id": 1,
+          "dir": "room_001_room001",
+          "bank": 0,
+          "type": "single",
+          "name": "room001",
+          "objimg_drop": ["100-151"]
+        },
+        {
+          "scumm_id": 29,
+          "dir": "room_029_room029",
+          "bank": 0,
+          "type": "single",
+          "name": "room029"
+        },
+        {
+          "scumm_id": 30,
+          "dir": "room_030_room030",
+          "bank": 0,
+          "type": "wide",
+          "name": "room030",
+          "mask_bpr": 60
+        },
+        {
+          "scumm_id": 31,
+          "dir": "room_031_room031",
+          "bank": 0,
+          "type": "wide",
+          "name": "room031",
+          "mask_bpr": 28
+        },
+        {
+          "scumm_id": 32,
+          "dir": "room_032_room032",
+          "bank": 0,
+          "type": "wide",
+          "name": "room032",
+          "mask_bpr": 29
+        },
+        {
+          "scumm_id": 33,
+          "dir": "room_033_room033",
+          "bank": 0,
+          "type": "single",
+          "name": "room033"
+        },
+        {
+          "scumm_id": 34,
+          "dir": "room_034_room034",
+          "bank": 0,
+          "type": "wide",
+          "name": "room034",
+          "mask_bpr": 39
+        },
+        {
+          "scumm_id": 35,
+          "dir": "room_035_room035",
+          "bank": 0,
+          "type": "single",
+          "name": "room035"
+        },
+        {
+          "scumm_id": 36,
+          "dir": "room_036_room036",
+          "bank": 0,
+          "type": "wide",
+          "name": "room036",
+          "mask_bpr": 30
+        },
+        {
+          "scumm_id": 37,
+          "dir": "room_037_room037",
+          "bank": 0,
+          "type": "single",
+          "name": "room037"
+        },
+        {
+          "scumm_id": 38,
+          "dir": "room_038_room038",
+          "bank": 0,
+          "type": "single",
+          "name": "room038"
+        },
+        {
+          "scumm_id": 39,
+          "dir": "room_039_room039",
+          "bank": 0,
+          "type": "single",
+          "name": "room039"
+        },
+        {
+          "scumm_id": 40,
+          "dir": "room_040_room040",
+          "bank": 0,
+          "type": "single",
+          "name": "room040"
+        },
+        {
+          "scumm_id": 41,
+          "dir": "room_041_room041",
+          "bank": 0,
+          "type": "wide",
+          "name": "room041",
+          "mask_bpr": 21
+        },
+        {
+          "scumm_id": 42,
+          "dir": "room_042_room042",
+          "bank": 0,
+          "type": "single",
+          "name": "room042"
+        },
+        {
+          "scumm_id": 43,
+          "dir": "room_043_room043",
+          "bank": 0,
+          "type": "single",
+          "name": "room043"
+        },
+        {
+          "scumm_id": 44,
+          "dir": "room_044_room044",
+          "bank": 0,
+          "type": "single",
+          "name": "room044"
+        },
+        {
+          "scumm_id": 45,
+          "dir": "room_045_room045",
+          "bank": 0,
+          "type": "single",
+          "name": "room045"
+        },
+        {
+          "scumm_id": 46,
+          "dir": "room_046_room046",
+          "bank": 0,
+          "type": "wide",
+          "name": "room046",
+          "mask_bpr": 60
+        },
+        {
+          "scumm_id": 47,
+          "dir": "room_047_room047",
+          "bank": 0,
+          "type": "wide",
+          "name": "room047",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 49,
+          "dir": "room_049_room049",
+          "bank": 0,
+          "type": "single",
+          "name": "room049"
+        },
+        {
+          "scumm_id": 50,
+          "dir": "room_050_room050",
+          "bank": 0,
+          "type": "single",
+          "name": "room050"
+        },
+        {
+          "scumm_id": 51,
+          "dir": "room_051_room051",
+          "bank": 0,
+          "type": "single",
+          "name": "room051"
+        },
+        {
+          "scumm_id": 52,
+          "dir": "room_052_room052",
+          "bank": 0,
+          "type": "single",
+          "name": "room052"
+        },
+        {
+          "scumm_id": 57,
+          "dir": "room_057_room057",
+          "bank": 0,
+          "type": "single",
+          "name": "room057"
+        },
+        {
+          "scumm_id": 58,
+          "dir": "room_058_room058",
+          "bank": 0,
+          "type": "single",
+          "name": "room058"
+        },
+        {
+          "scumm_id": 59,
+          "dir": "room_059_room059",
+          "bank": 0,
+          "type": "single",
+          "name": "room059"
+        },
+        {
+          "scumm_id": 60,
+          "dir": "room_060_room060",
+          "bank": 0,
+          "type": "single",
+          "name": "room060"
+        },
+        {
+          "scumm_id": 61,
+          "dir": "room_061_room061",
+          "bank": 0,
+          "type": "single",
+          "name": "room061"
+        },
+        {
+          "scumm_id": 65,
+          "dir": "room_065_room065",
+          "bank": 0,
+          "type": "single",
+          "name": "room065"
+        },
+        {
+          "scumm_id": 66,
+          "dir": "room_066_room066",
+          "bank": 0,
+          "type": "single",
+          "name": "room066"
+        },
+        {
+          "scumm_id": 68,
+          "dir": "room_068_room068",
+          "bank": 0,
+          "type": "single",
+          "name": "room068"
+        },
+        {
+          "scumm_id": 81,
+          "dir": "room_081_room081",
+          "bank": 0,
+          "type": "single",
+          "name": "room081"
+        },
+        {
+          "scumm_id": 86,
+          "dir": "room_086_room086",
+          "bank": 0,
+          "type": "single",
+          "name": "room086"
+        },
+        {
+          "scumm_id": 87,
+          "dir": "room_087_room087",
+          "bank": 0,
+          "type": "single",
+          "name": "room087"
+        },
+        {
+          "scumm_id": 2,
+          "dir": "room_002_room002",
+          "bank": 0,
+          "type": "wide",
+          "name": "room002",
+          "mask_bpr": 60,
+          "view_only": true
+        },
+        {
+          "scumm_id": 7,
+          "dir": "room_007_room007",
+          "bank": 0,
+          "type": "wide",
+          "name": "room007",
+          "mask_bpr": 28
+        },
+        {
+          "scumm_id": 8,
+          "dir": "room_008_room008",
+          "bank": 0,
+          "type": "wide",
+          "name": "room008",
+          "mask_bpr": 57
+        },
+        {
+          "scumm_id": 9,
+          "dir": "room_009_room009",
+          "bank": 0,
+          "type": "single",
+          "name": "room009",
+          "verb_image_drop": [276, 278]
+        },
+        {
+          "scumm_id": 11,
+          "dir": "room_011_room011",
+          "bank": 0,
+          "type": "wide",
+          "name": "room011",
+          "mask_bpr": 28
+        },
+        {
+          "scumm_id": 14,
+          "dir": "room_014_room014",
+          "bank": 0,
+          "type": "single",
+          "name": "room014"
+        },
+        {
+          "scumm_id": 19,
+          "dir": "room_019_room019",
+          "bank": 0,
+          "type": "single",
+          "name": "room019"
+        },
+        {
+          "scumm_id": 20,
+          "dir": "room_020_room020",
+          "bank": 0,
+          "type": "single",
+          "name": "room020",
+          "view_only": true
+        },
+        {
+          "scumm_id": 23,
+          "dir": "room_023_room023",
+          "bank": 0,
+          "type": "wide",
+          "name": "room023",
+          "mask_bpr": 30,
+          "view_only": true
+        },
+        {
+          "scumm_id": 26,
+          "dir": "room_026_room026",
+          "bank": 0,
+          "type": "single",
+          "name": "room026"
+        }
+      ]
+    }
+  ],
+  "_input_script_fallback_note": "Global script ui_send_scumm_input runs when VAR_VERB_SCRIPT (Var[32]) is 0 or names a missing room-local script (plan_loom_ega_v3.md M3.9); 0 = none. No fallback: as ScummVM's runInputScript, VAR_VERB_SCRIPT 0 runs no input script (Loom's SC_1 sets it to 5 once the Loom UI runs, M5).",
+  "input_script_fallback": 0,
+  "script_timers": {
+    "_note": "VAR_TMR_1..3 = Var[11..13], ticked by the engine every main-loop pass by the nominal script tick, as ScummVM's scummLoop (plan M3.3). Loom: the draft timeout (TMR_1 >= 180) and SC_6's double-click window (TMR_2 < 40) depend on them.",
+    "first_var": 11,
+    "count": 3
+  },
+  "room_hooks": {
+    "_note": "Room-change hook scripts (plan M3.4): the engine runs VAR_EXIT_SCRIPT/EXIT_SCRIPT2/ENTRY_SCRIPT/ENTRY_SCRIPT2 (Var[30]/[31]/[28]/[29]) like ScummVM's startScene. Loom's SC_1 sets ENTRY_SCRIPT2=14 (distaff redraw, lights) and EXIT_SCRIPT=15 (Var[112] = previous room, which room EN scripts test). No ported globals: the engine must not write Loom's Var[101]/Var[113]. walkto_obj_var = VAR_WALKTO_OBJ (Var[38], v3-v5 dialect): set to the loadRoomWithEgo object during the room change and zeroed after the entry hooks, as o5_loadRoomWithEgo does.",
+    "walkto_obj_var": 38
+  },
+  "verb_slots": {
+    "_note": "SCUMM verb id -> verb-table slot map (plan M3.2; see MI1's note). Loom's scripts name verbs 1..51 and 53..54 (8 distaff note threads, 40 glow frames, staff 49, left end 50/51, practice box 53, 54 = selected-object icon); 52 is never used, which is what lets the 53 slots fit the verb table (layout v2, plan M5.1: 4 arrays x 53 = 212 of 215 bytes).",
+    "ranges": [
+      [
+        1,
+        51
+      ],
+      [
+        53,
+        54
+      ]
+    ],
+    "image_verbs": true
+  },
+  "spawn_fallbacks": {
+    "_note": "Dev-aid ego spawn positions for a room load arriving with (0,0) spawn coords (see MI1's note). Loom: none yet.",
+    "rooms": []
+  },
+  "limits": {
+    "_note": "PROVISIONAL (to let the converter run for the M2.13 census): MI1's engine capacities. M4.4 measured (2026-10-05): 144 compact ids (86 setState targets + 58 objects whose drawObject must persist across visits), highest compact id 163, so max_objects >= 164; EXT2 per-room peak 31 of 40. Lower max_objects / obj_state only when RAM is needed; Loom has no inventory (max_inventory only bounds the engine table); the save mailbox (saveload_req_var / saveload_res_var) is Var[243] / Var[244], the first two of the free slots tools/checks/check_global_space.py --propose listed on 2026-10-14 (243..255); the M10 cart seam (patches.json global_script_appends) is its only user.",
+    "compact_id_base": 20,
+    "max_objects": 236,
+    "obj_state_core": 236,
+    "obj_ext_state_slots": 0,
+    "max_inventory": 80,
+    "visible_inv": 6,
+    "saveload_req_var": 243,
+    "saveload_res_var": 244,
+    "_local_frames_note": "SCUMM Local[7..max_local] live in a pool of local_frames frames of 2*(max_local-6) bytes each, $1D46-$1D9F (90 B; docs/archive/plan_vm_high_locals.md). max_local = the highest local any script touches (the converter checks it); a script whose top local is >= 7 takes a frame with OP_LOCALS at its start and waits there while the pool is full. local_frames * 2*(max_local-6) must be <= 90 (gen_game_limits.py).",
+    "max_local": 10,
+    "local_frames": 11,
+    "_extra_npc_sprites_note": "Draw a third NPC with the ego's sprite pair while the ego is in another room (game/npc_extra.s).",
+    "extra_npc_sprites": true,
+    "_debug_bss_in_hiram_note": "The DEBUG_STEP build's state (game/dbg_step.s) goes to HIRAM, which has ~0.5 KB slack here, instead of MAIN, which the painted figures' walks filled.",
+    "debug_bss_in_hiram": true,
+    "_yield_costume_note": "CO_004 is the draft sparkle (learning a note SC_29, a draft SC_41, the ending scripts): with costume 0's NPC-slot rules it never evicts a character from the 2 slots and yields its slot to one, so it shows only while a slot is free. It took Chaos's or the swan's slot in the ending. CO_149 is room 47's water ripples (LS_201..204 put actors 4..7 at random spots over and over): as sprites they evicted the talking swan (actor 3, CO_131), which swims, so it cannot be planted. game/actor_pos.s apos_hid.",
+    "yield_costume": [4, 149]
+  },
+  "global_space": {
+    "_note": "Reserved-global placement (plan M2.5; schema in tools/convert/scumm2mi64/global_space.py). Chosen from the reader's whole-game scan: Loom's free run is Var[222..255]; bits alias Var[214..221] exactly as ScummVM v3 does (Bit[n] = bit n&15 of Var[n>>4]). Loom has no MI1 dialogue protocol, but the engine still writes the verb mailbox / dialogue slot unconditionally until the Loom personality lands (M5.7), so they get their own free slots. class_bits grew 222 -> [222, 227, 228, 239, 240] at M4 start: with an empty synthetic_class_remap and patches.json class_alloc.var_tested_promote, class_alloc needs 76 runtime bits (classes 1/3/4/24 set+tested, 11 set-only pairs tested through a variable object, 12 actor ignore-boxes) vs 16 per global + 8 tail bits above Bit[3543]. arg_staging is engine-fixed at 20..24: Loom's own 20/21/24 are remapped (patches.json global_remap).",
+    "bit_vars": {
+      "base": 0,
+      "window": [
+        214,
+        222
+      ]
+    },
+    "class_bits": [
+      222,
+      227,
+      228,
+      239,
+      240
+    ],
+    "conv_scratch": [
+      229,
+      230
+    ],
+    "arg_staging": [
+      20,
+      25
+    ],
+    "script_args_flag": 41,
+    "dialogue_slot": 226,
+    "verb_mailbox": 225,
+    "mouse_mirror": [
+      223,
+      224
+    ],
+    "cursor_state": 241,
+    "userput": 242,
+    "_arg_overflow_note": "startScript args 5.. of a room-local callee (scumm2mi64/high_locals.py; the callee prologue copies them into Local[5..]). Room 6 LS_200 takes 7 args, whose last two were dropped until 2026-10-17. 232/233 were G:31's dedicated high-local pool slots, freed when Local[7+] moved into the VM (free again: 175..178, 234..238).",
+    "arg_overflow": [
+      232,
+      233
+    ],
+    "print_capture": 255,
+    "_print_capture_note": "Engine-private print-time %d snapshot (see MI1's note). Loom's scripts never touch Var[255]."
+  },
+  "sentence_vars": {
+    "_note": "Loom has no doSentence and no sentence script; its clicks go to its own verb script. All null: the engine's sentence-var mirror/reset/hover-clear writes (which used to hit MI1's fixed Var[107..111]/180/181 -- globals Loom's scripts use for their own purposes) are compiled out.",
+    "verb": null,
+    "obj1": null,
+    "obj2": null,
+    "awaiting": null,
+    "default_verb": null,
+    "hover_obj": null,
+    "remembered_verb": null
+  },
+  "boot_vars": {
+    "_note": "Seeded at boot by GAME_BOOT_VAR_SEED (game.c), before SC_1 runs (plan M9.4; VAR_CHARINC needs no seed: SC_1 sets it). Values ScummVM resetScummVars seeds for Loom EGA DOS (vars.cpp:783-800, setSoundCardVarToCurrentConfig/setVideoModeVarToCurrentConfig). NO cursor/userput seeds: v3 has no VAR_CURSORSTATE/VAR_USERPUT and Var[52]/[53] are draft-table slots (plan M3.1).",
+    "vars": [
+      {
+        "var": 1,
+        "value": 1,
+        "name": "VAR_EGO",
+        "why": "actor 1 (Bobbin); SC_001 sets it too. Declared so the engine gets VAR_EGO_ADDR (game_limits): walkbox_asm walk_ignores_boxes finds the ego's class through it. Undeclared, the ego's walks never honoured IgnoreBoxes (setClass 22): SC_054's wade ashore in room 15 was routed along the beach path boxes instead of straight through the water"
+      },
+      {
+        "var": 48,
+        "value": 3,
+        "name": "VAR_SOUNDCARD",
+        "why": "AdLib; 4 would select the MT-32 branches (17 tests)"
+      },
+      {
+        "var": 49,
+        "value": 13,
+        "name": "VAR_VIDEOMODE",
+        "why": "EGA; scripts test ==4 (CGA) 94 times"
+      },
+      {
+        "var": 39,
+        "value": 80,
+        "name": "number of sound resources",
+        "why": "ScummVM sets it for Loom v3 DOS"
+      },
+      {
+        "var": 40,
+        "value": 1400,
+        "name": "VAR_HEAPSPACE"
+      }
+    ]
+  },
+  "_lights_note": "lights() is lowered to Var[9] = a and the engine renders dark rooms (modes 8/0: view black, actors drawn) and the flashlight (mode 12: a flashlight[0] x flashlight[1] cell window centred on the ego). ScummVM gfx.cpp drawFlashlight: 7x7 strips (scumm.cpp:558); Loom v3 non-FM-Towns offsets the centre by x+4, y-12 SCUMM px (flash_offset). Only room 30 renders dark/lit (docs/archive/plan_lights.md §1).",
+  "ego_silhouette": {"colours": [1, 3, 6, 7, 8], "_note": "Room 65 LS_200 calls SC_32(1, 8) in the shadow boxes (actorOps Palette entries 0-14 -> 8) and SC_33(1) in the light (identity). These are CO_001's (Bobbin) colour indices with more than 2% of its opaque pixels (7: 10967, 8: 8382, 3: 3696, 6: 1607, 1: 1212 of 26398; 15 is 285 and stays white in the original); all five mapped to one colour = the silhouette (docs/archive/plan_lights.md Phase 5)."},
+  "cl24_classofis": true,
+  "_cl24_classofis_note": "classOfIs(obj, [24]) reads the global class-24 store when the object has a runtime value there (ScummVM getClass reads the live _classData). Room 47 (the pond) and room 46 test whether the universe holes 682-685 are healed this way; with the static class table the answer was always no.",
+  "lights": {
+    "flashlight": [
+      7,
+      7
+    ],
+    "flash_offset": [
+      4,
+      -12
+    ]
+  },
+  "dialect_notes": [
+    "v3 opcode delta vs v4: 0x30/0xb0 o3_setBoxFlags (138 uses), 0x3b/0xbb o3_waitForActor (NOP in Loom), 0x4c o3_waitForSentence (ScummVM script_v3.cpp:29-40); roomOps reads two words BEFORE its sub-op; print sub-op 6 takes a word",
+    "engine var numbering is identical to v4 for every slot v3 has; v3 simply lacks 27, 39, 50-54 -- Loom uses 50..81 as its 16-draft table (gfx_gui.cpp:1893-1932), colliding with SCUMM64's hardwired Var[52]/[53] (plan M3.1, M2.7)",
+    "bit variables alias normal variables: Bit[n] = bit n&15 of Var[n>>4] (Loom: Var[214..221])",
+    "AdLib timing: Player_AD timer limit 473, ticks x2, event delta max(1, VLQ>>2) (player_ad.cpp:461-564)",
+    "UI: the distaff is ~54 script-driven IMAGE verbs (room 1 LS_211, input script SC_5) plus an object-icon verb 54 -- not engine code (plan M5); cursor = glyph 1 of charset 0 (cursor.cpp:751-808)"
+  ],
+  "dialect": {
+    "_note": "Reader/converter dialect flags (scumm_reader._dialect_of, game_config.dialect_flag). wait_for_actor_waits false: 0x3B waitForActor is a NOP in Loom (ScummVM o3_waitForActor), so the converter emits nothing for it (as before).",
+    "wait_for_actor_waits": false,
+    "_adlib_clock_note": "Player_AD's music clock (tools/audio/adlib_clock.py, plan M8.2): Loom's timer limit 473, header ticks x2, delay >> 2 and the tempo meta event 81 (ScummVM player_ad.cpp:460-563). Read by music_curation.load_ir, so the SID conversion, the curation tool and its AdLib reference all run on it. Absent = the constant MI1 clock.",
+    "adlib_clock": "loom",
+    "_dialogue_menu_note": "Loom never opens a dialogue choice menu (no DIALOGUE_* opcode in its converted scripts; gen_game_limits.py re-checks with tools/checks/check_dialogue_menu.py), so GAME_DIALOGUE_MENU 0 compiles the menu renderer and its input branches out: MAIN and HICODE space for the DEBUG_STEP build.",
+    "dialogue_menu": false,
+    "_oc_actor_costume_note": "Object scripts (OC) emit actorOps Costume like room scripts do (scumm2mi64/oc.py; before, v5 only). Loom has three: room 12 object 322 (the ego boards the log in CO_019; without it the log vanished and Bobbin stayed the swimmer), room 33 object 543 (actor 3, CO_067), room 49 object 704 (the ego, CO_124).",
+    "oc_actor_costume": true
+  }
+}

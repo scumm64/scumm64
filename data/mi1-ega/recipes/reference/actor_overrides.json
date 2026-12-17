@@ -1,0 +1,586 @@
+{
+ "_comment": "Hand overrides deep-merged over the generated actor_config.json by tools/graphics/gen_actor_config.py (so manual fixes survive regeneration). Keyed rooms -> room -> actor -> {field: value}. Use for orientation/position/role corrections the IR heuristic gets wrong.",
+ "rooms": {
+  "130": {
+   "7": {
+    "role": "sprite",
+    "costumes": [
+     75
+    ],
+    "costume": 75,
+    "_why": "Herman on the beach in the ending montage (SC_143: loadRoom(130), actor 7 CO_075 put at (168,120), walks to (241,73)). A global script places him, so the miner never classified the row; without it cart 3 (no other CO_075 room) left Herman out of its pool and he drew as the placeholder."
+   }
+  },
+  "28": {
+   "3": {
+    "mirror": false,
+    "_why": "curation GUI: enable curated sprite frames",
+    "role": "sprite"
+   },
+   "6": {
+    "costume": 26,
+    "_why": "the cook wears CO_037 (waist-up lean/cry torso, no legs) AND CO_026 (full-body 4-dir walker: stands a4-7, walk cycle a8-11, talk a16-19). The IR lists 37 first so build_ac_table defaulted to it, rendering a legless bust. Force the primary sprite costume to 26 so he walks full-body with legs; CO_037 returns via dynamic setCostume once ACTOROPS_COSTUME is wired."
+   }
+  },
+  "38": {
+   "3": {
+    "role": "sprite",
+    "_why": "the campfire (CO_048) is a chore-only sprite prop: stationary, so it needs no stand/walk grid, and 4 curated cells cost ~512 B where a planted bake of the same poses measured 3,388 B."
+   },
+   "2": {
+    "role": "sprite",
+    "_why": "lookout curated as sprite (GUI enable)"
+   }
+  },
+  "35": {
+   "3": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames"
+   }
+  },
+  "57": {
+   "5": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames"
+   }
+  },
+  "37": {
+   "3": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costumes": [
+     22
+    ],
+    "costume": 22
+   },
+   "5": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames"
+   }
+  },
+  "53": {
+   "3": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costumes": [
+     22
+    ],
+    "costume": 22
+   },
+   "6": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costumes": [
+     54
+    ],
+    "costume": 54
+   },
+   "5": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames"
+   },
+   "12": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames"
+   }
+  },
+  "70": {
+   "6": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames"
+   },
+   "5": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames"
+   },
+   "8": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames"
+   }
+  },
+  "72": {
+   "6": {
+    "role": "sprite",
+    "_why": "CO_054 is dressed by the SC_117/118 cutscenes and LF_077 \u2014 no mined actor entry, so no AC row and a placeholder on screen",
+    "costume": 54
+   },
+   "5": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames"
+   }
+  },
+  "77": {
+   "6": {
+    "role": "sprite",
+    "_why": "CO_054 is dressed by the SC_117/118 cutscenes and LF_077 \u2014 no mined actor entry, so no AC row and a placeholder on screen",
+    "costume": 54
+   },
+   "3": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 53
+   }
+  },
+  "51": {
+   "11": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames"
+   }
+  },
+  "58": {
+   "3": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 114
+   },
+   "4": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 114
+   }
+  },
+  "61": {
+   "5": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames"
+   },
+   "11": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 12
+   }
+  },
+  "83": {
+   "5": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames"
+   },
+   "8": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames"
+   },
+   "7": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames"
+   }
+  },
+  "25": {
+   "5": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 25
+   },
+   "8": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 34
+   }
+  },
+  "44": {
+   "5": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 25
+   },
+   "11": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 12
+   }
+  },
+  "27": {
+   "5": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 25
+   },
+   "8": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 2
+   }
+  },
+  "19": {
+   "5": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 25
+   },
+   "8": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 69
+   },
+   "6": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 81
+   },
+   "7": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 82
+   },
+   "4": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 71
+   }
+  },
+  "29": {
+   "3": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames"
+   },
+   "12": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames"
+   }
+  },
+  "76": {
+   "12": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames"
+   }
+  },
+  "42": {
+   "3": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 61
+   },
+   "4": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 61
+   },
+   "11": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames"
+   }
+  },
+  "14": {
+   "3": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 84
+   }
+  },
+  "12": {
+   "2": {
+    "role": "sprite",
+    "_why": "the monkey's climb (room 21 LS_201) and the hang from the totem nose (room 12 LS_205) dress actor 2 in CO_074 mid-scene; a chore-only prop, it never walks in it.",
+    "costume": 6,
+    "costumes": [
+     6,
+     74
+    ]
+   }
+  },
+  "20": {
+   "2": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 6
+   }
+  },
+  "2": {
+   "2": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 6
+   },
+   "3": {
+    "role": "sprite",
+    "costumes": [
+     5,
+     17
+    ],
+    "costume": 17,
+    "_why": "the Monkey Island birds. Global SC_037 (started by SC_041 from the EN scripts of rooms 2/3/5/6 with actors 3 and 4) dresses its actor from Var[145]: CO_005 seagull on the first visit, CO_017 vulture after. The actor id is a start arg, so the room miner never sees it."
+   },
+   "4": {
+    "role": "sprite",
+    "costumes": [
+     5,
+     17
+    ],
+    "costume": 17,
+    "_why": "the Monkey Island birds. Global SC_037 (started by SC_041 from the EN scripts of rooms 2/3/5/6 with actors 3 and 4) dresses its actor from Var[145]: CO_005 seagull on the first visit, CO_017 vulture after. The actor id is a start arg, so the room miner never sees it."
+   }
+  },
+  "21": {
+   "2": {
+    "role": "sprite",
+    "_why": "the monkey's climb (room 21 LS_201) and the hang from the totem nose (room 12 LS_205) dress actor 2 in CO_074 mid-scene; a chore-only prop, it never walks in it.",
+    "costume": 6,
+    "costumes": [
+     6,
+     74
+    ]
+   }
+  },
+  "17": {
+   "3": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 65
+   }
+  },
+  "3": {
+   "3": {
+    "role": "sprite",
+    "costumes": [
+     5,
+     17
+    ],
+    "costume": 17,
+    "_why": "the Monkey Island birds. Global SC_037 (started by SC_041 from the EN scripts of rooms 2/3/5/6 with actors 3 and 4) dresses its actor from Var[145]: CO_005 seagull on the first visit, CO_017 vulture after. The actor id is a start arg, so the room miner never sees it."
+   },
+   "4": {
+    "role": "sprite",
+    "costumes": [
+     5,
+     17
+    ],
+    "costume": 17,
+    "_why": "the Monkey Island birds. Global SC_037 (started by SC_041 from the EN scripts of rooms 2/3/5/6 with actors 3 and 4) dresses its actor from Var[145]: CO_005 seagull on the first visit, CO_017 vulture after. The actor id is a start arg, so the room miner never sees it."
+   }
+  },
+  "5": {
+   "3": {
+    "role": "sprite",
+    "costumes": [
+     5,
+     17
+    ],
+    "costume": 17,
+    "_why": "the Monkey Island birds. Global SC_037 (started by SC_041 from the EN scripts of rooms 2/3/5/6 with actors 3 and 4) dresses its actor from Var[145]: CO_005 seagull on the first visit, CO_017 vulture after. The actor id is a start arg, so the room miner never sees it."
+   },
+   "4": {
+    "role": "sprite",
+    "costumes": [
+     5,
+     17
+    ],
+    "costume": 17,
+    "_why": "the Monkey Island birds. Global SC_037 (started by SC_041 from the EN scripts of rooms 2/3/5/6 with actors 3 and 4) dresses its actor from Var[145]: CO_005 seagull on the first visit, CO_017 vulture after. The actor id is a start arg, so the room miner never sees it."
+   }
+  },
+  "6": {
+   "3": {
+    "role": "sprite",
+    "costumes": [
+     5,
+     17
+    ],
+    "costume": 17,
+    "_why": "the Monkey Island birds. Global SC_037 (started by SC_041 from the EN scripts of rooms 2/3/5/6 with actors 3 and 4) dresses its actor from Var[145]: CO_005 seagull on the first visit, CO_017 vulture after. The actor id is a start arg, so the room miner never sees it."
+   },
+   "4": {
+    "role": "sprite",
+    "costumes": [
+     5,
+     17
+    ],
+    "costume": 17,
+    "_why": "the Monkey Island birds. Global SC_037 (started by SC_041 from the EN scripts of rooms 2/3/5/6 with actors 3 and 4) dresses its actor from Var[145]: CO_005 seagull on the first visit, CO_017 vulture after. The actor id is a start arg, so the room miner never sees it."
+   }
+  },
+  "15": {
+   "11": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 12
+   },
+   "9": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 29
+   },
+   "12": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 63
+   },
+   "10": {
+    "role": "sprite",
+    "costume": 7,
+    "_why": "the dam blast (global SC_044) puts actor 10 in room 15 at (224,126) as CO_007, the water spray (chore 2), before carrying it to room 4; planted figure (actor_animations room 15 actor 10)."
+   }
+  },
+  "11": {
+   "11": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 12
+   }
+  },
+  "80": {
+   "11": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 57
+   }
+  },
+  "16": {
+   "11": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 58
+   }
+  },
+  "4": {
+   "10": {
+    "role": "sprite",
+    "costume": 8,
+    "_why": "the dam blast (global SC_044) carries actor 10 into room 4 at (112,132) as CO_008: chore 3 = Guybrush swept away with his AAA bubble, chore 4 = the river across the map, camera following; planted figure (actor_animations room 4 actor 10)."
+   }
+  },
+  "73": {
+   "3": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 50
+   }
+  },
+  "75": {
+   "3": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 55
+   }
+  },
+  "74": {
+   "3": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames",
+    "costume": 52
+   }
+  },
+  "78": {
+   "7": {
+    "role": "sprite",
+    "_why": "curation GUI: enable curated sprite frames"
+   }
+  },
+  "85": {
+   "11": {
+    "role": "sprite",
+    "costume": 3,
+    "costumes": [
+     3
+    ],
+    "_why": "The storekeeper on the Melee map during the chase. Global SC_064 (room-85 arm, Local[10] = 3) dresses actor 11 in CO_003, the map blob the ego wears here, with Palette(4,8); the room miner never sees a global's actor, so without this row he drew full size. Room 85's EN skips the wanderers while SC_064 runs, so he gets a sprite slot."
+   }
+  }
+ },
+ "render_classes": {
+  "_comment": "Override the generated per-(costume,chore) render classes. force_class re-stamps the whole costume; use it to keep a static NPC cheap as a sprite (force_class: SPRITE) or flag an effect (force_class: OPAQUE_BLOB).",
+  "costumes": {
+   "86": {
+    "force_class": "OPAQUE_BLOB",
+    "_why": "CO_086 is the fire/torch effect \u2014 a position-independent fringe-tolerant blob, not a planted figure (design \u00a75d)"
+   },
+   "25": {
+    "force_class": "SPRITE",
+    "_why": "appears/moves in many contexts beyond the static rm61 placement the IR could resolve \u2192 must be a sprite (heuristic saw only non-literal walks)"
+   },
+   "40": {
+    "force_class": "SPRITE",
+    "_why": "the Fettucini brothers move a lot \u2192 sprite"
+   },
+   "54": {
+    "force_class": "SPRITE",
+    "_why": "moves in other contexts \u2192 sprite"
+   },
+   "48": {
+    "force_class": "SPRITE",
+    "_why": "the room-38 campfire is a chore-only SPRITE prop (Slice D). The IR could only see actor 3 as a static bitmap, so the generator stamped its chores BITMAP_PLANTED and the build would drop the curated frames."
+   },
+   "14": {
+    "force_class": "SPRITE",
+    "_why": "curation GUI: enable curated sprite frames"
+   },
+   "20": {
+    "force_class": "SPRITE",
+    "_why": "curation GUI: enable curated sprite frames"
+   },
+   "15": {
+    "force_class": "SPRITE",
+    "_why": "curation GUI: enable curated sprite frames"
+   },
+   "76": {
+    "force_class": "SPRITE",
+    "_why": "curation GUI: enable curated sprite frames"
+   },
+   "89": {
+    "force_class": "SPRITE",
+    "_why": "curation GUI: enable curated sprite frames"
+   },
+   "39": {
+    "force_class": "SPRITE",
+    "_why": "curation GUI: enable curated sprite frames"
+   }
+  }
+ },
+ "chore_only_costumes": [
+  1,
+  5,
+  16,
+  17,
+  29,
+  48,
+  55,
+  63,
+  74,
+  78,
+  81,
+  82,
+  89,
+  96
+ ],
+ "ego": {
+  "pool_costumes": [
+   3,
+   4,
+   35,
+   78,
+   79
+  ],
+  "_why": "curation GUI: enable curated sprite frames"
+ },
+ "_scale_tiered_costumes_comment": "Costumes baked at several sizes so the runtime can shrink them with the room's perspective ramp. Each extra tier is a full pool blob (~3.6 KB for a walker), so keep this list short: the ego first, then a couple of NPCs that appear in steeply-scaled rooms. NPC sprites pick their tier from their own walkbox and feet Y; cart 1 (tools/checks/audit_npc_tiers.py): CO_021 Stan (room 59, up the ramp to the ships, 67%/50%), CO_025 Carla and CO_028 the storekeeper (room 61, 67%), CO_077 Elaine (room 53 stairs, 83%). Cart 2 (audit --cart cart2, 2026-11-02): CO_006 the monkey (actor 2), which follows the ego through the Monkey Island rooms once it has its five bananas (SC_043) \u2014 the beach's back path (room 20, 67%), the monkey-head ramp (room 12), the cannibal village (room 25, 50%); its chores show the stand/walk frame at a reduced tier (M5). Tier scales come from build_crt's SCALE_TIERS.",
+ "scale_tiered_costumes": [
+  1,
+  6,
+  12,
+  21,
+  25,
+  27,
+  28,
+  35,
+  77
+ ],
+ "_scale_tier_chores_comment": "Tiered costumes whose reduced tiers ALSO carry their curated chore frames, at the full-size blob's logical indices (build_crt render_npc_costume_pool; sprite_rom.s draws any frame the tier's directory covers, else the stand/walk frame). Without it a smaller figure freezes on its stand frame while talking (M5). CO_027, the Fettucini brothers (room 51, cart 1): they argue at the back of the tent at 83 % (y 110-122) and walk to the cannon at full size; their talk frames are curated, so tier 1 carries them (+12 frames). Tiers 2/3 are never reached (y < 110) and are not baked (game.json scale_tier_bake).",
+ "scale_tier_chores": [
+  27
+ ],
+ "_scale_tiered_script_comment": "CO_012 is the vista's rock (room 11, actor 11): LS_201 flies it with putActor + Scale(Local[10]) every tick, 255 down to 16, so its size is the SCRIPT's, not the room's (vm/conv_actor_scale.s keeps the quantized tier per actor; sprite_rom.s npc_pick_size draws it). Its tiers use their own ladder, game.json cart 2 scale_tier_scales, because the perspective ladder stops at 50 % and the rock ends as a dot.",
+ "_scale_tier_poses_comment": "Costumes that get ONE still pose at every reduced tier instead of walking copies (build_crt render_npc_costume_pool): `tier` sets the size (3 = 50%), `stand_facing` the stand frame (W/E/S/N). The blob is 256 B. CO_022 Smirk speaks from his door in room 43 (SC_057), tier 2 there; full size in the gym. CO_013 is the village bouncer (room 34, actor 8, after the three trials): one east-facing stand at tier 2 (66%, the ego's size in that room), from_tier 2 so Otis keeps walking at tier 1 in the jail.",
+ "_cell_anchor_drop_comment": "Costumes whose figure hangs BELOW its origin, by costume id: that many cell rows are kept under the origin (tools/graphics/render_costume.py _cell_anchor_drops; the cell otherwise pins the origin on its bottom row and clips everything under it). The sprite is then drawn that many rows too high, so each entry needs a matching source patch that places the actor that many rows lower. CO_056 is room 72's floating key (actor 5): its origin is the top of the ring and 10 of its 12 rows hang below it, which the cell drew as one line; 9 rows at its 0.89 cell scale, paired with source patch room72-floating-key (the key's putActor y 60 -> 69).",
+ "cell_anchor_drop": {
+  "56": 9
+ },
+ "scale_tier_poses": {
+  "22": {
+   "tier": 3,
+   "stand_facing": "S"
+  },
+  "13": {
+   "tier": 2,
+   "stand_facing": "E",
+   "from_tier": 2
+  }
+ }
+}

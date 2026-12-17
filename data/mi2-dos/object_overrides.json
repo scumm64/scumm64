@@ -1,0 +1,702 @@
+{
+ "_doc": "Curated object fields over the scan (docs/archive/plan_vanilla_and_recipes.md M3): names (e.g. the '@' padding a script renames into), flags the script scan cannot see, initial rooms.  Each entry records in _scanned the value it replaces; on another release or language where the scan differs, tools/convert/gen_object_defs_wholegame.py reports it as STALE and does not apply it.  Frozen from the committed object_defs.json on 2026-11-16.",
+ "20": {
+  "_scanned": {
+   "name": "Dread's Ship"
+  },
+  "name": "Dread_s Ship"
+ },
+ "27": {
+  "_scanned": {
+   "name": "shack@@@@@@"
+  },
+  "name": "shack______"
+ },
+ "76": {
+  "_scanned": {
+   "name": "##### pieces o' eight@@@@@@@@@@@@@@@@######"
+  },
+  "name": "_____ pieces o_ eight______________________"
+ },
+ "89": {
+  "_scanned": {
+   "flags": [
+    "pickupable"
+   ]
+  },
+  "flags": [
+   "pickupable",
+   "person"
+  ]
+ },
+ "96": {
+  "_scanned": {
+   "name": "vichyssoise@@@@@@@@@@@@@@@@@@@"
+  },
+  "name": "vichyssoise___________________"
+ },
+ "104": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "person"
+  ]
+ },
+ "106": {
+  "_scanned": {
+   "name": "bowl@@@@@@@@@@@@@"
+  },
+  "name": "bowl_____________"
+ },
+ "121": {
+  "_scanned": {
+   "name": "clean, white, folded shirt"
+  },
+  "name": "clean_ white_ folded shirt"
+ },
+ "124": {
+  "_scanned": {
+   "name": "bucket@@@@@@@@"
+  },
+  "name": "bucket________"
+ },
+ "127": {
+  "_scanned": {
+   "name": "Mad Marty@@@"
+  },
+  "name": "Mad Marty___"
+ },
+ "128": {
+  "_scanned": {
+   "name": "pearly-white bra@@@"
+  },
+  "name": "pearly-white bra___"
+ },
+ "129": {
+  "_scanned": {
+   "name": "Men of Low Moral Fiber (pirates)"
+  },
+  "name": "Men of Low Moral Fiber _pirates_"
+ },
+ "135": {
+  "_scanned": {
+   "name": "trapped, cowering rat"
+  },
+  "name": "trapped_ cowering rat"
+ },
+ "191": {
+  "_scanned": {
+   "name": "coffin@@@@@@@@"
+  },
+  "name": "coffin________"
+ },
+ "192": {
+  "_scanned": {
+   "name": "coffin@@@@@@@@"
+  },
+  "name": "coffin________"
+ },
+ "193": {
+  "_scanned": {
+   "name": "coffin@@@@@@@@"
+  },
+  "name": "coffin________"
+ },
+ "217": {
+  "_scanned": {
+   "name": "jar@@@@@@@@@@"
+  },
+  "name": "jar__________"
+ },
+ "218": {
+  "_scanned": {
+   "name": "jar@@@@@@@@@@@"
+  },
+  "name": "jar___________"
+ },
+ "219": {
+  "_scanned": {
+   "name": "jar@@@@@@@@@"
+  },
+  "name": "jar_________"
+ },
+ "220": {
+  "_scanned": {
+   "name": "jar@@@@@@@@"
+  },
+  "name": "jar________"
+ },
+ "221": {
+  "_scanned": {
+   "name": "jar@@@@@@@@@"
+  },
+  "name": "jar_________"
+ },
+ "222": {
+  "_scanned": {
+   "name": "jar@@@@@"
+  },
+  "name": "jar_____"
+ },
+ "223": {
+  "_scanned": {
+   "name": "jar@@@@@@@@@@@@"
+  },
+  "name": "jar____________"
+ },
+ "224": {
+  "_scanned": {
+   "name": "jar@@@@@@@@@@"
+  },
+  "name": "jar__________"
+ },
+ "225": {
+  "_scanned": {
+   "name": "jar@@@@@@@@@@@@"
+  },
+  "name": "jar____________"
+ },
+ "226": {
+  "_scanned": {
+   "name": "jar@@@@@@@@@@@"
+  },
+  "name": "jar___________"
+ },
+ "229": {
+  "_scanned": {
+   "name": "Ash-2-Life\u000f"
+  },
+  "name": "Ash-2-Life_"
+ },
+ "238": {
+  "_scanned": {
+   "name": "Captain Dread's map"
+  },
+  "name": "Captain Dread_s map"
+ },
+ "239": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "person"
+  ]
+ },
+ "251": {
+  "_scanned": {
+   "name": "Dread's ship"
+  },
+  "name": "Dread_s ship"
+ },
+ "264": {
+  "_scanned": {
+   "name": "Dread's ship"
+  },
+  "name": "Dread_s ship"
+ },
+ "282": {
+  "_scanned": {
+   "name": "bottle o' near-grog@@@@@@@@@@@@@@@@@@@@@@"
+  },
+  "name": "bottle o_ near-grog______________________"
+ },
+ "302": {
+  "_scanned": {
+   "name": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+  },
+  "name": "____________________________________________________________"
+ },
+ "303": {
+  "_scanned": {
+   "name": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+  },
+  "name": "____________________________________________________________"
+ },
+ "304": {
+  "_scanned": {
+   "name": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+  },
+  "name": "____________________________________________________________"
+ },
+ "305": {
+  "_scanned": {
+   "name": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+  },
+  "name": "____________________________________________________________"
+ },
+ "321": {
+  "_scanned": {
+   "name": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+  },
+  "name": "____________________________________________________________"
+ },
+ "322": {
+  "_scanned": {
+   "name": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+  },
+  "name": "____________________________________________________________"
+ },
+ "323": {
+  "_scanned": {
+   "name": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+  },
+  "name": "____________________________________________________________"
+ },
+ "324": {
+  "_scanned": {
+   "name": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+  },
+  "name": "____________________________________________________________"
+ },
+ "325": {
+  "_scanned": {
+   "name": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+  },
+  "name": "____________________________________________________________"
+ },
+ "354": {
+  "_scanned": {
+   "name": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+  },
+  "name": "_______________________________________"
+ },
+ "391": {
+  "_scanned": {
+   "name": "mug o' grog@@@@@@@@@@@@@@@@@"
+  },
+  "name": "mug o_ grog_________________"
+ },
+ "401": {
+  "_scanned": {
+   "name": "bottles o' rum"
+  },
+  "name": "bottles o_ rum"
+ },
+ "402": {
+  "_scanned": {
+   "name": "barrels o' rum"
+  },
+  "name": "barrels o_ rum"
+ },
+ "403": {
+  "_scanned": {
+   "name": "crates o' rum"
+  },
+  "name": "crates o_ rum"
+ },
+ "404": {
+  "_scanned": {
+   "name": "bottles o' rum"
+  },
+  "name": "bottles o_ rum"
+ },
+ "405": {
+  "_scanned": {
+   "name": "bottles o' rum"
+  },
+  "name": "bottles o_ rum"
+ },
+ "406": {
+  "_scanned": {
+   "name": "bottles o' rum"
+  },
+  "name": "bottles o_ rum"
+ },
+ "407": {
+  "_scanned": {
+   "name": "bottles o' rum"
+  },
+  "name": "bottles o_ rum"
+ },
+ "408": {
+  "_scanned": {
+   "name": "bottles o' rum"
+  },
+  "name": "bottles o_ rum"
+ },
+ "409": {
+  "_scanned": {
+   "name": "mug o' grog@@@@@"
+  },
+  "name": "mug o_ grog_____"
+ },
+ "424": {
+  "_scanned": {
+   "name": "map piece@@@@@"
+  },
+  "name": "map piece_____"
+ },
+ "444": {
+  "_scanned": {
+   "name": "Famous Pirate Quotations@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+  },
+  "name": "Famous Pirate Quotations____________________________________"
+ },
+ "469": {
+  "_scanned": {
+   "name": "Mansion@@@@@@@@@@@"
+  },
+  "name": "Mansion___________"
+ },
+ "472": {
+  "_scanned": {
+   "name": "Dread's Ship"
+  },
+  "name": "Dread_s Ship"
+ },
+ "482": {
+  "_scanned": {
+   "name": "old man@@@@@@@@"
+  },
+  "name": "old man________"
+ },
+ "484": {
+  "_scanned": {
+   "name": "Dread's ship"
+  },
+  "name": "Dread_s ship"
+ },
+ "520": {
+  "_scanned": {
+   "name": "rock and roll collector's plate"
+  },
+  "name": "rock and roll collector_s plate"
+ },
+ "524": {
+  "_scanned": {
+   "name": "Indy's whip\u000f"
+  },
+  "name": "Indy_s whip_"
+ },
+ "525": {
+  "_scanned": {
+   "name": "ship's horn"
+  },
+  "name": "ship_s horn"
+ },
+ "527": {
+  "_scanned": {
+   "name": "`left turn` sign"
+  },
+  "name": "_left turn_ sign"
+ },
+ "531": {
+  "_scanned": {
+   "name": "bowswain's wheel"
+  },
+  "name": "bowswain_s wheel"
+ },
+ "543": {
+  "_scanned": {
+   "name": "@@@@@@@@@@@@@@"
+  },
+  "name": "______________"
+ },
+ "547": {
+  "_scanned": {
+   "name": "rock and roll collector's plate"
+  },
+  "name": "rock and roll collector_s plate"
+ },
+ "552": {
+  "_scanned": {
+   "name": "ship's horn"
+  },
+  "name": "ship_s horn"
+ },
+ "555": {
+  "_scanned": {
+   "name": "Sam and Max\u000f"
+  },
+  "name": "Sam and Max_"
+ },
+ "556": {
+  "_scanned": {
+   "name": "Mighty Moose\u000f"
+  },
+  "name": "Mighty Moose_"
+ },
+ "557": {
+  "_scanned": {
+   "name": "Caroline Crocodile\u000f"
+  },
+  "name": "Caroline Crocodile_"
+ },
+ "558": {
+  "_scanned": {
+   "name": "Bowling Boy\u000f"
+  },
+  "name": "Bowling Boy_"
+ },
+ "559": {
+  "_scanned": {
+   "name": "Rickety Rabbit\u000f"
+  },
+  "name": "Rickety Rabbit_"
+ },
+ "560": {
+  "_scanned": {
+   "name": "Sailor Pat\u000f"
+  },
+  "name": "Sailor Pat_"
+ },
+ "561": {
+  "_scanned": {
+   "name": "Leggy Duck\u000f"
+  },
+  "name": "Leggy Duck_"
+ },
+ "562": {
+  "_scanned": {
+   "name": "Joanne Lizard\u000f"
+  },
+  "name": "Joanne Lizard_"
+ },
+ "563": {
+  "_scanned": {
+   "name": "Cannibal Moe\u000f"
+  },
+  "name": "Cannibal Moe_"
+ },
+ "564": {
+  "_scanned": {
+   "name": "Wunky Elephant\u000f"
+  },
+  "name": "Wunky Elephant_"
+ },
+ "565": {
+  "_scanned": {
+   "name": "Mle Monkey\u000f"
+  },
+  "name": "M_l_e Monkey_"
+ },
+ "566": {
+  "_scanned": {
+   "name": "Rhinoceros Ted\u000f"
+  },
+  "name": "Rhinoceros Ted_"
+ },
+ "567": {
+  "_scanned": {
+   "name": "Cosmic Clown\u000f"
+  },
+  "name": "Cosmic Clown_"
+ },
+ "568": {
+  "_scanned": {
+   "name": "Bri Dog\u000f"
+  },
+  "name": "Bri Dog_"
+ },
+ "569": {
+  "_scanned": {
+   "name": "Caveman Fred\u000f"
+  },
+  "name": "Caveman Fred_"
+ },
+ "570": {
+  "_scanned": {
+   "name": "Sumi Frog\u000f"
+  },
+  "name": "Sumi Frog_"
+ },
+ "571": {
+  "_scanned": {
+   "name": "Barbie Q. Fish\u000f"
+  },
+  "name": "Barbie Q_ Fish_"
+ },
+ "572": {
+  "_scanned": {
+   "name": "Bonnie Bird\u000f"
+  },
+  "name": "Bonnie Bird_"
+ },
+ "585": {
+  "_scanned": {
+   "name": "clean, white hankie"
+  },
+  "name": "clean_ white hankie"
+ },
+ "668": {
+  "_scanned": {
+   "name": "hole@@@@@@@@@@@"
+  },
+  "name": "hole___________"
+ },
+ "669": {
+  "_scanned": {
+   "name": "hole@@@@@@@@@@@"
+  },
+  "name": "hole___________"
+ },
+ "670": {
+  "_scanned": {
+   "name": "hole@@@@@@@@@@@"
+  },
+  "name": "hole___________"
+ },
+ "671": {
+  "_scanned": {
+   "name": "hole@@@@@@@@@@@"
+  },
+  "name": "hole___________"
+ },
+ "672": {
+  "_scanned": {
+   "name": "hole@@@@@@@@@@@"
+  },
+  "name": "hole___________"
+ },
+ "673": {
+  "_scanned": {
+   "name": "hole@@@@@@@@@@@"
+  },
+  "name": "hole___________"
+ },
+ "678": {
+  "_scanned": {
+   "name": "hole@@@@@@@@@@@"
+  },
+  "name": "hole___________"
+ },
+ "679": {
+  "_scanned": {
+   "name": "hole@@@@@@@@@@@"
+  },
+  "name": "hole___________"
+ },
+ "680": {
+  "_scanned": {
+   "name": "hole@@@@@@@@@@@"
+  },
+  "name": "hole___________"
+ },
+ "681": {
+  "_scanned": {
+   "name": "hole@@@@@@@@@@@"
+  },
+  "name": "hole___________"
+ },
+ "682": {
+  "_scanned": {
+   "name": "hole@@@@@@@@@@@"
+  },
+  "name": "hole___________"
+ },
+ "727": {
+  "_scanned": {
+   "name": "sign\u000f"
+  },
+  "name": "sign_"
+ },
+ "729": {
+  "_scanned": {
+   "name": "yet, another sign"
+  },
+  "name": "yet_ another sign"
+ },
+ "754": {
+  "_scanned": {
+   "name": "LeChuck's voodoo throne"
+  },
+  "name": "LeChuck_s voodoo throne"
+ },
+ "786": {
+  "_scanned": {
+   "name": "crowbar 'n' rope"
+  },
+  "name": "crowbar _n_ rope"
+ },
+ "791": {
+  "_scanned": {
+   "name": "martini glass@@@@@@@@@@@"
+  },
+  "name": "martini glass___________"
+ },
+ "795": {
+  "_scanned": {
+   "name": "bottle@@@@@@@"
+  },
+  "name": "bottle_______"
+ },
+ "807": {
+  "_scanned": {
+   "name": "Big X@@@@@@@@@@@@@"
+  },
+  "name": "Big X_____________"
+ },
+ "830": {
+  "_scanned": {
+   "name": "box@@@@@@"
+  },
+  "name": "box______"
+ },
+ "831": {
+  "_scanned": {
+   "name": "box@@@@@@"
+  },
+  "name": "box______"
+ },
+ "834": {
+  "_scanned": {
+   "name": "box@@"
+  },
+  "name": "box__"
+ },
+ "837": {
+  "_scanned": {
+   "name": "box@@@@@@@@@@@"
+  },
+  "name": "box___________"
+ },
+ "841": {
+  "_scanned": {
+   "name": "balloon@@@@@@@"
+  },
+  "name": "balloon_______"
+ },
+ "858": {
+  "_scanned": {
+   "name": "coin@"
+  },
+  "name": "coin_"
+ },
+ "864": {
+  "_scanned": {
+   "name": "@@@@@@remains"
+  },
+  "name": "______remains"
+ },
+ "865": {
+  "_scanned": {
+   "name": "@@@@@@remains"
+  },
+  "name": "______remains"
+ },
+ "870": {
+  "_scanned": {
+   "name": "surgical glove@@@@@@@"
+  },
+  "name": "surgical glove_______"
+ },
+ "871": {
+  "_scanned": {
+   "name": "surgical glove@@@@@@@"
+  },
+  "name": "surgical glove_______"
+ },
+ "1046": {
+  "_scanned": {
+   "name": "@@@@dynamite"
+  },
+  "name": "____dynamite"
+ },
+ "1058": {
+  "_scanned": {
+   "name": "box@@@@@@@@@@@@@@@"
+  },
+  "name": "box_______________"
+ }
+}

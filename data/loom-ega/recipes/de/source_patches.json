@@ -1,0 +1,256 @@
+{
+ "source_patches": [
+  {
+   "tag": "recipe editorial",
+   "file": "LF_008/SC_046.dmp",
+   "count": 1,
+   "desc": "Close-up text off the face: Hetchel's close-up (hood on the left), room 67. print(255,[Pos(164,48),...]) \"The boy must be told...\" is centred on x=164 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 164 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos.",
+   "find_hex": "14ff00a4003000018c0f",
+   "replace_hex": "14ff003f013000018c0f",
+   "applies_to": [
+    "loom-ega-de"
+   ],
+   "_ported_from": "recipes/reference/source_patches.json#9 (loom-ega-en)"
+  },
+  {
+   "tag": "recipe editorial",
+   "file": "LF_008/SC_046.dmp",
+   "count": 1,
+   "desc": "Close-up text off the face: Hetchel's close-up (hood on the left), room 67. print(255,[Pos(164,56),...]) \"His talent awakens!...\" is centred on x=164 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 164 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos.",
+   "find_hex": "14ff00a40038000f",
+   "replace_hex": "14ff003f0138000f",
+   "applies_to": [
+    "loom-ega-de"
+   ],
+   "_ported_from": "recipes/reference/source_patches.json#10 (loom-ega-en)"
+  },
+  {
+   "tag": "recipe editorial",
+   "file": "LF_008/SC_046.dmp",
+   "count": 1,
+   "desc": "Close-up text off the face: Hetchel's close-up (hood on the left), room 67. print(255,[Pos(164,48),...]) \"Soon he will wield...\" is centred on x=164 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 164 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos.",
+   "find_hex": "14ff00a40030000f",
+   "replace_hex": "14ff003f0130000f",
+   "applies_to": [
+    "loom-ega-de"
+   ],
+   "_ported_from": "recipes/reference/source_patches.json#11 (loom-ega-en)"
+  },
+  {
+   "tag": "recipe editorial",
+   "file": "LF_022/SC_108.dmp",
+   "count": 1,
+   "desc": "Close-up text off the face: Master Goodmold's close-up (hood on the left), room 56. print(255,[Pos(160,32),...]) \"Indeed. Behold the...\" is centred on x=160 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 160 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos.",
+   "find_hex": "14ff00a0002000018b0f",
+   "replace_hex": "14ff003f012000018b0f",
+   "applies_to": [
+    "loom-ega-de"
+   ],
+   "_ported_from": "recipes/reference/source_patches.json#12 (loom-ega-en)"
+  },
+  {
+   "tag": "recipe editorial",
+   "file": "LF_022/SC_108.dmp",
+   "count": 1,
+   "desc": "Close-up text off the face: Master Goodmold's close-up (hood on the left), room 56. print(255,[Pos(152,24),...]) \"Three centuries ago,...\" is centred on x=152 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 152 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos.",
+   "find_hex": "14ff00980018000f",
+   "replace_hex": "14ff003f0118000f",
+   "applies_to": [
+    "loom-ega-de"
+   ],
+   "_ported_from": "recipes/reference/source_patches.json#13 (loom-ega-en)"
+  },
+  {
+   "tag": "recipe editorial",
+   "file": "LF_022/SC_108.dmp",
+   "count": 1,
+   "desc": "Close-up text off the face: Master Goodmold's close-up (hood on the left), room 56. print(255,[Pos(160,24),...]) \"Fortunately, the...\" is centred on x=160 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 160 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos.",
+   "find_hex": "14ff00a00018000f",
+   "replace_hex": "14ff003f0118000f",
+   "applies_to": [
+    "loom-ega-de"
+   ],
+   "_ported_from": "recipes/reference/source_patches.json#14 (loom-ega-en)"
+  },
+  {
+   "tag": "recipe editorial",
+   "file": "LF_028/SC_075.dmp",
+   "count": 1,
+   "desc": "Close-up text off the face: the dragon's close-up (head on the left), room 79. print(255,[Pos(172,32),...]) \"Incinerate you?...\" is centred on x=172 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 172 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos.",
+   "find_hex": "14ff00ac002000018e0f",
+   "replace_hex": "14ff003f012000018e0f",
+   "applies_to": [
+    "loom-ega-de"
+   ],
+   "_ported_from": "recipes/reference/source_patches.json#15 (loom-ega-en)"
+  },
+  {
+   "tag": "recipe editorial",
+   "file": "LF_028/SC_075.dmp",
+   "count": 1,
+   "desc": "Close-up text off the face: the dragon's close-up (head on the left), room 79. print(255,[Pos(172,32),...]) \"Listen, sweetie....\" is centred on x=172 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 172 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos.",
+   "find_hex": "14ff00ac0020000f48",
+   "replace_hex": "14ff003f0120000f48",
+   "applies_to": [
+    "loom-ega-de"
+   ],
+   "_ported_from": "recipes/reference/source_patches.json#16 (loom-ega-en)"
+  },
+  {
+   "tag": "recipe editorial",
+   "file": "LF_028/SC_075.dmp",
+   "count": 1,
+   "desc": "Close-up text off the face: the dragon's close-up (head on the left), room 79. print(255,[Pos(172,32),...]) \"Those little tongues...\" is centred on x=172 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 172 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos.",
+   "find_hex": "14ff00ac0020000f44",
+   "replace_hex": "14ff003f0120000f44",
+   "applies_to": [
+    "loom-ega-de"
+   ],
+   "_ported_from": "recipes/reference/source_patches.json#17 (loom-ega-en)"
+  },
+  {
+   "tag": "recipe editorial",
+   "file": "LF_028/SC_109.dmp",
+   "count": 1,
+   "desc": "Close-up text off the face: the dragon's close-up (head on the left), room 79. print(255,[Pos(152,32),...]) \"This pile is SAD...\" is centred on x=152 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 152 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos.",
+   "find_hex": "14ff0098002000018e0f",
+   "replace_hex": "14ff003f012000018e0f",
+   "applies_to": [
+    "loom-ega-de"
+   ],
+   "_ported_from": "recipes/reference/source_patches.json#18 (loom-ega-en)"
+  },
+  {
+   "tag": "recipe editorial",
+   "file": "LF_028/SC_109.dmp",
+   "count": 1,
+   "desc": "Close-up text off the face: the dragon's close-up (head on the left), room 79. print(255,[Pos(152,16),...]) \"Then wouldn't you know?...\" is centred on x=152 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 152 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos.",
+   "find_hex": "14ff00980010000f55",
+   "replace_hex": "14ff003f0110000f55",
+   "applies_to": [
+    "loom-ega-de"
+   ],
+   "_ported_from": "recipes/reference/source_patches.json#19 (loom-ega-en)"
+  },
+  {
+   "tag": "recipe editorial",
+   "file": "LF_028/SC_109.dmp",
+   "count": 1,
+   "desc": "Close-up text off the face: the dragon's close-up (head on the left), room 79. print(255,[Pos(152,16),...]) \"Did manage to save one...\" is centred on x=152 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 152 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos.",
+   "find_hex": "14ff00980010000f4b",
+   "replace_hex": "14ff003f0110000f4b",
+   "applies_to": [
+    "loom-ega-de"
+   ],
+   "_ported_from": "recipes/reference/source_patches.json#20 (loom-ega-en)"
+  },
+  {
+   "tag": "recipe editorial",
+   "file": "LF_034/SC_098.dmp",
+   "count": 1,
+   "desc": "Close-up text off the face: Rusty's close-up (face on the left), room 57. print(255,[Pos(140,24),...]) \"Well, Bobbin, old buddy,...\" is centred on x=140 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 140 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos.",
+   "find_hex": "14ff008c001800018b0f",
+   "replace_hex": "14ff003f011800018b0f",
+   "applies_to": [
+    "loom-ega-de"
+   ],
+   "_ported_from": "recipes/reference/source_patches.json#21 (loom-ega-en)"
+  },
+  {
+   "tag": "recipe editorial",
+   "file": "LF_034/SC_098.dmp",
+   "count": 1,
+   "desc": "Close-up text off the face: Rusty's close-up (face on the left), room 57. print(255,[Pos(140,24),...]) \"I figure, +Hey! So what?...\" is centred on x=140 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 140 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos.",
+   "find_hex": "14ff008c0018000f49",
+   "replace_hex": "14ff003f0118000f49",
+   "applies_to": [
+    "loom-ega-de"
+   ],
+   "_ported_from": "recipes/reference/source_patches.json#22 (loom-ega-en)"
+  },
+  {
+   "tag": "recipe editorial",
+   "file": "LF_034/SC_098.dmp",
+   "count": 1,
+   "desc": "Close-up text off the face: Rusty's close-up (face on the left), room 57. print(255,[Pos(140,24),...]) \"The kid forgets to...\" is centred on x=140 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 140 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos.",
+   "find_hex": "14ff008c0018000f44",
+   "replace_hex": "14ff003f0118000f44",
+   "applies_to": [
+    "loom-ega-de"
+   ],
+   "_ported_from": "recipes/reference/source_patches.json#23 (loom-ega-en)"
+  },
+  {
+   "tag": "recipe editorial",
+   "file": "LF_056/SC_068.dmp",
+   "count": 1,
+   "desc": "Close-up text off the face: Master Goodmold's close-up (hood on the left), room 56. print(255,[Pos(160,48),...]) \"Guild of Weavers?...\" is centred on x=160 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 160 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos.",
+   "find_hex": "14ff00a0003000018b0f47",
+   "replace_hex": "14ff003f013000018b0f47",
+   "applies_to": [
+    "loom-ega-de"
+   ],
+   "_ported_from": "recipes/reference/source_patches.json#24 (loom-ega-en)"
+  },
+  {
+   "tag": "recipe editorial",
+   "file": "LF_056/SC_068.dmp",
+   "count": 1,
+   "desc": "Close-up text off the face: Master Goodmold's close-up (hood on the left), room 56. print(255,[Pos(156,32),...]) \"I see now why your...\" is centred on x=156 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 156 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos.",
+   "find_hex": "14ff009c0020000f4a",
+   "replace_hex": "14ff003f0120000f4a",
+   "applies_to": [
+    "loom-ega-de"
+   ],
+   "_ported_from": "recipes/reference/source_patches.json#25 (loom-ega-en)"
+  },
+  {
+   "tag": "recipe editorial",
+   "file": "LF_056/SC_068.dmp",
+   "count": 1,
+   "desc": "Close-up text off the face: Master Goodmold's close-up (hood on the left), room 56. print(255,[Pos(160,56),...]) \"Can this be true?...\" is centred on x=160 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 160 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos.",
+   "find_hex": "14ff00a00038000f",
+   "replace_hex": "14ff003f0138000f",
+   "applies_to": [
+    "loom-ega-de"
+   ],
+   "_ported_from": "recipes/reference/source_patches.json#27 (loom-ega-en)"
+  },
+  {
+   "tag": "recipe editorial",
+   "file": "LF_056/SC_068.dmp",
+   "count": 1,
+   "desc": "Close-up text off the face: Master Goodmold's close-up (hood on the left), room 56. print(255,[Pos(160,48),...]) \"Swans?...\" is centred on x=160 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 160 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos.",
+   "find_hex": "14ff00a0003000018b0f53",
+   "replace_hex": "14ff003f013000018b0f53",
+   "applies_to": [
+    "loom-ega-de"
+   ],
+   "_ported_from": "recipes/reference/source_patches.json#28 (loom-ega-en)"
+  },
+  {
+   "tag": "recipe editorial",
+   "file": "LF_056/SC_068.dmp",
+   "count": 1,
+   "desc": "Close-up text off the face: Master Goodmold's close-up (hood on the left), room 56. print(255,[Pos(160,48),...]) \"The city's been so...\" is centred on x=160 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 160 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos.",
+   "find_hex": "14ff00a00030000f",
+   "replace_hex": "14ff003f0130000f",
+   "applies_to": [
+    "loom-ega-de"
+   ],
+   "_ported_from": "recipes/reference/source_patches.json#29 (loom-ega-en)"
+  },
+  {
+   "tag": "recipe editorial",
+   "file": "LF_056/SC_068.dmp",
+   "count": 1,
+   "desc": "Close-up text off the face: Master Goodmold's close-up (hood on the left), room 56. print(255,[Pos(156,32),...]) \"However, our Guild...\" is centred on x=156 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 156 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos.",
+   "find_hex": "14ff009c0020000f41",
+   "replace_hex": "14ff003f0120000f41",
+   "applies_to": [
+    "loom-ega-de"
+   ],
+   "_ported_from": "recipes/reference/source_patches.json#30 (loom-ega-en)"
+  }
+ ]
+}

@@ -1,0 +1,181 @@
+{
+ "9": [
+  {
+   "actor_id": 6,
+   "obj_id": 0,
+   "hidden": true
+  },
+  {
+   "actor_id": 7,
+   "obj_id": 0,
+   "hidden": true
+  },
+  {
+   "actor_id": 12,
+   "obj_id": 0,
+   "hidden": true
+  }
+ ],
+ "15": [
+  {
+   "actor_id": 2,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "curation GUI: hidden — no sprite in this room (no placeholder)"
+  }
+ ],
+ "16": [
+  {
+   "actor_id": 2,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "curation GUI: hidden — no sprite in this room (no placeholder)"
+  }
+ ],
+ "17": [
+  {
+   "actor_id": 2,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "curation GUI: hidden — no sprite in this room (no placeholder)"
+  }
+ ],
+ "18": [
+  {
+   "actor_id": 2,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "curation GUI: hidden — no sprite in this room (no placeholder)"
+  },
+  {
+   "actor_id": 3,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "curation GUI: hidden — no sprite in this room (no placeholder)"
+  }
+ ],
+ "19": [
+  {
+   "actor_id": 4,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "curation GUI: hidden — no sprite in this room (no placeholder); the crystal ball vision shepherds/fires are drawn by actor 6's planted group rows (SC_065)"
+  },
+  {
+   "actor_id": 5,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "curation GUI: hidden — no sprite in this room (no placeholder); the crystal ball vision shepherds/fires are drawn by actor 6's planted group rows (SC_065)"
+  },
+  {
+   "actor_id": 7,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "curation GUI: hidden — no sprite in this room (no placeholder); the crystal ball vision shepherds/fires are drawn by actor 6's planted group rows (SC_065)"
+  },
+  {
+   "actor_id": 8,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "curation GUI: hidden — no sprite in this room (no placeholder); the crystal ball vision shepherds/fires are drawn by actor 6's planted group rows (SC_065)"
+  }
+ ],
+ "20": [
+  {
+   "actor_id": 6,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "curation GUI: hidden — no sprite in this room (no placeholder)"
+  }
+ ],
+ "22": [
+  {
+   "actor_id": 2,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "curation GUI: hidden — no sprite in this room (no placeholder)"
+  },
+  {
+   "actor_id": 3,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "curation GUI: hidden — no sprite in this room (no placeholder)"
+  }
+ ],
+ "23": [
+  {
+   "actor_id": 10,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "curation GUI: hidden — no sprite in this room (no placeholder)"
+  },
+  {
+   "actor_id": 11,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "CO_095 is the foreground copy of the right-hand tree trunk (already in the room view); unpooled it showed as the outline placeholder"
+  }
+ ],
+ "24": [
+  {
+   "actor_id": 2,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "CO_142 is the hut's chimney smoke (EN: putActor(2,86,93)); unpooled it showed as the outline placeholder above the door to room 25 once actor 2 became a sprite actor (CO_068 enabled for room 25)"
+  }
+ ],
+ "25": [
+  {
+   "actor_id": 3,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "CO_069 is the hearth fire (EN: putActor(3,283,104)); unpooled it showed as the outline placeholder on the right once actor 3 became a sprite actor (CO_065 sheep enabled for room 24)"
+  }
+ ],
+ "41": [
+  {
+   "actor_id": 8,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "hidden: the curse-scene stand-in (LS_204 patch) is drawn by its planted spot rows; no sprite slot, so the guards get theirs"
+  },
+  {
+   "actor_id": 9,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "hidden: the curse-scene stand-in (LS_204 patch) is drawn by its planted spot rows; no sprite slot, so the guards get theirs"
+  }
+ ],
+ "51": [
+  {
+   "actor_id": 2,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "SC_42's twinkle (CO_005) is drawn by actor 2's planted spot rows; as a sprite it took the swan's NPC slot every few frames and she blinked"
+  }
+ ],
+ "34": [
+  {
+   "actor_id": 8,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "Actor 8's forge spark trail (CO_094, chore 7) is no longer planted: its row group went to the dead boy's corpse (actor 4, CO_120), room 34 being at the 6-group limit. Hidden so it takes no NPC sprite slot"
+  }
+ ],
+ "66": [
+  {
+   "actor_id": 2,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "SC_42's twinkle (CO_005) is drawn by actor 2's planted spot rows in room 66; as a sprite it took the swans' and the crescent's NPC slots"
+  }
+ ],
+ "4": [
+  {
+   "actor_id": 2,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "SC_42's sky twinkle (CO_005) is drawn by actor 2's planted spot rows; as a sprite it took an NPC slot (room 4: the rabbit's)"
+  }
+ ]
+}

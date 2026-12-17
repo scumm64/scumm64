@@ -1,0 +1,154 @@
+{
+  "_comment": [
+    "Indy3 EGA converter patches (plan docs/plans/plan_indy3_ega_v3.md). M2 SKELETON:",
+    "every section game_config.section() requires is declared.",
+    "Sections marked PROVISIONAL are placeholders the M2 census revisits; the",
+    "rest are decided ('empty' = Indy3 needs nothing there)."
+  ],
+  "source_patches": [
+    {
+      "file": "LF_*/SC_001.dmp",
+      "find_hex": "725c80a83900faff",
+      "replace_hex": "808080a839000000",
+      "count": 2,
+      "desc": "plan §2a Measurement 2 / M2.7 copy-protection bypass. Both SC_1 routes to the Grail-diary quiz (loadRoom(92); breakHere; unless (Var[57]) goto -6: the override path at [04C3] and the intro's tail at [05AB]) become breakHere x3 + a fall-through `unless (Var[57]) goto +0`. Room 92 is never entered, so LS_204 never sets Bit[1508] (demo mode) and the flight to Venice stays open; Var[57] is left alone (the next loadRoom(1) / endCutscene follow as before)."
+    },
+    {
+      "file": "LF_*/SC_008.dmp",
+      "find_hex": "5c038181725c2d0149",
+      "replace_hex": "5c03818180802d0149",
+      "count": 1,
+      "desc": "Same bypass for SC_8 (the skip-intro verb script): its loadRoom(92) at [003A] becomes breakHere x2; the actor setup that followed (putActorInRoom(1,73) ...) now runs in the current room, which is what the quiz's exit did anyway."
+    },
+    {
+      "file": "LF_*/SC_008.dmp",
+      "find_hex": "010180a83900faffd2",
+      "replace_hex": "010180a839000000d2",
+      "count": 1,
+      "desc": "SC_8 [0054] `unless (Var[57]) goto 0053` (the wait for room 92's LS_204 to raise Var[57]) becomes a fall-through goto +0, since room 92 is never visited."
+    },
+    {
+      "file": "LF_076/RO/scripts/LS_201.dmp",
+      "find_hex": "9a06000b00",
+      "replace_hex": "9a06000600",
+      "count": 1,
+      "desc": "plan M3.4 VAR_MACHINE_SPEED: the intro's benchmark `VAR_MACHINE_SPEED = VAR_TMR_1` ([0026]: timer ticks elapsed across one breakHere after setState+startSound; more = slower PC) becomes `VAR_MACHINE_SPEED = VAR_MACHINE_SPEED`, so the boot_vars seed survives the intro. SCUMM64 does not tick VAR_TMR_1 (script_timers count 0), and a C64 frame is a fixed 1/50 s anyway, so the measurement would read 0 = 'fastest machine' and turn every optional animation on."
+    }
+  ],
+  "stateful_pins": {},
+  "class_pins": [],
+  "global_script_replacements": {
+    "1": [
+      {
+        "when": "viewer_boot",
+        "desc": "Room-viewer boot stub (plan S4 / M4.5), only in the viewer cart's global_scripts_viewerboot blob. Original-dialect SCUMM v3 bytes, converted by the normal path. Opens with Indy3 SC_1's own init bytes verbatim, [0x000,0x1AE): VAR_TIMER_NEXT 6 (script delays advance by it per pass), VAR_CUTSCENEEXIT_KEY 27, VAR_RESTART_KEY 322, VAR_PAUSE_KEY 32, InitCharset(0), VAR_EGO 1, the system strings 1..7 and 24, Var[243] = 1, the string-7 fill loop. Then startScript(118) (SC_1 does this at [0219] after the intro: actor costumes/names/classes, PseudoRooms, VAR_CUTSCENE_START/END_SCRIPT 22/23, VAR_ENTRY_SCRIPT 5, ENTRY_SCRIPT2 6, EXIT_SCRIPT 7, VAR_SENTENCE_SCRIPT 2, VAR_INVENTORY_SCRIPT 12, VAR_NUM_ACTOR 12, Var tables), SetScreen(16,144) ([0213]; v3 roomOps: params, then the sub-op byte), VAR_VERB_SCRIPT = 4 (what SC_119 sets at the start of play), SC_1's own arrival in the locker room ([054C..055E]: putActorInRoom(1,73); putActor(1,75,100); animateCostume(1,251); loadRoom(73)), setCameraAt(160), then chainScript(119) as SC_1 does: SC_119 is the real start of play (IQ tables, SC_96 = the verb grid / sentence line / inventory VerbOps, SC_15/16 = the sentence vars and line, CursorShow, UserputOn, VAR_VERB_SCRIPT = 4, actorFollowCamera). Skipped: the intro (rooms 76/79, SC_8), the copy-protection quiz and the boxing coach (SC_073's doSentence(10,834)). Clicks reach SC_4 (the verb script) through the personality's input path (plan S5).",
+        "scumm_hex": "1a130006001a18001b001a2a0042011a2b0020002c0d001a01000100270118312e3020372f30392f38390027010447616d65205061757365642e2020507265737320535041434542415220746f20436f6e74696e75652e00270101496e73657274204469736b20256320616e6420507265737320454e54455220746f20436f6e74696e75652e00270102556e61626c6520746f2046696e6420253032642e4c464c202825632564292c20507265737320454e54455220746f20436f6e74696e75652e002701034552524f523a20496e73657274204469736b2025632c20507265737320454e54455220746f20436f6e74696e75652e0027010541726520796f75207375726520796f752077616e7420746f20726573746172743f202028592f4e29590027010644656d6f206d6f64652c20536176652f4c6f61642064697361626c65642e00270107404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040001af30001001a014000002743070140004601404401404900f0ff0a76ff3310009000031a200004002d014901014b0064001101fb724932a0004277ff"
+      },
+      {
+        "when": "tour_boot",
+        "desc": "Room-tour boot stub (plan S4 / M4.5 visual check), only in the tour cart's global_scripts_tourboot blob; generated from the rooms' walkboxes.json (largest unflagged box centroid, SCUMM x) except room 73, which uses SC_1's own spot. Same prefix as the viewer stub (SC_1's init bytes, startScript(118), SetScreen(16,144), VAR_VERB_SCRIPT 4, animateCostume(1,251), actorFollowCamera), then forever: putActorInRoom(1, R); putActor(1, x, y); loadRoom(R); CursorShow; UserputOn; delay(1200) for R in 73, 1, 2, 3, 4, 6, 7, 9.",
+        "scumm_hex": "1a130006001a18001b001a2a0042011a2b0020002c0d001a01000100270118312e3020372f30392f38390027010447616d65205061757365642e2020507265737320535041434542415220746f20436f6e74696e75652e00270101496e73657274204469736b20256320616e6420507265737320454e54455220746f20436f6e74696e75652e00270102556e61626c6520746f2046696e6420253032642e4c464c202825632564292c20507265737320454e54455220746f20436f6e74696e75652e002701034552524f523a20496e73657274204469736b2025632c20507265737320454e54455220746f20436f6e74696e75652e0027010541726520796f75207375726520796f752077616e7420746f20726573746172743f202028592f4e29590027010644656d6f206d6f64652c20536176652f4c6f61642064697361626c65642e00270107404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040001af30001001a014000002743070140004601404401404900f0ff0a76ff3310009000031a200004001101fbd201002d014901014b00640072492c012c032eb004002d01010101d701740072012c012c032eb004002d01020101d300750072022c012c032eb004002d01030101ca006a0072032c012c032eb004002d01040101a000750072042c012c032eb004002d01060101cd01610072062c012c032eb004002d01070101b400740072072c012c032eb004002d01090101b3017a0072092c012c032eb004001865ffa0"
+      }
+    ]
+  },
+  "global_script_patches": [],
+  "global_script_appends": [],
+  "global_script_adopt": [],
+  "global_constants": {
+    "_comment": "Unmapped SCUMM globals > 255 read as a constant (tools/convert/scumm2mi64/util.py _global_constants); none for this game."
+  },
+  "verb_remap": {
+    "_note": "Player-verb map for ids below 0x20 (see MI1's note).  Indy3's grid is SCUMM verbs 1..14 as-is (SC_096: 12 = 'What is', 13 = 'Talk', 14 = 'Never mind'); the old converter constant's 13 -> 12 put 'Talk' in 'What is's slot.",
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 4,
+    "5": 5,
+    "6": 6,
+    "7": 7,
+    "8": 8,
+    "9": 9,
+    "10": 10,
+    "11": 11,
+    "12": 12,
+    "13": 13,
+    "14": 14
+  },
+  "global_remap": {
+    "_note": "Off SCUMM64's engine-fixed arg-staging window Var[20..24] (global_space.ENGINE_FIXED_ARG_STAGING): 20/21 VAR_VIRT_MOUSE_X/Y (50 refs) -> game.json global_space.mouse_mirror; 22 VAR_ROOM_RESOURCE (5 refs, the diary close-up choice in SC/OC 68) -> 98 (the ENGINE must also write it at room change: M3); 24 VAR_CUTSCENEEXIT_KEY (SC_1) -> 15. Var[23] is unused by Indy3.",
+    "20": 46,
+    "21": 47,
+    "22": 98,
+    "24": 15
+  },
+  "indexed_array_map": {},
+  "synthetic_class_remap": {
+    "_note": "PROVISIONAL empty (Loom's choice). Indy3's sentence model is MI1-like (prepositions 129-132 in SC_096, VAR_SENTENCE_SCRIPT 2); whether MI1's synthetic tier applies is an M2 census question."
+  },
+  "dynamic_classes": {
+    "_note": "MI1's corroding-mug mechanism; Indy3 has none.",
+    "ram_base": "0x1DF7",
+    "obj_base": 0,
+    "obj_count": 0,
+    "class_bits": {}
+  },
+  "preposition_overlay": {
+    "_note": "PROVISIONAL: no runtime-mutated preposition classes known yet (MI1 has eight objects).",
+    "globals": []
+  },
+  "class_alloc": {
+    "_note": "game_max_bit = Bit[1529], the highest reachable Bit[] (Var[95] by v3 aliasing). 45 (obj, class) pairs need runtime bits (27 of class 6, 12 of class 22 incl. the actor ignore-boxes 1..12, 3 of 10, 1 of 13, 2 of 24) + 34 variable-object sites on the runtime fallback; the pool is game.json class_bits [254, 44, 45] (48) + the Bit[1530..1535] tail (6). synthetic_class_remap is empty, so class 6 costs real bits; a synthetic tier would give 27 back.",
+    "var_tested_promote": {
+      "_note": "PROVISIONAL off until the census shows variable-object class tests.",
+      "enabled": false,
+      "exclude_classes": [
+        24
+      ]
+    },
+    "_retired_bits_note": "Bits the (actor, 22) IgnoreBoxes pairs held until 2026-10-22, when actor classes 20/21/22 moved to the engine's per-actor VM_ACTOR_CLASS byte. The allocator skips them so every other pair keeps its bit (saved games, the cart seam save). Free to reuse by a deliberate re-pack.",
+    "retired_bits": [4078, 4077, 4075, 4073, 4071, 4070, 4069, 4068, 4067, 4066, 4065, 4064],
+    "game_max_bit": 1529,
+    "extra_gaps": []
+  },
+  "global_registry": {
+    "_note": "No baseline collisions; Indy3 has no MI1-style safe puzzle (empty range).",
+    "baseline_remap_collisions": [],
+    "safe_puzzle_slots": [
+      0,
+      0
+    ]
+  },
+  "startobject_inline": [],
+  "dialogue_bridge": {},
+  "closeup_startscript_to_room": {},
+  "global_script_setstate": {},
+  "name_var_escapes": {},
+  "string_slots": {
+    "_note": "PROVISIONAL: no byte-array string slot yet (null = setStringChar/getStringChar dropped). Indy3 fills string 7 in SC_1 and builds strings in the diary/IQ code: census.",
+    "byte_array_slot": null
+  },
+  "startscript_coord_args": {},
+  "verb_delete_text": {},
+  "literal_compare_no_remap": {},
+  "maze_oracle": {},
+  "walkbox_layout_scripts": {},
+  "anim_throttle": {
+    "enabled": false,
+    "default_ticks": 18,
+    "ticks": {},
+    "exclude": []
+  },
+  "literal_compare_pool_remap": {
+      "_comment": "see mi1-ega: locals holding an object id that maps to a pool id; none here"
+  },
+  "prologue_free_scripts": {
+    "_note": "Global scripts whose locals the ENGINE writes, so they get an argument prologue GATED on SCRIPT_ARGS_FLAG (only script startScript call sites set it) instead of an unconditional one (scumm2mi64/opcodes.py NO_PROLOGUE_SCRIPT_ARGC; value = SCUMM arity). Indy3, exactly MI1's shape: 2 = VAR_SENTENCE_SCRIPT's target (verb_dispatch.s writes Local[0..2] = verb/objA/objB from the doSentence mailbox), 3 = the chainScript target (chainScript(3,[Local[0]]) inherits the caller's locals). Without it SC_002's unconditional prologue replaced the dispatched verb/object with stale Global[20..22] and 'Look bell' did nothing.",
+    "2": 3,
+    "3": 1
+  },
+  "scumm_unit_x_scripts": {
+    "_comment": "PROVISIONAL none: scripts whose variable walkActorTo/putActor x is SCUMM-scale (VAR_VIRT_MOUSE_X walks). Census item.",
+    "scripts": []
+  },
+  "label_no_bg": {"_note": "Room:script pairs whose print(254) labels draw with no black cell background (colour bit 7, gfx/proptext.s keeps the picture: it moves the cell's colour-RAM pixels to a pair value the cell does not use and gives colour RAM to the text). Only for plain backgrounds; a dithered one swallows the text (previewed: rooms 63 and 84 stay black).", "scripts": []}
+}

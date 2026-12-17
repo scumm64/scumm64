@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "id": "reference",
+ "title": "SCUMM64 reference curation",
+ "authors": [
+  "the SCUMM64 project"
+ ],
+ "version": "2026.11.17",
+ "game": "mi1-ega",
+ "applies_to": [
+  "mi1-ega-en",
+  "mi1-ega-it"
+ ],
+ "layers_on": [],
+ "files": {
+  "game": "game.json",
+  "actor_obj_map": "actor_obj_map.json",
+  "source_patches": "source_patches.json",
+  "actor_animations": "actor_animations.json",
+  "actor_overrides": "actor_overrides.json",
+  "animation_overrides": "animation_overrides.json",
+  "bg_curation": "bg_curation.json",
+  "limb_compositor": "limb_compositor.json",
+  "music_curation": "music_curation.json",
+  "music_downmix": "music_downmix.json",
+  "sfx_overrides": "sfx_overrides.json",
+  "room_names": "room_names.json",
+  "items": "items.json"
+ },
+ "assets": {
+  "font/panel": "ui_font.txt"
+ }
+}

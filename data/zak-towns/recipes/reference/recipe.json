@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "id": "reference",
+ "title": "SCUMM64 reference curation (Zak McKracken FM-Towns)",
+ "authors": [
+  "the SCUMM64 project"
+ ],
+ "version": "2026.12.16",
+ "game": "zak-towns",
+ "applies_to": [
+  "zak-towns-en"
+ ],
+ "layers_on": [],
+ "files": {
+  "source_patches": "source_patches.json",
+  "c64_sounds": "c64_sounds.json",
+  "items": "items.json"
+ },
+ "_note": "Created for the C64 sound study (plan_zak_fmtowns_v3.md, 'The C64 original as the sound source'). c64_sounds.json has no build consumer yet: it is the reviewed table the SID sound side (M8) will read."
+}

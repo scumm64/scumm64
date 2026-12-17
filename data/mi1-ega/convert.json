@@ -1,0 +1,1303 @@
+{
+ "_doc": "Per-room script conversion (was the room functions of regenerate_scripts.sh; plan_vanilla_and_recipes.md M4).  tools/convert/regenerate_room_scripts.py runs, in this order, tools/convert/convert_scripts.py <unpacked>/<src> <args> --output rooms/<output>, with --class-bit-map-file and --obj-defs resolved per game, then each post step (post_patches/<run> [args], cwd = repo root).  Room 090 (copy-protection screen) is deliberately not converted: it is not part of the game we ship (assets + regenerate_090 removed).  Each post step carries \"tag\" (port / recipe item / recipe editorial, as patches.json source_patches); with SCUMM64_VANILLA=1 only the port steps run.",
+ "rooms": [
+  {
+   "room": "010",
+   "title": "Room 010 (Logo)",
+   "src": "DISK01/LE/LF_010",
+   "output": "room_010_logo/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "023",
+   "title": "Room 023 (CU Governor)",
+   "src": "DISK02/LE/LF_023",
+   "output": "room_023_cu_governor/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "028",
+   "title": "Room 028 (Bar)",
+   "src": "DISK01/LE/LF_028",
+   "output": "room_028_bar/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "029",
+   "title": "Room 029 (Fortune Teller)",
+   "src": "DISK01/LE/LF_029",
+   "output": "room_029_fortune/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "030",
+   "title": "Room 030 (Store)",
+   "src": "DISK02/LE/LF_030",
+   "output": "room_030_store/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "031",
+   "title": "Room 031 (Jail)",
+   "src": "DISK02/LE/LF_031",
+   "output": "room_031_jail/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "032",
+   "title": "Room 032 (Alley)",
+   "src": "DISK02/LE/LF_032",
+   "output": "room_032_alley/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "033",
+   "title": "Room 033 (Archway)",
+   "src": "DISK01/LE/LF_033",
+   "output": "room_033_archway/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "034",
+   "title": "Room 034 (Village)",
+   "src": "DISK02/LE/LF_034",
+   "output": "room_034_village/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ],
+   "post": [
+    {
+     "run": "room_034.py",
+     "tag": "recipe editorial"
+    }
+   ]
+  },
+  {
+   "room": "035",
+   "title": "Room 035 (Village Street)",
+   "src": "DISK01/LE/LF_035",
+   "output": "room_035_village_street/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs",
+    "--init-state",
+    "116:254",
+    "--exclude-object",
+    "462",
+    "--exclude-object",
+    "463",
+    "--exclude-object",
+    "464",
+    "--exclude-object",
+    "465",
+    "--exclude-object",
+    "466",
+    "--exclude-object",
+    "467",
+    "--exclude-object",
+    "468",
+    "--exclude-object",
+    "469",
+    "--exclude-object",
+    "470",
+    "--exclude-object",
+    "471"
+   ],
+   "post": [
+    {
+     "run": "room_035.py",
+     "tag": "port",
+     "retire_when": "the obj 459 Walk-to handler (cutscene + camera ops) runs as converted"
+    },
+    {
+     "run": "room_035_ambience.py",
+     "tag": "recipe editorial"
+    }
+   ]
+  },
+  {
+   "room": "036",
+   "title": "Room 036 (Mansion Entrance)",
+   "src": "DISK02/LE/LF_036",
+   "output": "room_036_mansion_e/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ],
+   "post": [
+    {
+     "run": "room_036.py",
+     "tag": "port",
+     "retire_when": "looping costume animations (the dogs' devour)"
+    }
+   ]
+  },
+  {
+   "room": "037",
+   "title": "Room 037 (Meathook House)",
+   "src": "DISK03/LE/LF_037",
+   "output": "room_037_meathook_house/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "038",
+   "title": "Room 038 (Lookout)",
+   "src": "DISK01/LE/LF_038",
+   "output": "room_038_lookout/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "039",
+   "title": "Room 039 (Hell Maze)",
+   "src": "DISK03/LE/LF_039",
+   "output": "room_039_hellmaze/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ],
+   "post": [
+    {
+     "run": "room_039.py",
+     "tag": "port",
+     "retire_when": "synchronous putActor (known_limitations: a queued putActor is invisible to getActorX)"
+    }
+   ]
+  },
+  {
+   "room": "041",
+   "title": "Room 041 (Kitchen)",
+   "src": "DISK01/LE/LF_041",
+   "output": "room_041_kitchen/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "042",
+   "title": "Room 042 (Underwater)",
+   "src": "DISK01/LE/LF_042",
+   "output": "room_042_underwater/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "043",
+   "title": "Room 043 (Trainers House)",
+   "src": "DISK02/LE/LF_043",
+   "output": "room_043_trainers_house/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "044",
+   "title": "Room 044 (Masters House)",
+   "src": "DISK01/LE/LF_044",
+   "output": "room_044_masters_house/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "045",
+   "title": "Room 045 (CU Church)",
+   "src": "DISK02/LE/LF_045",
+   "output": "room_045_cu_church/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ],
+   "post": [
+    {
+     "run": "room_045.py",
+     "tag": "port",
+     "retire_when": "dialogue clicks run the room's verb script (LS_201) as in SCUMM"
+    }
+   ]
+  },
+  {
+   "room": "048",
+   "title": "Room 048 (Crossing)",
+   "src": "DISK03/LE/LF_048",
+   "output": "room_048_crossing/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "049",
+   "title": "Room 049 (Road)",
+   "src": "DISK02/LE/LF_049",
+   "output": "room_049_road/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "050",
+   "title": "Room 050 (CU Brush)",
+   "src": "DISK03/LE/LF_050",
+   "output": "room_050_cu_brush/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "051",
+   "title": "Room 051 (Circus Tent)",
+   "src": "DISK03/LE/LF_051",
+   "output": "room_051_circus_te/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs",
+    "--verb-script",
+    "200"
+   ],
+   "post": [
+    {
+     "run": "room_051.py",
+     "tag": "port",
+     "retire_when": "message variable embeds rendered (the amount is a variable in the original; English text, a language recipe needs its own)"
+    }
+   ]
+  },
+  {
+   "room": "052",
+   "title": "Room 052 (Circus Grounds)",
+   "src": "DISK03/LE/LF_052",
+   "output": "room_052_circus_gr/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "053",
+   "title": "Room 053 (Foyer)",
+   "src": "DISK02/LE/LF_053",
+   "output": "room_053_foyer/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ],
+   "post": [
+    {
+     "run": "room_053.py",
+     "tag": "port",
+     "retire_when": "class-24 and image-only object state persisting like SCUMM's global class data"
+    }
+   ]
+  },
+  {
+   "room": "057",
+   "title": "Room 057 (Bridge)",
+   "src": "DISK02/LE/LF_057",
+   "output": "room_057_bridge/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ],
+   "post": [
+    {
+     "run": "room_057.py",
+     "tag": "port",
+     "retire_when": "the bridge exits' verb_script chain emulated"
+    }
+   ]
+  },
+  {
+   "room": "058",
+   "title": "Room 058 (Damn Forest)",
+   "src": "DISK02/LE/LF_058",
+   "output": "room_058_damn_forest/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "060",
+   "title": "Room 060 (Gym)",
+   "src": "DISK02/LE/LF_060",
+   "output": "room_060_gym/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "061",
+   "title": "Room 061 (Sword Master)",
+   "src": "DISK01/LE/LF_061",
+   "output": "room_061_sword_master/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "062",
+   "title": "Room 062 (CU Sword)",
+   "src": "DISK02/LE/LF_062",
+   "output": "room_062_cu_sword/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "064",
+   "title": "Room 064 (Treasure)",
+   "src": "DISK03/LE/LF_064",
+   "output": "room_064_treasure/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "076",
+   "title": "Room 076 (CU Trainers)",
+   "src": "DISK02/LE/LF_076",
+   "output": "room_076_cu_trainers/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "083",
+   "title": "Room 083 (CU Dock)",
+   "src": "DISK01/LE/LF_083",
+   "output": "room_083_cu_dock/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ],
+   "post": [
+    {
+     "run": "room_083.py",
+     "tag": "port",
+     "retire_when": "never: the cart split is the port"
+    }
+   ]
+  },
+  {
+   "room": "088",
+   "title": "Room 088 (Fighting)",
+   "src": "DISK02/LE/LF_088",
+   "output": "room_088_fighting/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ],
+   "_note": "Pseudo-room (fighting sub-game): EN/EX are empty in the original, so the converter emits an inert STOP-only entry (convert_script_binary handles header-only .dmp)."
+  },
+  {
+   "room": "089",
+   "title": "Room 089 (CU Works)",
+   "src": "DISK02/LE/LF_089",
+   "output": "room_089_cu_works/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "059",
+   "title": "Room 059 (Stan's)",
+   "src": "DISK02/LE/LF_059",
+   "output": "room_059_stans/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "063",
+   "title": "Room 063 (Map)",
+   "src": "DISK01/LE/LF_063",
+   "output": "room_063_map/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "070",
+   "title": "Room 070 (Hell's Cliff)",
+   "src": "DISK03/LE/LF_070",
+   "output": "room_070_hellcliff/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "072",
+   "title": "Room 072 (Ghost Captain)",
+   "src": "DISK03/LE/LF_072",
+   "output": "room_072_gh_captai/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "078",
+   "title": "Room 078 (Church)",
+   "src": "DISK02/LE/LF_078",
+   "output": "room_078_church/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "079",
+   "title": "Room 079 (Bar closeup 1)",
+   "src": "DISK01/LE/LF_079",
+   "output": "room_079_cu_bar_1/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "081",
+   "title": "Room 081 (Bar closeup 2)",
+   "src": "DISK01/LE/LF_081",
+   "output": "room_081_cu_bar_2/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "082",
+   "title": "Room 082 (Bar closeup 3)",
+   "src": "DISK01/LE/LF_082",
+   "output": "room_082_cu_bar_3/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "085",
+   "title": "Room 085 (Melee Overview)",
+   "src": "DISK02/LE/LF_085",
+   "output": "room_085_melee/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ],
+   "post": [
+    {
+     "run": "room_085.py",
+     "tag": "port",
+     "retire_when": "class-bit map for shore objects 864-872, or a verb_dispatch fallthrough (see the file)"
+    }
+   ]
+  },
+  {
+   "room": "096",
+   "title": "Room 096 (First Part)",
+   "src": "DISK01/LE/LF_096",
+   "output": "room_096_firstpart/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5"
+   ],
+   "post": [
+    {
+     "run": "room_096.py",
+     "tag": "port"
+    }
+   ]
+  },
+  {
+   "room": "001",
+   "title": "Room 001 (beach)",
+   "src": "DISK04/LE/LF_001",
+   "output": "room_001_beach/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ],
+   "post": [
+    {
+     "run": "nop_vultures.py",
+     "args": [
+      "{output}",
+      "4"
+     ],
+     "tag": "port",
+     "retire_when": "more than two NPC sprite slots (the second bird takes the monkey's slot on the island map; port)"
+    }
+   ]
+  },
+  {
+   "room": "002",
+   "title": "Room 002 (monkey_1)",
+   "src": "DISK04/LE/LF_002",
+   "output": "room_002_monkey_1/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "003",
+   "title": "Room 003 (monkey_2)",
+   "src": "DISK04/LE/LF_003",
+   "output": "room_003_monkey_2/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "004",
+   "title": "Room 004 (monkey_3)",
+   "src": "DISK04/LE/LF_004",
+   "output": "room_004_monkey_3/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "005",
+   "title": "Room 005 (monkey_4)",
+   "src": "DISK04/LE/LF_005",
+   "output": "room_005_monkey_4/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "006",
+   "title": "Room 006 (monkey_5)",
+   "src": "DISK04/LE/LF_006",
+   "output": "room_006_monkey_5/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "007",
+   "title": "Room 007 (sh_captai)",
+   "src": "DISK03/LE/LF_007",
+   "output": "room_007_sh_captai/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "008",
+   "title": "Room 008 (sh_hull)",
+   "src": "DISK03/LE/LF_008",
+   "output": "room_008_sh_hull/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "009",
+   "title": "Room 009 (sh_crews)",
+   "src": "DISK03/LE/LF_009",
+   "output": "room_009_sh_crews/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "011",
+   "title": "Room 011 (vista_1)",
+   "src": "DISK04/LE/LF_011",
+   "output": "room_011_vista_1/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ],
+   "post": [
+    {
+     "run": "nop_vultures.py",
+     "args": [
+      "{output}",
+      "4"
+     ],
+     "tag": "port",
+     "retire_when": "more than two NPC sprite slots (the second bird takes the monkey's slot on the island map; port)"
+    }
+   ]
+  },
+  {
+   "room": "012",
+   "title": "Room 012 (monkey_he)",
+   "src": "DISK03/LE/LF_012",
+   "output": "room_012_monkey_he/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "014",
+   "title": "Room 014 (sh_galley)",
+   "src": "DISK03/LE/LF_014",
+   "output": "room_014_sh_galley/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "015",
+   "title": "Room 015 (fork)",
+   "src": "DISK04/LE/LF_015",
+   "output": "room_015_fork/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ],
+   "post": [
+    {
+     "run": "nop_vultures.py",
+     "args": [
+      "{output}",
+      "4"
+     ],
+     "tag": "port",
+     "retire_when": "more than two NPC sprite slots (the second bird takes the monkey's slot on the island map; port)"
+    }
+   ]
+  },
+  {
+   "room": "016",
+   "title": "Room 016 (seesaw)",
+   "src": "DISK04/LE/LF_016",
+   "output": "room_016_seesaw/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "017",
+   "title": "Room 017 (sh_crows)",
+   "src": "DISK03/LE/LF_017",
+   "output": "room_017_sh_crows/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "018",
+   "title": "Room 018 (crack)",
+   "src": "DISK04/LE/LF_018",
+   "output": "room_018_crack/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "019",
+   "title": "Room 019 (sh_deck)",
+   "src": "DISK03/LE/LF_019",
+   "output": "room_019_sh_deck/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ],
+   "post": [
+    {
+     "run": "room_019.py",
+     "tag": "port",
+     "retire_when": "the sentence pipeline as fast as SCUMM's (docs/plans/sentence_pipeline_latency.md)"
+    }
+   ]
+  },
+  {
+   "room": "020",
+   "title": "Room 020 (main_beac)",
+   "src": "DISK04/LE/LF_020",
+   "output": "room_020_main_beac/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ],
+   "post": [
+    {
+     "run": "nop_vultures.py",
+     "args": [
+      "{output}",
+      "4"
+     ],
+     "tag": "port",
+     "retire_when": "more than two NPC sprite slots (the second bird takes the monkey's slot on the island map; port)"
+    }
+   ]
+  },
+  {
+   "room": "021",
+   "title": "Room 021 (gen_jungl)",
+   "src": "DISK04/LE/LF_021",
+   "output": "room_021_gen_jungl/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "025",
+   "title": "Room 025 (village)",
+   "src": "DISK04/LE/LF_025",
+   "output": "room_025_village/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "027",
+   "title": "Room 027 (hut)",
+   "src": "DISK04/LE/LF_027",
+   "output": "room_027_hut/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "040",
+   "title": "Room 040 (pond)",
+   "src": "DISK04/LE/LF_040",
+   "output": "room_040_pond/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "065",
+   "title": "Room 065 (hellhall)",
+   "src": "DISK03/LE/LF_065",
+   "output": "room_065_hellhall/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "069",
+   "title": "Room 069 (bighead)",
+   "src": "DISK03/LE/LF_069",
+   "output": "room_069_bighead/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "071",
+   "title": "Room 071 (gh_room)",
+   "src": "DISK03/LE/LF_071",
+   "output": "room_071_gh_room/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "073",
+   "title": "Room 073 (gh_crews)",
+   "src": "DISK03/LE/LF_073",
+   "output": "room_073_gh_crews/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "074",
+   "title": "Room 074 (gh_storag)",
+   "src": "DISK03/LE/LF_074",
+   "output": "room_074_gh_storag/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "075",
+   "title": "Room 075 (gh_hull)",
+   "src": "DISK03/LE/LF_075",
+   "output": "room_075_gh_hull/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "077",
+   "title": "Room 077 (gh_deck)",
+   "src": "DISK03/LE/LF_077",
+   "output": "room_077_gh_deck/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "080",
+   "title": "Room 080 (fort)",
+   "src": "DISK04/LE/LF_080",
+   "output": "room_080_fort/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ],
+   "post": [
+    {
+     "run": "nop_vultures.py",
+     "args": [
+      "{output}",
+      "4"
+     ],
+     "tag": "port",
+     "retire_when": "more than two NPC sprite slots (the second bird takes the monkey's slot on the island map; port)"
+    }
+   ]
+  },
+  {
+   "room": "084",
+   "title": "Room 084 (recipe)",
+   "src": "DISK03/LE/LF_084",
+   "output": "room_084_recipe/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "086",
+   "title": "Room 086 (cu_naviga)",
+   "src": "DISK04/LE/LF_086",
+   "output": "room_086_cu_naviga/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "087",
+   "title": "Room 087 (seamonkey)",
+   "src": "DISK03/LE/LF_087",
+   "output": "room_087_seamonkey/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "095",
+   "title": "Room 095 (part4)",
+   "src": "DISK03/LE/LF_095",
+   "output": "room_095_part4/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "097",
+   "title": "Room 097 (part2)",
+   "src": "DISK03/LE/LF_097",
+   "output": "room_097_part2/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  },
+  {
+   "room": "098",
+   "title": "Room 098 (part3)",
+   "src": "DISK03/LE/LF_098",
+   "output": "room_098_part3/scripts.json",
+   "args": [
+    "--entry",
+    "EN",
+    "--x-scale",
+    "0.5",
+    "--auto-objects",
+    "--obj-defs"
+   ]
+  }
+ ]
+}

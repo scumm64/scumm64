@@ -1,0 +1,4 @@
+{
+  "_comment": "Rooms whose scripts call createBoxMatrix(), harvested from the dialect reader by tools/unpack/extract_box_matrix_rooms.py. SCUMM v4/v5 pathfinding reads the static BOXM matrix, so a setBoxFlags lock only gates DESTINATION selection (Actor::adjustXYToBeInBox) \u2014 it does not make a box impassable. createBoxMatrix() is the one call that rebuilds BOXM through areBoxesNeighbors(), which drops any pair where either box is kBoxInvisible; only in these rooms does a lock also gate the path. gfx/walkbox_asm.s's box_locked_path masks the BFS by the live flags for these rooms and ignores them everywhere else.",
+  "box_matrix_rooms": []
+}

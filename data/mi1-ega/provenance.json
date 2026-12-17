@@ -1,0 +1,178 @@
+{
+ "_comment": [
+  "Where every committed file under data/mi1-ega/ comes from, and how to rebuild the derived ones.",
+  "Read by tools/checks/verify_repro.py (docs/archive/plan_vanilla_and_recipes.md M0): in a scratch worktree it deletes",
+  "every 'derived' file, runs 'rebuild' in order, builds the carts, and reports each file and cart that",
+  "does not come back identical.  Paths are globs relative to data/mi1-ega/ ('**' = any depth).",
+  "Every tracked file must match exactly one class; the tool lists the ones that match none.",
+  "This file is also the work list of plan M4/M5: 'generated_with_memory' and 'no_generator' must shrink",
+  "to nothing, and 'input' leaves the repo once unpack_v4.py restores it in full from the original game."
+ ],
+ "classes": {
+  "derived": {
+   "_doc": "Rebuilt from inputs + decisions by the 'rebuild' steps and make.  Deleted before the rebuild.",
+   "globs": [
+    "rooms/*/*",
+    "global_scripts/*",
+    "orphan/**",
+    "sid/sfx/*",
+    "limb_compositor/*",
+    "animation_catalog.json",
+    "class_bit_map.json",
+    "prep_overlay.json",
+    "pseudorooms.json",
+    "position_targets.json",
+    "box_matrix_rooms.json",
+    "walkbox_layouts.json",
+    "ir/sounds/**",
+    "object_defs.json",
+    "actor_config.json"
+   ]
+  },
+  "input": {
+   "_doc": "Extracted original game data: unpacked/ (tools/unpack/unpack_v4.py regenerates it in full since 2026-11-16).",
+   "globs": [
+    "unpacked/**"
+   ]
+  },
+  "generated_with_memory": {
+   "_doc": "A generator exists, but its output depends on the previous output or on hand edits stored in the same file (plan M3/M4).  Empty since 2026-11-16: actor_config.json is derived (gen_actor_config.py from the scripts + actor_overrides.json + actor_pins.json).",
+   "globs": []
+  },
+  "no_generator": {
+   "_doc": "Nothing regenerates these, and a vanilla build cannot start without them (plan M1 item 6, M4).  part1_anim_budget.csv: a measurement from tools/curation/measure_anim_budget.py --csv as of 2026-06-25; the tool's CSV columns have changed since and gen_animation_catalog.py still reads the old ones (c64_distinct_frames, c64_sprite_bytes), so nothing regenerates this file today.",
+   "globs": [
+    "actor_obj_map.json",
+    "scumm_scan.json",
+    "sid/tracks.json",
+    "part1_anim_budget.csv"
+   ]
+  },
+  "decision": {
+   "_doc": "Human decisions and external assets: the recipe of plan M6.  Config/recipe scripts included until M4 splits them.  object_ids.json (the frozen object id assignment) and object_overrides.json (curated object names/flags/rooms) are port profile and recipe respectively once plan M4 splits the classes.  convert.json + post_patches/: the per-room script conversion (port fixes and curation still mixed; plan M4 sorts them into port profile and recipe).",
+   "globs": [
+    "game.json",
+    "replay.json",
+    ".gitignore",
+    "recipes/**",
+    "patches.json",
+    "regenerate_rooms.sh",
+    "regenerate_scripts.sh",
+    "provenance.json",
+    "object_ids.json",
+    "object_overrides.json",
+    "actor_pins.json",
+    "synthetic_ids.json",
+    "convert.json",
+    "post_patches/*"
+   ]
+  },
+  "junk": {
+   "_doc": "Experiments and stale debug leftovers; leave data/ in plan M5.  Takes precedence over the 'derived' room-dir glob.  ir/global, ir/rooms, ir/objects: MI1's frozen descumm script IR (no generator).  Nothing in the build reads them since plan M2 (2026-11-16): every script miner reads the original scripts through the dialect reader; the IR is read only behind explicit comparison flags (extract_*.py --ir, SCUMM64_PROLOGUE_IR=1, SCUMM64_CALLEE_ROOM_ARGS_IR=1, SCUMM64_COSTUME_PLACEMENTS_IR=1, SCUMM64_ANIM_RECON_IR=1, SCUMM64_HIDE_MINE_IR=1, build_obj_table.py --ir-objects, audit_person_classes.py --ir-dir) and by research tools (measure_anim_budget.py).",
+   "globs": [
+    "ir/global/**",
+    "ir/rooms/**",
+    "ir/objects/**",
+    "midi/**",
+    "rooms/*/*.bak",
+    "rooms/*/scripts_disasm.txt",
+    "rooms/*/scripts_handwritten.json",
+    "rooms/*/test_positions.json",
+    "rooms/*/scale.json",
+    "rooms/*/mask.png",
+    "rooms/*/*overlay*.png",
+    "rooms/*/walkbox_original.*",
+    "rooms/*/RO",
+    "rooms/*/room_035.room",
+    "rooms/*/room_035.wide",
+    "rooms/room_028_bar/room_028_bar.room",
+    "rooms/room_033_archway/room_033_archway.room",
+    "rooms/room_038_lookout/room_038_lookout.room",
+    "orphan/cart1/scripts.json",
+    "orphan/cart2min/*",
+    "rooms/room_088_fighting/view.png",
+    "rooms/room_088_fighting/walkboxes.json",
+    "rooms/room_088_fighting/room_088_fighting.view.zx2",
+    "rooms/room_088_fighting/room_088_fighting.wide"
+   ]
+  }
+ },
+ "rebuild": [
+  {
+   "name": "object_defs",
+   "_why": "object ids, names and flags: a pure function of the game data + object_ids.json + object_overrides.json (plan M3). The class allocator, the converters and the name bank all read it, so it goes first.",
+   "run": "python3 tools/convert/gen_object_defs_wholegame.py --game mi1-ega"
+  },
+  {
+   "name": "prelude",
+   "_why": "regenerate_scripts.sh derives these itself, but make global-scripts needs class_bit_map.json first, and the room scripts need the global-script index (plan M1 item 3: ordering belongs in make).",
+   "run": "python3 tools/unpack/extract_pseudorooms.py data/mi1-ega/unpacked/DISK01 data/mi1-ega/unpacked/DISK02 data/mi1-ega/unpacked/DISK03 data/mi1-ega/unpacked/DISK04 -o data/mi1-ega/pseudorooms.json && python3 tools/unpack/extract_position_targets.py -o data/mi1-ega/position_targets.json && python3 tools/unpack/extract_box_matrix_rooms.py -o data/mi1-ega/box_matrix_rooms.json && (cd tools/convert && python3 -m scumm2mi64.class_alloc && python3 -m scumm2mi64.prep_overlay)"
+  },
+  {
+   "name": "ui_font_default",
+   "_why": "The default panel font, drafted from the game's own charset into build/ (plan M1 item 6). A recipe's ui_font.txt (the hand-drawn font) takes precedence (gen_game_limits resolves it, plan M6).",
+   "run": "mkdir -p build/mi1-ega && python3 tools/graphics/gen_ui_font.py draft --lfl data/mi1-ega/unpacked/charsets/901.LFL -o build/mi1-ega/ui_font.txt"
+  },
+  {
+   "name": "music_ir",
+   "_why": "tools/audio/music_curation.py (and through it gen_snd_tracks.py at make time) reads the AdLib IR of every music sound.",
+   "run": "python3 tools/audio/parse_adlib_sound.py --emit-music-ir data/mi1-ega/unpacked data/mi1-ega/ir/sounds"
+  },
+  {
+   "name": "global_scripts",
+   "run": "make -C src GAME=mi1-ega global-scripts"
+  },
+  {
+   "name": "rooms",
+   "run": "bash tools/build/regenerate_rooms.sh"
+  },
+  {
+   "name": "scripts",
+   "_why": "after rooms: room 39's conversion runs tools/convert/maze_oracle.py, which reads rooms/room_039_*/objects.json (and dies with a bare StopIteration when it is absent).",
+   "run": "bash tools/build/regenerate_scripts.sh"
+  },
+  {
+   "name": "objimg_seed",
+   "_why": "rebake_room_images.py only re-bakes rooms that already have a sidecar (plan M1 item 2); seed every room with the vanilla object bake.",
+   "run": "for d in data/mi1-ega/rooms/room_*; do n=$(basename $d | cut -c6-8); t=$(mktemp -d); python3 tools/graphics/gen_object_patches.py --room $((10#$n)) --out $t > $t/log 2>&1 && cp $t/room$((10#$n)).objimg $d/$(basename $d).objimg || echo \"objimg_seed: room $n: no sidecar ($(tail -1 $t/log))\"; rm -rf $t; done"
+  },
+  {
+   "name": "actor_config",
+   "_why": "actor_config.json is derived (plan M4): the mined draft + actor_overrides.json (curation; a vanilla build drops it) + actor_pins.json (values frozen from the hand-maintained file, applied in every build).  Before the catalog, which reads it.",
+   "run": "python3 tools/graphics/gen_actor_config.py"
+  },
+  {
+   "name": "catalog_pre",
+   "_why": "rebake_room_images.py (via rebake_anim_frames.py) reads the animation catalog, and the catalog measures the baked sidecars (baked_bytes only): build it before the rebake and again after (plan M1 item 3).",
+   "run": "python3 tools/curation/gen_animation_catalog.py"
+  },
+  {
+   "name": "rebake",
+   "run": "python3 tools/graphics/rebake_room_images.py --apply --force"
+  },
+  {
+   "name": "catalog",
+   "run": "python3 tools/curation/gen_animation_catalog.py"
+  },
+  {
+   "name": "limb",
+   "run": "python3 tools/graphics/limb_compositor.py emit"
+  },
+  {
+   "name": "sfx",
+   "run": "python3 tools/audio/render_sfx_stream.py --emit-all data/mi1-ega/unpacked --out-dir data/mi1-ega/sid/sfx"
+  }
+ ],
+ "carts": [
+  "cart1",
+  "cart2",
+  "cart3"
+ ],
+ "known_residuals": [],
+ "vanilla": {
+  "_doc": "What a vanilla build (input + port profile + converter defaults; plan §1) removes from a checkout before rebuilding: the recipe decision files and external assets.  game.json / patches.json / the regenerate scripts stay (they mix port profile and recipe until plan M4).  tools/checks/verify_repro.py --vanilla.",
+  "drop": [
+   "recipes/**"
+  ]
+ }
+}

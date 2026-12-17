@@ -1,0 +1,21 @@
+{
+ "_doc": "Curated object fields over the scan (docs/archive/plan_vanilla_and_recipes.md M3): names (e.g. the '@' padding a script renames into), flags the script scan cannot see, initial rooms.  Each entry records in _scanned the value it replaces; on another release or language where the scan differs, tools/convert/gen_object_defs_wholegame.py reports it as STALE and does not apply it.  Frozen from the committed object_defs.json on 2026-11-16.",
+ "561": {
+  "_scanned": {
+   "name": "boy@@"
+  },
+  "name": "boy__"
+ },
+ "657": {
+  "_scanned": {
+   "name": "?"
+  },
+  "name": "_"
+ },
+ "808": {
+  "_scanned": {
+   "name": "gold@"
+  },
+  "name": "gold_"
+ }
+}

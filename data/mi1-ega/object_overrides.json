@@ -1,0 +1,659 @@
+{
+ "_doc": "Curated object fields over the scan (docs/archive/plan_vanilla_and_recipes.md M3): names (e.g. the '@' padding a script renames into), flags the script scan cannot see, initial rooms.  Each entry records in _scanned the value it replaces; on another release or language where the scan differs, tools/convert/gen_object_defs_wholegame.py reports it as STALE and does not apply it.  Frozen from the committed object_defs.json on 2026-11-16.",
+ "83": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "94": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "95": {
+  "_scanned": {
+   "name": "giant piece of rope@@@@@@@@@@@@@@@@@@@@@@"
+  },
+  "name": "giant piece of rope"
+ },
+ "108": {
+  "_scanned": {
+   "name": "fine wine@@@@@@@@"
+  },
+  "name": "fine wine"
+ },
+ "123": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "127": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "164": {
+  "_scanned": {
+   "flags": [
+    "person",
+    "talkable"
+   ]
+  },
+  "flags": [
+   "pickupable",
+   "person"
+  ]
+ },
+ "165": {
+  "_scanned": {
+   "name": "Captain's bed"
+  },
+  "name": "Captains bed"
+ },
+ "230": {
+  "_scanned": {
+   "name": "",
+   "flags": [],
+   "initial_room": 15
+  },
+  "name": "stan",
+  "flags": [
+   "person",
+   "talkable"
+  ],
+  "initial_room": 1
+ },
+ "231": {
+  "_scanned": {
+   "name": "",
+   "initial_room": 15
+  },
+  "name": "ship",
+  "initial_room": 1
+ },
+ "260": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "266": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "268": {
+  "_scanned": {
+   "name": "Monkey Island\u000f"
+  },
+  "name": "Monkey Island"
+ },
+ "271": {
+  "_scanned": {
+   "name": "rowboat@@@@@@@@@"
+  },
+  "name": "rowboat"
+ },
+ "272": {
+  "_scanned": {
+   "name": "luscious, juicy bananas"
+  },
+  "name": "luscious juicy bananas"
+ },
+ "278": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "290": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "291": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "292": {
+  "_scanned": {
+   "name": "memo@@@@@@@@@@@@@@@@"
+  },
+  "name": "memo"
+ },
+ "293": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "294": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "295": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "296": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "297": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "309": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "310": {
+  "_scanned": {
+   "name": "friendly natives",
+   "flags": [
+    "person",
+    "talkable"
+   ]
+  },
+  "name": "obj_310",
+  "flags": [
+   "person"
+  ]
+ },
+ "311": {
+  "_scanned": {
+   "flags": [
+    "pickupable",
+    "person",
+    "talkable"
+   ]
+  },
+  "flags": [
+   "person",
+   "talkable"
+  ],
+  "_why": "The head of the navigator passes from the cannibals to Guybrush by script ownership (pickupObject in SC_001 / SC_101); it is never picked up by the player, so not pickupable."
+ },
+ "312": {
+  "_scanned": {
+   "name": "necklace on navigator"
+  },
+  "name": "necklace"
+ },
+ "313": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "315": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "316": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "318": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "319": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "331": {
+  "_scanned": {
+   "name": "hunk of meat@@@@@@@"
+  },
+  "name": "hunk of meat"
+ },
+ "378": {
+  "_scanned": {
+   "name": "fish@@@@@@@@@@@@@@@"
+  },
+  "name": "fish"
+ },
+ "382": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "391": {
+  "_scanned": {
+   "name": "chicken@@@@@@@@"
+  },
+  "name": "rubber chicken"
+ },
+ "395": {
+  "_scanned": {
+   "name": "cauldron o' fear"
+  },
+  "name": "cauldron o fear"
+ },
+ "408": {
+  "_scanned": {
+   "flags": [
+    "person",
+    "talkable"
+   ]
+  },
+  "flags": [
+   "person"
+  ]
+ },
+ "448": {
+  "_scanned": {
+   "name": "Citizen of Mle"
+  },
+  "name": "Citizen of Mle"
+ },
+ "475": {
+  "_scanned": {
+   "flags": [
+    "person",
+    "talkable"
+   ]
+  },
+  "flags": [
+   "person"
+  ]
+ },
+ "486": {
+  "_scanned": {
+   "name": "door@@@@@@@@@@@@@@@@@@"
+  },
+  "name": "door"
+ },
+ "489": {
+  "_scanned": {
+   "name": "",
+   "initial_room": 37
+  },
+  "name": "anchor",
+  "initial_room": 1
+ },
+ "497": {
+  "_scanned": {
+   "name": "##### pieces of eight@@"
+  },
+  "name": "pieces of eight"
+ },
+ "583": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "631": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "637": {
+  "_scanned": {
+   "flags": [
+    "person",
+    "talkable"
+   ]
+  },
+  "flags": [
+   "person"
+  ]
+ },
+ "659": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "675": {
+  "_scanned": {
+   "name": "boat@@@@@@@@@"
+  },
+  "name": "boat"
+ },
+ "714": {
+  "_scanned": {
+   "name": "box full o' swords"
+  },
+  "name": "box full o swords"
+ },
+ "720": {
+  "_scanned": {
+   "flags": [
+    "person",
+    "talkable"
+   ]
+  },
+  "flags": [
+   "person"
+  ]
+ },
+ "726": {
+  "_scanned": {
+   "name": "X@@@"
+  },
+  "name": "X"
+ },
+ "734": {
+  "_scanned": {
+   "flags": [
+    "person",
+    "talkable"
+   ]
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "735": {
+  "_scanned": {
+   "flags": [
+    "person",
+    "talkable"
+   ]
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "736": {
+  "_scanned": {
+   "flags": [
+    "person",
+    "talkable"
+   ]
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "737": {
+  "_scanned": {
+   "flags": [
+    "person",
+    "talkable"
+   ]
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "738": {
+  "_scanned": {
+   "flags": [
+    "pickupable",
+    "person",
+    "talkable"
+   ]
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "739": {
+  "_scanned": {
+   "flags": [
+    "person",
+    "talkable"
+   ]
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "740": {
+  "_scanned": {
+   "flags": [
+    "person",
+    "talkable"
+   ]
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "741": {
+  "_scanned": {
+   "flags": [
+    "person",
+    "talkable"
+   ]
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "743": {
+  "_scanned": {
+   "flags": [
+    "person",
+    "talkable"
+   ]
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "744": {
+  "_scanned": {
+   "name": "gigantic monkey ear",
+   "initial_room": 69
+  },
+  "name": "flag",
+  "initial_room": 1
+ },
+ "758": {
+  "_scanned": {
+   "name": "Captain's bed"
+  },
+  "name": "Captains bed"
+ },
+ "759": {
+  "_scanned": {
+   "name": "key@@@@@@@"
+  },
+  "name": "key"
+ },
+ "766": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "767": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "783": {
+  "_scanned": {
+   "name": "voodoo root@@@@@@@@@@@@@@@@"
+  },
+  "name": "voodoo root"
+ },
+ "803": {
+  "_scanned": {
+   "name": "door@@@@@@@@@@@@@@@@@"
+  },
+  "name": "door"
+ },
+ "846": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "848": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "870": {
+  "_scanned": {
+   "name": "lights@@@@@@@@@@@@"
+  },
+  "name": "lights"
+ },
+ "893": {
+  "_scanned": {
+   "name": "cake@@@@@"
+  },
+  "name": "cake"
+ },
+ "901": {
+  "_scanned": {
+   "name": "pot o' stew@@@@@",
+   "flags": []
+  },
+  "name": "pot o' stew",
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "924": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "person"
+  ]
+ },
+ "926": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "927": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "930": {
+  "_scanned": {
+   "name": "tremendous yak@@@@@@@@@@@@@@@@@@"
+  },
+  "name": "tremendous yak"
+ },
+ "934": {
+  "_scanned": {
+   "name": "gopher@@@@@@@@@@"
+  },
+  "name": "gopher"
+ },
+ "968": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "person"
+  ]
+ },
+ "975": {
+  "_scanned": {
+   "flags": []
+  },
+  "flags": [
+   "pickupable"
+  ]
+ },
+ "994": {
+  "_scanned": {
+   "name": "Sword Master's"
+  },
+  "name": "Sword Masters"
+ }
+}

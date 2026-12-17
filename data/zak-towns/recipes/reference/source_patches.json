@@ -1,0 +1,21 @@
+{
+ "source_patches": [
+  {
+   "tag": "recipe item",
+   "item": "c64-intro-snore",
+   "desc": "Intro (SC_002): startSound(93) at 0x0188 (room 58, the bed scene) becomes startSound(5), the snore (c64_sounds.json: 5 = C64 81, which ends by itself). The theme moves to room 51, where the C64 starts it: breakHere + delay(60) at 0x01AA becomes startSound(93) + 3 breakHere, and the CD-timer wait at 0x01BB (unless VAR_MUSIC_TIMER > 4 goto, a few frames on SCUMM64) becomes delay(60) + 3 breakHere, so the one-second hold moves from before the camera pan to after it and the total time stays the same. The later isSoundRunning(93)/stopSound(93) still wait for and stop the theme, as the C64's isSoundRunning(95) does. Chosen by ear against the C64 release.",
+   "file": "LF_049/SC_002.dmp",
+   "find_hex": "1c5d802ef0000005ff02ff00ff002eb40000050003ff00ff002e7800007233328002802e3c000012a00080040200a000f8ff80440e000400f8ff80",
+   "replace_hex": "1c05802ef0000005ff02ff00ff002eb40000050003ff00ff002e78000072333280021c5d80808012a00080040200a000f8ff802e3c000080808080",
+   "count": 1
+  },
+  {
+   "tag": "recipe item",
+   "item": "c64-jungle-loop",
+   "desc": "Room 37 LS_202, the jungle loop: after the random wait it rolls getRandomNr(12) and only on 0 plays startSound(106) and starts LS_203. The C64 original (room 37 object 572, verb 253) also plays C64 106 on 1..6 and C64 107 on 7..11. Patch (whole file, 56 -> 70 bytes): adds 'else if (Var[322] < 7) startSound(6) else startSound(7)' after the 0 branch; 6 = C64 106, 7 = C64 107 (c64_sounds.json). Jumps re-targeted by hand and checked with descumm -3. Chosen by ear against the C64 release.",
+   "file": "LF_037/RO/scripts/LS_202.dmp",
+   "expect_hex": "380000004c53ca164201035a420102001a410100002e3c0000464101c441014201f2ff1642010c28420108001c6a0acbff18000018d0ffa0",
+   "file_hex": "460000004c53ca164201035a420102001a410100002e3c0000464101c441014201f2ff1642010c28420108001c6a0acbff180e00784201070005001c061802001c0718c2ffa0"
+  }
+ ]
+}

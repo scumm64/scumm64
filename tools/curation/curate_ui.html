@@ -1,0 +1,2184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SCUMM64 — curation</title>
+<style>
+  :root {
+    --bg:#14141c; --panel:#1c1c26; --panel2:#232330; --line:#33334a;
+    --fg:#d8d8e4; --dim:#8a8aa0; --accent:#7fd4ff; --ok:#6ee7a0;
+    --warn:#ffcc66; --bad:#ff7a7a; --obj:#6ee7a0; --planted:#ffcc66; --sprite:#7fd4ff;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:13px/1.45 ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
+  a { color:var(--accent); }
+  button { font:inherit; background:var(--panel2); color:var(--fg);
+           border:1px solid var(--line); border-radius:4px; padding:3px 8px;
+           cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:#25506b; border-color:var(--accent); }
+  button:disabled { opacity:.4; cursor:default; }
+  input,select,textarea { font:inherit; background:var(--bg); color:var(--fg);
+           border:1px solid var(--line); border-radius:4px; padding:3px 6px; }
+
+  /* ---- budget meter ---- */
+  header { padding:10px 14px; border-bottom:1px solid var(--line);
+           background:var(--panel); position:sticky; top:0; z-index:5; }
+  .meter { height:22px; background:#0e0e14; border:1px solid var(--line);
+           border-radius:4px; display:flex; overflow:hidden; position:relative; }
+  .meter i { display:block; height:100%; }
+  .seg-object  { background:var(--obj); }
+  .seg-planted { background:var(--planted); }
+  .seqrow { border-top:1px solid var(--line); padding:6px 0; margin-top:6px; }
+  .tag.chore { border:1px solid var(--line); border-radius:3px; padding:0 4px; margin-left:4px; }
+  .tag.chore.talk { border-color:var(--sprite); color:var(--sprite); }
+  table.cxrows { border-collapse:collapse; margin-top:6px; font-size:12px; }
+  table.cxrows td, table.cxrows th { border-bottom:1px solid var(--line); padding:2px 8px; text-align:left; }
+  .meter i.seg-sprite  { background:var(--sprite); }
+  .meter .free { flex:1; background:repeating-linear-gradient(45deg,
+                 #1e1e2a 0 6px,#22222f 6px 12px); }
+  .meter .overflow { background:var(--bad); }
+  .meterhead { display:flex; gap:16px; align-items:baseline;
+               margin-bottom:6px; flex-wrap:wrap; }
+  .meterhead b { font-size:15px; }
+  .key { display:flex; gap:14px; margin-top:6px; color:var(--dim); font-size:11px;
+         flex-wrap:wrap; align-items:center; }
+  .key s { width:10px; height:10px; display:inline-block; border-radius:2px;
+           margin-right:4px; vertical-align:-1px; }
+  .warnbar { margin-top:6px; color:var(--warn); font-size:11px; }
+
+  /* ---- layout ---- */
+  main { display:grid; grid-template-columns:minmax(340px,26%) 1fr; height:calc(100vh - 92px); }
+  .left { border-right:1px solid var(--line); overflow:auto; }
+  .right { overflow:auto; padding:14px 18px; }
+  .filters { padding:8px 10px; border-bottom:1px solid var(--line);
+             display:flex; gap:6px; flex-wrap:wrap; background:var(--panel); }
+  .filters input[type=search] { flex:1; min-width:120px; }
+
+  .row { padding:6px 10px; border-bottom:1px solid #24243050; cursor:pointer;
+         display:grid; grid-template-columns:16px 1fr auto; gap:8px; align-items:center; }
+  .row:hover { background:var(--panel2); }
+  .row.sel { background:#25384a; }
+  .row .rid { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .row .sub { color:var(--dim); font-size:11px; }
+  .swatches { display:flex; flex-wrap:wrap; gap:3px; max-width:340px; }
+  .sw { width:22px; height:22px; border-radius:3px; border:2px solid transparent;
+        cursor:pointer; position:relative; }
+  .sw:hover { border-color:var(--dim); }
+  .sw.on { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+  .sw.shared { cursor:not-allowed; opacity:.35; }
+  .sw.shared:hover { border-color:transparent; }
+  .sw .tag { position:absolute; bottom:-1px; right:1px; font-size:8px;
+             color:#000; background:rgba(255,255,255,.65); border-radius:2px;
+             padding:0 1px; }
+  .row .cost { text-align:right; white-space:nowrap; }
+  .dot { width:8px; height:8px; border-radius:50%; display:inline-block; }
+  .dot.object{background:var(--obj)} .dot.planted{background:var(--planted)}
+  .dot.sprite{background:var(--sprite)}
+  .row.off .rid, .row.off .cost { opacity:.45; }
+  .badge { font-size:10px; padding:0 4px; border-radius:3px; border:1px solid var(--line);
+           color:var(--dim); margin-left:4px; }
+  .badge.stale { color:var(--warn); border-color:var(--warn); }
+  .badge.gap   { color:var(--bad); border-color:var(--bad); }
+  .badge.ovr   { color:var(--accent); border-color:var(--accent); }
+
+  /* ---- detail ---- */
+  h2 { margin:0 0 2px; font-size:16px; }
+  .meta { color:var(--dim); margin-bottom:10px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:6px;
+          padding:10px 12px; margin-bottom:12px; }
+  .card h3 { margin:0 0 8px; font-size:12px; text-transform:uppercase;
+             letter-spacing:.08em; color:var(--dim); font-weight:600; }
+  .field { display:flex; gap:8px; align-items:center; margin-bottom:6px; flex-wrap:wrap; }
+  .field label { min-width:92px; color:var(--dim); }
+  .grow { flex:1; }
+
+  /* ---- sprite frame grid ---- */
+  .animrow { margin-bottom:10px; }
+  .animhdr { color:var(--dim); font-size:11px; margin-bottom:3px;
+             display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .strip { display:flex; gap:4px; flex-wrap:wrap; }
+  .fr { border:2px solid transparent; border-radius:4px; padding:1px;
+        background:#0e0e14; cursor:pointer; position:relative; line-height:0; }
+  /* Height-capped, width auto: every frame keeps the aspect the server sent.
+     EGA source figures and C64 cells have different shapes, so a fixed box
+     would distort one or the other. min-width keeps the grid from collapsing
+     on narrow overlay cels. */
+  /* max-height, not height: C64 cells are all 12x42 so they scale uniformly,
+     while EGA source figures vary (CO_044 anim 4 is 120x75, anim 20 is 30x28)
+     and a fixed height would inflate the small overlay cels into looking like
+     full-body poses. Capping preserves their true relative size. */
+  .fr img { display:block; image-rendering:pixelated;
+            max-height:126px; width:auto; min-width:24px; }
+  .fr.blank div { height:126px; width:48px; }
+  /* the base set the build ships whatever is picked: the pool's stand + walk
+     cells (for the ego, its own frame set) */
+  .fr.base { border-color:var(--ok); border-style:dashed; }
+  .fr.kept { border-color:var(--accent); border-style:solid; }
+  .fr.freebie { border-color:var(--ok); }
+  .fr.nosprite { border-color:var(--warn); opacity:.6; }
+  .fr .seamtag { position:absolute; top:1px; left:2px; font-size:9px; line-height:1;
+                 color:#000; background:var(--warn); border-radius:2px; padding:0 2px; }
+  .fr.blank { opacity:.25; cursor:not-allowed; }
+  .fr .tag { position:absolute; bottom:1px; right:2px; font-size:9px; line-height:1;
+             color:#000; background:#ffffffb0; border-radius:2px; padding:0 2px; }
+  .fr .dup { position:absolute; top:1px; left:2px; font-size:9px; line-height:1;
+             color:var(--fg); background:#000000b0; border-radius:2px; padding:0 2px; }
+  .costline { font-size:12px; margin:8px 0; }
+  .costline b { color:var(--accent); }
+  .objstrip { display:flex; gap:8px; flex-wrap:wrap; }
+  .objcell { text-align:center; color:var(--dim); font-size:10px; }
+  .objcell img { image-rendering:pixelated; border:1px solid var(--line);
+                 border-radius:3px; display:block; margin-bottom:2px; }
+  .missing { color:var(--bad); border:1px dashed var(--bad); border-radius:3px;
+             padding:12px 8px; }
+  .empty { color:var(--warn); border:1px dashed var(--warn); border-radius:3px;
+           padding:12px 8px; }
+  pre.err { color:var(--bad); white-space:pre-wrap; font-size:11px; }
+  .hint { color:var(--dim); font-size:11px; }
+  .spin { color:var(--accent); }
+
+  /* ---- tabs ---- */
+  .tabs { display:flex; gap:2px; margin-right:12px; }
+  .tabs button { border-radius:4px 4px 0 0; border-bottom-color:transparent; }
+  .tabs button.on { background:#25506b; border-color:var(--accent); color:#fff; }
+  body.tab-bg .anim-only, body.tab-ph .anim-only { display:none !important; }
+  body:not(.tab-bg) #bgView { display:none; }
+  body:not(.tab-ph) #phView { display:none; }
+  #bgView { display:grid; grid-template-columns:minmax(260px,20%) 1fr; height:calc(100vh - 48px); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="meterhead">
+    <span id="gameSel"></span>
+    <span class="tabs" id="tabs">
+      <button data-tab="anim" title="what animates, against the space left">Animations</button>
+      <button data-tab="bg" title="how each room's background art is converted">Backgrounds</button>
+      <button data-tab="ph" title="where the outline placeholder sprite can still show">Placeholders</button>
+    </span>
+    <b id="hdTotal" class="anim-only">…</b>
+    <span id="hdBreak" class="hint anim-only"></span>
+    <span id="bgHead" class="hint"></span>
+    <span class="grow"></span>
+    <button id="btnReload" class="anim-only">re-mine</button>
+  </div>
+  <div class="meter anim-only" id="meter"></div>
+  <div class="key anim-only">
+    <span><s class="seg-object"></s>object (frames already ship)</span>
+    <span><s class="seg-planted"></s>planted (22 B/cell)</span>
+    <span><s class="seg-sprite"></s>sprite (128 B/distinct cell)</span>
+    <span id="hdRows"></span>
+  </div>
+  <div class="warnbar anim-only" id="hdWarn"></div>
+</header>
+
+<section id="bgView"></section>
+<section id="phView"></section>
+
+<main class="anim-only">
+  <div class="left">
+    <div class="filters">
+      <input type="search" id="fSearch" placeholder="filter id / who / reason…">
+      <select id="fRoom" title="rooms come from actor_config + the converted scripts">
+        <option value="">all rooms</option>
+      </select>
+      <select id="fSort" title="row order">
+        <option value="">sort: catalog</option>
+        <option value="room">sort: room</option>
+        <option value="cost">sort: cost</option>
+        <option value="who">sort: who</option>
+      </select>
+      <select id="fBackend">
+        <option value="">all backends</option>
+        <option value="object">object</option>
+        <option value="planted">planted</option>
+        <option value="sprite">sprite</option>
+      </select>
+      <select id="fState">
+        <option value="">all</option>
+        <option value="in">included</option>
+        <option value="out">excluded</option>
+        <option value="unmeasured">unmeasured</option>
+        <option value="flagged">flagged</option>
+        <option value="manual">manual (yours)</option>
+      </select>
+      <button id="btnNew" title="curate an animation that isn't a mined row">+ new candidate</button>
+    </div>
+    <div id="rows"></div>
+  </div>
+  <div class="right" id="detail"><p class="hint">Pick a row.</p></div>
+</main>
+
+<script>
+// bumped when a cell setting (anchor, shrink) changes every frame of a costume:
+// the browser's in-page image cache would otherwise keep showing the old frames
+let CELLV = 0;
+const $ = s => document.querySelector(s);
+let CAT = {rows: [], totals: {}, room_labels: {}}, SEL = null, ENUM = null, KEEP = new Set();
+let PLANT_NEW = null;   // {row, room, actor}: creating a planted row from a costume row
+let SPR = null;   // live per-sprite colour being tried (null = saved/auto)
+let SPR_LO = null; // live LOWER-sprite ink (per-half 4th colour): null = saved, 'same' = one ink
+/* Query string for the inks being tried, so every preview, strip and price
+   asks the server for the same quantization. */
+let CPV = '';        // compositor pin signature: a pin change must re-fetch the previews
+function sprQ(){ return (SPR!==null?'&spr='+SPR:'') + (SPR_LO!==null?'&spr_lo='+SPR_LO:'') + (CPV?'&cpv='+CPV:''); }
+let FACING = null;   // the curator's X-flip override for the selected costume
+
+const fmt = n => (n >= 1024) ? (n/1024).toFixed(1) + ' KB' : n + ' B';
+
+/* Never let a non-JSON response (an HTML error page, a proxy, an empty body)
+   surface as "JSON.parse: unexpected character at line 1 column 1" — read the
+   body once as text and decide, so the real message always reaches the UI. */
+async function req(u, opts){
+  const r = await fetch(u, opts);
+  const body = await r.text();
+  let data = null;
+  try { data = JSON.parse(body); } catch(e) {}
+  if (!r.ok){
+    const err = new Error((data && data.error) || `HTTP ${r.status}` +
+                          (body ? ': ' + body.slice(0,200) : ''));
+    if (data){ err.hint = data.hint; err.stderr = data.stderr; }
+    throw err;
+  }
+  if (data === null) throw new Error('server returned non-JSON: ' + body.slice(0,200));
+  return data;
+}
+const get  = u    => req(u);
+const post = (u,b)=> req(u,{method:'POST',headers:{'Content-Type':'application/json'},
+                           body:JSON.stringify(b)});
+
+/* ---------------- budget meter ---------------- */
+function drawTotals(t){
+  CAT.totals = t;
+  const pct = x => Math.max(0, Math.min(100, 100*x/t.budget));
+  const m = $('#meter'); m.innerHTML = '';
+  for (const b of ['object','planted','sprite']){
+    const v = t.by_backend[b] || 0;
+    if (v <= 0) continue;               // pending can be negative (frames dropped)
+    const i = document.createElement('i');
+    i.className = 'seg-'+b; i.style.width = pct(v)+'%';
+    i.title = `${b}: ${fmt(v)}`;
+    m.appendChild(i);
+  }
+  if (t.over > 0){
+    const i = document.createElement('i');
+    i.className = 'overflow'; i.style.width = '100%';
+    i.title = 'OVER by '+fmt(t.over); m.appendChild(i);
+  } else {
+    const f = document.createElement('i'); f.className = 'free';
+    f.title = fmt(t.remaining)+' free'; m.appendChild(f);
+  }
+  // since_build: the budget is what the last build left free, which already
+  // holds everything that build packed — so only changes made since count.
+  const sgn = v => (v < 0 ? '−' : '+') + fmt(Math.abs(v));
+  $('#hdTotal').textContent = t.over
+    ? `OVER BUDGET by ${fmt(t.over)}`
+    : t.since_build
+      ? `${fmt(t.budget)} free at the last build · ${sgn(t.total)} since · ≈ ${fmt(t.remaining)} left`
+      : `${fmt(t.total)} used · ${fmt(t.remaining)} left of ${fmt(t.budget)}`;
+  $('#hdTotal').style.color = t.over ? 'var(--bad)' : 'var(--fg)';
+  $('#hdBreak').textContent = t.since_build
+    ? `since the build: room images (planted bakes) ${sgn(t.by_backend.planted||0)}, packed as the build packs them`
+      + `  ·  sprite ${sgn(t.by_backend.sprite||0)}, catalog price`
+      + `  ·  a rebuild re-measures and zeroes these`
+    : ['object','planted','sprite'].map(b => `${b} ${fmt(t.by_backend[b]||0)}`).join('  ·  ')
+      + '  ·  (this build predates the shipped record: rebuild, these count shipped frames twice)';
+  // Where the budget came from and how old it is. The pool is whatever the LAST
+  // BUILD left free — quote its age so a meter measured against a stale cart is
+  // obvious rather than trusted.
+  const age = t.budget_mtime
+    ? (() => { const h = (Date.now()/1000 - t.budget_mtime)/3600;
+               return h < 1 ? `${Math.round(h*60)} min ago`
+                    : h < 48 ? `${h.toFixed(1)} h ago`
+                    : `${(h/24).toFixed(0)} days ago`; })()
+    : null;
+  $('#hdRows').innerHTML = `${t.included}/${t.rows} rows included`
+    + (age ? ` · pool measured by the build <b>${age}</b>`
+           : ` · <span style="color:var(--warn)">pool = pinned default (no freemap; build the cart)</span>`)
+    + (age && (Date.now()/1000 - t.budget_mtime) > 86400
+        ? ` <span style="color:var(--warn)">— rebuild to re-measure</span>` : '');
+  $('#hdWarn').textContent = (t.unmeasured.length
+    ? `⚠ ${t.unmeasured.length} included row(s) have NO measured cost — the meter is lying by that much: ${t.unmeasured.join(', ')}  `
+    : '')
+    + ((t.ships_nothing || []).length
+    ? `⚠ included but the build ships nothing for them (costume not in the NPC pool): ${t.ships_nothing.join(', ')}`
+    : '');
+}
+
+/* ---------------- row list ---------------- */
+function rowCost(r){
+  if (r.cost_bytes === null || r.cost_bytes === undefined) return '?';
+  return fmt(r.cost_bytes);
+}
+function flagged(r){ return r.stale || r.needs_review || (r.gaps && r.gaps.length); }
+
+/* "r28 bar" — the room id a decision is really about, with the name from the
+   converted room dir so the list reads like the game and not like a spreadsheet. */
+function roomLabel(n){
+  const nm = CAT.room_labels[n];
+  return 'r' + n + (nm ? ' ' + nm : '');
+}
+function rowRooms(r){ return (r.rooms && r.rooms.length) ? r.rooms : []; }
+/* Everything a row can be searched BY, lowercased once per draw. */
+function rowHay(r){
+  return (r.id + ' ' + (r.reason||'') + ' ' + (r.who||[]).join(' ') + ' '
+          + rowRooms(r).map(roomLabel).join(' ')).toLowerCase();
+}
+
+function drawRows(){
+  const q = $('#fSearch').value.toLowerCase();
+  const fb = $('#fBackend').value, fs = $('#fState').value;
+  const fr = $('#fRoom').value, sort = $('#fSort').value;
+  const host = $('#rows'); host.innerHTML = '';
+  let rows = CAT.rows;
+  if (sort) {
+    const key = {
+      // no placement sorts LAST under "room" — those are the rows with nothing
+      // to go on, and burying them is the point of the sort.
+      room: r => rowRooms(r).length ? rowRooms(r)[0] : 9999,
+      cost: r => -(r.cost_bytes || 0),
+      who:  r => (r.who && r.who.length) ? r.who[0].toLowerCase() : '\uffff',
+    }[sort];
+    rows = rows.slice().sort((a,b) => {
+      const ka = key(a), kb = key(b);
+      return ka < kb ? -1 : ka > kb ? 1 : a.id.localeCompare(b.id);
+    });
+  }
+  for (const r of rows){
+    if (fr === '_none' && rowRooms(r).length) continue;
+    if (fr && fr !== '_none' && !rowRooms(r).includes(+fr)) continue;
+    if (fb && r.backend !== fb) continue;
+    if (fs === 'in'  && !r.include) continue;
+    if (fs === 'out' &&  r.include) continue;
+    if (fs === 'unmeasured' && !(r.include && (r.cost_bytes===null||r.cost_bytes===undefined))) continue;
+    if (fs === 'flagged' && !flagged(r)) continue;
+    if (fs === 'manual' && !r.manual) continue;
+    if (q && !rowHay(r).includes(q)) continue;
+
+    const d = document.createElement('div');
+    d.className = 'row' + (r.include?'':' off') + (SEL===r.id?' sel':'');
+    d.onclick = () => select(r.id);
+    d.innerHTML = `<span class="dot ${r.backend}"></span>
+      <span class="rid">${r.id}
+        ${r.overridden?'<span class="badge ovr">ovr</span>':''}
+        ${r.stale?'<span class="badge stale">stale</span>':''}
+        ${(r.gaps&&r.gaps.length)?'<span class="badge gap">gap</span>':''}
+        <div class="sub">${r.class||''} · ${r.frames||0} fr${
+          rowRooms(r).length
+            ? ' · ' + rowRooms(r).slice(0,2).map(roomLabel).join(', ')
+              + (rowRooms(r).length > 2 ? ' +' + (rowRooms(r).length-2) : '')
+            : ' · <span style="opacity:.55">no placement</span>'}</div>
+        ${(r.who&&r.who.length)?`<div class="sub" style="color:var(--accent)">${r.who.join(' · ')}</div>`:''}
+      </span>
+      <span class="cost">${rowCost(r)}</span>`;
+    host.appendChild(d);
+  }
+}
+
+/* ---------------- detail ---------------- */
+function select(id){
+  stopAllPlayers();                 // no orphaned timers redrawing dead canvases
+  SEL = id; ENUM = null; KEEP = new Set(); FACING = null; SPR = null; SPR_LO = null;
+  if (PLANT_NEW && PLANT_NEW.row !== id) PLANT_NEW = null;
+  drawRows();
+  const r = CAT.rows.find(x=>x.id===id);
+  const d = $('#detail');
+  d.innerHTML = `
+    <h2>${r.id}</h2>
+    <div class="meta">${r.backend} · ${r.class||'—'}${
+      rowRooms(r).length ? ' · ' + rowRooms(r).map(roomLabel).join(', ')
+                         : ' · <span style="opacity:.6">no known placement</span>'}
+      ${r.costing?' · <b>'+r.costing+' costing</b>':''}</div>
+    ${(r.who&&r.who.length)?`<div class="meta" style="color:var(--accent)">${r.who.join(' · ')}</div>`:''}
+    ${flagged(r)?`<div class="card" style="border-color:var(--warn)">
+        ${r.stale?`<div style="color:var(--warn)">STALE: ${r.stale}</div>`:''}
+        ${r.needs_review?`<div style="color:var(--warn)">REVIEW: ${r.needs_review}</div>`:''}
+        ${(r.gaps&&r.gaps.length)?`<div style="color:var(--bad)">BAKE GAPS: objs ${r.gaps.join(', ')} have no image in the room sidecar — these frames will not draw.</div>`:''}
+      </div>`:''}
+    <div class="card">
+      <h3>decision</h3>
+      <div class="field">
+        <label>include</label>
+        <input type="checkbox" id="dInc" ${r.include?'checked':''}>
+        <span class="hint">would cost <b id="dCost">${rowCost(r)}</b>
+          ${r.include ? '· <span style="color:var(--accent)">counted in the meter now</span>'
+                      : '· <span>not counted — tick include to charge it</span>'}</span>
+      </div>
+      ${r.baked_bytes ? `<div class="field"><label></label>
+         <span class="hint">${fmt(r.baked_bytes)} of frame images for this row are
+         <b>already in the cart</b> regardless of this decision.</span></div>` : ''}
+      <div class="field">
+        <label>backend</label>
+        <select id="dBackend">
+          <option value="sprite"  ${r.backend==='sprite' ?'selected':''}>sprite — 128 B / distinct 12×42 cell, can move</option>
+          ${!costumeWide(r) ? `<option value="planted" ${r.backend==='planted'?'selected':''}>planted bmp — 22 B / changed cell / placement, full detail, fixed</option>`
+            : r.backend==='planted' ? `<option value="planted" selected>planted — has no effect on a costume row (pick another)</option>` : ''}
+          <option value="object"  ${r.backend==='object' ?'selected':''}>object — frame images already ship, 0 B</option>
+        </select>
+      </div>
+      ${costumeWide(r) ? `<div class="field" style="align-items:flex-start">
+        <label>planted</label><div id="dPlanted" class="hint">…</div></div>` : ''}
+      ${hideRooms(r).length ? `<div class="field" style="align-items:flex-start">
+        <label>hide actors</label><div id="dHide" class="hint">…</div></div>` : ''}
+      <div class="field">
+        <label>reason</label>
+        <input class="grow" id="dReason" value="${(r.reason||'').replace(/"/g,'&quot;')}">
+      </div>
+      <div class="field">
+        <button class="primary" id="dSave">save override</button>
+        <button id="dClear" ${r.overridden?'':'disabled'}>clear override</button>
+        <span id="dStatus" class="hint">nothing is written until you save</span>
+      </div>
+    </div>
+    <div id="seqPane"></div>
+    <div id="backendPane"></div>
+`;
+  $('#dSave').onclick = saveRow;
+  $('#dClear').onclick = clearRow;
+  $('#dBackend').onchange = () => renderPanes(r);
+  if (costumeWide(r)) plantedLinks(r);
+  if (hideRooms(r).length) hideLinks(r);
+  renderPanes(r);
+}
+
+/* Hidden actors (actor_obj_map.json "hidden": true): an actor the room has
+   not curated draws NOTHING instead of the placeholder silhouette — it never
+   takes one of the two NPC sprite slots there.  Per room, so pick the room. */
+function hideRooms(r){
+  const rs = new Set(rowRooms(r));
+  if (r.room != null) rs.add(r.room);
+  return [...rs].sort((a,b) => a-b);
+}
+let HIDE_ROOM = null;
+async function hideLinks(r, room){
+  const host = $('#dHide'), myRow = SEL, rooms = hideRooms(r);
+  room = room ?? (rooms.includes(HIDE_ROOM) ? HIDE_ROOM : rooms[0]);
+  HIDE_ROOM = room;
+  let st;
+  try { st = await get('/api/room_actors?room=' + room); }
+  catch (e) { if (host) host.textContent = String(e.message || e); return; }
+  if (SEL !== myRow || !host) return;
+  const full = st.rows >= st.cap;
+  host.innerHTML =
+    (rooms.length > 1 ? `<div>room <select id="hdRoom">${rooms.map(x =>
+        `<option value="${x}" ${x===room?'selected':''}>${x}</option>`).join('')}</select></div>` : `<div>room ${room}</div>`)
+    + st.actors.map(a => `<div><label style="width:auto;display:inline">
+        <input type="checkbox" class="hdBox" data-actor="${a.actor}" ${a.hidden?'checked':''}
+          ${!a.hidden && full ? 'disabled' : ''}>
+        actor ${a.actor}${a.costumes.length ? ' — CO ' + a.costumes.join(', ') : ''}${a.role ? ' (' + a.role + ')' : ''}</label></div>`).join('')
+    + (st.computed_puts ? `<div style="margin-top:4px">a script here puts an actor it computes —
+        hide actor id <input id="hdNew" type="number" min="2" max="63" style="width:4em">
+        <button id="hdGo" ${full?'disabled':''}>hide</button></div>` : '')
+    + `<div>Ticked = no sprite in this room (nothing drawn, not the placeholder);
+        the scripts still move it.  ${st.rows}/${st.cap} actor rows used in this room.
+        Takes effect at the next build.</div><div id="hdMsg"></div>`;
+  const set = async (actor, hidden) => {
+    try { await post('/api/actor_hidden', {room, actor, hidden}); hideLinks(r, room); }
+    catch (e) { $('#hdMsg').textContent = String(e.message || e); }
+  };
+  host.querySelectorAll('.hdBox').forEach(b => b.onchange = () =>
+    set(Number(b.dataset.actor), b.checked));
+  if ($('#hdRoom')) $('#hdRoom').onchange = ev => hideLinks(r, Number(ev.target.value));
+  if ($('#hdGo')) $('#hdGo').onclick = () => {
+    const a = Number($('#hdNew').value);
+    if (a) set(a, true);
+  };
+}
+
+/* A costume row (coNNN.sprite) curates the sprite pool for EVERY actor that
+   wears the costume; a planted figure is baked per room and actor, so it has
+   its own row (rRR.actorA.sequences).  Picking "planted" on the costume row
+   used to look like it worked while its facing and include went nowhere — so
+   the costume row links to the per-actor rows instead, and creates the first
+   one through the sequence editor. */
+function costumeWide(r){
+  return r.costume != null && (r.room == null || r.actor == null);
+}
+
+async function plantedLinks(r){
+  const host = $('#dPlanted'), myRow = SEL;
+  const rows = CAT.rows.filter(x => x.backend === 'planted' && x.costume === r.costume
+                                    && x.room != null && x.actor != null);
+  let targets = [];
+  try { targets = await get('/api/planted_targets?costume=' + r.costume); } catch (e) {}
+  if (SEL !== myRow || !host) return;
+  const have = new Set(rows.map(x => x.room + ':' + x.actor));
+  const fresh = targets.filter(t => !have.has(t.room + ':' + t.actor));
+  host.innerHTML =
+    (rows.length ? rows.map(x => `<div><a href="#" class="plLink" data-id="${x.id}">${x.id}</a>
+        — room ${x.room} actor ${x.actor}${x.include ? '' : ' (not included)'}</div>`).join('')
+      : '<div>no planted row for this costume yet</div>')
+    + (fresh.length ? `<div style="margin-top:4px">plant it at
+        <select id="plNew">${fresh.map(t => `<option value="${t.room}:${t.actor}">room ${t.room}
+          actor ${t.actor}</option>`).join('')}</select>
+        <button id="plGo">open the sequence editor</button></div>` : '')
+    + `<div>A planted figure is per room and actor; this row only curates the sprite
+        frames every wearer shares.</div>`;
+  host.querySelectorAll('.plLink').forEach(a => a.onclick = ev => {
+    ev.preventDefault(); select(a.dataset.id);
+  });
+  if ($('#plGo')) $('#plGo').onclick = () => {
+    const [room, actor] = $('#plNew').value.split(':').map(Number);
+    PLANT_NEW = {row: myRow, room, actor};
+    SEQ = null;
+    renderPanes(r);
+  };
+}
+
+/* Which panes show depends on the backend SELECTED, not the mined one — that
+   is what makes the sprite/planted choice comparable instead of preordained. */
+function renderPanes(r){
+  const be = $('#dBackend').value;
+  $('#backendPane').innerHTML = '';
+  $('#seqPane').innerHTML = '';
+  if (costumeWide(r) && PLANT_NEW && PLANT_NEW.row === SEL){
+    seqPane(r, PLANT_NEW.room, PLANT_NEW.actor);
+    return;
+  }
+  if (be === 'planted' && r.costume != null && !costumeWide(r)) seqPane(r);
+  // The frame grid curates the SPRITE pool.  A planted row picks its frames
+  // per sequence in the sequence editor (its own step picker, flip and baked
+  // preview); showing the grid there as well made a planted curation look
+  // like a sprite one, and its picks never reached the planted figure.
+  if (be === 'sprite') spritePane(r);
+  if (be === 'object')  objectPane(r);
+}
+
+/* A sprite chore plays the CX row of the actor's facing; with no row for that
+   facing the cart falls back to the chore's FIRST row, drawn for another
+   facing.  List the curated chores missing a facing the scripts turn a wearer
+   to (stand/walk, chores 1-2, come from the pool grid and are always there). */
+function seqFacingGaps(rows, e){
+  const used = Object.keys(e.facings_used || {}).map(Number);
+  if (!used.length) return '';
+  const by = {};
+  rows.forEach(r => (by[r.chore] = by[r.chore] || new Set()).add(r.facing));
+  const gaps = Object.entries(by).filter(([ch]) => +ch > 2).map(([ch, fs]) =>
+      [ch, used.filter(f => !fs.has(f))]).filter(([, miss]) => miss.length);
+  const src = used.map(f => `${'WESN'[f]}: ${(e.facings_used[f] || []).slice(0, 2).join(', ')}`).join(' · ');
+  return `<div class="hint" style="margin-top:4px">facings the scripts use: ${src}</div>`
+    + gaps.map(([ch, miss]) => `<div style="color:var(--warn)">⚠ chore ${ch} has no frames
+        facing ${miss.map(f => 'WESN'[f]).join('/')} (anim${miss.length > 1 ? 's' : ''}
+        ${miss.map(f => ch * 4 + f).join(', ')}): an actor facing that way plays the
+        chore's first row, drawn for another facing.</div>`).join('');
+}
+
+/* ---------------- planted: chore sequences (M6) ----------------------------
+   One row per sequence of the v2 actor_animations entry: rest, the talk pair,
+   each chore the scripts post.  Picks are per sequence; the server resolves
+   the draft (planted_sequences, the baker's own resolver), previews each
+   sequence as the baker composites it, prices it with an in-memory bake, and
+   saves by splicing just this entry and re-baking it alone. */
+let SEQ = null;
+
+async function seqPane(r, room0, actor0){
+  const host = $('#seqPane');
+  const myRow = SEL;
+  let targets = [];
+  try { targets = await get('/api/planted_targets?costume=' + r.costume); } catch (e) {}
+  if (SEL !== myRow) return;
+  let room = room0 ?? r.room, actor = actor0 ?? r.actor;
+  if ((room == null || actor == null) && targets.length){
+    room = targets[0].room; actor = targets[0].actor;
+  }
+  if (SEQ && SEQ.row === myRow && SEQ.costume === r.costume){
+    room = SEQ.room; actor = SEQ.actor;
+  }
+  if (room == null || actor == null){
+    host.innerHTML = `<div class="card"><h3>chore sequences</h3><div class="hint">No
+      room/actor wears CO_${r.costume} — nothing to plant it at.</div></div>`;
+    return;
+  }
+  let st;
+  try { st = await get(`/api/planted_seq?room=${room}&actor=${actor}&costume=${r.costume}`); }
+  catch (err) { host.innerHTML = `<div class="card"><pre class="err">${err.message}</pre></div>`; return; }
+  if (SEL !== myRow) return;
+  SEQ = {row: myRow, costume: r.costume, room, actor, st,
+         draft: JSON.parse(JSON.stringify(st.sequences || {})),
+         players: {}, price: null};
+  seqDraw(targets);
+}
+
+function seqAnimInfo(a){ return (SEQ.st.anims || []).find(x => x.anim === a); }
+
+// a sequence's `under`: 4 = step 0 of anim 4, "42:3" = step 3 of anim 42
+function underAnim(u){ return u == null ? null : +String(u).split(':')[0]; }
+function underStep(u){ return +(String(u).split(':')[1] || 0); }
+function underValue(anim, step){ return step ? `${anim}:${step}` : String(anim); }
+/* The poses a chore can start from: each anim's first step and its last, which
+   is where a play-once anim holds when the next chore starts.  A saved step in
+   between stays listed, so opening a row never changes its `under`. */
+function underOptions(sq, anim){
+  const out = [];
+  for (const a of (SEQ.st.anims || [])) {
+    if (a.empty || a.anim === anim) continue;
+    const steps = new Set([0, Math.max(1, a.cycle) - 1]);
+    if (underAnim(sq.under) === a.anim) steps.add(underStep(sq.under));
+    for (const st of [...steps].sort((x, y) => x - y)) {
+      const label = `anim ${a.anim} step ${st}${st && st === a.cycle - 1 ? ' (last)' : ''} (${'WESN'[a.anim%4]})`;
+      out.push({value: underValue(a.anim, st), label});
+    }
+  }
+  return out;
+}
+
+function seqRestAnim(){
+  const r = SEQ.draft.rest;
+  if (!r) return null;
+  if (r.anim != null) return +r.anim;
+  if (r.poses && r.poses.length) return +String(r.poses[0]).split(':')[0].split('+')[0];
+  return null;
+}
+
+function seqDefaultAnim(key){
+  const ra = seqRestAnim();
+  const dir = ra != null ? ra % 4 : (SEQ.st.facing != null ? SEQ.st.facing : 0);
+  const chore = key === 'rest' ? 1 : +key;
+  // the chore's anim at the preferred facing; when the costume has no anim
+  // there (CO_096 has only the S anims 26/30/34 of chores 6-8, and no
+  // scripted facing), the first facing it does have, a drawing one first
+  const anims = SEQ.st.anims || [];
+  const have = d => anims.find(a => a.anim === chore * 4 + d);
+  const order = [dir, 0, 1, 2, 3];
+  const hit = order.map(have).find(a => a && !a.empty) || order.map(have).find(a => a);
+  return hit ? hit.anim : chore * 4 + dir;
+}
+
+function seqOverlayOk(anim){
+  const ra = seqRestAnim();
+  if (ra == null || anim == null) return false;
+  const a = seqAnimInfo(+anim), b = seqAnimInfo(ra);
+  if (!a || !b) return false;
+  const rest = new Set(b.limbs);
+  return a.limbs.length > 0 && a.limbs.length < b.limbs.length
+         && a.limbs.every(l => rest.has(l));
+}
+
+// a chore anim that draws only part of the figure (a talk head) on a row with
+// no rest pose and no body under it: what bakes is that part alone
+function seqFloating(key, sq, anim){
+  if (key === 'rest' || SEQ.draft.rest || sq.under != null || anim == null) return false;
+  const a = seqAnimInfo(anim);
+  if (!a || a.empty) return false;
+  const most = Math.max(...(SEQ.st.anims || []).map(x => x.limbs.length));
+  return a.limbs.length < most;
+}
+
+function seqLabel(key){
+  if (key === 'rest') return 'rest — the pose between chores';
+  const c = (SEQ.st.chores.chores || []).find(x => String(x.chore) === key);
+  if (!c) return 'chore ' + key + ' — not posted by this room\'s scripts';
+  return `chore ${key} — ${c.talk ? 'talk ' + c.talk : 'scripted'}
+          <span class="hint" title="${c.why.join('\n').replace(/"/g,'&quot;')}">(${c.why.slice(0,2).join(', ')}${c.why.length>2?', …':''})</span>`;
+}
+
+// Where the scripts put this actor in this room. A planted entry draws at ONE
+// place, so a second spot (Loom room 8: the Elders regroup after the trial)
+// is shown: the figure stays at the entry's place while the actor stands there.
+function seqSpotsHint(st){
+  const sp = st.spots || [];
+  if (!sp.length) return '';
+  const at = (st.shipped && st.shipped.x != null) ? [st.shipped.x, st.shipped.y] : null;
+  const list = sp.map(q => {
+    const here = at && q.x === +at[0] && q.y === +at[1];
+    return `${here ? '<b>' : ''}(${q.x}, ${q.y})${here ? '</b>' : ''} <span class="hint">${q.source}</span>`;
+  }).join(' · ');
+  const off = at && !sp.some(q => q.x === +at[0] && q.y === +at[1]);
+  return `<br>${sp.length > 1 ? '<span style="color:var(--warn)">the scripts put this actor at '
+      + sp.length + ' places here</span>' : 'placed at'}: ${list}${at ? ` — entry at (${at[0]}, ${at[1]})`
+      + (off ? ' <span style="color:var(--warn)">(not a scripted spot)</span>' : '') : ''}`;
+}
+
+function seqDraw(targets){
+  const st = SEQ.st, host = $('#seqPane');
+  const keys = Object.keys(SEQ.draft).sort((a, b) =>
+      (a === 'rest' ? -1 : b === 'rest' ? 1 : (+a) - (+b)));
+  const disc = (st.chores.chores || []).map(c => String(c.chore));
+  const missing = disc.filter(k => !(k in SEQ.draft));
+  const maybe = (st.chores.maybe || []).map(m => String(m.chore)).filter(k => !(k in SEQ.draft));
+  const tsel = targets && targets.length > 1 ? `<select id="sqTarget">${targets.map(t =>
+      `<option value="${t.room}:${t.actor}" ${t.room===SEQ.room&&t.actor===SEQ.actor?'selected':''}>room ${t.room} actor ${t.actor}${t.shipped?(t.v2?' (v2 entry)':' (old entry)'):''}</option>`).join('')}</select>`
+      : `room <b>${SEQ.room}</b> actor <b>${SEQ.actor}</b>`;
+  host.innerHTML = `<div class="card">
+    <h3>chore sequences — ${tsel} · CO_${String(SEQ.costume).padStart(3,'0')}</h3>
+    <div class="hint">What this planted actor plays: the rest pose, and a sequence per
+      chore a script posts (<code>animate(actor, N)</code>) or its talk pair
+      (start ${st.chores.talk[0]} / stop ${st.chores.talk[1]}: ${st.chores.talk_source}).
+      A chore with no sequence leaves the figure as it is.  Frames are composited
+      the way SCUMM keeps limbs: the rest pose (or the body picked under it),
+      then the chore's anim on top.
+      ${seqSpotsHint(st)}
+      ${st.note ? '<br><span style="color:var(--warn)">' + st.note + '</span>' : ''}
+      ${st.error ? '<br><span style="color:var(--bad)">' + st.error + '</span>' : ''}
+      ${(st.chores.unresolved||[]).length ? '<br>not resolved from the scripts: ' + st.chores.unresolved.join('; ') : ''}</div>
+    <div class="field" style="margin-top:6px">
+      <select id="sqAdd"><option value="">add a sequence…</option>
+        ${!('rest' in SEQ.draft) ? '<option value="rest">rest</option>' : ''}
+        ${missing.map(k => `<option value="${k}">chore ${k} (${(st.chores.chores.find(c=>String(c.chore)===k)||{}).talk ? 'talk' : 'scripted'})</option>`).join('')}
+        ${maybe.map(k => `<option value="${k}">chore ${k} (a global script, room not known)</option>`).join('')}
+        <option value="?">another chore number…</option></select>
+      <label title="X-flip the whole figure; re-bakes the shipped entry at once"><input type="checkbox" id="sqMirror" ${(st.shipped||{}).mirror?'checked':''} ${st.shipped?'':'disabled'}> mirrored</label>
+      <button id="sqPrice">price + C64 preview (bake in memory)</button>
+      <button class="primary" id="sqSave">save + bake this entry</button>
+      <span id="sqStat" class="hint"></span>
+    </div>
+    <div id="sqRows"></div>
+    <div id="sqOut"></div></div>`;
+  if ($('#sqTarget')) $('#sqTarget').onchange = ev => {
+    const [rm, ac] = ev.target.value.split(':').map(Number);
+    SEQ.room = rm; SEQ.actor = ac;
+    const r = CAT.rows.find(x => x.id === SEL);
+    SEQ.row = SEL; seqPaneReload(r, rm, ac, targets);
+  };
+  $('#sqAdd').onchange = ev => {
+    let k = ev.target.value;
+    if (!k) return;
+    if (k === '?'){ k = prompt('chore number (0..253)'); if (k === null || k === '' || isNaN(+k)) return; k = String(+k); }
+    const anim = seqDefaultAnim(k);
+    SEQ.draft[k] = {anim, steps: [0]};
+    if (k !== 'rest' && seqOverlayOk(anim)) SEQ.draft[k].overlay = true;
+    seqDraw(targets);
+  };
+  $('#sqPrice').onclick = seqPrice;
+  $('#sqMirror').onchange = seqMirror;
+  $('#sqSave').onclick = seqSave;
+  const rows = $('#sqRows');
+  for (const k of keys) rows.appendChild(seqRow(k, targets));
+  seqResolve();
+}
+
+async function seqPaneReload(r, room, actor, targets){
+  const st = await get(`/api/planted_seq?room=${room}&actor=${actor}&costume=${r.costume}`);
+  SEQ = {row: SEL, costume: r.costume, room, actor, st,
+         draft: JSON.parse(JSON.stringify(st.sequences || {})), players: {}, price: null};
+  seqDraw(targets);
+}
+
+function seqRow(k, targets){
+  const sq = SEQ.draft[k], div = document.createElement('div');
+  div.className = 'seqrow'; div.dataset.key = k;
+  const form = sq.as_rest ? 'as_rest' : (sq.poses ? 'poses' : 'anim');
+  const anim = sq.anim != null ? +sq.anim : null;
+  const info = anim != null ? seqAnimInfo(anim) : null;
+  const animOpts = (SEQ.st.anims || []).map(a =>
+      `<option value="${a.anim}" ${a.anim===anim?'selected':''}>anim ${a.anim} (${'WESN'[a.anim%4]}, ${a.cycle} steps${a.play_once?', once':''}${a.empty?', EMPTY — draws nothing':''})</option>`).join('');
+  div.innerHTML = `<div class="animhdr"><b>${seqLabel(k)}</b>
+      <button class="sqDel" title="drop this sequence">✕</button></div>
+    <div class="field">
+      ${k !== 'rest' ? `<label><input type="checkbox" class="sqAsRest" ${sq.as_rest?'checked':''}> same as rest</label>` : ''}
+      ${form === 'anim' ? `<select class="sqAnim">${animOpts}</select>` : ''}
+      ${form === 'poses' ? `<span class="hint">poses: ${sq.poses.join(' · ')}</span>` : ''}
+      ${form === 'anim' && k !== 'rest' ? `<label title="the pose each frame starts from: SCUMM keeps the limbs the chore's anim does not set, so a head-only talk anim needs a body under it. Default: the rest pose; a row with no rest pose (walks in as a sprite) picks one here. Pick an anim's last step when this chore continues from a play-once anim, which holds there">body under <select class="sqUnder">
+        <option value="" ${sq.under==null?'selected':''}>${SEQ.draft.rest ? 'the rest pose' : 'nothing (no rest pose)'}</option>
+        ${underOptions(sq, anim).map(o =>
+          `<option value="${o.value}" ${sq.under!=null&&underValue(underAnim(sq.under),underStep(sq.under))===o.value?'selected':''}>${o.label}</option>`).join('')}</select></label>` : ''}
+      ${form !== 'as_rest' && k !== 'rest' && sq.under == null && !sq.offset ? `<label title="frames are head-only diffs drawn over rest frame 0 (needs a 1-frame rest)"><input type="checkbox" class="sqOverlay" ${sq.overlay?'checked':''}> overlay</label>` : ''}
+      ${form !== 'as_rest' ? `<label title="one cell set for every frame: one blit per swap, no flicker; off = each frame its own cells (erase then draw)"><input type="checkbox" class="sqUnify" ${sq.unify===false?'':'checked'}> unify</label>
+      <label>mode <select class="sqMode"><option value="">derived</option>${['loop','once','once_rest','once_clear'].map(m=>`<option ${sq.mode===m?'selected':''}>${m}</option>`).join('')}</select></label>
+      <label>passes/frame <input class="sqTick" type="number" min="1" max="255" style="width:50px" value="${sq.tick!=null?sq.tick:''}" placeholder="auto"></label>
+      ${form !== 'as_rest' ? `<label title="draw every frame this many room pixels from the entry's x/y (a glide's path included): a pose the scripts reach by moving the actor, e.g. a cauldron held raised by Elevation">offset
+        dx <input class="sqOx" type="number" style="width:50px" value="${(sq.offset||[0,0])[0]}">
+        dy <input class="sqOy" type="number" style="width:50px" value="${(sq.offset||[0,0])[1]}"></label>` : ''}
+      ${k !== 'rest' ? `<label title="also hide the frames behind these room objects' own z-planes (object ids, comma-separated): SCUMM masks an actor by an object's z-plane while the object is drawn, e.g. room 29's empty socket (400) while the cauldron moves">clip objects
+        <input class="sqClipObj" type="text" style="width:70px" placeholder="none" value="${(sq.clip_objects||[]).join(',')}"></label>` : ''}
+      ${k !== 'rest' ? `<label title="erasing this sequence's frames leaves these room objects showing (object ids, comma-separated): for an object a script draws in the same moment it takes the actor away, e.g. room 53's fallen picture (885) as Guybrush leaves the wall. Needs unify">erase to objects
+        <input class="sqEraseObj" type="text" style="width:70px" placeholder="none" value="${(sq.erase_to_objects||[]).join(',')}"></label>` : ''}
+      ${k !== 'rest' && !sq.overlay ? `<label title="the sequence plays over these room objects (object ids, comma-separated), drawn by a script before it starts: its frames are baked onto the room WITH them instead of the bare room, e.g. room 53's chore 7 over the broken wall (885)">over objects
+        <input class="sqOverObj" type="text" style="width:70px" placeholder="none" value="${(sq.over_objects||[]).join(',')}"></label>` : ''}
+      ${form !== 'as_rest' && !sq.overlay ? `<label title="key frame + changes: frame 0 is stored over every cell the sequence touches, each later frame only where it differs from the one before. Cheap when the first frame changes a lot and the rest move a little (price it both ways)"><input type="checkbox" class="sqDelta" ${sq.delta?'checked':''}> delta</label>` : ''}
+      <label title="move and scale the figure across N frames, as a script does with putActor + actorOps Scale in a loop (a ship sailing off); the chosen steps cycle through the frames"><input type="checkbox" class="sqGlide" ${sq.glide?'checked':''}> glide</label>` : ''}
+    </div>
+    ${sq.glide ? `<div class="field sqGlideRow" title="frame k sits at (dx, dy)·k/(N−1) from the entry's x/y, scaled from → to (SCUMM actor scale, 255 = full size) about the feet">
+      glide: <label>frames <input class="sgN" type="number" min="2" max="64" style="width:46px" value="${sq.glide.frames}"></label>
+      <label>dx <input class="sgDx" type="number" style="width:56px" value="${sq.glide.dx||0}"></label>
+      <label>dy <input class="sgDy" type="number" style="width:56px" value="${sq.glide.dy||0}"></label>
+      <label>scale <input class="sgS0" type="number" min="1" max="255" style="width:50px" value="${(sq.glide.scale||[255,255])[0]}">
+        → <input class="sgS1" type="number" min="1" max="255" style="width:50px" value="${(sq.glide.scale||[255,255])[1]}"></label>
+      <span class="hint">room pixels; each frame its own cells</span></div>` : ''}
+    ${seqFloating(k, sq, anim) ? `<div class="hint" style="color:var(--warn)">anim ${anim} draws only limbs ${seqAnimInfo(anim).limbs.join(', ')}
+      and this row has no rest pose: the frames are just those limbs (a floating head) — pick a body under it</div>` : ''}
+    <div class="sqDerived hint"></div>
+    ${form === 'anim' && info ? `<div class="strip sqSteps"></div>` : ''}
+    ${form === 'as_rest' ? '' : `<div style="display:flex;gap:12px;align-items:flex-end;margin-top:4px">
+      <canvas class="sqCanvas" style="image-rendering:pixelated;background:#0e0e14;border:1px solid var(--line);border-radius:4px"></canvas>
+      <div><button class="sqPlay">▶</button><button class="sqStop">❚❚</button>
+        <input type="range" class="sqFps" min="1" max="25" value="8" style="width:90px">
+        <div class="hint sqPv">costume colours — <b>price</b> shows it as baked</div>
+        <div class="hint sqCost"></div></div>
+    </div>`}`;
+  const set = (mut) => { mut(); seqDraw(targets); };
+  div.querySelector('.sqDel').onclick = () => set(() => { delete SEQ.draft[k]; });
+  const ar = div.querySelector('.sqAsRest');
+  if (ar) ar.onchange = ev => set(() => {
+    SEQ.draft[k] = ev.target.checked ? {as_rest: true} : {anim: seqDefaultAnim(k), steps: [0]};
+  });
+  const as = div.querySelector('.sqAnim');
+  if (as) as.onchange = ev => set(() => {
+    sq.anim = +ev.target.value; sq.steps = [0];
+    if (k !== 'rest' && sq.under == null) { if (seqOverlayOk(sq.anim)) sq.overlay = true; else delete sq.overlay; }
+    if (underAnim(sq.under) === sq.anim) delete sq.under;
+  });
+  const ud = div.querySelector('.sqUnder');
+  if (ud) ud.onchange = ev => set(() => {
+    if (ev.target.value === '') delete sq.under;
+    else {
+      const [ua, ust] = ev.target.value.split(':').map(Number);
+      sq.under = ust ? ev.target.value : ua;
+      delete sq.overlay;
+    }
+  });
+  const ov = div.querySelector('.sqOverlay');
+  if (ov) ov.onchange = ev => set(() => { if (ev.target.checked) sq.overlay = true; else delete sq.overlay; });
+  const un = div.querySelector('.sqUnify');
+  if (un) un.onchange = ev => set(() => { if (ev.target.checked) delete sq.unify; else sq.unify = false; });
+  const md = div.querySelector('.sqMode');
+  if (md) md.onchange = ev => set(() => { if (ev.target.value) sq.mode = ev.target.value; else delete sq.mode; });
+  const gl = div.querySelector('.sqGlide');
+  if (gl) gl.onchange = ev => set(() => {
+    if (ev.target.checked){ sq.glide = {frames: 8, dx: 0, dy: 0, scale: [255, 255]}; sq.unify = false; delete sq.overlay; }
+    else { delete sq.glide; delete sq.unify; }
+  });
+  const gset = (cls, f) => { const el = div.querySelector(cls);
+    if (el) el.onchange = ev => set(() => f(+ev.target.value)); };
+  gset('.sgN',  v => { sq.glide.frames = Math.max(2, Math.min(64, v || 2)); });
+  gset('.sgDx', v => { sq.glide.dx = v || 0; });
+  gset('.sgDy', v => { sq.glide.dy = v || 0; });
+  gset('.sgS0', v => { sq.glide.scale = [Math.max(1, Math.min(255, v || 255)), (sq.glide.scale||[255,255])[1]]; });
+  gset('.sgS1', v => { sq.glide.scale = [(sq.glide.scale||[255,255])[0], Math.max(1, Math.min(255, v || 255))]; });
+  const oset = () => set(() => {
+    const ox = +div.querySelector('.sqOx').value || 0, oy = +div.querySelector('.sqOy').value || 0;
+    if (ox || oy) { sq.offset = [ox, oy]; delete sq.overlay; } else delete sq.offset;
+  });
+  ['.sqOx', '.sqOy'].forEach(c => { const el = div.querySelector(c); if (el) el.onchange = oset; });
+  const co = div.querySelector('.sqClipObj');
+  if (co) co.onchange = ev => set(() => {
+    const ids = ev.target.value.split(/[ ,]+/).map(Number).filter(n => n > 0);
+    if (ids.length) sq.clip_objects = ids; else delete sq.clip_objects;
+  });
+  const eo = div.querySelector('.sqEraseObj');
+  if (eo) eo.onchange = ev => set(() => {
+    const ids = ev.target.value.split(/[ ,]+/).map(Number).filter(n => n > 0);
+    if (ids.length) { sq.erase_to_objects = ids; delete sq.overlay; } else delete sq.erase_to_objects;
+  });
+  const oo = div.querySelector('.sqOverObj');
+  if (oo) oo.onchange = ev => set(() => {
+    const ids = ev.target.value.split(/[ ,]+/).map(Number).filter(n => n > 0);
+    if (ids.length) { sq.over_objects = ids; delete sq.overlay; } else delete sq.over_objects;
+  });
+  const dl = div.querySelector('.sqDelta');
+  if (dl) dl.onchange = ev => set(() => {
+    if (ev.target.checked) { sq.delta = true; delete sq.unify; delete sq.overlay; } else delete sq.delta;
+  });
+  const tk = div.querySelector('.sqTick');
+  if (tk) tk.onchange = ev => set(() => { const v = ev.target.value; if (v === '') delete sq.tick; else sq.tick = Math.max(1, +v); });
+  // step picker: every step of the anim, as the grid renders it
+  const steps = div.querySelector('.sqSteps');
+  if (steps && info){
+    const kept = new Set((sq.steps || []).map(Number));
+    for (let st = 0; st < info.cycle; st++){
+      const cell = document.createElement('div');
+      cell.className = 'fr' + (kept.has(st) ? ' kept' : '');
+      cell.innerHTML = `<img loading="lazy" class="frimg" src="/api/frame.png?cv=${CELLV}&costume=${SEQ.costume}&anim=${anim}&step=${st}&mode=ega&scale=2&planted=${SEQ.room}:${SEQ.actor}${sq.under!=null?'&under='+encodeURIComponent(sq.under):''}"><span class="tag">${st}</span>`;
+      cell.onclick = () => set(() => {
+        const s2 = new Set((sq.steps || []).map(Number));
+        s2.has(st) ? s2.delete(st) : s2.add(st);
+        sq.steps = [...s2].sort((a, b) => a - b);
+        if (!sq.steps.length) sq.steps = [st];
+      });
+      steps.appendChild(cell);
+    }
+  }
+  // motion preview: the sequence as baked
+  const cv = div.querySelector('.sqCanvas');
+  if (!cv) return div;                  // as_rest: plays the rest run
+  const pl = new StripPlayer(cv, null);
+  SEQ.players[k] = pl;
+  div.querySelector('.sqPlay').onclick = () => pl.play(+div.querySelector('.sqFps').value);
+  div.querySelector('.sqStop').onclick = () => pl.stop();
+  div.querySelector('.sqFps').oninput = ev => { if (pl.timer) pl.play(+ev.target.value); };
+  return div;
+}
+
+async function seqResolve(){
+  const body = {room: SEQ.room, actor: SEQ.actor, costume: SEQ.costume, sequences: SEQ.draft};
+  let res;
+  try { res = await post('/api/planted_seq_resolve', body); }
+  catch (err) { $('#sqStat').innerHTML = `<span style="color:var(--bad)">${err.message}</span>`; return; }
+  SEQ.resolved = res;
+  $('#sqStat').innerHTML = `${res.frames} frame object(s) · ${res.og_bytes} B of OG index · ${res.base_note}`
+    + (res.unchanged ? ' · <span style="color:var(--ok)">same as the shipped entry</span>'
+                     : ' · <span style="color:var(--warn)">differs from the shipped entry</span>');
+  for (const row of res.resolved){
+    const div = document.querySelector(`.seqrow[data-key="${row.name}"]`);
+    if (!div) continue;
+    const d = div.querySelector('.sqDerived');
+    if (d) d.innerHTML = row.alias ? 'plays the rest run — no frames of its own'
+      : `${row.frames} frame(s) of anim ${row.anim}${row.cycle!=null?' ('+row.cycle+' costume steps)':''}
+         · ${row.mode}${row.mode!==row.derived_mode?' (derived '+row.derived_mode+')':''}
+         · ${row.tick} pass(es)/frame${row.tick!==row.derived_tick?' (derived '+row.derived_tick+')':''}
+         · objs ${row.objs.length ? row.objs[0] + '..' + row.objs[row.objs.length-1] : '—'}`
+         + ((row.dropped || []).length ? `<br><span style="color:var(--warn)">left out: ${row.dropped
+             .map(([s, why]) => 'step ' + s + ' (' + why + ')').join(', ')}</span>` : '');
+    seqCost(row.name);
+    if (!row.alias) {
+      post('/api/planted_seq_strip', Object.assign({key: row.name}, body))
+        .then(m => SEQ.players[row.name] && SEQ.players[row.name].loadMeta(m))
+        .catch(() => {});
+    }
+  }
+}
+
+function seqCost(key){
+  const div = document.querySelector(`.seqrow[data-key="${key}"]`);
+  if (!div || !SEQ.price) return;
+  const s = (SEQ.price.stats || []).find(x => x.name === key);
+  const el = div.querySelector('.sqCost');
+  if (el) el.textContent = s ? `${s.bytes} B · ${s.cells} cells${s.grown ? ' (+' + s.grown + ' union)' : ''}` : '';
+}
+
+async function seqPrice(){
+  $('#sqOut').innerHTML = '<span class="spin">baking in memory (retropixels)…</span>';
+  try {
+    SEQ.price = await post('/api/planted_seq_price', {room: SEQ.room, actor: SEQ.actor,
+                                                     costume: SEQ.costume, sequences: SEQ.draft});
+  } catch (err) { $('#sqOut').innerHTML = `<pre class="err">${err.message}</pre>`; return; }
+  const p = SEQ.price;
+  $('#sqOut').innerHTML = p.ok
+    ? `<div class="costline">${p.total_bytes} B of object data · ${p.frames} objects · ${p.og_bytes} B OG index</div>`
+    : `<pre class="err">${(p.stderr || p.stdout || 'bake failed').replace(/</g,'&lt;')}</pre>`;
+  Object.keys(SEQ.draft).forEach(seqCost);
+  // the frames as baked: C64 colours, over the room
+  for (const [name, meta] of Object.entries(p.baked || {})){
+    const div = document.querySelector(`.seqrow[data-key="${name}"]`);
+    if (!div || !SEQ.players[name]) continue;
+    SEQ.players[name].loadMeta(meta);
+    div.querySelector('.sqPv').innerHTML = '<span style="color:var(--ok)">as baked: C64 colours, over the room</span>';
+  }
+}
+
+async function seqMirror(ev){
+  const want = ev.target.checked;
+  $('#sqOut').innerHTML = '<span class="spin">re-baking the flip (retropixels)…</span>';
+  let fm;
+  try { fm = await post('/api/planted_mirror', {room: SEQ.room, actor: SEQ.actor,
+                                                costume: SEQ.costume, mirror: want}); }
+  catch (err) { ev.target.checked = !want;
+                $('#sqOut').innerHTML = `<pre class="err">${err.message}</pre>`; return; }
+  if (!fm.ok){
+    ev.target.checked = !want;
+    $('#sqOut').innerHTML = '<span style="color:var(--bad)">the re-bake failed — the flip was not saved</span>'
+      + `<pre class="err">${(fm.stderr || '').slice(-800).replace(/</g,'&lt;')}</pre>`;
+    return;
+  }
+  $('#sqOut').innerHTML = fm.unchanged ? '<span class="hint">already so</span>'
+    : '<span style="color:var(--ok)">flipped and baked ✓ — rebuild the cart</span>';
+  const r = CAT.rows.find(x => x.id === SEL);
+  if (r) seqPaneReload(r, SEQ.room, SEQ.actor, null);
+}
+
+async function seqSave(){
+  $('#sqOut').innerHTML = '<span class="spin">writing the entry and baking it…</span>';
+  let res;
+  try { res = await post('/api/planted_seq_save', {room: SEQ.room, actor: SEQ.actor,
+                                                    costume: SEQ.costume, sequences: SEQ.draft}); }
+  catch (err) { $('#sqOut').innerHTML = `<pre class="err">${err.message}</pre>`; return; }
+  if (res.unchanged){ $('#sqOut').innerHTML = '<span style="color:var(--ok)">unchanged — nothing written</span>'; return; }
+  $('#sqOut').innerHTML = (res.ok ? '<span style="color:var(--ok)">saved and baked ✓ — rebuild the cart</span>'
+                                  : '<span style="color:var(--bad)">the bake failed — nothing was saved'
+                                    + ' (the entry is back as it was; your draft is still here)</span>')
+    + `<pre class="hint" style="white-space:pre-wrap">${(res.git_diff || '').replace(/</g,'&lt;')}</pre>`
+    + (res.ok ? '' : `<pre class="err">${(res.stderr || '').slice(-800).replace(/</g,'&lt;')}</pre>`);
+  const r = CAT.rows.find(x => x.id === SEL);
+  if (res.ok && r && costumeWide(r)){
+    // the entry now exists, so its own row does: go there
+    CAT.rows = (await get('/api/catalog')).rows;
+    const mine = CAT.rows.find(x => x.backend === 'planted' && x.costume === SEQ.costume
+                                    && x.room === SEQ.room && x.actor === SEQ.actor);
+    PLANT_NEW = null;
+    if (mine){ select(mine.id); return; }
+  }
+  // a failed bake keeps the draft and its error on screen: reloading would
+  // replace both with the entry on disk (none, for a new figure)
+  if (res.ok && r) seqPaneReload(r, SEQ.room, SEQ.actor, null);
+}
+
+/* Frame picks live in the page until saved — the file on disk, the accountant
+   and the cart all still hold the previous set. Say so loudly rather than
+   letting a careful curation session evaporate on a row change. */
+function markDirty(){
+  const s = $('#dStatus'); if (!s) return;
+  s.innerHTML = '<b style="color:var(--warn)">unsaved — click save override</b>';
+  const b = $('#dSave'); if (b) b.textContent = 'save override *';
+}
+
+async function saveRow(){
+  const r = CAT.rows.find(x=>x.id===SEL);
+  const be = $('#dBackend').value;
+  const patch = {include: $('#dInc').checked, reason: $('#dReason').value};
+  const drop = [];
+  if (be !== r.backend) patch.backend = be;
+  if (be === 'sprite' && ENUM) {
+    patch.frames_keep = [...KEEP];
+    if (FACING) patch.facing = FACING;   // 'auto' clears it server-side
+  if (SPR !== null) { if (SPR === 'auto') drop.push('spr'); else patch.spr = SPR; }
+  if (SPR_LO !== null) { if (SPR_LO === 'same') drop.push('spr_lo'); else patch.spr_lo = SPR_LO; }
+  }
+  if (be === 'planted'){
+    // A planted row's bytes are measured from the baked room sidecar by the
+    // catalog (baked_bytes; shipped = cost 0, the free pool already counts
+    // them).  The old pose probe saved its own number here, or a null that
+    // read as "unmeasured" for a figure that was baked and shipping.
+    drop.push('cost_bytes');
+    drop.push('frames_keep');
+  }
+  $('#dStatus').textContent = 'saving…';
+  const res = await post('/api/override', {id: SEL, patch, drop});
+  CAT.rows = (await get('/api/catalog')).rows;
+  drawTotals(res.totals); fillRooms(); drawRows();
+  $('#dStatus').innerHTML = '<span style="color:var(--ok)">saved ✓</span>';
+  $('#dSave').textContent = 'save override';
+  const nr = CAT.rows.find(x=>x.id===SEL);
+  $('#dCost').textContent = rowCost(nr);
+}
+
+async function clearRow(){
+  const res = await post('/api/override', {id: SEL, patch: null});
+  CAT.rows = (await get('/api/catalog')).rows;
+  drawTotals(res.totals); select(SEL);
+}
+
+/* ---------------- animation playback ----------------
+   Strips come from the server as one image of uniform, origin-aligned cells,
+   so playback is a source-rect blit per tick — no per-frame requests racing
+   the timer, and no jitter from differently-cropped frames. */
+const PLAYERS = [];
+class StripPlayer {
+  constructor(canvas, label){ this.c = canvas; this.ctx = canvas.getContext('2d');
+    this.label = label; this.i = 0; this.timer = null; PLAYERS.push(this); }
+  async load(url){ return this.loadMeta(await get(url)); }
+  async loadMeta(meta){
+    this.stop();
+    this.meta = meta;
+    this.img = new Image();
+    await new Promise((res, rej) => { this.img.onload = res; this.img.onerror = rej;
+                                      this.img.src = this.meta.url; });
+    this.c.width = this.meta.cell_w; this.c.height = this.meta.cell_h;
+    this.c.style.maxHeight = '260px'; this.c.style.width = 'auto';
+    this.i = 0; this.draw();
+    return this.meta;
+  }
+  draw(){
+    if (!this.meta) return;
+    const {cell_w:w, cell_h:h} = this.meta;
+    this.ctx.imageSmoothingEnabled = false;
+    this.ctx.clearRect(0, 0, w, h);
+    this.ctx.drawImage(this.img, this.i*w, 0, w, h, 0, 0, w, h);
+    if (this.label) this.label.textContent = `${this.i+1}/${this.meta.count}`;
+  }
+  play(fps){ this.stop(); if (!this.meta) return;
+    this.timer = setInterval(() => { this.i = (this.i+1) % this.meta.count; this.draw(); },
+                             Math.max(16, 1000/fps)); }
+  stop(){ if (this.timer) clearInterval(this.timer); this.timer = null; }
+  step(d){ this.stop(); if (!this.meta) return;
+    this.i = (this.i + d + this.meta.count) % this.meta.count; this.draw(); }
+}
+function stopAllPlayers(){ PLAYERS.forEach(p => p.stop()); PLAYERS.length = 0; }
+
+/* ---------------- sprite: frame-level picking ---------------- */
+/* A planted row with a shipped actor_animations entry previews the flip that
+   entry BAKES with (curate.py _mirror_for), not the sprite row's facing. */
+function plantedQ(){
+  const r = CAT.rows.find(x=>x.id===SEL);
+  if (!(r && $('#dBackend') && $('#dBackend').value === 'planted')) return '';
+  // backend=planted: the preview takes the one flip a planted bake uses; a
+  // sprite row flips every frame by its own anim's facing (sprite_mirror).
+  return (r.room != null && r.actor != null) ? `&planted=${r.room}:${r.actor}&backend=planted`
+                                             : '&backend=planted';
+}
+
+async function spritePane(r){
+  const pane = $('#backendPane');
+  const co = r.costume;
+  // A row mined as object/planted (or a brand-new manual row) has no costume
+  // yet — offer the picker instead of fetching /api/frames/undefined.
+  if (co === undefined || co === null){
+    const list = await get('/api/costumes');
+    pane.innerHTML = `<div class="card"><h3>pick a costume</h3>
+      <div class="hint">This row has no costume attached. Choose the figure whose
+        poses you want to curate; it is saved on the row as <code>costume</code>.</div>
+      <div class="field" style="margin-top:8px">
+        <select id="coPick">${list.map(c=>`<option value="${c.costume}">${c.name}</option>`).join('')}</select>
+        <button class="primary" id="coGo">attach</button>
+      </div></div>`;
+    $('#coGo').onclick = async () => {
+      await post('/api/override', {id: SEL, patch: {costume: +$('#coPick').value,
+                                                    backend: 'sprite'}});
+      CAT.rows = (await get('/api/catalog')).rows;
+      drawRows(); select(SEL);
+    };
+    return;
+  }
+  pane.innerHTML = `<div class="card"><h3>frames</h3>
+      <div class="spin">rendering CO_${String(co).padStart(3,'0')} …</div></div>`;
+  let e;
+  const q = [];
+  if (FACING) q.push('facing='+FACING);
+  if (plantedQ()) q.push(plantedQ().slice(1));
+  if (SPR !== null) q.push('spr='+SPR);
+  if (SPR_LO !== null) q.push('spr_lo='+SPR_LO);
+  try { e = await get('/api/frames/'+co+(q.length?'?'+q.join('&'):'')); }
+  catch (err) {
+    pane.innerHTML = `<div class="card"><pre class="err">${err.message}</pre>
+      ${err.hint?`<div style="color:var(--warn)">${err.hint}</div>`:''}
+      <div class="field" style="margin-top:8px">
+        <button onclick="location.reload(true)">reload page</button></div></div>`;
+    return;
+  }
+  ENUM = e;
+  const pool = new Set(e.pool_hashes||[]);
+  // Seed only an EMPTY selection (a fresh row select): this pane re-renders on
+  // every facing/colour change, and re-seeding there threw away unsaved picks.
+  if (!KEEP.size) KEEP = new Set(r.frames_keep || e.planted_poses || []);
+
+  // Per-anim composite LAYERS (SCUMM limb persistence, plan_sprite_limb_fidelity):
+  // baseAnim -> [overlay anims].  A kept frame of a layered anim is stored as the
+  // composite id "base+overlay:step".  Seeded from any composite id already saved;
+  // the server's suggested_layers is only OFFERED in the control, never
+  // auto-applied — a wrong composite is worse than none (§2.1), so the curator opts
+  // in after eyeballing the preview.
+  const SUG = e.suggested_layers || {};
+  const LAYERS = {};
+  for (const id of KEEP){
+    const m = /^(\d+(?:\+\d+)+):/.exec(id);      // has at least one '+'
+    if (m){ const p = m[1].split('+').map(Number); LAYERS[p[0]] = p.slice(1); }
+  }
+  const fidFor = (anim, step) => (LAYERS[anim] && LAYERS[anim].length)
+      ? `${anim}+${LAYERS[anim].join('+')}:${step}` : `${anim}:${step}`;
+  const baseAnimOf = id => +String(id).split(':')[0].split('+')[0];
+  const layerQ = anim => (LAYERS[anim] && LAYERS[anim].length)
+      ? '&layers=' + LAYERS[anim].join(',') : '';
+
+  pane.innerHTML = `
+    <div class="card">
+      <h3>frames — CO_${String(e.costume).padStart(3,'0')}</h3>
+      ${e.compositor ? `<div style="border:1px solid var(--accent);border-radius:4px;
+          padding:6px 8px;margin-bottom:8px">
+          <b>Drawn by the limb compositor</b> (<code>${e.compositor.file}</code>):
+          up to three hardware sprites per actor, composited from the costume's
+          own limbs.  Here only the <b>colours</b> are curated: its ink and the
+          EGA colours pinned below.  The previews show the 12x42 sprite cell;
+          the cart draws the figure at the compositor's own size.  The build
+          re-bakes the compositor banks when this file changes (about a minute).
+        </div>` : ''}
+      ${e.pooled === false && !e.compositor ? `<div style="color:var(--bad);border:1px solid var(--bad);
+          border-radius:4px;padding:6px 8px;margin-bottom:8px">
+          <b>This costume is not in the NPC sprite pool — curating it bakes NOTHING.</b>
+          <div class="hint" style="margin-top:3px">build_crt only emits pool blobs for
+          costumes an actor wears with <code>role: sprite</code> in actor_config.json,
+          and looks the curation up per costume from that set. Frames picked here would
+          be charged to the budget and then silently dropped at build time. Fix the
+          actor's role/costume entry first, or curate this figure as a planted bitmap.</div>
+        </div>` : ''}
+      <div class="hint">${e.total_frames} rendered · ${e.distinct_count} distinct sprite cells
+        · scale ${e.scale.toFixed(3)} · colours mc0=${e.mc0} mc1=${e.mc1} spr=${e.spr_hi===e.spr_lo?e.spr_hi:e.spr_hi+' upper / '+e.spr_lo+' lower'}
+        ${e.pooled ? ' · <span style="color:var(--ok)">pooled — the build will bake these</span>' : ''}
+      </div>
+      ${!plantedQ() ? `<div class="hint" style="margin-top:8px">X-flip: <b>per anim</b>
+        — a sprite chore is played for the actor's facing, so each anim is
+        flipped the way SCUMM flips that facing (all but West mirrored), like the
+        stand/walk frames.  Curate each chore at the facings the scripts use
+        (listed under the rows below).
+        ${r.facing != null && r.facing !== 'auto' ? `<span style="color:var(--warn)">This row
+          still carries facing ${r.facing}, which no longer does anything for a sprite.
+          <button id="fClear">clear it</button></span>` : ''}</div>` : ''}
+      <div class="field" style="margin-top:8px${!plantedQ() ? ';display:none' : ''}">
+        <label>facing</label>
+        <select id="fFacing">
+          <option value="auto">auto — ${(e.scripted_facing ? 'scripted oldDir '+e.scripted_facing.olddir : 'per-anim guess')}</option>
+          <option value="0">W (oldDir 0) — not mirrored</option>
+          <option value="1">E (oldDir 1) — mirrored</option>
+          <option value="2">S (oldDir 2) — mirrored</option>
+          <option value="3">N (oldDir 3) — mirrored</option>
+        </select>
+        <span class="hint">X-flip = <b>${e.mirror===null?'per anim':(e.mirror?'mirrored':'not mirrored')}</b></span>
+      </div>
+      <div class="field" style="margin-top:4px; align-items:flex-start">
+        <label title="VIC-II sprite ink 10 ($D027+slot)">colour</label>
+        <div>
+          <div class="hint" style="margin:0 0 2px">${e.compositor ? 'the ink (every sprite of the figure)' : 'upper sprite (rows 0-20)'}</div>
+          <div id="sprSwatches" class="swatches"></div>
+          <div class="hint" style="margin:6px 0 2px${e.compositor?';display:none':''}">lower sprite (rows 21-41) —
+            the fourth colour</div>
+          <div id="sprLoSwatches" class="swatches"${e.compositor?' style="display:none"':''}></div>
+          <div id="inkErr" class="hint" style="margin-top:4px"></div>
+          ${e.compositor ? `<div class="hint" style="margin:8px 0 2px">EGA colour pins —
+            force an original colour onto one of the three inks where the nearest
+            pick reads wrong (e.g. a light-grey blade that would turn skin-coloured).
+            Saved at once to <code>${e.compositor.file}</code>.</div>
+            <div id="cpPins"></div>` : ''}
+          <span class="hint">A multicolour sprite has THREE inks and two are
+            shared by every sprite on screen — mc0=${e.mc0} (bit-pair 01) and
+            mc1=${e.mc1} (11), poked once at startup. This third ink (10) is the
+            only per-costume choice. Changing it RE-QUANTIZES every frame
+            (each pixel snaps to the nearest of the three), so the picture and
+            the price both move — the cost below re-measures.
+            <br>The figure is two stacked hardware sprites, each with its own
+            ink register, so the LOWER half can take a fourth colour.  Where a
+            colour crosses row 21 it changes ink: frames with such a cut are
+            tagged <b style="color:var(--warn)">seam</b>.  The cart bakes the
+            pair when game.json <code>sprite_ink_pairs</code> is on (the
+            engine then inks each half from the pool's ink byte); Guybrush's
+            inks are game.json <code>ego.spr</code>, which this picker writes.</span>
+        </div>
+      </div>
+      <div class="hint" style="margin-bottom:6px">${e.mirror_why||''}
+        &nbsp;SCUMM takes the flip from the actor's FACING, not the anim index —
+        so an actor pinned by one direction command renders every anim ≡ 0 (mod 4)
+        the wrong way round under the per-anim guess.</div>
+      <div class="field">
+        <button id="bAll">keep all</button>
+        <button id="bNone">keep none</button>
+        <button id="bNth">keep every 4th</button>
+        <button id="bStand">keep stand+walk</button>
+        <label style="margin-left:8px"><input type="checkbox" id="bEga"> show source (EGA)</label>
+      </div>
+      <div class="costline" id="sCost"></div>
+      <div class="hint">${e.pooled && (e.pool_hashes||[]).length
+          ? '<span style="color:var(--ok)">dashed green</span> = ships anyway (the base stand + walk set); solid blue = picked extras'
+          : 'this costume has no base set on the cart: only picked frames ship'}</div>
+      <div class="costline" id="rtSum"></div>
+      <div id="strips"></div>
+    </div>`;
+
+  // playback card, inserted above the frame grid
+  $('#backendPane').insertAdjacentHTML('afterbegin', `
+    <div class="card">
+      <h3>motion</h3>
+      <div class="hint">Individual frames rarely tell you what an animation
+        <i>is</i> — a lunge and a parry look alike posed. Left is the original
+        EGA motion; right is what your current picks will actually look like
+        on the C64.</div>
+      <div class="field" style="margin-top:8px">
+        <label>anim</label>
+        <select id="pAnim">${e.anims.map(a =>
+          `<option value="${a.anim}">anim ${a.anim} — ${a.group} ${a.facing} (${a.cycle} steps)</option>`).join('')}</select>
+        <button id="pPlay" class="primary">▶ play</button>
+        <button id="pStop">❚❚</button>
+        <button id="pPrev">◀</button><button id="pNext">▶</button>
+        <label style="margin-left:8px">fps</label>
+        <input type="range" id="pFps" min="1" max="25" value="8" style="width:110px">
+        <span class="hint" id="pFpsN">8</span>
+      </div>
+      <div class="hint">Preview speed is yours to set — it is NOT the cart's.
+        On the cart a chore advances one costume step per main-loop pass, so a
+        row that keeps k of an anim's n steps shows each for about n/k passes
+        (the "passes/frame" in the rows below); it loops unless the costume
+        marks the anim play-once.  Real speed follows the room's frame rate.</div>
+      <div style="display:flex; gap:24px; margin-top:10px; flex-wrap:wrap">
+        <div>
+          <div class="hint">original — EGA, every frame <b id="pEgaN"></b></div>
+          <canvas id="pEga" style="image-rendering:pixelated;background:#0e0e14;
+                  border:1px solid var(--line);border-radius:4px"></canvas>
+        </div>
+        <div>
+          <div class="hint">on the C64 — <b id="pC64N"></b></div>
+          <canvas id="pC64" style="image-rendering:pixelated;background:#0e0e14;
+                  border:1px solid var(--line);border-radius:4px"></canvas>
+          <div id="pC64Msg" class="hint"></div>
+        </div>
+      </div>
+    </div>`);
+
+  // "will this actually reach the screen?" — computed, and fixable in place
+  (async () => {
+    let pl; try { pl = await get('/api/enable_plan/'+e.costume); } catch(x){ return; }
+    const host = document.createElement('div');
+    host.className = 'card';
+    if (pl.error){
+      host.style.borderColor = 'var(--bad)';
+      host.innerHTML = `<h3>reaching the screen</h3>
+        <div style="color:var(--bad)">${pl.error}</div>`;
+    } else if (!pl.actions.length){
+      host.style.borderColor = 'var(--ok)';
+      host.innerHTML = `<h3>reaching the screen</h3>
+        <div style="color:var(--ok)">Ready — ${(pl.targets||[]).filter(x=>x.role==='sprite')
+          .map(x=>`room ${x.room} actor ${x.actor}`).join(', ') || 'pooled'} will
+          resolve this costume at runtime.</div>`;
+    } else {
+      host.style.borderColor = 'var(--warn)';
+      host.innerHTML = `<h3>reaching the screen</h3>
+        <div style="color:var(--warn)"><b>Curating alone is not enough — these
+          frames would not appear.</b></div>
+        <div class="hint" style="margin:4px 0">Applying writes
+          <code>actor_overrides.json</code> (the durable record) and mirrors it into
+          the generated <code>actor_config.json</code> so it takes effect without a
+          full regen. Then rebuild.</div>
+        <ul class="hint" style="margin:6px 0 6px 16px">${pl.actions.map(a =>
+          a.kind==='role'
+           ? `<li><b>room ${a.room} actor ${a.actor}</b>: role ${a.from} → <b>sprite</b><br>${a.why}</li>`
+           : a.kind==='chore_only'
+           ? `<li><b>chore-only prop</b>: costume ${a.costume} has no stand/walk grid<br>${a.why}</li>`
+           : a.kind==='ego_pool'
+           ? `<li><b>ego.pool_costumes</b> += ${a.costume} (room ${(a.rooms||[]).join(', ')})<br>${a.why}</li>`
+           : `<li><b>render class</b> ${a.from||'(unset)'} → <b>SPRITE</b> (anims ${(a.anims||[]).join(', ')})<br>${a.why}</li>`
+          ).join('')}</ul>
+        ${(pl.targets||[]).filter(x=>x.role==='sprite').length
+          ? `<div class="hint">Already sprite elsewhere: ${(pl.targets||[])
+              .filter(x=>x.role==='sprite').map(x=>'room '+x.room).join(', ')} —
+              the AC table is keyed per room, so that does not help here.</div>` : ''}
+        ${(pl.warnings||[]).map(w=>`<div style="color:var(--warn)">⚠ ${w}</div>`).join('')}
+        <div class="field" style="margin-top:8px">
+          <button class="primary" id="enGo">apply and enable</button>
+          <span id="enStat" class="hint"></span></div>`;
+    }
+    $('#backendPane').insertAdjacentElement('afterbegin', host);
+    const b = host.querySelector('#enGo');
+    if (b) b.onclick = async () => {
+      $('#enStat').textContent = 'writing…';
+      try {
+        await post('/api/enable', {costume: e.costume, keep: [...KEEP]});
+        CAT.rows = (await get('/api/catalog')).rows;
+        drawRows(); select(SEL);           // re-render: the verdict has changed
+      } catch (err) { $('#enStat').innerHTML =
+        `<span style="color:var(--bad)">${err.message}</span>`; }
+    };
+  })();
+
+  // cell anchor: how much of the figure the 42-row sprite cell keeps below the
+  // costume's origin (actor_overrides.json cell_anchor_drop)
+  (async () => {
+    let ad; try { ad = await get('/api/anchor_drop/'+e.costume); } catch(x){ return; }
+    const host = document.createElement('div');
+    host.className = 'card';
+    const fits = ad.above + ad.below + 1 <= ad.cell_rows;
+    host.innerHTML = `<h3>cell anchor</h3>
+      <div class="hint">The sprite cell is ${ad.cell_rows} rows with the costume's
+        origin on its bottom row: anything below the origin is cut. This costume
+        reaches <b>${ad.above}</b> rows above its origin and <b>${ad.below}</b> below
+        ${fits ? '' : `— <b>${ad.above + ad.below + 1} rows in all, more than the
+        cell holds</b>, so some part is always cut`}.
+        Keeping N rows below the origin raises it N rows in the cell; the engine
+        draws the sprite N rows lower to compensate${ad.data_compensated
+          ? ' — <b>this costume is compensated by a source patch instead</b>' : ''}.</div>
+      <div class="field" style="margin-top:6px">
+        <label>rows kept below the origin
+          <input id="adRows" type="number" min="0" max="41" value="${ad.rows}"
+                 style="width:5em"></label>
+        <button class="primary" id="adGo">apply</button>
+        <span id="adStat" class="hint">${ad.rows ? '' : 'not set'}</span></div>
+      <div class="hint" style="margin-top:8px">Shrink (poetic licence): a costume
+        too wide for the 12-px cell clips at its sides at the world scale. Shrinking
+        draws the whole costume smaller instead${ad.fit_pct != null
+          ? ` — every frame fits whole at <b>${ad.fit_pct}%</b>` : ''}.</div>
+      <div class="field" style="margin-top:6px">
+        <label>size
+          <select id="shMode">
+            <option value="off">world scale (clip sides)</option>
+            <option value="fit">shrink to fit</option>
+            <option value="pct">shrink to %</option>
+          </select></label>
+        <input id="shPct" type="number" min="1" max="100" style="width:5em"
+               value="${ad.shrink ? ad.shrink : (ad.fit_pct || 100)}">
+        <button class="primary" id="shGo">apply</button>
+        <span id="shStat" class="hint"></span></div>`;
+    $('#backendPane').insertAdjacentElement('beforeend', host);
+    const shMode = host.querySelector('#shMode'), shPct = host.querySelector('#shPct');
+    shMode.value = ad.shrink == null ? 'off' : (ad.shrink === 0 ? 'fit' : 'pct');
+    const shSync = () => { shPct.style.display = shMode.value === 'pct' ? '' : 'none'; };
+    shMode.onchange = shSync; shSync();
+    host.querySelector('#shGo').onclick = async () => {
+      $('#shStat').textContent = 'writing…';
+      const percent = shMode.value === 'off' ? null
+                    : (shMode.value === 'fit' ? 0 : +shPct.value);
+      try {
+        await post('/api/cell_shrink', {costume: e.costume, percent});
+        CELLV = Date.now();                // new URLs: the browser reuses same-URL images
+        select(SEL);                       // re-render the frames at the new size
+      } catch (err) { $('#shStat').innerHTML =
+        `<span style="color:var(--bad)">${err.message}</span>`; }
+    };
+    host.querySelector('#adGo').onclick = async () => {
+      $('#adStat').textContent = 'writing…';
+      try {
+        await post('/api/anchor_drop', {costume: e.costume, rows: +$('#adRows').value});
+        CELLV = Date.now();                // new URLs: the browser reuses same-URL images
+        select(SEL);                       // re-render the frames with the new cell
+      } catch (err) { $('#adStat').innerHTML =
+        `<span style="color:var(--bad)">${err.message}</span>`; }
+    };
+  })();
+
+  /* Pixel retouch: which frames carry an edit, the editor, and the edits
+     that no longer attach (their frame converts differently now). */
+  const RTFIDS = new Set(e.retouched_fids || []);
+  const rtQ = anim => layerQ(anim) + (FACING && FACING !== 'auto' ? '&facing=' + FACING : '')
+                      + plantedQ() + sprQ();
+  const refreshFrames = () => {
+    CELLV = Date.now();
+    document.querySelectorAll('#strips .fr img').forEach(img =>
+      img.setAttribute('src', img.getAttribute('src').replace(/cv=[^&]*/, 'cv=' + CELLV)));
+    paint();                             // re-renders the player strip too
+  };
+  function openRetouch(a, step){
+    RT.open({costume: e.costume, anim: a.anim, step, fid: fidFor(a.anim, step), q: rtQ(a.anim),
+             steps: a.frames.filter(f => !f.blank).map(f => f.step),
+             onSaved: rtApplied});
+  }
+  // After any retouch write: re-tag the grid, refresh thumbnails + summary.
+  function rtApplied(r){
+    RTFIDS.clear(); (r.retouched_fids || []).forEach(x => RTFIDS.add(x));
+    document.querySelectorAll('#strips .fr').forEach(c => {
+      if (c.dataset.anim === undefined || c.classList.contains('blank')) return;
+      const on = RTFIDS.has(fidFor(+c.dataset.anim, +c.dataset.step))
+              || RTFIDS.has(`${c.dataset.anim}:${c.dataset.step}`);
+      const t = c.querySelector('.rttag');
+      if (on && !t) c.insertAdjacentHTML('afterbegin', '<span class="rttag" title="pixel-retouched">px</span>');
+      if (!on && t) t.remove();
+    });
+    document.querySelectorAll('#strips .fr[data-egotalk]').forEach(c => {
+      const on = RTFIDS.has(c.dataset.egotalk), t = c.querySelector('.rttag');
+      if (on && !t) c.insertAdjacentHTML('beforeend', '<span class="rttag" title="pixel-retouched">px</span>');
+      if (!on && t) t.remove();
+    });
+    refreshFrames(); rtSummary();
+  }
+  // W <-> E: SCUMM anims are chore*4 + facing (0 W, 1 E), so the partner is anim ^ 1.
+  const mirrorPartner = anim => (anim % 4 < 2 && e.anims.some(x => x.anim === (anim ^ 1)))
+      ? (anim ^ 1) : null;
+  async function mirrorAnim(dst, btn){
+    const src = dst ^ 1, fac = ['W', 'E'][src % 4];
+    const dstAnim = e.anims.find(x => x.anim === dst);
+    const edited = dstAnim.frames.filter(f => !f.blank &&
+        (RTFIDS.has(`${dst}:${f.step}`) || RTFIDS.has(fidFor(dst, f.step)))).length;
+    if (!confirm(`Copy anim ${src} (${fac})'s pixel edits onto anim ${dst}, mirrored, step by step?`
+                 + (edited ? `\n\nThis REPLACES the edits on ${edited} frame(s) of anim ${dst}.` : '')))
+      return;
+    const args = {};
+    if (FACING && FACING !== 'auto') args.facing = FACING;
+    if (SPR !== null) args.spr = SPR;
+    if (SPR_LO !== null) args.spr_lo = SPR_LO;
+    const out = btn.parentNode.querySelector('.mirrorStat');
+    out.textContent = 'mirroring…';
+    try {
+      const r = await post('/api/retouch_mirror', {costume: e.costume, src, dst, args});
+      const px = r.steps.reduce((n, x) => n + (x.pixels || 0), 0);
+      const drop = r.steps.reduce((n, x) => n + (x.dropped || 0), 0);
+      const diff = r.steps.filter(x => x.base_diff).map(x => `step ${x.step}: ${x.base_diff}`);
+      out.innerHTML = `mirrored ${px} px over ${r.steps.length} step(s)`
+        + (drop ? ` · <span style="color:var(--warn)">${drop} px dropped (leftmost column has no mirror)</span>` : '')
+        + (diff.length ? ` · <span class="hint" title="pixels where the two conversions are not mirror images">conversions differ: ${diff.join(', ')}</span>` : '');
+      rtApplied(r);
+    } catch (err) { out.innerHTML = `<span class="err">${err.message}</span>`; }
+  }
+  async function rtSummary(){
+    const host = $('#rtSum');
+    if (!host) return;
+    if (e.retouch_off){ host.innerHTML = `<span class="hint">pixel retouch off: ${e.retouch_off}</span>`; return; }
+    let l;
+    try { l = await get(`/api/retouch_list?costume=${e.costume}${rtQ(-1).replace(/&layers=[^&]*/, '')}`); }
+    catch (err) { host.innerHTML = `<span class="err">${err.message}</span>`; return; }
+    const det = l.edits.filter(x => !x.attached);
+    host.innerHTML = !l.edits.length
+      ? `<span class="hint">pixel retouch: hover a frame and click ✎ to edit it pixel by pixel</span>`
+      : `pixel retouch: <b>${l.edits.length}</b> frame(s) edited`
+        + (det.length ? ` · <span style="color:var(--warn)">${det.length} detached</span>
+             <span class="hint">(the frame now converts differently: inks, scale or anchor changed; a detached edit ships nothing)</span>`
+             + det.map(x => `<div class="hint">${x.hash} · ${x.pixels} px · made on ${x.fids.join(', ') || '?'}
+                 ${x.fids.length ? `<button class="rtRe" data-h="${x.hash}" data-f="${x.fids[0]}">re-attach to ${x.fids[0]}</button>` : ''}</div>`).join('')
+          : '');
+    host.querySelectorAll('.rtRe').forEach(b => b.onclick = async () => {
+      const t = /^ego-talk:(\d+):(\d+)$/.exec(b.dataset.f);
+      const m = t ? null : /^(\d+)((?:\+\d+)*):(\d+)$/.exec(b.dataset.f);
+      if (!m && !t) return;
+      if (t){
+        try { await post('/api/retouch_reattach', {costume: e.costume, hash: b.dataset.h,
+                                                   args: {anim: t[1], step: t[2], egotalk: 1}});
+              refreshFrames(); rtSummary(); }
+        catch (err) { host.insertAdjacentHTML('beforeend', `<div class="err">${err.message}</div>`); }
+        return;
+      }
+      const args = {anim: m[1], step: m[3]};
+      if (m[2]) args.layers = m[2].slice(1).split('+').join(',');
+      if (FACING && FACING !== 'auto') args.facing = FACING;
+      if (SPR !== null) args.spr = SPR;
+      if (SPR_LO !== null) args.spr_lo = SPR_LO;
+      try { await post('/api/retouch_reattach', {costume: e.costume, hash: b.dataset.h, args});
+            refreshFrames(); rtSummary(); }
+      catch (err) { host.insertAdjacentHTML('beforeend', `<div class="err">${err.message}</div>`); }
+    });
+  }
+  rtSummary();
+
+  const strips = $('#strips');
+  // The ego's own talk frames (curate.py _ego_talk_frames): the ego bake draws
+  // the stand body with only the talk anim's head, at the 2 most distinct
+  // steps per facing, in the ego's ink.  Not grid frames (the grid's "+ stand"
+  // composite lays the whole talk anim over the stand), so they get their own
+  // row; they always ship, like the base set.
+  if ((e.ego_talk || []).length && !e.retouch_off){
+    const div = document.createElement('div');
+    div.className = 'animrow';
+    div.innerHTML = `<div class="animhdr"><b>ego talk</b> · the frames the player character talks with
+        <span class="hint">(the ego's own frame set: stand body + talk head, 2 steps per facing,
+        in the ego's ink; edit them here, the talk anims below are what other wearers get)</span></div>
+      <div class="strip"></div>`;
+    const strip = div.querySelector('.strip');
+    for (const t of e.ego_talk){
+      const cell = document.createElement('div');
+      cell.className = 'fr base';
+      cell.dataset.egotalk = t.fid;
+      cell.title = 'ships anyway: the ego\'s talk frame';
+      cell.innerHTML =
+        `<img loading="lazy" class="frimg"
+              src="/api/frame.png?cv=${CELLV}&costume=${e.costume}&anim=${t.anim}&step=${t.step}&mode=c64&scale=3&egotalk=1">
+         <span class="tag">${t.facing} ${t.step}</span>`;
+      if (RTFIDS.has(t.fid))
+        cell.insertAdjacentHTML('beforeend', '<span class="rttag" title="pixel-retouched">px</span>');
+      const b = document.createElement('button');
+      b.className = 'edbtn'; b.textContent = '✎';
+      b.title = 'retouch this talk frame pixel by pixel';
+      b.onclick = ev => { ev.stopPropagation();
+        RT.open({costume: e.costume, anim: t.anim, step: t.step, fid: t.fid, q: '&egotalk=1',
+                 steps: e.ego_talk.filter(x => x.anim === t.anim).map(x => x.step),
+                 onSaved: rtApplied}); };
+      cell.appendChild(b);
+      strip.appendChild(cell);
+    }
+    strips.appendChild(div);
+  }
+  for (const a of e.anims){
+    const div = document.createElement('div');
+    div.className = 'animrow';
+    // A layer control appears when there is a suggested overlay for this anim,
+    // candidate overlays the suggester would not choose between, OR a composite
+    // already saved on it — the cases the curator acts on.
+    const sug = SUG[String(a.anim)];
+    const choices = (e.layer_choices || {})[String(a.anim)] || [];
+    const hasLayer = !!(LAYERS[a.anim] && LAYERS[a.anim].length);
+    let layerCtl = '';
+    if ((sug && sug.length) || choices.length || hasLayer){
+      const cur = hasLayer ? LAYERS[a.anim].join('+') : '';
+      const opts = [`<option value=""${cur===''?' selected':''}>no layer</option>`];
+      if (sug && sug.length){
+        const sv = sug.join('+');
+        opts.push(`<option value="${sv}"${cur===sv?' selected':''}>+anim ${sug.join(',')} (suggested)</option>`);
+      }
+      for (const ch of choices)
+        if (String(ch) !== cur)
+          opts.push(`<option value="${ch}">+anim ${ch} (candidate — your pick)</option>`);
+      if (hasLayer && (!sug || sug.join('+') !== cur))
+        opts.push(`<option value="${cur}" selected>+anim ${cur} (saved)</option>`);
+      layerCtl = `<select class="aLayer" data-anim="${a.anim}"
+          title="composite an overlay anim onto this pose (SCUMM limb persistence) — preview it before applying"
+          >${opts.join('')}</select>`;
+    }
+    // M6: what the scripts make this anim's chore do, whether the pool bake
+    // completes it over the stand pose, and the costume's loop flag.
+    const chLbl = (e.chores || {})[String(Math.floor(a.anim / 4))] || [];
+    const chTags = chLbl.map(c => `<span class="tag chore${c.talk ? ' talk' : ''}"
+        title="${c.why.join('\n').replace(/"/g, '&quot;')}">${c.label}</span>`).join(' ');
+    const stand = (e.completed || {})[String(a.anim)];
+    const once = (e.play_once || {})[String(a.anim)];
+    div.innerHTML = `<div class="animhdr">
+        <b>anim ${a.anim}</b> ${a.group} · facing ${a.facing} · ${a.cycle} step(s)
+        · <span class="hint">${once ? 'plays once, holds the last frame' : 'loops'}</span>
+        ${stand !== undefined ? `<span class="tag chore" title="Moves only some of the standing figure's limbs (not the body), or only a short piece of the body: the cart draws it over stand anim ${stand}, as SCUMM's limb persistence does. The previews show it that way.">+ stand ${stand}</span>` : ''}
+        ${chTags}
+        <button data-anim="${a.anim}" class="aPlay" title="play this anim">▶</button>
+        <button data-anim="${a.anim}" class="aAll">all</button>
+        <button data-anim="${a.anim}" class="aNone">none</button>
+        ${layerCtl}
+        ${!e.retouch_off && mirrorPartner(a.anim) !== null
+          ? `<button data-anim="${a.anim}" class="aMirror"
+               title="copy anim ${a.anim ^ 1}'s pixel edits onto this anim, mirrored (replaces this anim's edits)"
+               >⇋ edits from ${['W', 'E'][(a.anim ^ 1) % 4]} (anim ${a.anim ^ 1})</button><span class="mirrorStat hint"></span>` : ''}
+      </div><div class="strip"></div>`;
+    const strip = div.querySelector('.strip');
+    for (const f of a.frames){
+      const cell = document.createElement('div');
+      cell.className = 'fr' + (f.blank ? ' blank' : '');
+      cell.dataset.anim = a.anim; cell.dataset.step = f.step;
+      cell.dataset.hash = f.hash || '';
+      if (f.blank){
+        cell.innerHTML = `<div></div>
+                          <span class="tag">${f.error?'err':'—'}</span>`;
+      } else {
+        // No width/height attributes: the server returns the frame already at
+        // the correct 4:3 pixel aspect, and hardcoding a square-pixel box here
+        // is exactly what squashed these to half height. CSS caps the height
+        // and lets width follow the real proportions.
+        cell.innerHTML =
+          `<img loading="lazy" class="frimg"
+                src="/api/frame.png?cv=${CELLV}&costume=${e.costume}&anim=${a.anim}&step=${f.step}&mode=c64&scale=3${layerQ(a.anim)}${FACING&&FACING!=='auto'?'&facing='+FACING:''}${plantedQ()}${sprQ()}">
+           <span class="tag">${f.step}</span>${f.seam?`<span class="seamtag"
+             title="${f.seam} px where one colour is cut in two at row 21">seam ${f.seam}</span>`:''}`;
+        cell.onclick = () => { const id = fidFor(a.anim, f.step);
+                               KEEP.has(id) ? KEEP.delete(id) : KEEP.add(id);
+                               paint(); markDirty(); };
+        // Pixel retouch (tools/curation/curate_retouch.js): edit this frame's codes.
+        if (!e.retouch_off){
+          if (RTFIDS.has(fidFor(a.anim, f.step)) || RTFIDS.has(`${a.anim}:${f.step}`))
+            cell.insertAdjacentHTML('beforeend', '<span class="rttag" title="pixel-retouched">px</span>');
+          const b = document.createElement('button');
+          b.className = 'edbtn'; b.textContent = '✎';
+          b.title = 'retouch this frame pixel by pixel';
+          b.onclick = ev => { ev.stopPropagation(); openRetouch(a, f.step); };
+          cell.appendChild(b);
+        }
+      }
+      strip.appendChild(cell);
+    }
+    strips.appendChild(div);
+  }
+
+  strips.querySelectorAll('.aMirror').forEach(b =>
+    b.onclick = () => mirrorAnim(+b.dataset.anim, b));
+
+  // Applying/removing a layer rewrites this anim's kept ids (plain<->composite),
+  // repoints its thumbnails, and re-costs.  fidFor reads LAYERS, so compute the
+  // OLD ids first, then flip LAYERS, then re-add under the new form.
+  strips.querySelectorAll('.aLayer').forEach(sel => sel.onchange = ev => {
+    const an = +ev.target.dataset.anim;
+    const val = ev.target.value;
+    const overlays = val ? val.split('+').map(Number) : [];
+    const steps = (e.anims.find(x => x.anim === an)?.frames || [])
+        .filter(f => !f.blank).map(f => f.step);
+    const keptSteps = steps.filter(st => KEEP.has(fidFor(an, st)));
+    keptSteps.forEach(st => KEEP.delete(fidFor(an, st)));
+    if (overlays.length) LAYERS[an] = overlays; else delete LAYERS[an];
+    keptSteps.forEach(st => KEEP.add(fidFor(an, st)));
+    strips.querySelectorAll(`.fr[data-anim="${an}"] img`).forEach(img => {
+      let u = img.getAttribute('src').replace(/&layers=[^&]*/, '');
+      if (overlays.length) u += '&layers=' + overlays.join(',');
+      img.setAttribute('src', u);
+    });
+    paint(); markDirty();
+  });
+
+  const idsOf = pred => e.anims.flatMap(a => a.frames
+      .filter(f => !f.blank && pred(a,f)).map(f => fidFor(a.anim, f.step)));
+
+  $('#fFacing').value = e.facing || 'auto';
+  if ($('#fClear')) $('#fClear').onclick = () => {
+    FACING = 'auto'; markDirty();
+    $('#fClear').parentNode.textContent = 'cleared — save the row to drop it';
+  };
+  $('#fFacing').onchange = () => {
+    FACING = $('#fFacing').value;      // re-render the whole pane at that flip
+    markDirty(); spritePane(r);
+  };
+
+  /* Colour picker. mc0/mc1 are shown but not selectable: they are the SHARED
+     registers, and picking one would leave quantize_codes with two names for
+     one ink. "auto" is the tool's own pick, offered as a way back. */
+  const cur = (SPR !== null && SPR !== 'auto') ? SPR : e.spr_hi;
+  const sw = $('#sprSwatches');
+  sw.innerHTML = (e.palette||[]).map((hex, i) => {
+    const shared = (i === e.mc0 || i === e.mc1);
+    const tag = shared ? (i === e.mc0 ? 'mc0' : 'mc1') : (i === e.spr_auto ? 'A' : '');
+    return `<div class="sw${shared?' shared':''}${(!shared && i===cur)?' on':''}"
+                 data-c="${i}" style="background:${hex}"
+                 title="${shared ? 'colour '+i+' — SHARED register, not selectable'
+                                 : 'colour '+i+(i===e.spr_auto?' (auto pick)':'')}">
+              ${tag?`<span class="tag">${tag}</span>`:''}</div>`;
+  }).join('') + `<button id="sprAuto" style="margin-left:6px"
+        title="back to render_costume.pick_actor_sprite_color">auto${
+        e.spr_auto!==null&&e.spr_auto!==undefined?' ('+e.spr_auto+')':''}</button>`;
+  sw.querySelectorAll('.sw').forEach(el => el.onclick = () => {
+    if (el.classList.contains('shared')) return;
+    SPR = +el.dataset.c;
+    markDirty(); spritePane(r);        // re-render: the frames are re-quantized
+  });
+  $('#sprAuto').onclick = () => { SPR = 'auto'; markDirty(); spritePane(r); };
+
+  /* Lower-sprite ink: the per-half fourth colour.  "same" = one ink for the
+     whole figure (what every costume ships today).  "auto pair" sets both
+     halves to the error-minimising pair; it stays one ink when a second
+     buys too little to be worth a seam (render_costume.PAIR_MIN_GAIN). */
+  const lo = e.spr_lo, paired = e.spr_lo !== e.spr_hi;
+  const pa = e.spr_pair_auto;
+  const sl = $('#sprLoSwatches');
+  sl.innerHTML = (e.palette||[]).map((hex, i) => {
+    const shared = (i === e.mc0 || i === e.mc1);
+    const tag = shared ? (i === e.mc0 ? 'mc0' : 'mc1')
+                       : (pa && pa[0] !== pa[1] && i === pa[1] ? 'A' : '');
+    return `<div class="sw${shared?' shared':''}${(!shared && paired && i===lo)?' on':''}"
+                 data-c="${i}" style="background:${hex}"
+                 title="${shared ? 'colour '+i+' — SHARED register, not selectable'
+                                 : 'lower ink '+i}">
+              ${tag?`<span class="tag">${tag}</span>`:''}</div>`;
+  }).join('') + `<button id="sprSame" style="margin-left:6px${paired?'':';outline:1px solid var(--accent)'}"
+        title="one ink for both halves (as shipped today)">same as upper</button>
+      <button id="sprPair" title="the error-minimising pair (render_costume.pick_actor_sprite_pair)"
+        >auto pair${pa ? ' ('+(pa[0]===pa[1] ? pa[0]+', one ink' : pa[0]+'/'+pa[1])+')' : ''}</button>`;
+  sl.querySelectorAll('.sw').forEach(el => el.onclick = () => {
+    if (el.classList.contains('shared')) return;
+    SPR_LO = +el.dataset.c;          // the upper stays as it is (an auto upper stays auto)
+    markDirty(); spritePane(r);
+  });
+  $('#sprSame').onclick = () => { SPR_LO = 'same'; markDirty(); spritePane(r); };
+  $('#sprPair').onclick = () => {
+    if (!pa) return;
+    SPR = pa[0]; SPR_LO = (pa[0] === pa[1]) ? 'same' : pa[1];
+    markDirty(); spritePane(r);
+  };
+  /* Limb compositor colour pins (ega_map): one line per EGA colour the
+     figure uses, most pixels first.  A role ('mc0', 'mc1', 'ink') instead of
+     a colour number, so a pin survives a change of the shared inks. */
+  if (e.compositor) {
+    const cp = e.compositor, pal = e.palette || [];
+    const ink = e.spr_hi;
+    const roleCol = {mc0: e.mc0, mc1: e.mc1, ink: ink};
+    const chip = (hex) => `<span style="display:inline-block;width:14px;height:14px;
+        vertical-align:middle;border:1px solid #0006;background:${hex}"></span>`;
+    $('#cpPins').innerHTML = cp.used.map(u => {
+      const pin = cp.ega_map[String(u.ega)];
+      const opt = (v, label) => `<option value="${v}"${(pin||'auto')===v?' selected':''}>${label}</option>`;
+      const shown = pin ? (typeof pin === 'string' ? roleCol[pin] : pin) : u.nearest;
+      return `<div style="margin:2px 0">${chip(cp.ega_palette[u.ega])}
+          EGA ${u.ega} <span class="hint">(${u.px} px)</span> →
+          <select data-ega="${u.ega}" class="cpSel">
+            ${opt('auto', 'nearest (' + u.nearest + ')')}
+            ${opt('mc0', 'mc0 shared (' + e.mc0 + ')')}
+            ${opt('mc1', 'mc1 shared (' + e.mc1 + ')')}
+            ${opt('ink', 'ink (' + ink + ')')}
+          </select> ${chip(pal[shown])}
+          ${pin && typeof pin !== 'string' ? `<span class="hint">pinned to colour ${pin}</span>` : ''}</div>`;
+    }).join('');
+    $('#cpPins').querySelectorAll('.cpSel').forEach(el => el.onchange = async () => {
+      try {
+        await req('/api/compositor_pin', {method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({costume: e.costume, ega: +el.dataset.ega, to: el.value})});
+        CPV = String(Date.now());
+        spritePane(r);
+      } catch (err) { alert('pin not saved: ' + err.message); }
+    });
+  }
+  const ie = e.ink_error;
+  if (ie) {
+    const nSeam = e.anims.reduce((n, a) => n + a.frames.filter(f => f.seam).length, 0);
+    $('#inkErr').innerHTML = `colour error (stand poses, lower = better):
+      <b>${ie.current}</b> now${ie.auto!=null?` · ${ie.auto} auto one ink`:''}
+      ${e.compositor ? '' : `· ${ie.pair_auto} auto pair`}${paired ? ` · <span style="color:var(--warn)">${nSeam}
+      frame${nSeam===1?'':'s'} with a seam</span>` : ''}`;
+  }
+  $('#bAll').onclick   = ()=>{ KEEP = new Set(idsOf(()=>true)); paint(); };
+  $('#bNone').onclick  = ()=>{ KEEP = new Set(); paint(); };
+  $('#bNth').onclick   = ()=>{ KEEP = new Set(idsOf((a,f)=>f.step%4===0)); paint(); };
+  $('#bStand').onclick = ()=>{ KEEP = new Set(idsOf(a=>a.group==='stand'||a.group==='walk')); paint(); };
+  strips.querySelectorAll('.aAll').forEach(b=>b.onclick=ev=>{
+    const n=+ev.target.dataset.anim;
+    idsOf(a=>a.anim===n).forEach(i=>KEEP.add(i)); paint(); });
+  strips.querySelectorAll('.aNone').forEach(b=>b.onclick=ev=>{
+    const n=+ev.target.dataset.anim;
+    idsOf(a=>a.anim===n).forEach(i=>KEEP.delete(i)); paint(); });
+  $('#bEga').onchange = ev => {
+    const mode = ev.target.checked ? 'ega' : 'c64';
+    strips.querySelectorAll('.fr img').forEach(img=>{
+      img.src = img.src.replace(/mode=\w+/, 'mode='+mode);
+    });
+  };
+
+  /* --- playback wiring --- */
+  const egaP = new StripPlayer($('#pEga'), null);
+  const c64P = new StripPlayer($('#pC64'), null);
+  let playing = false;
+  const fps = () => +$('#pFps').value;
+
+  const myRow = SEL;                 // strips load async; the curator may click on
+  async function loadAnim(){
+    // Bail if this pane is no longer the visible one, or we would render one
+    // costume's motion into another row's canvases.
+    if (SEL !== myRow || !$('#pAnim')) return;
+    const an = +$('#pAnim').value;
+    const a = e.anims.find(x => x.anim === an);
+    const lq = layerQ(an);                 // composite the overlay when layered
+    const layered = !!(LAYERS[an] && LAYERS[an].length);
+    // LEFT: the original reference motion, every frame — composited too when a
+    // layer is on, since THAT is what SCUMM draws (the point of judging a cycle).
+    try {
+      const m = await egaP.load(`/api/anim_strip.json?costume=${e.costume}&anim=${an}&mode=ega&scale=3${lq}${FACING&&FACING!=='auto'?'&facing='+FACING:''}${plantedQ()}${sprQ()}`);
+      $('#pEgaN').textContent = `(${m.count} frames)`;
+    } catch (err) { $('#pEgaN').textContent = '— ' + err.message; }
+    // RIGHT: exactly what the cart will play — the kept steps of this anim in
+    // step order, with duplicates COLLAPSED the way the emitter collapses them
+    // (dedup within a chore). Showing the raw picks would play more frames than
+    // the CX row's `count`, i.e. a smoother animation than the cart has.  With a
+    // layer active the per-frame hash (base anim only) no longer identifies the
+    // composited cell, so skip the client-side collapse and let the cart's own
+    // count stand.
+    let kept = [], seenH = new Set();
+    for (const f of a.frames){
+      if (f.blank || !KEEP.has(fidFor(an, f.step))) continue;
+      if (!layered){ if (seenH.has(f.hash)) continue; seenH.add(f.hash); }
+      kept.push(f.step);
+    }
+    if (e.sprite_class && e.sprite_class[an] === false){
+      c64P.stop(); c64P.meta = null;
+      $('#pC64').getContext('2d').clearRect(0,0,$('#pC64').width,$('#pC64').height);
+      $('#pC64N').textContent = '(not a SPRITE chore)';
+      $('#pC64Msg').innerHTML = '<span style="color:var(--warn)">This chore is '
+        + 'classified for the bitmap backend, so the build drops it from the '
+        + 'sprite pool — it will never play as a sprite.</span>';
+      return;
+    }
+    if (!kept.length){
+      c64P.stop(); c64P.meta = null;
+      $('#pC64').getContext('2d').clearRect(0,0,$('#pC64').width,$('#pC64').height);
+      $('#pC64N').textContent = '(no frames kept)';
+      $('#pC64Msg').textContent = 'Pick frames of this anim below to see it move.';
+      return;
+    }
+    $('#pC64Msg').textContent = '';
+    try {
+      const m = await c64P.load(`/api/anim_strip.json?costume=${e.costume}&anim=${an}`
+                                + `&mode=c64&scale=3&steps=${kept.join(',')}${lq}${FACING&&FACING!=='auto'?'&facing='+FACING:''}${plantedQ()}${sprQ()}`);
+      const picked = a.frames.filter(f=>!f.blank && KEEP.has(fidFor(an, f.step))).length;
+      const total = a.frames.filter(f=>!f.blank).length;
+      $('#pC64N').textContent = `(${m.count} of ${total} frames)`;
+      $('#pC64Msg').innerHTML = picked > m.count
+        ? `<span class="hint">${picked} picked, ${picked-m.count} collapse onto an `
+          + `identical cell within this chore — the cart plays ${m.count}.</span>` : '';
+    } catch (err) { $('#pC64N').textContent = '— ' + err.message; }
+    if (playing){ egaP.play(fps()); c64P.play(fps()); }
+  }
+
+  $('#pAnim').onchange = loadAnim;
+  $('#pPlay').onclick  = () => { playing = true;  egaP.play(fps()); c64P.play(fps()); };
+  $('#pStop').onclick  = () => { playing = false; egaP.stop(); c64P.stop(); };
+  $('#pPrev').onclick  = () => { playing = false; egaP.step(-1); c64P.step(-1); };
+  $('#pNext').onclick  = () => { playing = false; egaP.step(1);  c64P.step(1); };
+  $('#pFps').oninput   = () => { $('#pFpsN').textContent = fps();
+                                 if (playing){ egaP.play(fps()); c64P.play(fps()); } };
+  // Jump the player to an anim straight from its row in the grid below.
+  strips.querySelectorAll('.aPlay').forEach(b => b.onclick = ev => {
+    $('#pAnim').value = ev.target.dataset.anim;
+    loadAnim().then(() => { playing = true; egaP.play(fps()); c64P.play(fps()); });
+    $('#pEga').scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+
+  // Default to an anim the curator has already picked frames from, else the
+  // first real motion (a 1-step stand tells you nothing).
+  const withKept = e.anims.find(a => a.frames.some(f => KEEP.has(fidFor(a.anim, f.step))));
+  const moving   = e.anims.find(a => a.cycle > 1);
+  $('#pAnim').value = (withKept || moving || e.anims[0]).anim;
+  loadAnim();
+
+  // Presentational only. The COST comes from the server (/api/bake_plan), which
+  // is the single implementation of the emitter's accounting — see the endpoint's
+  // comment for why this page must not compute it.
+  function paint(){
+    document.querySelectorAll('.fr').forEach(c=>{
+      if (c.dataset.anim === undefined) return;      // blank cell
+      const id = fidFor(+c.dataset.anim, +c.dataset.step), kept = KEEP.has(id);
+      const cls = !(e.sprite_class && e.sprite_class[baseAnimOf(id)] === false);
+      c.classList.toggle('kept', kept && cls);
+      c.classList.toggle('nosprite', kept && !cls);
+      // Ships whatever is picked: a plain frame whose cell is in the base set.
+      const base = !LAYERS[+c.dataset.anim] && pool.has(c.dataset.hash);
+      c.classList.toggle('base', base);
+      if (base) c.title = 'ships anyway: part of the base stand + walk set the build always bakes';
+      else c.removeAttribute('title');
+    });
+    $('#sCost').innerHTML = `${KEEP.size} picked — <span class="spin">pricing…</span>`;
+    clearTimeout(paint._t);
+    paint._t = setTimeout(refreshPlan, 200);
+    clearTimeout(paint._m);
+    paint._m = setTimeout(loadAnim, 250);      // loadAnim self-guards on SEL
+  }
+
+  async function refreshPlan(){
+    if (SEL !== myRow) return;
+    let p;
+    try { p = await post('/api/bake_plan', {costume: e.costume, keep: [...KEEP],
+                                             backend: $('#dBackend') ? $('#dBackend').value : null,
+                                             facing: FACING, spr: SPR, spr_lo: SPR_LO}); }
+    catch (err) { $('#sCost').innerHTML = `<span class="err">${err.message}</span>`; return; }
+    if (SEL !== myRow) return;
+
+    const free = new Set(p.free_ids), dup = new Set(p.dup_ids);
+    document.querySelectorAll('.fr').forEach(c=>{
+      if (c.dataset.anim === undefined) return;      // blank cell
+      const id = fidFor(+c.dataset.anim, +c.dataset.step), kept = KEEP.has(id);
+      const cls = !(e.sprite_class && e.sprite_class[baseAnimOf(id)] === false);
+      c.classList.toggle('freebie', kept && cls && free.has(id));
+      const old = c.querySelector('.dup'); if (old) old.remove();
+      if (!kept) return;
+      if (!cls)             c.insertAdjacentHTML('beforeend','<span class="dup">bmp</span>');
+      else if (free.has(id)) c.insertAdjacentHTML('beforeend','<span class="dup">free</span>');
+      else if (dup.has(id))  c.insertAdjacentHTML('beforeend','<span class="dup">dup</span>');
+    });
+
+    const ceiling = p.blob_ceiling, blob = p.blob_bytes;
+    const pct = Math.min(100, 100*blob/ceiling);
+    $('#sCost').innerHTML =
+      `${KEEP.size} picked → <b>${p.appended} new cell(s) × 128 B = ${fmt(p.cost_bytes)}</b>`
+      + ` <span class="hint">(what the build adds; the v3 directory stores each distinct cell once)</span>`
+      + (free.size ? ` <span style="color:var(--ok)">· ${free.size} already in the pool — free</span>` : '')
+      + (dup.size ? ` <span class="hint">· ${dup.size} repeat a cell already counted</span>` : '')
+      + (p.dropped_class.length ? ` <span style="color:var(--warn)">· ${p.dropped_class.length} dropped: not SPRITE class</span>` : '')
+      + `<div style="margin-top:6px">blob ${fmt(blob)} / ${fmt(ceiling)}
+           <span class="hint">(${p.headroom_frames} more frames fit · ${p.n_phys} physical frames, dir ${p.dir_len})</span>
+           <div style="height:8px;background:#0e0e14;border:1px solid var(--line);
+                border-radius:3px;overflow:hidden;max-width:340px;margin-top:3px">
+             <div style="height:100%;width:${pct}%;background:${
+               blob>ceiling?'var(--bad)':pct>85?'var(--warn)':'var(--sprite)'}"></div></div>
+           ${blob>ceiling?`<div style="color:var(--bad)"><b>OVER the one-bank-half ceiling by
+              ${fmt(blob-ceiling)} — a HARD BUILD ERROR.</b></div>`:''}
+           ${p.index_overflow?`<div style="color:var(--bad)">Frame index exceeds u8 — too many frames.</div>`:''}
+         </div>`
+      + (p.rows && p.rows.length ? `<table class="cxrows"><tr><th>chore</th><th>anim</th>
+           <th>frames</th><th>passes/frame</th><th>end</th><th>scripts</th></tr>${
+           p.rows.map(row => {
+             const lbl = ((e.chores || {})[String(row.chore)] || []).map(c => c.label);
+             return `<tr><td>${row.chore}</td><td>${row.anim} (${'WESN'[row.facing]})</td>
+               <td>${row.count} of ${row.cycle}</td><td>${row.tick}</td>
+               <td>${row.loop ? 'loops' : 'holds last'}</td>
+               <td class="hint">${lbl.join('; ') || '—'}</td></tr>`; }).join('')}</table>
+           ${seqFacingGaps(p.rows, e)}` : '');
+  }
+  paint();
+}
+
+/* ---------------- object: what's baked ---------------- */
+async function objectPane(r){
+  const pane = $('#backendPane');
+  if (!r.objs || !r.objs.length){ pane.innerHTML = ''; return; }
+  pane.innerHTML = `
+    <div class="card">
+      <h3>motion</h3>
+      <div class="hint">The frames as they will cycle in room ${r.room}, composited
+        into the group's shared bbox. If nothing appears to move, the frames are
+        too alike to read as an animation — the usual cause of an "empty diff".</div>
+      <div class="field" style="margin-top:8px">
+        <button class="primary" id="oPlay">▶ play</button>
+        <button id="oStop">❚❚</button>
+        <button id="oPrev">◀</button><button id="oNext">▶</button>
+        <label style="margin-left:8px">fps</label>
+        <input type="range" id="oFps" min="1" max="25" value="6" style="width:110px">
+        <span class="hint" id="oFpsN">6</span>
+        <span class="hint" id="oPos"></span>
+      </div>
+      <canvas id="oCanvas" style="image-rendering:pixelated;background:#0e0e14;
+              border:1px solid var(--line);border-radius:4px;margin-top:8px"></canvas>
+      <div id="oMsg" class="hint"></div>
+    </div>
+    <div class="card"><h3>frame objects — room ${r.room}</h3>
+     <div class="hint">These images already ship in the room sidecar, so including
+       this row costs 0 B. The decision is whether the loop should RUN.</div>
+     <div class="objstrip" id="ostrip" style="margin-top:8px"></div></div>`;
+
+  const oP = new StripPlayer($('#oCanvas'), $('#oPos'));
+  const ofps = () => +$('#oFps').value;
+  let oPlaying = false;
+  try {
+    const m = await oP.load(`/api/obj_strip.json?room=${r.room}&objs=${r.objs.join(',')}&scale=3`);
+    $('#oMsg').textContent = m.missing.length
+      ? `${m.missing.length} frame(s) not baked and therefore not shown: ${m.missing.join(', ')}`
+      : '';
+  } catch (err) { $('#oMsg').innerHTML = `<span style="color:var(--bad)">${err.message}</span>`; }
+  $('#oPlay').onclick = () => { oPlaying = true;  oP.play(ofps()); };
+  $('#oStop').onclick = () => { oPlaying = false; oP.stop(); };
+  $('#oPrev').onclick = () => { oPlaying = false; oP.step(-1); };
+  $('#oNext').onclick = () => { oPlaying = false; oP.step(1); };
+  $('#oFps').oninput  = () => { $('#oFpsN').textContent = ofps();
+                                if (oPlaying) oP.play(ofps()); };
+  const info = await get(`/api/objinfo?room=${r.room}&objs=${r.objs.join(',')}`);
+  const host = $('#ostrip');
+  const empty = [], missing = [];
+  for (const o of info.objects){
+    const c = document.createElement('div');
+    c.className = 'objcell';
+    if (o.status === 'baked'){
+      c.innerHTML = `<img loading="lazy" src="/api/objimg.png?room=${r.room}&obj=${o.obj}&scale=3">
+                     ${o.obj}<br>${o.cells} cells`;
+    } else if (o.status === 'empty'){
+      empty.push(o.obj);
+      c.innerHTML = `<div class="empty">empty<br>diff</div>${o.obj}`;
+    } else {
+      missing.push(o.obj);
+      c.innerHTML = `<div class="missing">NOT<br>BAKED</div>${o.obj}`;
+    }
+    host.appendChild(c);
+  }
+
+  // Re-processing is a BAKE — it writes room sidecars, which this app
+  // deliberately does not do (curation decides, baking is a reviewable commit).
+  // Surface the exact command instead of hiding the fact that a fix exists.
+  if (empty.length || missing.length){
+    const cmds = [];
+    if (empty.length) cmds.push(
+      {t:`${empty.length} frame(s) render an EMPTY diff — the frame's pixels quantize identical to the room view, so drawing it changes nothing on screen.`,
+       c:`python3 tools/graphics/rebake_anim_frames.py --room ${r.room}`,
+       n:'Union-cell re-bake: gives every frame in the group the group\'s changed-cell union with its own pixels, so draws fully replace (the 2026-07-04 shimmer fix).'});
+    if (missing.length) cmds.push(
+      {t:`${missing.length} frame object(s) have no image in the sidecar at all: ${missing.join(', ')}. These will not draw.`,
+       c:`python3 tools/graphics/gen_object_patches.py --room ${r.room}`,
+       n:'Bakes the object images from the original OI data. If the source has no OI for the object, it needs authored art instead (e.g. church 837).'});
+    $('#backendPane').insertAdjacentHTML('beforeend',
+      `<div class="card" style="border-color:var(--warn)">
+        <h3>re-process these frames</h3>
+        ${cmds.map(x=>`<div style="margin-bottom:10px">
+            <div style="color:var(--warn)">${x.t}</div>
+            <div class="hint" style="margin:3px 0">${x.n}</div>
+            <code style="display:block;background:#0e0e14;border:1px solid var(--line);
+                   border-radius:4px;padding:5px 7px;user-select:all">export PATH=$PATH:tools/node_modules/.bin<br>${x.c}</code>
+          </div>`).join('')}
+        <div class="hint">Run from the repo root, then hit <b>re-mine</b> above to pick up the result.
+          These write room sidecars, so they land as a reviewable git diff rather than a click in here.</div>
+      </div>`);
+  }
+}
+
+/* ---------------- staleness guard ----------------
+   This file is edited while the server runs. A page left open on an older
+   build silently re-runs old logic against the new server, and the symptoms
+   read as server bugs. Notice it and say so instead. */
+let BUILD = null;
+let BUDGET_STAMP = null;
+async function checkBuild(){
+  try {
+    const v = await get('/api/version');
+    /* The cart moves without the GUI: a `make` can reclaim or spend pool space,
+       and the meter used to sit on whatever it read at page load. Refresh it in
+       place — no reload, nothing selected is lost. */
+    if (BUDGET_STAMP === null) BUDGET_STAMP = v.budget;
+    else if (v.budget !== BUDGET_STAMP){
+      BUDGET_STAMP = v.budget;
+      try {
+        drawTotals(await get('/api/totals'));
+        flash('cart rebuilt — budget refreshed');
+      } catch(e) {}
+    }
+    if (BUILD === null){ BUILD = v.build; return; }
+    if (v.build !== BUILD){
+      $('#hdWarn').innerHTML =
+        `⚠ This page is running an OLDER build than the server — reload to pick up
+         the current code. <button onclick="location.reload(true)">reload</button>`;
+    }
+  } catch(e) {}
+}
+
+/* A note that fades: loud enough to explain a number that just moved on its
+   own, quiet enough not to sit in the way of the next decision. */
+function flash(msg){
+  const el = $('#hdWarn');
+  if (!el) return;
+  const prev = el.innerHTML;          // hdWarn also carries the "unmeasured
+  el.innerHTML = `<span style="color:var(--ok)">${msg}</span>`;   // rows" warning
+  setTimeout(() => { if (el.textContent === msg) el.innerHTML = prev; }, 6000);
+}
+setInterval(checkBuild, 5000);
+
+/* ---------------- boot ---------------- */
+/* The room list is DERIVED from the rows, so it only ever offers rooms that
+   actually have a decision in them, with the count of decisions in each. */
+function fillRooms(){
+  const sel = $('#fRoom'), keep = sel.value;
+  const n = new Map();
+  let none = 0;
+  for (const r of CAT.rows){
+    const rs = rowRooms(r);
+    if (!rs.length) { none++; continue; }
+    for (const x of rs) n.set(x, (n.get(x)||0) + 1);
+  }
+  sel.innerHTML = '<option value="">all rooms</option>'
+    + [...n.keys()].sort((a,b)=>a-b)
+        .map(x => `<option value="${x}">${roomLabel(x)} (${n.get(x)})</option>`).join('')
+    + (none ? `<option value="_none">no placement (${none})</option>` : '');
+  sel.value = keep;                       // a refresh must not drop the filter
+}
+
+async function boot(){
+  await checkBuild();
+  const c = await get('/api/catalog');
+  CAT.rows = c.rows; CAT.room_labels = c.room_labels || {};
+  drawTotals(c.totals); fillRooms(); drawRows();
+}
+$('#fSearch').oninput = drawRows;
+$('#fBackend').onchange = drawRows;
+$('#fState').onchange = drawRows;
+$('#fRoom').onchange = drawRows;
+$('#fSort').onchange = drawRows;
+
+/* A candidate that no mining pass can find — a swordfight stance, a pull-pose,
+   anything you want to author. The curation doc's §3 "unknown ids create manual
+   rows" made this possible from the file; this makes it possible from here. */
+$('#btnNew').onclick = async () => {
+  const d = $('#detail');
+  const cos = await get('/api/costumes');
+  d.innerHTML = `<h2>new candidate</h2>
+    <div class="meta">Creates a manual row in animation_overrides.json. Unknown
+      ids are legal — the catalog carries the full ambition so cart 2 doesn't
+      re-litigate what was already decided.</div>
+    <div class="card">
+      <div class="field"><label>row id</label>
+        <input class="grow" id="nId" placeholder="r60.swordfight.lunge">
+        <span class="hint">convention: r&lt;room&gt;.&lt;what&gt;.&lt;variant&gt;</span></div>
+      <div class="field"><label>backend</label>
+        <select id="nBackend">
+          <option value="sprite">sprite</option>
+          <option value="planted">planted bmp</option>
+        </select></div>
+      <div class="field"><label>room</label><input id="nRoom" size="5" placeholder="60">
+        <label>costume</label><select id="nCo">
+          <option value="">(none yet)</option>
+          ${cos.map(c=>`<option value="${c.costume}">${c.name}</option>`).join('')}
+        </select></div>
+      <div class="field"><label>why</label><input class="grow" id="nWhy"
+        placeholder="the fight is the set piece of part 1"></div>
+      <div class="field"><button class="primary" id="nGo">create</button>
+        <span id="nStat" class="hint"></span></div>
+    </div>`;
+  $('#nGo').onclick = async () => {
+    const id = $('#nId').value.trim();
+    if (!id){ $('#nStat').textContent = 'needs an id'; return; }
+    const patch = {include:false, backend:$('#nBackend').value,
+                   reason:'curator: new candidate', _why:$('#nWhy').value||undefined};
+    if ($('#nRoom').value) patch.room = +$('#nRoom').value;
+    if ($('#nCo').value)   patch.costume = +$('#nCo').value;
+    // A planted row with no measurement yet is explicitly unmeasured, not free.
+    if (patch.backend === 'planted') patch.cost_bytes = null;
+    const res = await post('/api/override', {id, patch});
+    CAT.rows = (await get('/api/catalog')).rows;
+    drawTotals(res.totals); fillRooms(); drawRows(); select(id);
+  };
+};
+$('#btnReload').onclick = async () => {
+  $('#btnReload').textContent = 're-mining…';
+  const res = await post('/api/reload', {});
+  CAT.rows = res.rows; if (res.room_labels) CAT.room_labels = res.room_labels;
+  drawTotals(res.totals); fillRooms(); drawRows();
+  $('#btnReload').textContent = 're-mine';
+};
+boot();
+</script>
+<script src="/curate_bg.js"></script>
+<script src="/curate_retouch.js"></script>
+<script src="/curate_placeholders.js"></script>
+<script>
+/* Tabs.  The animation tab is the page as it always was; the Backgrounds tab
+   (tools/curation/curate_bg.js) and the Placeholders tab (tools/curation/curate_placeholders.js)
+   only load their data the first time they are opened. */
+(function(){
+  const set = t => {
+    document.body.classList.toggle('tab-bg', t === 'bg');
+    document.body.classList.toggle('tab-ph', t === 'ph');
+    document.querySelectorAll('#tabs button').forEach(b =>
+      b.classList.toggle('on', b.dataset.tab === t));
+    if (t === 'bg') BG.open();
+    if (t === 'ph') PH.open();
+    if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t);
+  };
+  window.setTab = set;
+  document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => set(b.dataset.tab));
+  set(['bg', 'ph'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'anim');
+})();
+</script>
+<script src="/curate_games.js" data-into="#gameSel"></script>
+</body>
+</html>

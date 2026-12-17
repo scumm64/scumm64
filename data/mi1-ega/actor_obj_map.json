@@ -1,0 +1,179 @@
+{
+ "1": [
+  {
+   "actor_id": 7,
+   "obj_id": 7,
+   "name": "Herman Toothrot",
+   "flags": [
+    "person"
+   ],
+   "_comment": "Herman Toothrot, addressed by his ACTOR NUMBER: rooms 001/011/012/040/080 have no Herman object, and those are exactly the five rooms whose scripts do setClass(7, [133]) (person) and actorOps(7, Name(\"Herman Toothrot\")). Room 025 is deliberately absent — it has a real object 164 'Herman Toothrot' and does NOT setClass him, so the object hotspot stays authoritative there; room 070 likewise names him without a setClass. flags[person] -> SCUMM64 class 29, the class SC_023's GIVE arm tests before it will keep an actorFromPos answer."
+  }
+ ],
+ "2": [
+  {
+   "actor_id": 2,
+   "obj_id": 2,
+   "name": "monkey",
+   "_comment": "The monkey following the ego on the Monkey Island map (rooms 002-006): SC_034 puts actor 2 into the ego's new room in costume 3 while SC_043 (follow) runs. obj_id is the ACTOR NUMBER, as in room 021. The row names it for the fullscreen hover label (game/fs_hover.s) and makes a click on it commit object 2, which is what actorFromPos hands SCUMM's own input script; room 002's LS_203 tests actorFromPos == 2 itself either way."
+  }
+ ],
+ "3": [
+  {
+   "actor_id": 2,
+   "obj_id": 2,
+   "name": "monkey",
+   "_comment": "The monkey following the ego on the Monkey Island map (rooms 002-006): SC_034 puts actor 2 into the ego's new room in costume 3 while SC_043 (follow) runs. obj_id is the ACTOR NUMBER, as in room 021. The row names it for the fullscreen hover label (game/fs_hover.s) and makes a click on it commit object 2, which is what actorFromPos hands SCUMM's own input script; room 002's LS_203 tests actorFromPos == 2 itself either way."
+  }
+ ],
+ "4": [
+  {
+   "actor_id": 2,
+   "obj_id": 2,
+   "name": "monkey",
+   "_comment": "The monkey following the ego on the Monkey Island map (rooms 002-006): SC_034 puts actor 2 into the ego's new room in costume 3 while SC_043 (follow) runs. obj_id is the ACTOR NUMBER, as in room 021. The row names it for the fullscreen hover label (game/fs_hover.s) and makes a click on it commit object 2, which is what actorFromPos hands SCUMM's own input script; room 002's LS_203 tests actorFromPos == 2 itself either way."
+  }
+ ],
+ "5": [
+  {
+   "actor_id": 2,
+   "obj_id": 2,
+   "name": "monkey",
+   "_comment": "The monkey following the ego on the Monkey Island map (rooms 002-006): SC_034 puts actor 2 into the ego's new room in costume 3 while SC_043 (follow) runs. obj_id is the ACTOR NUMBER, as in room 021. The row names it for the fullscreen hover label (game/fs_hover.s) and makes a click on it commit object 2, which is what actorFromPos hands SCUMM's own input script; room 002's LS_203 tests actorFromPos == 2 itself either way."
+  }
+ ],
+ "6": [
+  {
+   "actor_id": 2,
+   "obj_id": 2,
+   "name": "monkey",
+   "_comment": "The monkey following the ego on the Monkey Island map (rooms 002-006): SC_034 puts actor 2 into the ego's new room in costume 3 while SC_043 (follow) runs. obj_id is the ACTOR NUMBER, as in room 021. The row names it for the fullscreen hover label (game/fs_hover.s) and makes a click on it commit object 2, which is what actorFromPos hands SCUMM's own input script; room 002's LS_203 tests actorFromPos == 2 itself either way."
+  }
+ ],
+ "11": [
+  {
+   "actor_id": 7,
+   "obj_id": 7,
+   "name": "Herman Toothrot",
+   "flags": [
+    "person"
+   ],
+   "_comment": "Herman Toothrot, addressed by his ACTOR NUMBER: rooms 001/011/012/040/080 have no Herman object, and those are exactly the five rooms whose scripts do setClass(7, [133]) (person) and actorOps(7, Name(\"Herman Toothrot\")). Room 025 is deliberately absent — it has a real object 164 'Herman Toothrot' and does NOT setClass him, so the object hotspot stays authoritative there; room 070 likewise names him without a setClass. flags[person] -> SCUMM64 class 29, the class SC_023's GIVE arm tests before it will keep an actorFromPos answer."
+  }
+ ],
+ "12": [
+  {
+   "actor_id": 7,
+   "obj_id": 7,
+   "name": "Herman Toothrot",
+   "flags": [
+    "person"
+   ],
+   "_comment": "Herman Toothrot, addressed by his ACTOR NUMBER: rooms 001/011/012/040/080 have no Herman object, and those are exactly the five rooms whose scripts do setClass(7, [133]) (person) and actorOps(7, Name(\"Herman Toothrot\")). Room 025 is deliberately absent — it has a real object 164 'Herman Toothrot' and does NOT setClass him, so the object hotspot stays authoritative there; room 070 likewise names him without a setClass. flags[person] -> SCUMM64 class 29, the class SC_023's GIVE arm tests before it will keep an actorFromPos answer."
+  }
+ ],
+ "21": [
+  {
+   "actor_id": 2,
+   "obj_id": 2,
+   "_comment": "The jungle monkey.  obj_id is the ACTOR NUMBER, not a synthetic id: SCUMM shares one id space between objects and actors, and room 021's scripts address the monkey as object 2 throughout — SC_023's `VAR_ROOM==21 && verb==9` arm keeps actorFromPos' answer only when it equals 2, and LS_205 (the room's VAR_SENTENCE_SCRIPT) gates its three hunger replies on `objA == 2`.  Without this row the click router resolves a click on the monkey to object 281, the unnamed jungle backdrop, and the sentence never commits on the monkey.  No walk point: the monkey wanders (LS_200), so game.c falls back to its live position.",
+   "name": "monkey",
+   "_name_comment": "From the original's `actorOps(2, Name(\"monkey\"))` in room 020's LS_202 — SCUMM sets it once and Actor::_name persists.  SCUMM64's VM parses and discards ACTOROPS_NAME, so the name rides in room 021's bundle name table instead (build_room.py -> obj_get_name).",
+   "flags": [
+    "person"
+   ],
+   "_flags_comment": "Room 021's entry script does setClass(2, [133]) — SCUMM class 5 = person, which the converter remaps to SCUMM64 class 29 (SYN_PERSON) and then DROPS, because the synthetic 25..30 tier is build-time only. SC_023's Give (verb 3) and verb-13 arms both gate their actorFromPos result on classOfIs(obj, [157]) = that same class, so without it the hover never names the monkey for those verbs. Applied statically by build_class_table.py — equivalent here because the setClass is unconditional on room entry and nothing ever clears it."
+  }
+ ],
+ "28": [
+  {
+   "actor_id": 3,
+   "obj_id": 1500,
+   "presence": true,
+   "_comment": "important-looking pirates tableau (synthetic objimg, actor_config.json) — presence-gated: LS_204 putActorInRoom(3,28/0) shows/hides it via the object-state pipeline"
+  }
+ ],
+ "31": [
+  {
+   "actor_id": 4,
+   "obj_id": 418
+  }
+ ],
+ "40": [
+  {
+   "actor_id": 7,
+   "obj_id": 7,
+   "name": "Herman Toothrot",
+   "flags": [
+    "person"
+   ],
+   "_comment": "Herman Toothrot, addressed by his ACTOR NUMBER: rooms 001/011/012/040/080 have no Herman object, and those are exactly the five rooms whose scripts do setClass(7, [133]) (person) and actorOps(7, Name(\"Herman Toothrot\")). Room 025 is deliberately absent — it has a real object 164 'Herman Toothrot' and does NOT setClass him, so the object hotspot stays authoritative there; room 070 likewise names him without a setClass. flags[person] -> SCUMM64 class 29, the class SC_023's GIVE arm tests before it will keep an actorFromPos answer."
+  }
+ ],
+ "51": [
+  {
+   "actor_id": 3,
+   "obj_id": 3,
+   "name": "Fettucini Brothers",
+   "flags": [
+    "person"
+   ],
+   "_comment": "The Fettucini Brothers, addressed by their ACTOR NUMBERS: room 051 has no object for either of them, and its LS_204 does setClass(3,[133]) / setClass(4,[133]) and names both actors \"Fettucini Brothers\". Same mechanism as room 021's monkey."
+  },
+  {
+   "actor_id": 4,
+   "obj_id": 4,
+   "name": "Fettucini Brothers",
+   "flags": [
+    "person"
+   ],
+   "_comment": "The Fettucini Brothers, addressed by their ACTOR NUMBERS: room 051 has no object for either of them, and its LS_204 does setClass(3,[133]) / setClass(4,[133]) and names both actors \"Fettucini Brothers\". Same mechanism as room 021's monkey."
+  }
+ ],
+ "70": [
+  {
+   "actor_id": 6,
+   "obj_id": 923
+  }
+ ],
+ "80": [
+  {
+   "actor_id": 7,
+   "obj_id": 7,
+   "name": "Herman Toothrot",
+   "flags": [
+    "person"
+   ],
+   "_comment": "Herman Toothrot, addressed by his ACTOR NUMBER: rooms 001/011/012/040/080 have no Herman object, and those are exactly the five rooms whose scripts do setClass(7, [133]) (person) and actorOps(7, Name(\"Herman Toothrot\")). Room 025 is deliberately absent — it has a real object 164 'Herman Toothrot' and does NOT setClass him, so the object hotspot stays authoritative there; room 070 likewise names him without a setClass. flags[person] -> SCUMM64 class 29, the class SC_023's GIVE arm tests before it will keep an actorFromPos answer."
+  }
+ ],
+ "85": [
+  {
+   "actor_id": 8,
+   "obj_id": 57352,
+   "_comment": "0xE008 — synthetic (0xE000 | actor_id)",
+   "name": "pirate",
+   "_name_comment": "Kept as the generic \"pirate\" the engine used to hardcode in obj_get_name(): the original picks one of four names per actor at random in LF_085/LS_202 (\"Dirty Rotten Pirate\", \"Stinking Pirate\", \"Bloodthirsty Pirate\", \"Ugly Pirate\"), which a static bundle name cannot reproduce. Same text on screen as before, sourced from data instead of from the engine."
+  },
+  {
+   "actor_id": 9,
+   "obj_id": 57353,
+   "_comment": "0xE009",
+   "name": "pirate",
+   "_name_comment": "Kept as the generic \"pirate\" the engine used to hardcode in obj_get_name(): the original picks one of four names per actor at random in LF_085/LS_202 (\"Dirty Rotten Pirate\", \"Stinking Pirate\", \"Bloodthirsty Pirate\", \"Ugly Pirate\"), which a static bundle name cannot reproduce. Same text on screen as before, sourced from data instead of from the engine."
+  },
+  {
+   "actor_id": 10,
+   "obj_id": 57354,
+   "_comment": "0xE00A",
+   "name": "pirate",
+   "_name_comment": "Kept as the generic \"pirate\" the engine used to hardcode in obj_get_name(): the original picks one of four names per actor at random in LF_085/LS_202 (\"Dirty Rotten Pirate\", \"Stinking Pirate\", \"Bloodthirsty Pirate\", \"Ugly Pirate\"), which a static bundle name cannot reproduce. Same text on screen as before, sourced from data instead of from the engine."
+  },
+  {
+   "actor_id": 12,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "hidden: no sprite in room 85 -- actor 12 is SC_131's flight target marker (Costume(0)): it took an NPC slot and showed the default white outline sprite on the map (cart 3 part 4)."
+  }
+ ]
+}

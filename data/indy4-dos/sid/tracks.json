@@ -1,0 +1,7 @@
+{
+ "comment": [
+  "Indy4 SID track manifest (consumed by tools/audio/gen_snd_tracks.py). EMPTY: no tracks, no SFX, no cart regions claimed, so every sound id is 'absent' and the build is silent (the tour cart is audio:false anyway)."
+ ],
+ "regions": [],
+ "tracks": []
+}

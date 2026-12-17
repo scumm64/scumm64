@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SCUMM64 — music curation</title>
+<style>
+  :root {
+    --bg:#14141c; --panel:#1c1c26; --panel2:#232330; --line:#33334a;
+    --fg:#d8d8e4; --dim:#8a8aa0; --accent:#7fd4ff; --ok:#6ee7a0;
+    --warn:#ffcc66; --bad:#ff7a7a;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:13px/1.45 ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
+  button { font:inherit; background:var(--panel2); color:var(--fg);
+           border:1px solid var(--line); border-radius:4px; padding:3px 9px; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:#25506b; border-color:var(--accent); }
+  button.on { background:#3a2a2a; border-color:var(--bad); color:var(--bad); }
+  button:disabled { opacity:.4; cursor:default; }
+  input,select,textarea { font:inherit; background:var(--bg); color:var(--fg);
+           border:1px solid var(--line); border-radius:4px; padding:2px 4px; }
+  header { padding:8px 14px; border-bottom:1px solid var(--line); background:var(--panel);
+           position:sticky; top:0; z-index:5; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  header b { font-size:15px; }
+  header .sep { width:1px; height:22px; background:var(--line); }
+  #status { color:var(--dim); min-width:200px; }
+  #status.busy { color:var(--warn); }
+  #status.err { color:var(--bad); }
+  main { display:grid; grid-template-columns:230px 1fr; height:calc(100vh - 48px); }
+  .left { border-right:1px solid var(--line); overflow:auto; }
+  .right { overflow:auto; padding:12px 16px; }
+  .trow { padding:6px 10px; border-bottom:1px solid #24243050; cursor:pointer; }
+  .trow:hover { background:var(--panel2); }
+  .trow.sel { background:#25384a; }
+  .trow .sub { color:var(--dim); font-size:11px; }
+  .trow .cur { color:var(--ok); font-size:11px; float:right; }
+  h2 { margin:0 0 4px; font-size:15px; }
+  .meta { color:var(--dim); margin-bottom:10px; }
+  table { border-collapse:collapse; margin-bottom:10px; }
+  th { text-align:left; color:var(--dim); font-weight:normal; padding:2px 6px; border-bottom:1px solid var(--line); }
+  td { padding:3px 6px; border-bottom:1px solid #24243080; }
+  tr.chrow:hover td { background:#1f1f2b; }
+  tr.focus td { background:#25384a; }
+  .sw { width:14px; height:14px; border-radius:3px; display:inline-block; vertical-align:-2px; cursor:pointer; }
+  td.v select { width:48px; }
+  td.adsr input { width:30px; text-align:center; }
+  .kept { color:var(--ok); }
+  .lost { color:var(--warn); }
+  .hint { color:var(--dim); font-size:11px; }
+  .rollwrap { position:relative; overflow-x:auto; overflow-y:hidden; border:1px solid var(--line);
+              background:#0e0e14; border-radius:4px; }
+  canvas { display:block; }
+  #tip { position:fixed; pointer-events:none; background:#000d; border:1px solid var(--line);
+         padding:3px 6px; border-radius:4px; font-size:11px; display:none; z-index:20; white-space:pre; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; color:var(--dim); font-size:11px; margin:6px 0; align-items:center; }
+  .legend i { display:inline-block; width:22px; height:9px; margin-right:4px; vertical-align:0; border-radius:2px; }
+  .rollbar { display:flex; gap:10px; align-items:center; margin:8px 0 4px; flex-wrap:wrap; }
+  textarea { width:100%; height:48px; }
+  .totals span { margin-right:12px; }
+</style>
+</head>
+<body>
+<header>
+  <b>SCUMM64 music</b>
+  <span id="gameSel"></span>
+  <a href="/switch" style="color:var(--accent)">Switch lab</a>
+  <span class="sep"></span>
+  <button id="bOrig" title="The original AdLib music (Player_AD on Nuked OPL)">▶ Original</button>
+  <button id="bOrigKept" title="Original, only the channels routed to a voice and minus removed notes">▶ Original: kept</button>
+  <button id="bSid" class="primary" title="The SID result of the current settings">▶ SID</button>
+  <button id="bStop">■</button>
+  <span class="hint">SID voices:</span>
+  <button class="vm" data-v="1">V1</button><button class="vm" data-v="2">V2</button><button class="vm" data-v="3">V3</button>
+  <audio id="audio" controls style="height:28px;width:300px"></audio>
+  <span class="sep"></span>
+  <button id="bSave" class="primary">Save</button>
+  <button id="bRevert" title="Back to the saved settings">Revert</button>
+  <button id="bAuto" title="Start over from the automatic downmix (not saved until you Save)">Auto</button>
+  <span id="status"></span>
+</header>
+<main>
+  <div class="left" id="tracks"></div>
+  <div class="right" id="detail"><div class="hint">Pick a track.</div></div>
+</main>
+<div id="tip"></div>
+<script>
+const COLORS = ['#ff7a7a','#ffb35c','#ffe066','#6ee7a0','#5cd2ff','#8c9cff','#d38cff','#ff8cc8',
+                '#c8c8c8','#a0e0c0','#e0c0a0','#a0a0e0','#e0a0a0','#a0e0e0','#e0e0a0','#c0a0e0'];
+const VOICES = ['V1','V2','V3'];
+const STATUS_TXT = {kept:'kept', shortened:'kept, cut short by a later note', arp:'kept inside an arpeggiated chord',
+  cut:'lost a same-tick collision',
+  dropped:'dropped: no voice free', removed:'removed by you', unrouted:'channel on no voice'};
+let S = {tracks:[], ref:false, cur:null, t:null, entry:null, saved:null, notes:[], stats:null,
+         muteV:new Set(), focus:null, pps:60, playing:null, audioMap:null, cue:0};
+const $ = id => document.getElementById(id);
+const audio = $('audio');
+
+function status(msg, cls='') { const s=$('status'); s.textContent=msg; s.className=cls; }
+async function api(url, body) {
+  const r = await fetch(url, body===undefined ? {} : {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(body)});
+  const j = await r.json();
+  if (!r.ok || j.error) throw new Error(j.error || r.status);
+  return j;
+}
+const clone = o => JSON.parse(JSON.stringify(o));
+const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+function dirty() { return S.entry && !same(S.entry, S.saved); }
+
+async function loadTracks() {
+  const j = await api('/api/tracks');
+  S.tracks = j.tracks; S.ref = j.reference;
+  if (!S.ref) { $('bOrig').disabled = $('bOrigKept').disabled = true; }
+  renderTracks();
+}
+function renderTracks() {
+  $('tracks').innerHTML = S.tracks.map(t => `<div class="trow ${t.id===S.cur?'sel':''}" data-id="${t.id}">
+    ${t.curated?'<span class="cur">curated</span>':''}<div>SO_${String(t.id).padStart(3,'0')} ${t.name}</div>
+    <div class="sub">room ${t.room}${t.dups.length?' · also '+t.dups.join(', '):''}</div></div>`).join('');
+  document.querySelectorAll('.trow').forEach(el => el.onclick = () => openTrack(+el.dataset.id));
+}
+
+async function openTrack(id) {
+  if (dirty() && !confirm('Unsaved changes on this track will be lost. Continue?')) return;
+  stop(); S.cue = 0;
+  S.cur = id; renderTracks(); status('loading…', 'busy');
+  const t = await api('/api/track/' + id);
+  S.t = t; S.trk = 0; S.entry = clone(t.entry); S.saved = clone(t.entry);
+  S.notes = t.notes; S.stats = t.stats; S.focus = null;
+  renderDetail(); status(t.curated ? 'curated' : 'automatic (not curated yet)');
+}
+
+// ---- entry editing -------------------------------------------------------
+function prio(ch, v) { const i = S.entry.voices[v].indexOf(ch); return i < 0 ? '' : i + 1; }
+function setPrio(ch, v, p) {
+  const list = S.entry.voices[v].filter(c => c !== ch);
+  if (p) list.splice(Math.min(p - 1, list.length), 0, ch);
+  S.entry.voices[v] = list;
+}
+function ov(ch) { return S.entry.channels[String(ch)] || {}; }
+function setOv(ch, key, val) {
+  const o = Object.assign({}, ov(ch));
+  if (val === null || val === '' || val === 0 || val === undefined) delete o[key]; else o[key] = val;
+  if (Object.keys(o).length) S.entry.channels[String(ch)] = o; else delete S.entry.channels[String(ch)];
+}
+let simTimer = null;
+function changed() {
+  clearTimeout(simTimer);
+  simTimer = setTimeout(async () => {
+    const j = await api(`/api/track/${S.cur}/simulate?trk=${S.trk||0}`, {entry:S.entry});
+    S.notes = j.notes; S.stats = j.stats; renderTable(); drawRoll();
+  }, 80);
+  updateDirty();
+}
+function updateDirty() {
+  $('bSave').disabled = !dirty(); $('bRevert').disabled = !dirty();
+  if (dirty()) status('unsaved changes', 'busy');
+}
+
+// An iMUSE song's other SMF tracks (endings): the unsaved entry stays as it is.
+async function selectSmfTrack(trk) {
+  stop(); S.cue = 0; status('loading…', 'busy');
+  const t = await api(`/api/track/${S.cur}?trk=${trk}`);
+  S.t = t; S.trk = trk; S.focus = null;
+  const j = await api(`/api/track/${S.cur}/simulate?trk=${trk}`, {entry:S.entry});
+  S.notes = j.notes; S.stats = j.stats;
+  renderDetail(); status(t.curated ? 'curated' : 'automatic (not curated yet)');
+}
+const removedKey = ch => S.trk ? `${S.trk}:${ch}` : String(ch);
+
+// ---- detail ------------------------------------------------------------
+function renderDetail() {
+  const t = S.t;
+  $('detail').innerHTML = `
+    <h2>SO_${String(t.id).padStart(3,'0')} · ${t.name}</h2>
+    <div class="meta">room ${t.room} · ${t.duration.toFixed(1)} s · ${t.looping?'loops':'plays once'}${t.dups.length?' · same music as '+t.dups.join(', '):''}</div>
+    ${t.unmodelled.length?`<div class="meta">approximate here: this song has ${t.unmodelled.join(', ')}, which the roll and the SID preview do not follow</div>`:''}
+    ${t.smf_tracks.length>1?`<div class="meta">track <select id="smfTrack">${t.smf_tracks.map(r=>
+      `<option value="${r.track}" ${r.track===S.trk?'selected':''}>${r.track===0?'main':'ending '+r.track} · ${r.seconds.toFixed(1)} s · ${r.notes} notes${r.loops?' · loops':''}</option>`).join('')}</select>
+      <span class="hint">routing and patches are per song; removed notes are per track</span></div>`:''}
+    <table id="chtab"></table>
+    <div class="hint">V1-V3: priority of that channel on that voice (1 = highest, blank = not on it).
+      A note takes a free voice that lists its channel, else replaces a note of equal or lower priority.
+      Click a colour to focus a channel in the roll. ▶ plays that channel alone on the original AdLib.</div>
+    <div class="rollbar">
+      <span>zoom</span><input type="range" id="zoom" min="15" max="400" value="${S.pps}">
+      <label><input type="checkbox" id="chordLast" ${S.entry.chords==='last'?'checked':''}> chords keep last note (default: highest)</label>
+      <span class="hint">click a note to remove / restore it</span>
+    </div>
+    <div class="legend">
+      <span><i style="background:#8c9cff"></i>kept</span>
+      <span><i style="background:linear-gradient(90deg,#8c9cff 50%,#8c9cff44 50%)"></i>cut short</span>
+      <span><i style="background:#8c9cff;outline:1px solid #fff"></i>in an arpeggio</span>
+      <span><i style="border:1px dashed #8c9cff;"></i>cut / dropped</span>
+      <span><i style="background:#ff7a7a55;border:1px solid #ff7a7a"></i>removed</span>
+      <span><i style="background:#8c9cff22"></i>channel on no voice</span>
+      <span>lanes below = what each SID voice plays</span>
+    </div>
+    <div class="rollwrap" id="rollwrap"><canvas id="roll"></canvas></div>
+    <div class="totals" id="totals"></div>
+    <div style="margin-top:8px"><div class="hint">notes</div><textarea id="notes" placeholder="what you decided and why">${S.entry.notes||''}</textarea></div>`;
+  if ($('smfTrack')) $('smfTrack').onchange = e => selectSmfTrack(+e.target.value);
+  $('zoom').oninput = e => { S.pps = +e.target.value; drawRoll(); };
+  $('chordLast').onchange = e => { S.entry.chords = e.target.checked ? 'last' : 'top'; changed(); };
+  $('notes').oninput = e => { if (e.target.value) S.entry.notes = e.target.value; else delete S.entry.notes; updateDirty(); };
+  renderTable(); drawRoll(); updateDirty(); hookRoll();
+}
+
+function renderTable() {
+  const by = S.stats.by_channel;
+  const rows = S.t.channels.map(c => {
+    const ch = c.channel, o = ov(ch), st = by[String(ch)] || {};
+    const kept = (st.kept||0) + (st.shortened||0) + (st.arp||0);
+    const vs = VOICES.map(v => `<td class="v"><select data-ch="${ch}" data-v="${v}">
+        <option value="">–</option>${[1,2,3,4,5,6,7,8].map(p=>`<option ${prio(ch,v)===p?'selected':''}>${p}</option>`).join('')}
+      </select></td>`).join('');
+    const wf = `<select data-ch="${ch}" data-k="waveform"><option value="">auto (${c.auto.waveform})</option>
+       ${['triangle','saw','pulse','noise'].map(w=>`<option ${o.waveform===w?'selected':''}>${w}</option>`).join('')}</select>`;
+    const oc = `<select data-ch="${ch}" data-k="octave">${[-3,-2,-1,0,1,2,3].map(n=>`<option value="${n}" ${(o.octave||0)===n?'selected':''}>${n>0?'+'+n:n}</option>`).join('')}</select>`;
+    const ad = (o.adsr || [null,null,null,null]).map((x,i)=>`<input data-ch="${ch}" data-i="${i}" value="${x===null?'':x}" placeholder="${c.auto.adsr[i]}">`).join('');
+    return `<tr class="chrow ${S.focus===ch?'focus':''}">
+      <td><span class="sw" data-ch="${ch}" style="background:${COLORS[ch]}"></span> ch${ch}</td>
+      <td>${c.archetype.toLowerCase()}${c.silent?` <span class="hint" title="the original does not play this channel unless a script turns it on">silent: ${c.silent}</span>`:''}</td><td>${c.count}</td><td>${c.lo}–${c.hi}</td>
+      ${vs}<td>${wf}</td><td>${oc}</td><td class="adsr">${ad}</td>
+      <td><input type="checkbox" data-arp="${ch}" ${o.arp?'checked':''} title="chords on this channel arpeggiate instead of losing notes"></td>
+      <td class="${kept===c.count?'kept':'lost'}">${kept}/${c.count}</td>
+      <td><button data-solo="${ch}" ${S.ref?'':'disabled'}>▶</button></td></tr>`;
+  }).join('');
+  $('chtab').innerHTML = `<tr><th>channel</th><th>kind</th><th>notes</th><th>range</th>
+     <th>V1</th><th>V2</th><th>V3</th><th>waveform</th><th>oct</th><th>A D S R</th><th>arp</th><th>heard</th><th>orig</th></tr>` + rows;
+  $('chtab').querySelectorAll('td.v select').forEach(el => el.onchange = () => {
+    setPrio(+el.dataset.ch, el.dataset.v, el.value ? +el.value : 0); changed(); });
+  $('chtab').querySelectorAll('select[data-k]').forEach(el => el.onchange = () => {
+    const v = el.dataset.k === 'octave' ? +el.value : el.value; setOv(+el.dataset.ch, el.dataset.k, v); changed(); });
+  $('chtab').querySelectorAll('td.adsr input').forEach(el => el.onchange = () => {
+    const ch = +el.dataset.ch, c = S.t.channels.find(x=>x.channel===ch);
+    const cur = (ov(ch).adsr || c.auto.adsr).slice();
+    if (el.value === '' ) { // clearing any field drops the whole override
+      setOv(ch, 'adsr', null);
+    } else { cur[+el.dataset.i] = Math.max(0, Math.min(15, parseInt(el.value)||0)); setOv(ch, 'adsr', cur); }
+    changed(); renderTable(); });
+  $('chtab').querySelectorAll('input[data-arp]').forEach(el => el.onchange = () => {
+    setOv(+el.dataset.arp, 'arp', el.checked ? true : null); changed(); });
+  $('chtab').querySelectorAll('.sw').forEach(el => el.onclick = () => {
+    const ch = +el.dataset.ch; S.focus = S.focus === ch ? null : ch; renderTable(); drawRoll(); });
+  $('chtab').querySelectorAll('button[data-solo]').forEach(el => el.onclick = () => play('orig', {solo:[+el.dataset.solo]}, `original ch${el.dataset.solo} solo`));
+  const tot = S.stats.total, n = S.notes.length;
+  $('totals').innerHTML = `<span>${n} source notes:</span>` + ['kept','shortened','arp','cut','dropped','removed','unrouted']
+     .filter(k=>tot[k]).map(k=>`<span>${tot[k]} ${k}</span>`).join('');
+}
+
+// ---- piano roll ----------------------------------------------------------
+const RH = 5, LANE = 16, PADT = 12;
+let geo = null;
+function drawRoll() {
+  const cv = $('roll'); if (!cv) return;
+  const t = S.t, lo = Math.min(...t.channels.map(c=>c.lo)) - 2, hi = Math.max(...t.channels.map(c=>c.hi)) + 2;
+  const W = Math.ceil(t.duration * S.pps) + 40, rollH = (hi - lo + 1) * RH + PADT;
+  const H = rollH + 3 * LANE + 10;
+  cv.width = W; cv.height = H;
+  geo = {lo, hi, rollH, W, H};
+  const g = cv.getContext('2d');
+  g.fillStyle = '#0e0e14'; g.fillRect(0,0,W,H);
+  // octave lines + seconds grid
+  g.fillStyle = '#1b1b26';
+  for (let n = lo; n <= hi; n++) if (n % 12 === 0) g.fillRect(0, y(n), W, 1);
+  g.fillStyle = '#5a5a70'; g.font = '10px monospace';
+  for (let s = 0; s <= t.duration; s += (S.pps < 40 ? 10 : 5)) {
+    g.fillStyle = '#20202c'; g.fillRect(s*S.pps, 0, 1, H);
+    g.fillStyle = '#5a5a70'; g.fillText(s+'s', s*S.pps+2, 9);
+  }
+  const fade = c => c + '44', faint = c => c + '22';
+  for (const n of S.notes) {
+    const col = COLORS[n.ch], x0 = n.t0 * S.pps, x1 = Math.max(x0 + 2, n.t1 * S.pps), yy = y(n.note);
+    const dim = S.focus !== null && S.focus !== n.ch;
+    g.globalAlpha = dim ? 0.18 : 1;
+    if (n.status === 'kept') { g.fillStyle = col; g.fillRect(x0, yy, x1 - x0, RH - 1); }
+    else if (n.status === 'arp') {
+      const xe = Math.max(x0 + 2, (n.end ?? n.t1) * S.pps);
+      g.fillStyle = col; g.fillRect(x0, yy, xe - x0, RH - 1);
+      g.strokeStyle = '#ffffffaa'; g.strokeRect(x0 + .5, yy + .5, xe - x0 - 1, RH - 2);
+    }
+    else if (n.status === 'shortened') {
+      const xe = Math.max(x0 + 2, n.end * S.pps);
+      g.fillStyle = fade(col); g.fillRect(x0, yy, x1 - x0, RH - 1);
+      g.fillStyle = col; g.fillRect(x0, yy, xe - x0, RH - 1);
+    } else if (n.status === 'removed') {
+      g.fillStyle = '#ff7a7a55'; g.fillRect(x0, yy, x1 - x0, RH - 1);
+      g.strokeStyle = '#ff7a7a'; g.strokeRect(x0 + .5, yy + .5, x1 - x0 - 1, RH - 2);
+    } else if (n.status === 'unrouted') { g.fillStyle = faint(col); g.fillRect(x0, yy, x1 - x0, RH - 1); }
+    else { g.setLineDash([2,2]); g.strokeStyle = col; g.strokeRect(x0 + .5, yy + .5, x1 - x0 - 1, RH - 2); g.setLineDash([]); }
+  }
+  g.globalAlpha = 1;
+  // voice lanes
+  VOICES.forEach((v, i) => {
+    const ly = rollH + 4 + i * LANE;
+    g.fillStyle = '#16161f'; g.fillRect(0, ly, W, LANE - 2);
+    for (const n of S.notes) if (n.voice === v) {
+      const xe = (n.end ?? n.t1) * S.pps;
+      g.fillStyle = COLORS[n.ch]; g.globalAlpha = (S.focus !== null && S.focus !== n.ch) ? 0.25 : 1;
+      g.fillRect(n.t0 * S.pps, ly + 1, Math.max(2, xe - n.t0 * S.pps), LANE - 4);
+    }
+    g.globalAlpha = 1; g.fillStyle = '#000c'; g.fillRect(0, ly, 20, LANE - 2);
+    g.fillStyle = '#ddd'; g.fillText(v, 3, ly + 11);
+  });
+  drawHead();
+}
+function y(note) { return PADT + (geo.hi - note) * RH; }
+function noteAt(px, py) {
+  if (!geo || py > geo.rollH) return null;
+  const t = px / S.pps; let best = null;
+  for (const n of S.notes) {
+    const yy = y(n.note);
+    if (py >= yy - 1 && py <= yy + RH && t >= n.t0 - 2/S.pps && t <= Math.max(n.t1, n.t0 + 3/S.pps)) {
+      if (S.focus !== null && n.ch !== S.focus) continue;
+      best = n;
+    }
+  }
+  return best;
+}
+function hookRoll() {
+  const cv = $('roll'), tip = $('tip');
+  cv.onmousemove = e => {
+    const r = cv.getBoundingClientRect(), n = noteAt(e.clientX - r.left, e.clientY - r.top);
+    if (!n) { tip.style.display = 'none'; cv.style.cursor = 'default'; return; }
+    cv.style.cursor = 'pointer';
+    tip.style.display = 'block'; tip.style.left = (e.clientX + 12) + 'px'; tip.style.top = (e.clientY + 12) + 'px';
+    tip.textContent = `ch${n.ch} note #${n.k}  pitch ${n.note}\n${n.t0.toFixed(2)}–${n.t1.toFixed(2)} s\n${STATUS_TXT[n.status]}${n.voice?' on '+n.voice:''}`;
+  };
+  cv.onmouseleave = () => tip.style.display = 'none';
+  cv.onclick = e => {
+    const r = cv.getBoundingClientRect(), n = noteAt(e.clientX - r.left, e.clientY - r.top);
+    if (!n) { // click empty space: seek (playing or paused), or set the
+      // start point the next play begins from (stopped)
+      const tsec = Math.max(0, Math.min((e.clientX - r.left) / S.pps, S.t ? S.t.duration : Infinity));
+      S.cue = tsec;
+      if (S.audioMap && audio.src) audio.currentTime = S.audioMap.toAudio(tsec);
+      drawHead();
+      return;
+    }
+    const key = removedKey(n.ch), list = new Set(S.entry.removed[key] || []);
+    list.has(n.k) ? list.delete(n.k) : list.add(n.k);
+    if (list.size) S.entry.removed[key] = [...list].sort((a,b)=>a-b); else delete S.entry.removed[key];
+    changed();
+  };
+}
+
+// ---- playback ------------------------------------------------------------
+let headRAF = null;
+function drawHead() {
+  const cv = $('roll'); if (!cv || !geo) return;
+  const ov = $('headcv') || (() => { const c = document.createElement('canvas'); c.id = 'headcv';
+      c.style.position = 'absolute'; c.style.left = '0'; c.style.top = '0'; c.style.pointerEvents = 'none';
+      $('rollwrap').appendChild(c); return c; })();
+  ov.width = geo.W; ov.height = geo.H;
+  const g = ov.getContext('2d'); g.clearRect(0, 0, geo.W, geo.H);
+  const live = S.audioMap && audio.src;
+  if (!live && !S.cue) return;
+  const x = (live ? S.audioMap.toRoll(audio.currentTime) : S.cue) * S.pps;
+  g.fillStyle = live ? '#ffffffcc' : '#ffd24acc'; g.fillRect(x, 0, 1.5, geo.H);
+  const wrap = $('rollwrap');
+  if (!audio.paused && (x < wrap.scrollLeft || x > wrap.scrollLeft + wrap.clientWidth - 40))
+    wrap.scrollLeft = Math.max(0, x - 60);
+}
+function tick() { drawHead(); if (!audio.paused) headRAF = requestAnimationFrame(tick); }
+audio.onplay = () => { cancelAnimationFrame(headRAF); tick(); };
+audio.onpause = () => {   // a pause leaves the start point where it stopped
+  if (S.audioMap && audio.src) S.cue = audio.ended ? 0 : S.audioMap.toRoll(audio.currentTime);
+  drawHead();
+};
+audio.onseeked = drawHead;
+function stop() { audio.pause(); audio.removeAttribute('src'); audio.load(); S.audioMap = null; drawHead(); }
+
+async function play(what, extra, label) {
+  if (!S.t) return;
+  status(`rendering ${label}…`, 'busy');
+  try {
+    const body = Object.assign({what, entry:S.entry, mute_voices:[...S.muteV]}, extra || {});
+    const j = await api(`/api/track/${S.cur}/render`, {...body, trk:S.trk||0});
+    const dur = S.t.duration, loop = S.t.looping;
+    // SID frames follow the roll's clock; the original runs Player_AD's own
+    // (slightly faster) clock, mapped by the ratio of the two lengths.
+    const k = what === 'orig' ? (S.t.true_duration || dur) / dur : 1;
+    S.audioMap = {
+      toRoll: a => { let r = a / k; return loop ? r % dur : Math.min(r, dur); },
+      toAudio: r => r * k,
+    };
+    audio.src = j.url;
+    if (S.cue) {   // start from the point picked on the timeline
+      await new Promise(res => audio.readyState >= 1 ? res() : audio.addEventListener('loadedmetadata', res, {once:true}));
+      audio.currentTime = S.audioMap.toAudio(S.cue);
+    }
+    await audio.play();
+    status(`playing ${label}` + (dirty() ? ' (unsaved settings)' : ''));
+  } catch (e) { status(String(e.message || e), 'err'); }
+}
+$('bOrig').onclick = () => play('orig', {}, 'original');
+$('bOrigKept').onclick = () => play('orig', {kept_only:true}, 'original, kept channels/notes');
+$('bSid').onclick = () => play('sid', {}, 'SID' + (S.muteV.size ? ' (muted ' + [...S.muteV].map(v=>'V'+v).join(',') + ')' : ''));
+$('bStop').onclick = stop;
+document.querySelectorAll('.vm').forEach(b => b.onclick = () => {
+  const v = +b.dataset.v; S.muteV.has(v) ? S.muteV.delete(v) : S.muteV.add(v);
+  b.classList.toggle('on', S.muteV.has(v)); b.title = S.muteV.has(v) ? 'muted' : '';
+});
+$('bSave').onclick = async () => {
+  await api(`/api/track/${S.cur}/save`, {entry:S.entry});
+  S.saved = clone(S.entry); S.tracks.find(t=>t.id===S.cur).curated = true; renderTracks(); updateDirty(); status('saved');
+};
+$('bRevert').onclick = () => { S.entry = clone(S.saved); renderDetail(); changed(); status('reverted'); };
+$('bAuto').onclick = () => { S.entry = clone(S.t.auto_entry); renderDetail(); changed(); };
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+  if (e.code === 'Space') { e.preventDefault(); audio.src ? (audio.paused ? audio.play() : audio.pause()) : $('bSid').click(); }
+});
+window.onbeforeunload = e => { if (dirty()) { e.preventDefault(); return ''; } };
+loadTracks().catch(e => status(String(e), 'err'));
+</script>
+<script src="/curate_games.js" data-into="#gameSel"></script>
+</body>
+</html>

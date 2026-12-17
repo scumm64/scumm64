@@ -1,0 +1,63 @@
+{
+ "_doc": "C64 -> Towns sound pairing reviewed by ear (tools/audio/zak_c64_sound_match.py applies it over its draft, basis 'ear'; the draft covers the rest). pairs: Towns id -> C64 sound id. added: new sound ids that this recipe's source patches start (not in the Towns release). towns_only: Towns sounds with no C64 counterpart. Sound ids must be below 128 (the driver's id table, snd_rom.s); 5-7 have no Towns resource and no Towns script starts them.",
+ "pairs": {
+  "3": {
+   "c64": 2,
+   "note": "light switch"
+  },
+  "15": {
+   "c64": 17,
+   "note": "sink; Towns also plays it for the fish bowl, C64 36 there"
+  },
+  "62": {
+   "c64": 64,
+   "note": "generic breaking sound; Towns 61/62 nearly the same"
+  },
+  "87": {
+   "c64": 124,
+   "note": "dance end; C64 89 is byte-identical"
+  },
+  "93": {
+   "c64": 95,
+   "note": "title theme; Towns' CD theme, also room music of rooms 49/51/55"
+  },
+  "113": {
+   "c64": 115,
+   "note": "match"
+  },
+  "122": {
+   "c64": 110,
+   "note": "room 54 entry (creepy); replaces Towns room music 122"
+  },
+  "130": {
+   "c64": 122,
+   "note": "room 35 (ominous); replaces Towns room music 130"
+  },
+  "134": {
+   "c64": 85,
+   "note": "Kinshasa village ambience, room 38; replaces Towns room music 134"
+  }
+ },
+ "added": {
+  "5": {
+   "c64": 81,
+   "note": "Zak snoring, intro room 58 (item c64-intro-snore)"
+  },
+  "6": {
+   "c64": 106,
+   "note": "jungle sound A, room 37 (item c64-jungle-loop)"
+  },
+  "7": {
+   "c64": 107,
+   "note": "jungle sound B, room 37 (item c64-jungle-loop)"
+  }
+ },
+ "towns_only": {
+  "2": "background noise while flying, not in the C64 release",
+  "20": "toilet flush, not in the C64 release"
+ },
+ "open": {
+  "117": "C64 117 (propelling, room 27 tram on Mars): Towns plays room music 127 in rooms 27/28; not traced yet",
+  "123": "C64 123 (keypad, room 27 'my balance is too low'): Towns plays its own effects 82/42 there"
+ }
+}

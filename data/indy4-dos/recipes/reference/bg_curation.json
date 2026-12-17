@@ -1,0 +1,10 @@
+{
+ "_doc": "Per-room background conversion settings (tools/graphics/bg_curation.py). Edited by the curate.py Backgrounds tab; read by convert_room.py and every image baker. Keys starting with _ are notes.",
+ "defaults": {},
+ "rooms": {
+  "9": {
+   "bgcolor": 0,
+   "_why": "Fullscreen room: the engine shows it on black (roomload_rom.c: bg = 0 on the fullscreen path). Unforced, png2prg put the newspaper's paper in bitpair 00, so on the C64 the paper came out black and noisy; encoded against black it is right. Not set on the other fullscreen rooms: forcing black there repaired 100-540 cells and made rooms 6 and 8 worse, and they are right unforced (plan section 9)."
+  }
+ }
+}

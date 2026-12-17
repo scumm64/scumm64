@@ -1,0 +1,592 @@
+{
+  "_comment": [
+    "Zak McKracken FM-Towns port patches (docs/plans/plan_zak_fmtowns_v3.md). Every section is declared, explicitly empty until a milestone needs it (game_config: missing sections are banned)."
+  ],
+  "source_patches": [
+    {
+      "file": "LF_*/SC_022.dmp",
+      "find_hex": "9d0240810040ff",
+      "replace_hex": "9d0240018500ff",
+      "count": 2,
+      "tag": "port",
+      "retire_when": "classOfIs takes a variable class",
+      "desc": "Port: SC_022 (object/person under the cursor) tests classOfIs(Local[2], [Local[0]]) twice, a variable class SCUMM64 cannot express; the test always failed, so Give found no one to give to. Both sit under if (Local[0]), and every caller passes 0 or 133, so the class becomes the literal 133 (same length)."
+    },
+    {
+      "file": "LF_*/SC_020.dmp",
+      "find_hex": "0405400a00",
+      "replace_hex": "0405400600",
+      "count": 1,
+      "desc": "Inventory trimmed to 6 rows (plan Q3; ScummVM trim_fmtowns_to_200_pixels, resource.cpp:1773): SC_020 [0011] if (Local[5] <= 10) -> 6. ScummVM rewrites the first five bytes equal to 10; this patches the five literals by their instructions."
+    },
+    {
+      "file": "LF_*/SC_020.dmp",
+      "find_hex": "3805400a00",
+      "replace_hex": "3805400600",
+      "count": 1,
+      "desc": "Inventory trimmed to 6 rows (plan Q3; ScummVM trim_fmtowns_to_200_pixels, resource.cpp:1773): SC_020 [001D] if (Local[5] >= 10) -> 6. ScummVM rewrites the first five bytes equal to 10; this patches the five literals by their instructions."
+    },
+    {
+      "file": "LF_*/SC_020.dmp",
+      "find_hex": "3a05400a00",
+      "replace_hex": "3a05400600",
+      "count": 1,
+      "desc": "Inventory trimmed to 6 rows (plan Q3; ScummVM trim_fmtowns_to_200_pixels, resource.cpp:1773): SC_020 [0024] Local[5] -= 10 -> 6. ScummVM rewrites the first five bytes equal to 10; this patches the five literals by their instructions."
+    },
+    {
+      "file": "LF_*/SC_020.dmp",
+      "find_hex": "4402400a00",
+      "replace_hex": "4402400600",
+      "count": 1,
+      "desc": "Inventory trimmed to 6 rows (plan Q3; ScummVM trim_fmtowns_to_200_pixels, resource.cpp:1773): SC_020 [007A] unless (Local[2] > 10) (the row-fill loop) -> 6. ScummVM rewrites the first five bytes equal to 10; this patches the five literals by their instructions."
+    },
+    {
+      "file": "LF_*/SC_020.dmp",
+      "find_hex": "4405400a00",
+      "replace_hex": "4405400600",
+      "count": 1,
+      "desc": "Inventory trimmed to 6 rows (plan Q3; ScummVM trim_fmtowns_to_200_pixels, resource.cpp:1773): SC_020 [00EA] if (Local[5] > 10) (the arrows) -> 6. ScummVM rewrites the first five bytes equal to 10; this patches the five literals by their instructions."
+    },
+    {
+      "file": "LF_*/SC_036.dmp",
+      "find_hex": "7a7409059800d000",
+      "replace_hex": "7a7409059800be00",
+      "count": 1,
+      "desc": "Inventory trimmed to 6 rows: SC_036 [02CE] VerbOps(116 'down arrow', SetXY(152,208)) -> SetXY(152,190), ScummVM's 200-line workaround (script_v5.cpp:3181, top -= 18): the arrow sits beside the third row instead of below the screen."
+    },
+    {
+      "file": "LF_*/SC_167.dmp",
+      "find_hex": "46696e69736865642064726177696e67",
+      "replace_hex": "446f6e652064726177696e6740404040",
+      "count": 1,
+      "desc": "Verb 31's label in the map-drawing scene, 'Finished drawing' (16 characters), is one over SCUMM64's 15-byte verb-label store: 'Done drawing' + '@' padding (same length, so no offset moves; the converter drops '@' as ScummVM's renderer does). Port patch: retire when the label store grows (a packed label pool)."
+    },
+    {
+      "file": "LF_008/RO/objects/0191_door/OC.dmp",
+      "tag": "port",
+      "retire_when": "never (a cart seam)",
+      "desc": "Cart seam: airport door, host 8 (London 141 -> 133, Mexico 142 -> 168, Seattle 144 -> 12, San Francisco 145 -> 3). loadRoomWithEgo(Var[314],Var[315],-1,-1) -> startScript(30,[Var[314],Var[315]]), same length (tools/games/zak_seams.py).",
+      "find_hex": "e43a013b01ffffffff",
+      "replace_hex": "0a1e813a01813b01ff",
+      "count": 1,
+      "_seam": true
+    },
+    {
+      "file": "LF_009/RO/objects/0218_outside/OC.dmp",
+      "tag": "port",
+      "retire_when": "never (a cart seam)",
+      "desc": "Cart seam: airport exit, host 9 (Cairo 146 -> 20, Kinshasa 147 -> 170, Katmandu 148 -> 17, Lima 149 -> 175). loadRoomWithEgo(Var[314],Var[315],-1,-1) -> startScript(30,[Var[314],Var[315]]), same length (tools/games/zak_seams.py).",
+      "find_hex": "e43a013b01ffffffff",
+      "replace_hex": "0a1e813a01813b01ff",
+      "count": 1,
+      "_seam": true
+    },
+    {
+      "file": "LF_014/RO/objects/0297_door/OC.dmp",
+      "tag": "port",
+      "retire_when": "never (a cart seam)",
+      "desc": "Cart seam: room 14's door (Seattle 129 -> 13, Mexico 130 -> 166, Mars 192 -> 197). loadRoomWithEgo(Var[56],Var[57],-1,-1) -> startScript(30,[Var[56],Var[57]]), same length (tools/games/zak_seams.py).",
+      "find_hex": "e438003900ffffffff",
+      "replace_hex": "0a1e813800813900ff",
+      "count": 1,
+      "_seam": true
+    },
+    {
+      "file": "LF_021/RO/objects/0396_*/OC.dmp",
+      "tag": "port",
+      "retire_when": "never (a cart seam)",
+      "desc": "Cart seam: room 21's desert (Egypt 135 -> Cairo 20, Mars 183 -> 184). loadRoomWithEgo(Var[56],Var[57],-1,-1) -> startScript(30,[Var[56],Var[57]]), same length (tools/games/zak_seams.py).",
+      "find_hex": "e438003900ffffffff",
+      "replace_hex": "0a1e813800813900ff",
+      "count": 1,
+      "_seam": true
+    },
+    {
+      "file": "LF_023/RO/objects/0403_*/OC.dmp",
+      "tag": "port",
+      "retire_when": "never (a cart seam)",
+      "desc": "Cart seam: room 23's doorway 403 (the pyramid hosts, Egypt and Mars sides). loadRoomWithEgo(Var[314],Var[315],-1,-1) -> startScript(30,[Var[314],Var[315]]), same length (tools/games/zak_seams.py).",
+      "find_hex": "e43a013b01ffffffff",
+      "replace_hex": "0a1e813a01813b01ff",
+      "count": 1,
+      "_seam": true
+    },
+    {
+      "file": "LF_023/RO/objects/0408_*/OC.dmp",
+      "tag": "port",
+      "retire_when": "never (a cart seam)",
+      "desc": "Cart seam: room 23's doorway 408 (the pyramid hosts, Egypt and Mars sides). loadRoomWithEgo(Var[324],Var[325],-1,-1) -> startScript(30,[Var[324],Var[325]]), same length (tools/games/zak_seams.py).",
+      "find_hex": "e444014501ffffffff",
+      "replace_hex": "0a1e814401814501ff",
+      "count": 1,
+      "_seam": true
+    },
+    {
+      "file": "LF_*/SC_015.dmp",
+      "tag": "port",
+      "_seam": true,
+      "retire_when": "never (a cart seam)",
+      "desc": "Kid switch seam: SC_015 [01F7] actorFollowCamera(VAR_EGO) -> startScript(93,[]), same length; SC_093 follows or makes the switch a cart trip (tools/games/zak_seams.py).",
+      "find_hex": "d20100",
+      "replace_hex": "0a5dff",
+      "count": 1
+    },
+    {
+      "file": "LF_*/SC_075.dmp",
+      "find_hex": "dd0700018600ffd80f",
+      "replace_hex": "5d2700018600ffd80f",
+      "count": 1,
+      "tag": "port",
+      "retire_when": "a global script resolves setClass/classOfIs on VAR_ME (var-obj class storage in global scripts)",
+      "desc": "Port: SC_075 (shared item verbs) names the item through VAR_ME, which a global script cannot resolve to a class bit, so the write/test was dropped or read the static row. Each site sits under `if (Var[50] == N)` and SC_015 sets VAR_ME to that same first object, so the literal id is exact (same length). Wear the wet suit (39): setClass(39,[134]); SC_131/SC_008 (Mars) and room 31 (Bermuda) never saw it worn."
+    },
+    {
+      "file": "LF_*/SC_075.dmp",
+      "find_hex": "dd0700010600ff4832",
+      "replace_hex": "5d2700010600ff4832",
+      "count": 1,
+      "tag": "port",
+      "retire_when": "a global script resolves setClass/classOfIs on VAR_ME (var-obj class storage in global scripts)",
+      "desc": "Port: SC_075 (shared item verbs) names the item through VAR_ME, which a global script cannot resolve to a class bit, so the write/test was dropped or read the static row. Each site sits under `if (Var[50] == N)` and SC_015 sets VAR_ME to that same first object, so the literal id is exact (same length). Take off the wet suit: setClass(39,[6])."
+    },
+    {
+      "file": "LF_*/SC_075.dmp",
+      "find_hex": "9d0700018600ff5600",
+      "replace_hex": "1d2200018600ff5600",
+      "count": 1,
+      "tag": "port",
+      "retire_when": "a global script resolves setClass/classOfIs on VAR_ME (var-obj class storage in global scripts)",
+      "desc": "Port: SC_075 (shared item verbs) names the item through VAR_ME, which a global script cannot resolve to a class bit, so the write/test was dropped or read the static row. Each site sits under `if (Var[50] == N)` and SC_015 sets VAR_ME to that same first object, so the literal id is exact (same length). Open the tool kit (34): classOfIs(34,[134]) (closed); it always read open, so Open never handed over the monkey wrench and the rest (35..38)."
+    },
+    {
+      "file": "LF_*/SC_075.dmp",
+      "find_hex": "dd0700010600ff1d23",
+      "replace_hex": "5d2200010600ff1d23",
+      "count": 1,
+      "tag": "port",
+      "retire_when": "a global script resolves setClass/classOfIs on VAR_ME (var-obj class storage in global scripts)",
+      "desc": "Port: SC_075 (shared item verbs) names the item through VAR_ME, which a global script cannot resolve to a class bit, so the write/test was dropped or read the static row. Each site sits under `if (Var[50] == N)` and SC_015 sets VAR_ME to that same first object, so the literal id is exact (same length). Open the tool kit: setClass(34,[6])."
+    },
+    {
+      "file": "LF_*/SC_075.dmp",
+      "find_hex": "9d0700010600ff4400",
+      "replace_hex": "1d2200010600ff4400",
+      "count": 1,
+      "tag": "port",
+      "retire_when": "a global script resolves setClass/classOfIs on VAR_ME (var-obj class storage in global scripts)",
+      "desc": "Port: SC_075 (shared item verbs) names the item through VAR_ME, which a global script cannot resolve to a class bit, so the write/test was dropped or read the static row. Each site sits under `if (Var[50] == N)` and SC_015 sets VAR_ME to that same first object, so the literal id is exact (same length). Close the tool kit: classOfIs(34,[6])."
+    },
+    {
+      "file": "LF_*/SC_075.dmp",
+      "find_hex": "dd0700018600ffd407",
+      "replace_hex": "5d2200018600ffd407",
+      "count": 1,
+      "tag": "port",
+      "retire_when": "a global script resolves setClass/classOfIs on VAR_ME (var-obj class storage in global scripts)",
+      "desc": "Port: SC_075 (shared item verbs) names the item through VAR_ME, which a global script cannot resolve to a class bit, so the write/test was dropped or read the static row. Each site sits under `if (Var[50] == N)` and SC_015 sets VAR_ME to that same first object, so the literal id is exact (same length). Close the tool kit: setClass(34,[134])."
+    },
+    {
+      "file": "LF_*/SC_075.dmp",
+      "find_hex": "9d0700018600ff1d00",
+      "replace_hex": "1d2200018600ff1d00",
+      "count": 1,
+      "tag": "port",
+      "retire_when": "a global script resolves setClass/classOfIs on VAR_ME (var-obj class storage in global scripts)",
+      "desc": "Port: SC_075 (shared item verbs) names the item through VAR_ME, which a global script cannot resolve to a class bit, so the write/test was dropped or read the static row. Each site sits under `if (Var[50] == N)` and SC_015 sets VAR_ME to that same first object, so the literal id is exact (same length). Use the tool kit: classOfIs(34,[134]) ('Maybe I should open it.')."
+    },
+    {
+      "file": "LF_*/SC_129.dmp",
+      "find_hex": "dd0700018700ff",
+      "replace_hex": "5d4700018700ff",
+      "count": 1,
+      "tag": "port",
+      "retire_when": "a global script resolves setClass/classOfIs on VAR_ME (var-obj class storage in global scripts)",
+      "desc": "Port: SC_129 (the DAT recorder, started only by object 71's handler, so VAR_ME is 71) sets class 7 ('pick it up first') through VAR_ME when Melissa takes it; a global script cannot resolve VAR_ME to a class bit, so it was dropped. Literal 71, same length."
+    }
+  ],
+  "stateful_pins": {
+    "_note": "Pawn shop items (room 7) the ego only ever gets through variables: LS_209 buys with pickupObject(Var[55]) and the tool kit's contents with pickupObject(Local[1]) over 35..38, so the literal owner scan never saw them. The tool kit (34) and wet suit (39) were pool ids (40000+), whose owner vm_set_owner16 cannot store: buying them never reached the inventory. 35/36/38/41 were cart-local on sanfran, so a cart seam wiped them (the duct tape and wire cutters never reached Mars). 'carried' makes them pickupable: one id on every two-way cart (gen_object_defs_wholegame.py). Compact ids are the SCUMM ids, so no other object moves.",
+    "carried": [
+      34,
+      35,
+      36,
+      38,
+      39,
+      41
+    ]
+  },
+  "class_pins": [
+    {
+      "obj": 34,
+      "class": 6,
+      "var": 114,
+      "bit": 5,
+      "_note": "Tool kit open/closed (class 6 = closed, set in DOBJ). SC_074 closes it when bought and SC_075 opens/closes it (literal after the SC_075 VAR_ME port patches); before, Close never stuck and Open could repeat. Pinned past the last allocated bit so no other pair's bit moves (saves keep their class state)."
+    },
+    {
+      "obj": 14,
+      "class": 7,
+      "var": 114,
+      "bit": 6,
+      "_note": "Fish bowl class 7 ('pick it up first': SC_015/SC_017 queue Pick up before acting on a class-7 object in the room). Set in DOBJ; room 1 LS_210 clears it and the dresser OC sets it again, and the only tests are through variable objects, so class_alloc never gave the pair a bit and both writes were dropped. Pinned after the tool kit."
+    },
+    {
+      "obj": 71,
+      "class": 7,
+      "var": 114,
+      "bit": 7,
+      "_note": "DAT recorder class 7, not in DOBJ: SC_129 grants it when Melissa picks it up (literal after the SC_129 port patch); tested only through variable objects (SC_015/SC_017, room 7 LS_203)."
+    },
+    {
+      "obj": 57,
+      "class": 1,
+      "var": 114,
+      "bit": 8,
+      "_note": "Yellow crystal preposition class 1 (129): room 25 LS_202 grants it near object 428 and clears it when far (EX too), so 'Use yellow crystal' asks for a second object there. Zak's preposition_overlay has no global to live in (the table is full), and SC_021 tests the tier with literal classes on a variable object, which the converter's classOfIs override reads from class bits, so a pin serves it."
+    }
+  ],
+  "global_script_replacements": {
+    "2": [
+      {
+        "when": "viewer_boot",
+        "desc": "Room-viewer boot stub (plan M2), only in the viewer cart's global_scripts_viewerboot blob. SC_2 is the intro; the stub keeps its own bytes minus the intro itself: [0x011,0x122) = the var tables (Var[226]/[221]/ACTOR_RANGE/[53]/[68]/[216]/[251], Var[289]/[213]/[132]/[211]/[135], Var[150 Bit 7]) and the 20 PseudoRoom ops (resource locks are no-ops); [0x4D0,0x4DF) = the skip path's ActorOps(1,[Costume(1),TalkColor(10),Sound(0)]) + setVarRange(Var[219],2,[11,11]); [0x51D,0x524) = its chainScript(7,[Local[4]]) + stopObjectCode (Local[4] is 0 here: the normal arrival). SC_7 then sets up the verbs, actors and kids and brings Zak into his bedroom (room 1, actorFollowCamera(VAR_EGO)). Then, for the M5 kid-switch tests, Var[152 Bit 4] = 1 and Var[250] = 1 (the Switch verb is available; SC_073 sets them in the game). Skipped: the intro rooms 46/51/55/56/58/59 and the bus ride, and the skip path's pickups (objects 82/83 in room 59).",
+        "scumm_hex": "26e2000d0001020304050607240909080826dd0005000d0d0808260f00020104263500020104cc1dbdbebfb600cc0e8182c0c100cc28838400cc2c858600cc15b78700cc2b88898a00cc168b8c00cc1bb8b900cc23c2c300cc088d8e8f909100cc099293949500cc26969700cc0f98bc00cc21999a00cc189bba00cc359c9d9e9fa0a1a2a3a4a5a6a700cc1cb4b500cc25a8a9aaabacadaeaf00cc17cfd0d1d2d3d4d5d6d7d8d9dadbdccebb00cc24c6c7c8c9cacbcccdc4c500a64400050000da2f1d157204560126d80002393926fb00033cf3f01a21011e001ad5002f001a8320010096021ad220010091001a8620010004011a678901000c0c330c04330c0c370c04370c0c3a0c043a0c0c380c0438130101010e0a0500ff26db00020b0b1a848901001afa0001004207810440ffa0"
+      },
+      {
+        "unless": [
+          "viewer_boot",
+          "world_boot",
+          "mars_boot"
+        ],
+        "desc": "San Francisco cart: the intro, with the trip probe after SC_002's setup block (tools/games/zak_seams.py). A trip bound here: state-only load, delete slot 9, replay the door exit (loadRoomWithEgo(Var[314], Var[315])). No trip: the load menu with New game (the intro).",
+        "scumm_hex": "40010100ff72002e0a00000c042e722e8026e2000d0001020304050607240909080826dd0005000d0d0808260f00020104263500020104cc1dbdbebfb600cc0e8182c0c100cc28838400cc2c858600cc15b78700cc2b88898a00cc168b8c00cc1bb8b900cc23c2c300cc088d8e8f909100cc099293949500cc26969700cc0f98bc00cc21999a00cc189bba00cc359c9d9e9fa0a1a2a3a4a5a6a700cc1cb4b500cc25a8a9aaabacadaeaf00cc17cfd0d1d2d3d4d5d6d7d8d9dadbdccebb00cc24c6c7c8c9cacbcccdc4c500a64400050000da2f1d157204560126d80002393926fb00033cf3f01a21011e001ad5002f001a8320010096021ad220010091001a8620010004011a678901000c0c330c04330c0c370c04370c0c3a0c043a0c0c380c0438c01a064000001a9201ff001a9001c90080089201ff00f8ff4892010100110008064004005d014606402e3c000018d6ff48920100004c01130101010e0a0500ff26db00020b0b0a07010100ff80680000074800000000f4ff1a9201ff001a9001690080089201ff00f8ff48920100001201489101010036001a9201ff001a9001290080089201ff00f8ff1a91010000483a01000008008a3b01010100ffa0e43a013b01ffffffff0a12ff0a13ffa02c022c044891010200600014ff0f54686973207472697020636f6e74696e756573206f6e2074686520576f726c64206361727472696467652e20496e736572742069742c207468656e2073776974636820796f757220433634206f666620616e64206f6e2e00ae0218a0ff48910103005f0014ff0f54686973207472697020636f6e74696e756573206f6e20746865204d617273206361727472696467652e20496e736572742069742c207468656e2073776974636820796f757220433634206f666620616e64206f6e2e00ae0218a1ff8018fcff130101010e0a0500ff26db00020b0b0a07010100ff80680000074800000000f4ff1a9201ff001a9001110080089201ff00f8ff08920109000e004892010000e0ff0a12ff0a13ffa0075a000040010100ff80580118a3032e78000032a000801a20000600c040010100ff1301011e0e0a0500ff26db00020b0b1a050000007200580118fc02130a011f0e0eff2d01310101f00070002d0a31010a0a001400130a0bc800ff13010500ff2e3c0000723a80050e03ff00ff001c5d802ef0000005ff02ff00ff002eb40000050003ff00ff002e7800007233328002802e3c000012a00080040200a000f8ff80440e000400f8ff802e3c000072371a0040f402850040ff00ff002e3c000080480040f40204002e3c0000080040f802040087004000460040440040f802d4ff723105bd02ff00ff001101f8802e1e0000d80f4865792120546861742773204d4521002e6900001101f680d80f5441424c4f4944205245504f525445522060535041434553204f55546020494e20445245414d2e002e7300001e0198007000804300000100780000ac00f3ff07bd02002e1e000005bb020a0002001101142e1e00001e01d8007000804300000100440000b600f3ff05bc020a0006008005b8021e0003002e1400001e0110015a00ae01011101f62e1e000007bc020007bb020007b802002e1e00001a0140040080451103014006005a014003004401401100ecff1101062e0f00001e01ec006e00ae01011101f48007bd02001e01dc006e00808005ba0213000400801101052e32000007ba0200801e01ac006e00110106ae0101a8788907002e14000018080080380e001800f8ff071103002e1e0000110107130a0b0000ff1e0a2800500080110114ae010a110af580d80f4149454545454521001e0106016e000a05ffae01011101f480801101141e01f000a8002e1800001e014000a8008043000001007800009000f3ff05be02ff00ff002e1e00003601be02ae010162055c03800072382d01380101000063002d0a38010a00006300130a0bc800ff3214001e01d00063008043000001004400007a00f3ff130a0b0000ff0a05ff110af9ae01011101f4808011011480801e017801630062051e0a00006300804300000a007800003200f3ff12e00180480200e001f8ff1a0140010007f90201808007f9020080804601404401400200eaff1101f62e1e00001e01a0006300a878890d00807c00005d280000f6ff1804002ef000003c5d62050c0d052d0a00130a0b0000ff805c030101c00c103a0c10330c10370c10380c10310c0d050c0d070c0d090c0d0a40010100ff130101010e0a0500ff26db00020b0b5801181f001a2f21000080001a2e0176000c0c3b0c043b0a04ff8068000004280000f6ff62046203bc3101c00c103b40010100ff9a04400500130101010e0a0500ff26db00020b0b723b5053002953000e5052001101ff68000003a80000020062031a13000600ad0100001a050000003c5d720014ff0f0014ff0f00c02d0a000c0d030c0d044207810440ffa0"
+      },
+      {
+        "when": "world_boot",
+        "desc": "World cart boot (tools/games/zak_seams.py): SC_002's setup + the skip path, SC_007's quiet path (verbs, actors, kids), then the trip in slot 9: state-only load, delete, replay the door exit; no trip: the load menu.",
+        "scumm_hex": "26e2000d0001020304050607240909080826dd0005000d0d0808260f00020104263500020104cc1dbdbebfb600cc0e8182c0c100cc28838400cc2c858600cc15b78700cc2b88898a00cc168b8c00cc1bb8b900cc23c2c300cc088d8e8f909100cc099293949500cc26969700cc0f98bc00cc21999a00cc189bba00cc359c9d9e9fa0a1a2a3a4a5a6a700cc1cb4b500cc25a8a9aaabacadaeaf00cc17cfd0d1d2d3d4d5d6d7d8d9dadbdccebb00cc24c6c7c8c9cacbcccdc4c500a64400050000da2f1d157204560126d80002393926fb00033cf3f01a21011e001ad5002f001a8320010096021ad220010091001a8620010004011a678901000c0c330c04330c0c370c04370c0c3a0c043a0c0c380c0438130101010e0a0500ff26db00020b0b0a07010100ff80680000074800000000f4ff1a064000001a9201ff001a9001c90080089201ff00f8ff48920101001100080640040044014606402e3c000018d6ff489201000033011a9201ff001a9001690080089201ff00f8ff48920100001a01489101020036001a9201ff001a9001290080089201ff00f8ff1a91010000483a01000008008a3b01010100ffa0e43a013b01ffffffff0a12ff0a13ffa02c022c044891010100680014ff0f54686973207472697020636f6e74696e756573206f6e207468652053616e204672616e636973636f206361727472696467652e20496e736572742069742c207468656e2073776974636820796f757220433634206f666620616e64206f6e2e00ae021898ff48910103005f0014ff0f54686973207472697020636f6e74696e756573206f6e20746865204d617273206361727472696467652e20496e736572742069742c207468656e2073776974636820796f757220433634206f666620616e64206f6e2e00ae0218a1ff8018fcff1a9201ff001a9001100080089201ff00f8ff4892010000e7ff0a12ff0a13ffa0"
+      },
+      {
+        "when": "mars_boot",
+        "desc": "Mars cart boot (tools/games/zak_seams.py): SC_002's setup + the skip path, SC_007's quiet path (verbs, actors, kids), then the trip in slot 9: state-only load, delete, replay the door exit; no trip: the load menu.",
+        "scumm_hex": "26e2000d0001020304050607240909080826dd0005000d0d0808260f00020104263500020104cc1dbdbebfb600cc0e8182c0c100cc28838400cc2c858600cc15b78700cc2b88898a00cc168b8c00cc1bb8b900cc23c2c300cc088d8e8f909100cc099293949500cc26969700cc0f98bc00cc21999a00cc189bba00cc359c9d9e9fa0a1a2a3a4a5a6a700cc1cb4b500cc25a8a9aaabacadaeaf00cc17cfd0d1d2d3d4d5d6d7d8d9dadbdccebb00cc24c6c7c8c9cacbcccdc4c500a64400050000da2f1d157204560126d80002393926fb00033cf3f01a21011e001ad5002f001a8320010096021ad220010091001a8620010004011a678901000c0c330c04330c0c370c04370c0c3a0c043a0c0c380c0438130101010e0a0500ff26db00020b0b0a07010100ff80680000074800000000f4ff1a064000001a9201ff001a9001c90080089201ff00f8ff48920101001100080640040045014606402e3c000018d6ff489201000034011a9201ff001a9001690080089201ff00f8ff48920100001b01489101030036001a9201ff001a9001290080089201ff00f8ff1a91010000483a01000008008a3b01010100ffa0e43a013b01ffffffff0a12ff0a13ffa02c022c044891010100680014ff0f54686973207472697020636f6e74696e756573206f6e207468652053616e204672616e636973636f206361727472696467652e20496e736572742069742c207468656e2073776974636820796f757220433634206f666620616e64206f6e2e00ae021898ff4891010200600014ff0f54686973207472697020636f6e74696e756573206f6e2074686520576f726c64206361727472696467652e20496e736572742069742c207468656e2073776974636820796f757220433634206f666620616e64206f6e2e00ae0218a0ff8018fcff1a9201ff001a9001100080089201ff00f8ff4892010000e7ff0a12ff0a13ffa0"
+      }
+    ],
+    "9": {
+      "desc": "Copy protection (plan 1.5): SC_9 asks the CD for a random track's length (startMusic, the FM-Towns CD query) and sets Var[151 Bit 8] (demo mode: SC_7 prints string 6, SC_12 and room 3's EN refuse) unless the answer matches. ScummVM makes every read of that bit 0 (script.cpp:772); SC_9 is its only writer, so it becomes Var[151 Bit 8] = 0. Its other work, startScript(10) ... stopScript(10), cancels out.",
+      "scumm_hex": "1a78890000a0"
+    },
+    "30": [
+      {
+        "desc": "Cart seam, San Francisco cart (tools/games/zak_seams.py): startScript(30,[obj,room]) = loadRoomWithEgo(obj,room) when this cart carries the room, else save the trip to slot 9 and ask for the other cartridge. SC_030 is dead in the game (never started).",
+        "scumm_hex": "48014000004e00080040c1001f0008004082002c000800408900250008004019001e00e48600f700ffffffffa062a51a004000001a0140a5001a0240030018c80062a51a004000001a0140a5001a0240020018b4000800400000ad0008014098009600080140b8008f00080140c5008800080140110089000801401400820008014087007b000801408b0074000801408c006d000801409b006600080140a6005f00080140a8005800080140aa005100080140af004a00080140b7004300080140ba003c00080140cf003500080140d2002e00080140d3002700080140d8002000080140db001900080140dc001200e400400140ffffffffa01a91010300180d001a910102001805009a910102409a3a0100409a3b0101402c022c041a9201ff001a9001990080089201ff00f8ff08920107005900489201000019001a9201ff001a9001c90080089201ff00f8ff0892010000400014ff0f506c6561736520707574206120666f726d61747465642073617665206469736b20696e20647269766520382e00ae022e960000188eff2e0a00001887ff14ff0f596f75722067616d6520686173206265656e2073617665642e00ae024891010200450014ff0f496e736572742074686520576f726c64206361727472696467652c207468656e2073776974636820796f757220433634206f666620616e64206f6e2e00ae0218bbff4891010300440014ff0f496e7365727420746865204d617273206361727472696467652c207468656e2073776974636820796f757220433634206f666620616e64206f6e2e00ae0218bcff8018fcff",
+        "unless": [
+          "world_boot",
+          "mars_boot"
+        ]
+      },
+      {
+        "desc": "Cart seam, World cart (tools/games/zak_seams.py): startScript(30,[obj,room]) = loadRoomWithEgo(obj,room) when this cart carries the room, else save the trip to slot 9 and ask for the other cartridge. SC_030 is dead in the game (never started).",
+        "scumm_hex": "48014000004000080040c100110008004081001e00e48600f700ffffffffa062a51a004000001a0140a5001a0240030018660062a51a004000001a0140a5001a0240010018520008004000004b0008014098003400080140b8002d00080140c5002600080140030027000801400c0020000801400d00190008014085001200e400400140ffffffffa01a91010300180d001a910101001805009a910102409a3a0100409a3b0101402c022c041a9201ff001a9001990080089201ff00f8ff08920107005900489201000019001a9201ff001a9001c90080089201ff00f8ff0892010000400014ff0f506c6561736520707574206120666f726d61747465642073617665206469736b20696e20647269766520382e00ae022e960000188eff2e0a00001887ff14ff0f596f75722067616d6520686173206265656e2073617665642e00ae0248910101004d0014ff0f496e73657274207468652053616e204672616e636973636f206361727472696467652c207468656e2073776974636820796f757220433634206f666620616e64206f6e2e00ae0218b3ff4891010300440014ff0f496e7365727420746865204d617273206361727472696467652c207468656e2073776974636820796f757220433634206f666620616e64206f6e2e00ae0218bcff8018fcff",
+        "when": "world_boot"
+      },
+      {
+        "desc": "Cart seam, Mars cart (tools/games/zak_seams.py): startScript(30,[obj,room]) = loadRoomWithEgo(obj,room) when this cart carries the room, else save the trip to slot 9 and ask for the other cartridge. SC_030 is dead in the game (never started).",
+        "scumm_hex": "48014000004700080040810018000800408200250008004089001e00e48600f700ffffffffa062a51a004000001a0140a5001a0240010018890062a51a004000001a0140a5001a0240020018750008004000006e00080140030057000801400c0050000801400d004900080140850042000801401100430008014014003c000801408b0035000801408c002e00080140a6002700080140a8002000080140aa001900080140af001200e400400140ffffffffa01a91010100180d001a910102001805009a910102409a3a0100409a3b0101402c022c041a9201ff001a9001990080089201ff00f8ff08920107005900489201000019001a9201ff001a9001c90080089201ff00f8ff0892010000400014ff0f506c6561736520707574206120666f726d61747465642073617665206469736b20696e20647269766520382e00ae022e960000188eff2e0a00001887ff14ff0f596f75722067616d6520686173206265656e2073617665642e00ae0248910101004d0014ff0f496e73657274207468652053616e204672616e636973636f206361727472696467652c207468656e2073776974636820796f757220433634206f666620616e64206f6e2e00ae0218b3ff4891010200450014ff0f496e736572742074686520576f726c64206361727472696467652c207468656e2073776974636820796f757220433634206f666620616e64206f6e2e00ae0218bbff8018fcff",
+        "when": "mars_boot"
+      }
+    ],
+    "107": [
+      {
+        "when": "world_boot",
+        "desc": "World cart: SC_107's fall, then the trip to Bermuda on the San Francisco cart (tools/games/zak_seams.py): startScript(30,[0,107,1]).",
+        "scumm_hex": "607f1a7300000072001afa0000000a17010200ff801af188010013050f0005000e0aff5d0500010000ff1d2700018600ff080013010127ff18050013010109ff2d051f01050800a0002d018401019800b40013010bc800ff1101fa13010500ff728432a000801a014006001d4d00018600ff23001a02400100d80f4765726f6e696d6f212121001a004005001101121a014001001817001a02400000d80f4f48204e4fff02001a00400a001101131a3a0000003a3a001e001c391a3900c8001a1300040013018b3900ffba390000404800400a00340048014006000600d80f4fff02001d4d00018600ff1e001a024001001a0040010011011280d80f00d80f4168686821001a01400200a80240030011011280f839003a00a5ff2e3c0000c60140a801400300188fff0a1e010000016b00010100ff8018fcff"
+      },
+      {
+        "unless": [
+          "world_boot",
+          "viewer_boot"
+        ],
+        "desc": "San Francisco cart: SC_107 resumes at its Bermuda tail when started with [1] (the trip handshake); other callers pass nothing and play it whole (tools/games/zak_seams.py).",
+        "scumm_hex": "08004001002901607f1a7300000072001afa0000000a17010200ff801af188010013050f0005000e0aff5d0500010000ff1d2700018600ff080013010127ff18050013010109ff2d051f01050800a0002d018401019800b40013010bc800ff1101fa13010500ff728432a000801a014006001d4d00018600ff23001a02400100d80f4765726f6e696d6f212121001a004005001101121a014001001817001a02400000d80f4f48204e4fff02001a00400a001101131a3a0000003a3a001e001c391a3900c8001a1300040013018b3900ffba390000404800400a00340048014006000600d80f4fff02001d4d00018600ff1e001a024001001a0040010011011280d80f00d80f4168686821001a01400200a80240030011011280f839003a00a5ff2e3c0000c60140a801400300188fff72002d011f0101a700b4001a390064003a3a00640007fa010140010100ff721f2e1e0000130181e300ff1101141101fa0aa0ff13018b3900ff3a39000900483900010003000acbff483800f60105003a3900090080f839003a00d7ff80443800f701f8ff14ff0f001d4d00010600ff08001add000100426aff1a390000003a390019001a3a0000003a3a00160008e200040012002d051f01050000460013050b0000ff2ac9ff2e3c000013018b3900ff2a6dff52011af18800001101052e2c010080c439003a00f8ffd80f576865772100ae021000003000c8000001005600d80f49276d20676c616420492068617665207468697320666c6f746174696f6e2073656174212049ff0173686f756c642062652061626c6520746f206c617374206174206c6561737420616e20686f75722e00182b00d80f4920646f6e2774206b6e6f7720686f77206c6f6e6720492063616e2074726561642077617465722100ae02a8848905001afa000100c07a0309025377696d20746f40400006ff7a010902507573680006ff801a730001004267ffa0"
+      }
+    ],
+    "93": [
+      {
+        "desc": "Kid switch seam, San Francisco cart (tools/games/zak_seams.py): SC_015's actorFollowCamera(VAR_EGO) runs here; a kid whose region (Var[308+kid]) is on another cart becomes a trip. Started with [1] by the trip handshake: follow the kid, then SC_015's verb loop for them. SC_093 is dead in the game.",
+        "scumm_hex": "08004001007f009a0140342101200801400a0051000801400b004a000801400c0043000801400d003c000801400e00350008014010002e0008014007003700080140080030000801400f0029000801401100220008014012001b0008014014001400d20100a00a1e010000015d00010300ff8018fcff0a1e010000015d00010200ff8018fcffd201001a0a4000008300000100480000070005001a0a4001001a490001001a0940010048010001000f00a839a9492005001a0940000018130048010002000c00a847a9492005001a09400000a80a402d004849000b001100a8094004007a1006ff1a0940000018150048490008000e00a8094004007a0f06ff1a09400000a809400800fa490006ff180500fa490007ff4649004449000e0084ff7a0306ff7a0e06ff7a010902507573680006ff1a780003000a12ff0a13ff6000a0",
+        "unless": [
+          "world_boot",
+          "mars_boot"
+        ]
+      },
+      {
+        "desc": "Kid switch seam, World cart (tools/games/zak_seams.py): SC_015's actorFollowCamera(VAR_EGO) runs here; a kid whose region (Var[308+kid]) is on another cart becomes a trip. Started with [1] by the trip handshake: follow the kid, then SC_015's verb loop for them. SC_093 is dead in the game.",
+        "scumm_hex": "08004001008d009a0140342101200801400a005f000801400b0058000801400c0051000801400d004a000801400e00430008014010003c000801400100450008014002003e000801400300370008014004003000080140060029000801400900220008014013001b0008014015001400d20100a00a1e010000015d00010300ff8018fcff0a1e010000015d00010100ff8018fcffd201001a0a4000008300000100480000070005001a0a4001001a490001001a0940010048010001000f00a839a9492005001a0940000018130048010002000c00a847a9492005001a09400000a80a402d004849000b001100a8094004007a1006ff1a0940000018150048490008000e00a8094004007a0f06ff1a09400000a809400800fa490006ff180500fa490007ff4649004449000e0084ff7a0306ff7a0e06ff7a010902507573680006ff1a780003000a12ff0a13ff6000a0",
+        "when": "world_boot"
+      },
+      {
+        "desc": "Kid switch seam, Mars cart (tools/games/zak_seams.py): SC_015's actorFollowCamera(VAR_EGO) runs here; a kid whose region (Var[308+kid]) is on another cart becomes a trip. Started with [1] by the trip handshake: follow the kid, then SC_015's verb loop for them. SC_093 is dead in the game.",
+        "scumm_hex": "080040010086009a014034210120080140010058000801400200510008014003004a000801400400430008014006003c000801400900350008014013002e000801401500270008014007003000080140080029000801400f00220008014012001b0008014014001400d20100a00a1e010000015d00010100ff8018fcff0a1e010000015d00010200ff8018fcffd201001a0a4000008300000100480000070005001a0a4001001a490001001a0940010048010001000f00a839a9492005001a0940000018130048010002000c00a847a9492005001a09400000a80a402d004849000b001100a8094004007a1006ff1a0940000018150048490008000e00a8094004007a0f06ff1a09400000a809400800fa490006ff180500fa490007ff4649004449000e0084ff7a0306ff7a0e06ff7a010902507573680006ff1a780003000a12ff0a13ff6000a0",
+        "when": "mars_boot"
+      }
+    ],
+    "165": [
+      {
+        "desc": "Teleport seam (tools/games/zak_seams.py): SC_165's arrival loadRoomWithEgo(Var[134],Var[247]) -> startScript(30,[Var[247]]) + 3 breakHere (same length); started with [1] by a trip handshake it resumes at that load, so the arrival plays on the destination cart.",
+        "scumm_hex": "0800400100b9025800080100010003001809001d3900010600ff2e002e780000d80f497420646f65736e2774207365656d20746f20626520646f696e6720616e797468696e672e006200480400130026002e780000d80f497420646f65736e2774207365656d20746f20776f726b20686572652e006200100000110048000001000d00a8f50008001aac0099001837001000000f0048000001000d00a8f60008001aac009a00181e00d80f49206e6565642061206d617020746f20666f637573206f6e2e00620040010500ff580118b502f2ac00ab01011301ab016574057a11090254656c65706f727420746f00050000980006ff0a18ff1a780011000a12ff48040007003f007a10090253656c6c00127a050000a80007ff7a0f0902427579001264056800a00007ff7a08025069636b2075700006ff7a0b02476976650006ffab010113017a1f0902446f6e6500050001a80006ff1af70000000a13ff804834001f000300181d020ac8ff28f700030018eaff7a11090240404040404040404040400007ff7a1f07ff7a1107ffc058007a1107ff7a1f07ff40010100ff5800d201008003000001480000840015001d4d00018600ff06001101121803001101131803001101f648f70001001e002e2c0100d80f4e6f7468696e6727732068617070656e696e672100189a010c8be3000c023c0c0a3c13010500ff1afa0001005df801019800ff626762681a13a901200000480400830007001a368900006261626b2e7800001c3b801c574804000b000400070701014804001f000200626d13010bc800ff2e7800004804000b0003000a5fff88f70004007200a831010800bc31011a3101000048f700c10007001a342100000d0048f700190007001a34210000110048f700810007001a34210000060048f700890007001a34210000080048f700820007001a34210000070088342100003421010008000a268134210000ff0a1e81f700ff8080801808006d01f7004e01860013010bc800ff802e3c00001c3c801c571101fa130181e300ff0aa0ff13010b0000ff2e3c0000c0a805002d004804000b0003000a5fff3c3b3c3cf2f7006d01f7004e0186001101fa130181e300ff13010b0000ff0aa0ff1c5748cf0007003a007a10090253656c6c00127a050000a80007ff7a0f0902427579001264056800a00007ff7a08025069636b2075700006ff7a0b02476976650006ff40010500ff1af0a8012000000c8fe3000c0e3ca80500080058000a1c010300ff1afa00010040010500ffc0ab02011301ab026574057a11090240404040404040404040400007ff7a1f07ff7a0109025075736800050000980006ff7a0209024f70656e00053000980006ff48040007003a007a08025069636b2075700007ff7a0b02476976650007ff7a10090253656c6c00127a050000a80006ff7a0f0902427579001264056800a00006ff0a18ff1a780003000a12ff0a13ffd20100c0a0"
+      }
+    ],
+    "21": [
+      {
+        "desc": "Port patch (tools/games/zak_seams.py sc021_variant): SC_021's variable-class preposition loop unrolled into four literal classOfIs tests (129..132); the converter froze the loop on class 1, so 'Use tree branch' never offered 'with'.",
+        "scumm_hex": "1a720000009d0040018100ff05001a720081009d0040018200ff05001a720082009d0040018300ff05001a720083009d0040018400ff05001a72008400a0"
+      }
+    ]
+  },
+  "global_script_patches": [],
+  "global_script_appends": [],
+  "global_script_adopt": [],
+  "global_constants": {
+    "_comment": "Unmapped SCUMM globals > 255 read as a constant; none (global_map.json places them all)."
+  },
+  "verb_remap": {
+    "_note": "Player-verb map for ids below 0x20 (see MI1's note): Zak's verbs are SCUMM ids as-is (1..17: Push .. Teleport to; 31 Done/To Zak). Empty, convert_oc_binary skipped every handler below 0x20 -- 31 of room 1's 33 objects lost their verbs and 'Pick up Sushi' answered 'I can't pick that up.'",
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 4,
+    "5": 5,
+    "6": 6,
+    "7": 7,
+    "8": 8,
+    "9": 9,
+    "10": 10,
+    "11": 11,
+    "12": 12,
+    "13": 13,
+    "14": 14,
+    "15": 15,
+    "16": 16,
+    "17": 17,
+    "18": 18,
+    "19": 19,
+    "20": 20,
+    "21": 21,
+    "22": 22,
+    "23": 23,
+    "24": 24,
+    "25": 25,
+    "26": 26,
+    "27": 27,
+    "28": 28,
+    "29": 29,
+    "30": 30,
+    "31": 31
+  },
+  "global_remap": {},
+  "indexed_array_map": {},
+  "synthetic_class_remap": {
+    "_note": "PROVISIONAL empty."
+  },
+  "dynamic_classes": {
+    "_note": "MI1's corroding-mug mechanism; Zak has none.",
+    "ram_base": "0x1DF7",
+    "obj_base": 0,
+    "obj_count": 0,
+    "class_bits": {}
+  },
+  "preposition_overlay": {
+    "_note": "None known yet.",
+    "globals": []
+  },
+  "class_alloc": {
+    "_note": "PROVISIONAL (M2): sized after the first class_alloc census.",
+    "var_tested_promote": {
+      "enabled": false,
+      "exclude_classes": [
+        24
+      ]
+    },
+    "retired_bits": [],
+    "extra_gaps": []
+  },
+  "global_registry": {
+    "_note": "No baseline collisions; no MI1-style safe puzzle.",
+    "baseline_remap_collisions": [],
+    "safe_puzzle_slots": [
+      0,
+      0
+    ]
+  },
+  "startobject_inline": [],
+  "dialogue_bridge": {},
+  "closeup_startscript_to_room": {},
+  "global_script_setstate": {},
+  "name_var_escapes": {},
+  "string_slots": {
+    "_note": "PROVISIONAL: no byte-array string slot yet.",
+    "byte_array_slot": null
+  },
+  "startscript_coord_args": {},
+  "verb_delete_text": {},
+  "literal_compare_no_remap": {},
+  "maze_oracle": {},
+  "walkbox_layout_scripts": {},
+  "anim_throttle": {
+    "enabled": false,
+    "default_ticks": 18,
+    "ticks": {},
+    "exclude": []
+  },
+  "literal_compare_pool_remap": {
+    "_comment": "none yet"
+  },
+  "prologue_free_scripts": {
+    "_note": "Global scripts whose locals the ENGINE writes, so their argument prologue is gated on SCRIPT_ARGS_FLAG (scumm2mi64/opcodes.py NO_PROLOGUE_SCRIPT_ARGC; value = SCUMM arity). 15 = VAR_SENTENCE_SCRIPT's target: verb_dispatch.s writes Local[0..2] = verb/objA/objB from the doSentence mailbox (SC_015 copies them to Var[52]/[50]/[51]). Without it the unconditional prologue replaced them with stale Global[20..22] and 'Pick up Sushi in fish bowl' did nothing (as Indy3's SC_002).",
+    "15": 3
+  },
+  "scumm_unit_x_scripts": {
+    "_comment": "PROVISIONAL none (census item).",
+    "scripts": []
+  },
+  "label_no_bg": {
+    "_note": "none yet",
+    "scripts": []
+  },
+  "global_map": {
+    "_note": "Input of tools/convert/gen_global_map.py (docs/plans/plan_zak_fmtowns_v3.md M2). Facts read from the descumm -3 -z dumps.",
+    "bits_identity": true,
+    "_bits_identity_note": "Bit[n] stays bit n&15 of Var[n>>4] (ScummVM v3): SC_167 builds Var[175] from bits and copies the word (Var[183] = Var[175]).",
+    "engine_var_limit": 56,
+    "first_free_slot": 56,
+    "low_free_slots": [],
+    "_engine_var_limit_note": "Var[0..55]: v3 engine vars plus 50..55, which Zak uses as plain globals; all keep their number.",
+    "reserved_slots": [],
+    "spare_slots": 0,
+    "pinned": {
+      "20": 254,
+      "21": 255,
+      "22": 161,
+      "400": 80,
+      "401": 84,
+      "402": 87
+    },
+    "_pinned_note": "20/21 VAR_VIRT_MOUSE_X/Y -> the mouse mirror. 22 VAR_ROOM_RESOURCE (read 5 times, pseudo-room checks; dialect.room_resource) leaves the engine's arg staging for its own slot: not MI2's shared sink, because Zak's write-only globals are written during play.",
+    "zero_vars": [
+      23
+    ],
+    "_zero_vars_note": "23 VAR_LAST_SOUND: written 0 once, read once (isSoundRunning).",
+    "sink_vars": [
+      24
+    ],
+    "_sink_vars_note": "24 VAR_CUTSCENEEXIT_KEY: written once, never read; it must leave arg staging.",
+    "dropped_vars": [],
+    "bit_arrays": {
+      "896": 16,
+      "2288": 16,
+      "2293": 16,
+      "2298": 16,
+      "2303": 16,
+      "2306": 16,
+      "2309": 16,
+      "2312": 16,
+      "2315": 16,
+      "2318": 16,
+      "2323": 16,
+      "2326": 16,
+      "2329": 16,
+      "2341": 16,
+      "2353": 16,
+      "2358": 16,
+      "2361": 16,
+      "2375": 16,
+      "2389": 16,
+      "2407": 16,
+      "2427": 16,
+      "2430": 16,
+      "2768": 16,
+      "2800": 16
+    },
+    "_bit_arrays_note": "Every indexed bit base, extent 16: indices are kid numbers 1..4 (up to 8 for Var[150 Bit 7]) or small vars; 16 keeps each run inside the words that already hold bits (Var[56], 143..152, 173, 175).",
+    "table_arrays": {
+      "56": 5,
+      "59": 10,
+      "68": 7,
+      "101": 11,
+      "102": 10,
+      "121": 5,
+      "126": 5,
+      "131": 8,
+      "137": 10,
+      "164": 3,
+      "167": 20,
+      "187": 7,
+      "194": 5,
+      "198": 5,
+      "202": 8,
+      "210": 8,
+      "218": 8,
+      "221": 5,
+      "226": 13,
+      "239": 6,
+      "245": 5,
+      "249": 5
+    },
+    "_table_arrays_note": "Var[base+i] below 256 stay in place; extents are generous (index is a kid 1..4, the ego 1..6, or a local) because they only keep moved globals off these slots.",
+    "ram_arrays": [
+      {
+        "start": 254,
+        "words": 22,
+        "bases": [
+          254,
+          258,
+          262,
+          265,
+          268,
+          271
+        ]
+      },
+      {
+        "start": 308,
+        "words": 7
+      },
+      {
+        "start": 316,
+        "words": 4
+      }
+    ],
+    "_ram_arrays_note": "254+kid, 258+kid, 262/265/268+ego and 271+1..4 (SC_008/SC_131) chain and overlap, so Var[254..275] moves as one block with its original layout. 308+ego / +0..4 (SC_015, SC_038) -> 308..314. 316+0..3: room 8's setVarRange(Var[316],4,...) and LS_203's animateCostume loop.",
+    "unmapped_bases": [],
+    "ram_regions": [
+      {
+        "addr": "0x4171",
+        "bytes": 512
+      }
+    ],
+    "_ram_regions_note": "MAIN after VMSTATE (vm_main_state.s asserts the address), reserved only as far as used, as MI2's last region.",
+    "overflow_any": true,
+    "_overflow_any_note": "The table is short by more than Zak's room-only scalars (27 left after 13 overflowed), so the least-referenced global-script scalars overflow to RAM too (never a text-escape var).",
+    "keep_in_table": [
+      277,
+      280,
+      294,
+      295,
+      301,
+      302,
+      305
+    ],
+    "_keep_in_table_note": "Used as opcode operands the converter only reads from a table slot (converter census): 277/280/294/295 actor ids (walkActorTo/putActor: SC_138's two walkers are Var[294]/[295]), 301/302/305 sound and music ids. Not Var[316]: it is the base of room 8's RAM array and room 3's three actor ops on it are a census item (converter: stage a RAM operand through a scratch slot).",
+    "_reserved_slots_note": "Cart seams (plan_zak_fmtowns_v3.md 'Cart seams', tools/games/zak_seams.py): the seam code is SCUMM source, so it names the engine's mailbox slots through ids the game never uses, pinned onto them: Var[400] -> slot 80 (save request), Var[401] -> slot 84 (travel destination cart), Var[402] -> slot 87 (save result). The game's own Var[80..89] are NOT free to sink: SC_036 reads Var[79+1..10] as the inventory rows' X (Var[90+1..10] are their Y). They are RAM array members, which frees the slots.",
+    "port_aliases": [
+      400,
+      401,
+      402
+    ],
+    "_port_aliases_note": "Ids the game never uses, pinned onto engine slots for port code written as SCUMM source (tools/games/zak_seams.py). gen_global_map applies a pin even to an unused id; global_registry does not count them as remap targets (they route to the engine slot, as the mouse mirror does)."
+  },
+  "objid_globals": {
+    "_comment": "SC_015 (the sentence script) copies the active sentence into Var[52] verb, Var[50] first object, Var[51] second object before every verb handler runs, like v5's VAR_ACTIVE_OBJECT1/2. Handlers compare them with object literals, pool objects too: OC 55 (blue crystal) tests Var[51] == 169, the drop slot (pool id 40169), and fell through to its teleport (SC_115) when the literal stayed raw.",
+    "*": [50, 51]
+  }
+}

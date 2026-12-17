@@ -1,0 +1,154 @@
+{
+ "comment": [
+  "Loom SID sound manifest (consumed by tools/audio/gen_snd_tracks.py; plan_loom_ega_v3.md M8.1). Format B music from tools/audio/music_curation.py (curation in data/loom-ega/music_curation.json, else the automatic entry), timed on Loom's own Player_AD clock (tools/audio/adlib_clock.py, game.json dialect.adlib_clock).",
+  "Loom starts music through SC_39 (startScript(39,[id]) -> startSound(Local[0])) and short stings through SC_40, from every room, so a track's home room (the LFL that stores it) says nothing about where it plays: every entry names its carts. The lists come from `tools/audio/audit_music_carts.py --game loom-ega --include-silent` (which follows script arguments); re-run it after changing a cart's room list.",
+  "Not listed, no start found on any cart: SO 14, 15, 20. Sound ids are GAME data; the engine never names them.",
+  "Regions (asserted free at pack time by tools/build/build_crt.py; ROMH regions are withdrawn from the room allocators): bank 3 $8900 = the ROML tail behind the SID driver (snd/sndrom.cfg), as on MI1; banks 5/6 ROMH $A100 = free above the $A000 page on both carts (freemap 'harvested', 2026-11-16). 21.7 KB for ~11 KB of music per cart (default arrangement, 2026-11-16): the rest is headroom for the SFX (M8.4) and curation.",
+  "The carts still build silent until game.json carts[].audio is switched on (M8, after the notes/SFX and the F6 toggle).",
+  "SFX (M8.4): sfx_manifest points at `python3 tools/audio/render_sfx_stream.py --emit-all data/loom-ega/unpacked --out-dir data/loom-ega/sid/sfx` output (derived, gitignored; ScummVM Player_AD's SFX semantics, no Loom-specific branch there). SO_1-8 are the distaff notes c..C (C4..C5, all ~16 cents flat as in the AdLib original), SO_9-12 the other effects (SO_11 a drone, looped until stopped). 12 minis, 968 B."
+ ],
+ "regions": [
+  {
+   "bank": 3,
+   "addr": "0x8900",
+   "size": 5888
+  },
+  {
+   "bank": 5,
+   "addr": "0xA100",
+   "size": 7936
+  },
+  {
+   "bank": 6,
+   "addr": "0xA100",
+   "size": 7936
+  }
+ ],
+ "sfx_manifest": "sfx/sfx_manifest.json",
+ "tracks": [
+  {
+   "id": 13,
+   "note": "sting (SC_40); home room 70; started from SC_041, SC_101, SC_105, room 26, room 28, room 31 and 1 more",
+   "carts": [
+    "cart1",
+    "cart2"
+   ]
+  },
+  {
+   "id": 16,
+   "note": "sting (SC_40); home room 69; started from SC_046, SC_047, SC_088, room 69",
+   "carts": [
+    "cart1",
+    "cart2"
+   ]
+  },
+  {
+   "id": 17,
+   "note": "sting (SC_40); home room 19; started from SC_046, room 10, room 18, room 20, room 22",
+   "carts": [
+    "cart1",
+    "cart2"
+   ]
+  },
+  {
+   "id": 18,
+   "note": "sting (SC_40); home room 70; started from SC_029, room 55",
+   "carts": [
+    "cart1",
+    "cart2"
+   ]
+  },
+  {
+   "id": 19,
+   "note": "sting (SC_40); home room 11; started from SC_049",
+   "carts": [
+    "cart1",
+    "cart2"
+   ]
+  },
+  {
+   "id": 21,
+   "note": "sting (SC_40); home room 51; started from SC_095, SC_104",
+   "carts": [
+    "cart1",
+    "cart2"
+   ]
+  },
+  {
+   "id": 22,
+   "note": "sting (SC_40); home room 69; started from room 69",
+   "carts": [
+    "cart1"
+   ]
+  },
+  {
+   "id": 23,
+   "note": "sting (SC_40); home room 70; started from SC_046, SC_047, SC_048, SC_065, SC_069, SC_078 and 23 more",
+   "carts": [
+    "cart1",
+    "cart2"
+   ]
+  },
+  {
+   "id": 25,
+   "note": "music (SC_39); home room 53; started from SC_046, SC_052, SC_104, room 3",
+   "carts": [
+    "cart1",
+    "cart2"
+   ]
+  },
+  {
+   "id": 26,
+   "note": "music (SC_39); home room 42; started from SC_090",
+   "carts": [
+    "cart2"
+   ]
+  },
+  {
+   "id": 27,
+   "note": "music (SC_39); home room 36; started from room 36",
+   "carts": [
+    "cart2"
+   ]
+  },
+  {
+   "id": 28,
+   "note": "music (SC_39); home room 25; started from room 24, room 30",
+   "carts": [
+    "cart1",
+    "cart2"
+   ]
+  },
+  {
+   "id": 29,
+   "note": "music (SC_39); home room 25; started from SC_070; also on cart2: the dragon's theme plays over the flight (room 27), and cart 2 resumes SC_70 past its startScript(39,[29]), so the cart-2 resume must restart it (M8 seam item)",
+   "carts": [
+    "cart1",
+    "cart2"
+   ]
+  },
+  {
+   "id": 30,
+   "note": "music (SC_39); home room 16; started from room 16",
+   "carts": [
+    "cart1"
+   ]
+  },
+  {
+   "id": 31,
+   "note": "music (SC_39); home room 59; started from SC_046, SC_106, room 2",
+   "carts": [
+    "cart1",
+    "cart2"
+   ]
+  },
+  {
+   "id": 32,
+   "note": "music (SC_39); home room 69; started from SC_101, room 9",
+   "carts": [
+    "cart1",
+    "cart2"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "_doc": "Reference recipe rows for data/mi1-ega/actor_obj_map.json, merged in by GamePaths.actor_obj_map() (per room: a row for an actor the port file lists updates it, others are appended); a vanilla build has none.  The curation rows: actors hidden (no sprite, no placeholder) because a planted figure draws them or because the sprite slots were spent elsewhere.  plan_vanilla_and_recipes.md M4.",
+ "10": [
+  {
+   "_item": "editorial",
+   "actor_id": 7,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "curation GUI: hidden — no sprite in this room (no placeholder)"
+  },
+  {
+   "_item": "editorial",
+   "actor_id": 8,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "curation GUI: hidden — no sprite in this room (no placeholder)"
+  },
+  {
+   "_item": "editorial",
+   "actor_id": 9,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "curation GUI: hidden — no sprite in this room (no placeholder)"
+  }
+ ],
+ "37": [
+  {
+   "_item": "room37-meathook-door-gag",
+   "actor_id": 3,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "Actor 3: hidden: no sprite in room 37 (no placeholder). One of the two big doors of Meathook's parrot gag (LS_201, CO_016 chores 6-10, 106 px wide, too wide for a sprite); the door-frame objects 478-487 still swap, only the slide is gone. The last, tiny door (actor 5) is a one-pose sprite prop (animation_overrides co016.sprite)."
+  },
+  {
+   "_item": "room37-meathook-door-gag",
+   "actor_id": 4,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "Actor 4: hidden: no sprite in room 37 (no placeholder). One of the two big doors of Meathook's parrot gag (LS_201, CO_016 chores 6-10, 106 px wide, too wide for a sprite); the door-frame objects 478-487 still swap, only the slide is gone. The last, tiny door (actor 5) is a one-pose sprite prop (animation_overrides co016.sprite)."
+  }
+ ],
+ "42": [
+  {
+   "_item": "editorial",
+   "actor_id": 5,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "Actor 5: CO_062, LS_207 (start arg). hidden: no sprite in room 42 (no placeholder); only CO_039 (actor 11) and CO_061 (actors 3/4, the fish) are curated there for now."
+  },
+  {
+   "_item": "editorial",
+   "actor_id": 6,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "Actor 6: LS_208 via SC_046. hidden: no sprite in room 42 (no placeholder); only CO_039 (actor 11) and CO_061 (actors 3/4, the fish) are curated there for now."
+  },
+  {
+   "_item": "editorial",
+   "actor_id": 7,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "Actor 7: LS_208 via SC_046. hidden: no sprite in room 42 (no placeholder); only CO_039 (actor 11) and CO_061 (actors 3/4, the fish) are curated there for now."
+  }
+ ],
+ "45": [
+  {
+   "_item": "part4-room45-bride",
+   "actor_id": 2,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "hidden: no sprite in room 45 — the bride / the monkeys (CO_011) are planted (actor_animations room 45 actor 2, objs 3000+), which frees a sprite slot for Elaine (CO_077; she overflowed before). The run-off walk lands at once, so the LS_200 source patch turns WaitForActor(2) into a delay (cart 3 part 4)."
+  }
+ ],
+ "59": [
+  {
+   "_item": "part4-room59-lechuck",
+   "actor_id": 12,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "hidden: no sprite in room 59 -- Guybrush crashing into the grog machine (SC_130: actor 12, CO_010) is planted (actor_animations room 59 actor 12, objs 4740+) (cart 3 part 4)."
+  }
+ ],
+ "70": [
+  {
+   "_item": "room70-crew-ending",
+   "actor_id": 4,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "hidden: no sprite in room 70 — Otis is planted for the crew ending (actor_animations room 70, LS_206 patches)."
+  },
+  {
+   "_item": "room70-crew-ending",
+   "actor_id": 8,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "hidden: no sprite in room 70 — Meathook is planted for the crew ending (actor_animations room 70, LS_206 patches)."
+  }
+ ],
+ "78": [
+  {
+   "_item": "part4-church-ghost-guard",
+   "actor_id": 7,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "hidden: no sprite in room 78 — the ghost guard's legs (CO_105, LS_203) are a planted glide (actor_animations room 78 actor 7, objs 4060+), posted by a source patch (cart 3 part 4)."
+  }
+ ],
+ "83": [
+  {
+   "_item": "part4-dock-ghost",
+   "actor_id": 7,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "hidden: no sprite in room 83 — the part-4 dock ghost (CO_105, LS_204) is planted (actor_animations room 83 actor 7, objs 3800+); its two walks are source patches (chore 2 in, 61 out) (cart 3 part 4)."
+  },
+  {
+   "_item": "part4-stan-plunge",
+   "actor_id": 3,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "hidden: no sprite in room 83 -- Stan's plunge into the water (SC_142: CO_021 fall, CO_112 splash) is planted (actor_animations room 83 actor 3, objs 4250+/4280+) (cart 3 part 4)."
+  }
+ ],
+ "87": [
+  {
+   "_item": "editorial",
+   "actor_id": 9,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "curation GUI: hidden — no sprite in this room (no placeholder)"
+  }
+ ],
+ "25": [
+  {
+   "_item": "room25-cannibals",
+   "actor_id": 3,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "hidden: no sprite in room 25 — the three cannibals (CO_009) are fully planted (actor_animations room 25 rows 2300/2330/2360)."
+  },
+  {
+   "_item": "room25-cannibals",
+   "actor_id": 4,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "hidden: no sprite in room 25 — the three cannibals (CO_009) are fully planted (actor_animations room 25 rows 2300/2330/2360)."
+  },
+  {
+   "_item": "room25-cannibals",
+   "actor_id": 5,
+   "obj_id": 0,
+   "hidden": true,
+   "_comment": "hidden: no sprite in room 25 — the three cannibals (CO_009) are fully planted (actor_animations room 25 rows 2300/2330/2360)."
+  }
+ ]
+}

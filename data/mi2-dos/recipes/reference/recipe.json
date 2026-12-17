@@ -1,0 +1,18 @@
+{
+ "schema": 1,
+ "id": "reference",
+ "title": "SCUMM64 reference curation",
+ "authors": [
+  "the SCUMM64 project"
+ ],
+ "version": "2026.11.20",
+ "game": "mi2-dos",
+ "applies_to": [],
+ "layers_on": [],
+ "files": {
+  "music_curation": "music_curation.json"
+ },
+ "assets": {
+  "font/panel": "ui_font.txt"
+ }
+}

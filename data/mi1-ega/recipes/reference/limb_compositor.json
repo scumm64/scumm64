@@ -1,0 +1,101 @@
+{
+ "_comment": "Costumes drawn by the runtime limb compositor (docs/archive/design_runtime_limb_compositor.md): up to 3 hardware sprites per actor, composited from the costume's own limb cels.  Read by tools/graphics/limb_compositor.py, which emits the compositor banks into limb_compositor/ (`python3 tools/graphics/limb_compositor.py emit`); build_crt.py places them.  Per costume, only what the bytecode scan cannot derive: facing = oldDir the scripts give the actor (SC_110 faces the ego W 248, the opponent E 249); post_scripts = scripts whose every animate posts on this costume's actor (SC_098 animates its args); chores = extra chores posted outside the scan (SC_057 animateCostume(1,12) on the gym ego, the stand chore 3); terminal = chores after which only talk or a re-dress follows (the disarm 13 ends the fight; its dropped sword is a limb no other chore names); scale_of = costume whose cell scale the cels use (the ego's); clip_px = most pixels a pose that needs a 4th cell may lose (build gate); ink = the sprite colour (C64 0-15) every cel is quantized against, overriding the auto pick (most common nearest colour), which made Carla (CO_045) orange: her brown skin outnumbers the green dress. ink = the sprite colour of pixel code %10 (C64; default auto-picked); ega_map = EGA colours pinned to a ROLE -- 'mc0', 'mc1' (the shared inks, game.json sprite_shared_inks) or 'ink' -- instead of the nearest pick (literal C64 colours also accepted) (2026-10-30: the fighting ego CO_044 inks light red like CO_001's skin, with light grey 7 -> white so the blade and shirt stay white, dark grey 8 -> black so the hair stays dark). 2026-11-16: shared inks black + orange; CO_044/CO_092 ink white (1) like the ego, pins 7 -> ink (white), 8 -> mc0 (black). Curated in tools/curation/curate.py (colour section of a compositor costume).",
+ "costumes": {
+  "44": {
+   "facing": 0,
+   "post_scripts": [
+    "SC_098"
+   ],
+   "chores": [
+    3,
+    12
+   ],
+   "terminal": [
+    13
+   ],
+   "scale_of": 1,
+   "clip_px": 16,
+   "ink": 1,
+   "ega_map": {
+    "7": "ink",
+    "8": "mc0"
+   }
+  },
+  "45": {
+   "facing": 1,
+   "post_scripts": [
+    "SC_098"
+   ],
+   "chores": [
+    3
+   ],
+   "terminal": [
+    13
+   ],
+   "scale_of": 1,
+   "clip_px": 16,
+   "ink": 5
+  },
+  "87": {
+   "facing": 1,
+   "post_scripts": [
+    "SC_098"
+   ],
+   "chores": [
+    3
+   ],
+   "terminal": [
+    13
+   ],
+   "scale_of": 1,
+   "clip_px": 16
+  },
+  "92": {
+   "_note": "Guybrush holding the navigator head out (SC_107 dresses the ego, SC_108 undresses, SC_109 turns the head: chores 12/17, 13 + Var[273]). He walks the hell maze in it, so it is baked for all four facings; walk 2 / stand 3 are the engine's (lc_draw.s posts them for a walker). rooms: where the head can be held (SC_107 runs in 39, 65, 70).",
+   "facing": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "post_scripts": [
+    "SC_107",
+    "SC_108",
+    "SC_109"
+   ],
+   "chores": [
+    2,
+    3
+   ],
+   "rooms": [
+    39,
+    65,
+    70
+   ],
+   "scale_of": 1,
+   "clip_px": 16,
+   "ink": 1,
+   "ega_map": {
+    "7": "ink",
+    "8": "mc0"
+   },
+   "cel_alias": {
+    "0": {
+     "10": 9,
+     "12": 11,
+     "14": 13,
+     "3": 2,
+     "5": 4,
+     "7": 6,
+     "16": 15,
+     "18": 17,
+     "20": 19
+    }
+   },
+   "_cel_alias_note": "The walk keeps every other step (W/E 9-14, S 2-7, N 15-20 -> 3 of 6), each shown for two ticks, so CO_092 fits one compositor bank (cart 2 has one whole free bank).",
+   "carts": [
+    "cart2"
+   ]
+  }
+ }
+}

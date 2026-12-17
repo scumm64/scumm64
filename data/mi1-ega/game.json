@@ -1,0 +1,1168 @@
+{
+  "id": "mi1-ega",
+  "title": "The Secret of Monkey Island (EGA, DOS 4-disk)",
+  "scumm_version": 4,
+  "text": {
+    "_note": "Pos/Center/Left honoured on slot-0 prints (speech, printEgo, narrator); Overhead lines are centred on the speaker's screen X, and their row follows VAR_V5_TALK_STRING_Y (Var[54]; SC_007 sets -80 = 80 px above the speaker's feet, room 25 sets 14).",
+    "position": "overhead",
+    "talk_y_var": 54,
+    "narrator_charinc": 4,
+    "_narrator_charinc_note": "Narrator lines (the SC_117/118 'Meanwhile' cards over room 70) are dismissed after ScummVM's 60 + len * 4 jiffies, not SCUMM64's 2 s + 15 ms/char speech timer: the scripts hold the caption for a delay of 480 and then clear it themselves. 4 = ScummVM resetScummVars' VAR_CHARINC; MI1 never sets it. Narrator only, speech keeps its pace."
+  },
+  "scummvm_class": "ScummEngine_v4",
+  "dialect": {
+    "_note": "xroom_by_slot_bank: a print from a script running in the current room's own bank ignores the cross-room message latch (vm_rom.c). The pot's Use handler (home room 41) bounces with doSentence and prints nothing, so the latch stayed armed and room 51's LS_200 'Ah, that will work as a helmet!' came out as room 41's msg 0 'The plank's stuck.' build_crt keeps every room's script bundle in a bank of its own for this.",
+    "xroom_by_slot_bank": true,
+    "actor_costume_var": true,
+    "_actor_costume_var_note": "actorOps Costume from a variable is converted (ScummVM o5_actorOps reads it with getVarOrDirectByte in v4 too). MI1 has two such sites: SC_064's Costume(Local[10]), the storekeeper chase, which dresses him in the CO_003 map figure on the Melee map (dropped, he crossed the map full size); and room 39's maze probes Costume(Var[274]/[275]), which patches.json global_constants folds to a literal before this applies."
+  },
+  "graphics": "ega",
+  "ui_personality": "mi1",
+  "ui_strip": "verbs",
+  "ui_font": "ui_font.txt",
+  "_ui_font_note": "The panel's text (verbs, sentence line, inventory, dialogue options, pause menu, PRINT_AT labels) in a proportional font after charset 1 (901.LFL), 1-5 fat px a glyph, with the original arrow pieces at codes 0x11-0x1a. tools/graphics/gen_ui_font.py compiles it into gfx/ui_font.inc for gfx/proptext.s (Bank 4). Talk text keeps the fixed font.",
+  "verb_grid_right": 88,
+  "_verb_grid_right_note": "Fat pixel where the verb grid ends: the inventory arrows start at cell 22 (pers/mi1 ui_sentence.s / ui_click.s ARROW_COL). tools/checks/validate_recipe.py verbs checks the last column's labels against it (default: the screen edge, 160).",
+  "_ui_strip_note": "verbs: the engine draws the strip from the verb table, as for Indy3's 'engine', but does NOT wipe it when a cutscene starts or a room loads mid-cutscene: the scripts own what is hidden (SC_018 saveVerbs for cutscene(1)/(3)), and a bare cutscene()/cutscene(2) leaves the panel and the sentence line up while SC_018 hides the cursor and turns userput off. Room 053's mansion gag (LS_210 -> LS_218 types each action on the sentence line) needs it. Dialogue still swaps the strip for the choice menu.",
+  "wait_for_queued_walkobj": {
+    "_note": "WaitForActor(ego) also holds while a walkActorToObject(ego) is still queued (ScummVM's walk starts inside the opcode). Since 2026-10-15 a scene click commits at once and SC_002 walks the ego itself: walkActorToObject + WaitForActor + getDist <= 16. Without this, the getDist gate could measure from where the click left the ego (the Loom SC_007 bug)."
+  },
+  "x_scale": 0.5,
+  "ego": {
+    "costume": 1,
+    "stand_anim": 6,
+    "_note": "Boot costume baked into the ego sprite cells by build_crt.py: CO_001 is what SC_001 loads for Guybrush; anim 6 is the front-facing stand."
+  },
+  "object_scan": {
+    "backend": "reader",
+    "compact": "owner",
+    "talk_verb": 13,
+    "give_fallback_verb": 80,
+    "_note": "gen_object_defs_wholegame.py's script scan: the dialect reader (no desyncs; descumm-n desynced in many MI1 scripts, at byte offsets that differ per language, so the Italian input scanned differently). compact \"owner\" (plan_vanilla_and_recipes.md M3): a compact id only for objects that need more than one bit -- an owner written (pickupObject / setOwnerOf), a containment parent, a stateful_pin; the reader finds 328 stateful objects, every literal state is 0 or 1, so the 0/1-only ones keep their state in the object-state bitset. Ids are pinned in object_ids.json, so the switch changed none. talk_verb: an OC handler for it makes the object a talkable person; give_fallback_verb: SC_002's give-to dispatch target (needs the person class)."
+  },
+  "extract": {
+    "tool": "tools/unpack/unpack_v4.py",
+    "invocation": "make GAME=mi1-ega unpack  (= python3 tools/unpack/unpack_v4.py --game mi1-ega [--src DIR] [--out DIR] [--check REF])",
+    "source_hint": "000.LFL + DISK01-04.LEC (+ 901-904.LFL charsets, not unpacked), any case; MI1 EGA 4-disk",
+    "inputs": {
+      "mi1-ega-en": {"000.LFL": "1d05cd189e4908f79b57e78a4402f292", "lang": "en"},
+      "mi1-ega-it": {"000.LFL": "477dbafbd66a53c98416dc01aef019ad", "lang": "it", "charset": "cp437"}
+    },
+    "reproducible": "yes, deterministic, ~2 s. Every .dmp/.xml is byte-identical to ScummPacker (tools/unpack/scummpacker, Python 2; now a cross-check only) for the EN and IT copies: 4464/4464 files each, 2026-11-16.",
+    "images": "unpack_v4 decodes BM.ppm / OI.ppm / zplane.* the way ScummVM draws them (drawStripEGA dither phase carried across column wraps; decompressMaskImg runs to the strip height). The committed tree was switched to this decode on 2026-11-16 (approved): BM.ppm in 63 rooms and the zplanes in 19 changed from an older decoder's output, whose decode_zplane.py dropped strips' final runs."
+  },
+  "extra_room_dirs": {
+    "_why": "Room dirs no cart packs but the pipeline converts: 88 is the insult-swordfight pseudo-room, whose scripts regenerate_scripts.sh converts (tools/lib/room_dirs.py lists these with the cart rooms).",
+    "dirs": ["room_088_fighting"]
+  },
+  "gscript_first_bank": 34,
+  "carts": [
+    {
+      "id": "cart1",
+      "_og_index_note": "Object-image (OG) index moved out of bank 8 ROMH ($B000-$BCFF, 3328 B = 665 entries, cart 1 had ~32 left) into a region of its own: ROML $8000 of a bank the room packers never touch; build_crt offers the rest of the bank to the pool.  The engine maps it from GAME_OG_BANK/ADDR (gen_game_limits).  4096 B = 819 entries at 5 B each.  Pick a bank that is wholly free in build/<game>/<cart>.freemap.json 'leftover'.",
+      "og_index": {
+       "bank": 61,
+       "offset": 0,
+       "size": 4096
+      },
+      "description": "Full game, single-cart build (mechanical transcription of build_crt.py ROOM_DEFS; 'bank' fields are historical hints - pack_rooms() auto-assigns)",
+      "rooms": [
+        {
+          "scumm_id": 59,
+          "dir": "room_059_stans",
+          "bank": 9,
+          "type": "wide",
+          "name": "Stan's",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 34,
+          "dir": "room_034_village",
+          "bank": 12,
+          "type": "wide",
+          "name": "Village",
+          "mask_bpr": 50
+        },
+        {
+          "scumm_id": 33,
+          "dir": "room_033_archway",
+          "bank": 19,
+          "type": "wide",
+          "name": "Archway",
+          "mask_bpr": 63
+        },
+        {
+          "scumm_id": 32,
+          "dir": "room_032_alley",
+          "bank": 26,
+          "type": "wide",
+          "name": "Alley",
+          "mask_bpr": 22
+        },
+        {
+          "scumm_id": 28,
+          "dir": "room_028_bar",
+          "bank": 30,
+          "type": "wide",
+          "name": "Bar",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 29,
+          "dir": "room_029_fortune",
+          "bank": 41,
+          "type": "wide",
+          "name": "Fortune Teller",
+          "mask_bpr": 31
+        },
+        {
+          "scumm_id": 35,
+          "dir": "room_035_village_street",
+          "bank": 53,
+          "type": "wide",
+          "name": "Village Street",
+          "mask_bpr": 0
+        },
+        {
+          "scumm_id": 51,
+          "dir": "room_051_circus_te",
+          "bank": 58,
+          "type": "wide",
+          "name": "Circus Tent",
+          "mask_bpr": 27
+        },
+        {
+          "scumm_id": 52,
+          "dir": "room_052_circus_gr",
+          "bank": 61,
+          "type": "wide",
+          "name": "Circus Grounds",
+          "mask_bpr": 31
+        },
+        {
+          "scumm_id": 10,
+          "dir": "room_010_logo",
+          "bank": 0,
+          "type": "wide",
+          "name": "Logo",
+          "mask_bpr": 40,
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 37,
+          "dir": "room_037_meathook_house",
+          "bank": 0,
+          "type": "wide",
+          "name": "Meathook House",
+          "mask_bpr": 30
+        },
+        {
+          "scumm_id": 53,
+          "dir": "room_053_foyer",
+          "bank": 0,
+          "type": "wide",
+          "name": "Foyer",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 61,
+          "dir": "room_061_sword_master",
+          "bank": 0,
+          "type": "wide",
+          "name": "Sword Master",
+          "mask_bpr": 29
+        },
+        {
+          "scumm_id": 64,
+          "dir": "room_064_treasure",
+          "bank": 0,
+          "type": "wide",
+          "name": "Treasure",
+          "mask_bpr": 31
+        },
+        {
+          "scumm_id": 38,
+          "dir": "room_038_lookout",
+          "bank": 24,
+          "type": "single",
+          "name": "Lookout",
+          "romh_masked": true
+        },
+        {
+          "scumm_id": 41,
+          "dir": "room_041_kitchen",
+          "bank": 29,
+          "type": "single",
+          "name": "Kitchen"
+        },
+        {
+          "scumm_id": 79,
+          "dir": "room_079_cu_bar_1",
+          "bank": 50,
+          "type": "single",
+          "name": "Bar CU 1"
+        },
+        {
+          "scumm_id": 81,
+          "dir": "room_081_cu_bar_2",
+          "bank": 51,
+          "type": "single",
+          "name": "Bar CU 2"
+        },
+        {
+          "scumm_id": 82,
+          "dir": "room_082_cu_bar_3",
+          "bank": 52,
+          "type": "single",
+          "name": "Bar CU 3"
+        },
+        {
+          "scumm_id": 30,
+          "dir": "room_030_store",
+          "bank": 46,
+          "type": "single",
+          "name": "Store"
+        },
+        {
+          "scumm_id": 31,
+          "dir": "room_031_jail",
+          "bank": 47,
+          "type": "single",
+          "name": "Jail"
+        },
+        {
+          "scumm_id": 57,
+          "dir": "room_057_bridge",
+          "bank": 48,
+          "type": "single",
+          "name": "Bridge"
+        },
+        {
+          "scumm_id": 70,
+          "dir": "room_070_hellcliff",
+          "bank": 55,
+          "type": "single",
+          "name": "Hell's Cliff"
+        },
+        {
+          "scumm_id": 72,
+          "dir": "room_072_gh_captai",
+          "bank": 56,
+          "type": "single",
+          "name": "Ghost Captain"
+        },
+        {
+          "scumm_id": 78,
+          "dir": "room_078_church",
+          "bank": 57,
+          "type": "single",
+          "name": "Church"
+        },
+        {
+          "scumm_id": 23,
+          "dir": "room_023_cu_governor",
+          "bank": 0,
+          "type": "single",
+          "name": "CU Governor"
+        },
+        {
+          "scumm_id": 42,
+          "dir": "room_042_underwater",
+          "bank": 0,
+          "type": "single",
+          "name": "Underwater"
+        },
+        {
+          "scumm_id": 43,
+          "dir": "room_043_trainers_house",
+          "bank": 0,
+          "type": "single",
+          "name": "Trainers House"
+        },
+        {
+          "scumm_id": 44,
+          "dir": "room_044_masters_house",
+          "bank": 0,
+          "type": "single",
+          "name": "Masters House"
+        },
+        {
+          "scumm_id": 48,
+          "dir": "room_048_crossing",
+          "bank": 0,
+          "type": "single",
+          "name": "Crossing"
+        },
+        {
+          "scumm_id": 49,
+          "dir": "room_049_road",
+          "bank": 0,
+          "type": "single",
+          "name": "Road"
+        },
+        {
+          "scumm_id": 58,
+          "dir": "room_058_damn_forest",
+          "bank": 0,
+          "type": "single",
+          "name": "Damn Forest"
+        },
+        {
+          "scumm_id": 60,
+          "dir": "room_060_gym",
+          "bank": 0,
+          "type": "single",
+          "name": "Gym"
+        },
+        {
+          "scumm_id": 62,
+          "dir": "room_062_cu_sword",
+          "bank": 0,
+          "type": "single",
+          "name": "CU Sword"
+        },
+        {
+          "scumm_id": 76,
+          "dir": "room_076_cu_trainers",
+          "bank": 0,
+          "type": "single",
+          "name": "CU Trainers"
+        },
+        {
+          "scumm_id": 36,
+          "dir": "room_036_mansion_e",
+          "bank": 0,
+          "type": "single",
+          "name": "Mansion Exterior"
+        },
+        {
+          "scumm_id": 83,
+          "dir": "room_083_cu_dock",
+          "bank": 0,
+          "type": "single",
+          "name": "CU Dock"
+        },
+        {
+          "scumm_id": 85,
+          "dir": "room_085_melee",
+          "bank": 49,
+          "type": "single",
+          "name": "Melee Overview",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 50,
+          "dir": "room_050_cu_brush",
+          "bank": 0,
+          "type": "single",
+          "name": "CU Brush",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 63,
+          "dir": "room_063_map",
+          "bank": 0,
+          "type": "single",
+          "name": "Map",
+          "fullscreen_ui": true
+        },
+        {
+          "scumm_id": 96,
+          "dir": "room_096_firstpart",
+          "bank": 33,
+          "type": "single",
+          "name": "First Part",
+          "fullscreen_ui": true
+        }
+      ]
+    },
+    {
+      "id": "cart2min",
+      "description": "MINIMAL cart-2 (continue-from-save boot test). Only SC_119's path plus the Sea Monkey interior - Part2 card 97 -> sailing 87 -> deck 19 -> captain's cabin 7 - enough to exercise the cart hand-off end to end without building the whole parts-2+3 set (that is the cart2 entry). Uses the cart2-boot global blob (global_blob below); audio:false skips the cart1-tuned SID stream placement, so it boots silent.",
+      "global_blob": "global_scripts_cart2boot",
+      "audio": false,
+      "rooms": [
+        {
+          "scumm_id": 97,
+          "dir": "room_097_part2",
+          "bank": 0,
+          "type": "single",
+          "name": "Part2",
+          "fullscreen_ui": true
+        },
+        {
+          "scumm_id": 87,
+          "dir": "room_087_seamonkey",
+          "bank": 0,
+          "type": "single",
+          "name": "Seamonkey"
+        },
+        {
+          "scumm_id": 19,
+          "dir": "room_019_sh_deck",
+          "bank": 0,
+          "type": "wide",
+          "name": "Sh Deck",
+          "mask_bpr": 32
+        },
+        {
+          "scumm_id": 7,
+          "dir": "room_007_sh_captai",
+          "bank": 0,
+          "type": "single",
+          "name": "Sh Captai"
+        },
+        {
+          "scumm_id": 8,
+          "dir": "room_008_sh_hull",
+          "bank": 0,
+          "type": "single",
+          "name": "Sh Hull"
+        },
+        {
+          "scumm_id": 9,
+          "dir": "room_009_sh_crews",
+          "bank": 0,
+          "type": "single",
+          "name": "Sh Crews"
+        },
+        {
+          "scumm_id": 14,
+          "dir": "room_014_sh_galley",
+          "bank": 0,
+          "type": "single",
+          "name": "Sh Galley"
+        },
+        {
+          "scumm_id": 17,
+          "dir": "room_017_sh_crows",
+          "bank": 0,
+          "type": "single",
+          "name": "Sh Crows"
+        },
+        {
+          "scumm_id": 84,
+          "dir": "room_084_recipe",
+          "bank": 0,
+          "type": "single",
+          "name": "Recipe",
+          "fullscreen_layout": true
+        }
+      ]
+    },
+    {
+      "id": "cart2",
+      "_og_index_note": "Object-image (OG) index moved out of bank 8 ROMH ($B000-$BCFF, 3328 B = 665 entries, cart 1 had ~32 left) into a region of its own: ROML $8000 of a bank the room packers never touch; build_crt offers the rest of the bank to the pool.  The engine maps it from GAME_OG_BANK/ADDR (gen_game_limits).  4096 B = 819 entries at 5 B each.  Pick a bank that is wholly free in build/<game>/<cart>.freemap.json 'leftover'.",
+      "og_index": {
+       "bank": 62,
+       "offset": 0,
+       "size": 4608
+      },
+      "orphan_scripts": true,
+      "_dropped_rooms_note": "Room 10 (logo, ~29 KB: view, objimg, mask) and room 96 (First Part card) are not packed on cart 2. Room 10 is loaded only by SC_149 (intro, skipped) and SC_134 (part-4 ending, cart 3); room 96 only by room 38's object 494 (part 1).",
+      "description": "Parts 2+3 (Voyage & Monkey Island) - the cart-2 hand-off target. Boots blank, loads the cart-1 seam save via the cart2-boot global blob, then runs SC_119 into the Sea Monkey. Room 39 (hellmaze, walkbox >8 neighbours) is still excluded. Room 25 (cannibal village) is in as of 2026-09-04: its bundle was 16,940 B against the 16,384 B cap, resolved by the patches.json \"global_script_adopt\" hoist of LS_213 into the global blob as SC_173 (bundle now 11,326 B). Includes 1/70/72 (part-3 use) and 95/97/98 (cards). Audio on since 2026-10-18: gen_snd_tracks.py --cart ships the tracks whose home room is on this cart (53 100 102 104 110 111 116) + the SFX; the manifest regions are kept free of rooms on every cart. Open content gaps: part-2/3 actor curation (actor_config.json covers cart-1 rooms only) and object images.",
+      "global_blob": "global_scripts_cart2boot",
+      "audio": true,
+      "rooms": [
+        {
+          "scumm_id": 1,
+          "dir": "room_001_beach",
+          "bank": 0,
+          "type": "single",
+          "name": "Beach"
+        },
+        {
+          "scumm_id": 2,
+          "dir": "room_002_monkey_1",
+          "bank": 0,
+          "type": "single",
+          "name": "Monkey 1",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 3,
+          "dir": "room_003_monkey_2",
+          "bank": 0,
+          "type": "single",
+          "name": "Monkey 2",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 4,
+          "dir": "room_004_monkey_3",
+          "bank": 0,
+          "type": "single",
+          "name": "Monkey 3",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 5,
+          "dir": "room_005_monkey_4",
+          "bank": 0,
+          "type": "single",
+          "name": "Monkey 4",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 6,
+          "dir": "room_006_monkey_5",
+          "bank": 0,
+          "type": "single",
+          "name": "Monkey 5",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 7,
+          "dir": "room_007_sh_captai",
+          "bank": 0,
+          "type": "single",
+          "name": "Sh Captai"
+        },
+        {
+          "scumm_id": 8,
+          "dir": "room_008_sh_hull",
+          "bank": 0,
+          "type": "single",
+          "name": "Sh Hull"
+        },
+        {
+          "scumm_id": 9,
+          "dir": "room_009_sh_crews",
+          "bank": 0,
+          "type": "single",
+          "name": "Sh Crews"
+        },
+        {
+          "scumm_id": 11,
+          "dir": "room_011_vista_1",
+          "bank": 0,
+          "type": "wide",
+          "name": "Vista 1",
+          "mask_bpr": 30
+        },
+        {
+          "scumm_id": 12,
+          "dir": "room_012_monkey_he",
+          "bank": 0,
+          "type": "wide",
+          "name": "Monkey He",
+          "mask_bpr": 60
+        },
+        {
+          "scumm_id": 14,
+          "dir": "room_014_sh_galley",
+          "bank": 0,
+          "type": "single",
+          "name": "Sh Galley"
+        },
+        {
+          "scumm_id": 15,
+          "dir": "room_015_fork",
+          "bank": 0,
+          "type": "wide",
+          "name": "Fork",
+          "mask_bpr": 30
+        },
+        {
+          "scumm_id": 16,
+          "dir": "room_016_seesaw",
+          "bank": 0,
+          "type": "single",
+          "name": "Seesaw"
+        },
+        {
+          "scumm_id": 17,
+          "dir": "room_017_sh_crows",
+          "bank": 0,
+          "type": "single",
+          "name": "Sh Crows"
+        },
+        {
+          "scumm_id": 18,
+          "dir": "room_018_crack",
+          "bank": 0,
+          "type": "single",
+          "name": "Crack"
+        },
+        {
+          "scumm_id": 19,
+          "dir": "room_019_sh_deck",
+          "bank": 0,
+          "type": "wide",
+          "name": "Sh Deck",
+          "mask_bpr": 32
+        },
+        {
+          "scumm_id": 20,
+          "dir": "room_020_main_beac",
+          "bank": 0,
+          "type": "wide",
+          "name": "Main Beac",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 21,
+          "dir": "room_021_gen_jungl",
+          "bank": 0,
+          "type": "single",
+          "name": "Gen Jungl"
+        },
+        {
+          "scumm_id": 25,
+          "dir": "room_025_village",
+          "bank": 0,
+          "type": "wide",
+          "name": "Cannibal Village",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 27,
+          "dir": "room_027_hut",
+          "bank": 0,
+          "type": "single",
+          "name": "Hut"
+        },
+        {
+          "scumm_id": 39,
+          "dir": "room_039_hellmaze",
+          "bank": 0,
+          "type": "wide",
+          "name": "Hell Maze",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 40,
+          "dir": "room_040_pond",
+          "bank": 0,
+          "type": "single",
+          "name": "Pond"
+        },
+        {
+          "scumm_id": 65,
+          "dir": "room_065_hellhall",
+          "bank": 0,
+          "type": "wide",
+          "name": "Hellhall",
+          "mask_bpr": 60
+        },
+        {
+          "scumm_id": 69,
+          "dir": "room_069_bighead",
+          "bank": 0,
+          "type": "wide",
+          "name": "Bighead",
+          "mask_bpr": 26
+        },
+        {
+          "scumm_id": 70,
+          "dir": "room_070_hellcliff",
+          "bank": 55,
+          "type": "single",
+          "name": "Hell's Cliff"
+        },
+        {
+          "scumm_id": 71,
+          "dir": "room_071_gh_room",
+          "bank": 0,
+          "type": "single",
+          "name": "Gh Room"
+        },
+        {
+          "scumm_id": 72,
+          "dir": "room_072_gh_captai",
+          "bank": 56,
+          "type": "single",
+          "name": "Ghost Captain"
+        },
+        {
+          "scumm_id": 73,
+          "dir": "room_073_gh_crews",
+          "bank": 0,
+          "type": "single",
+          "name": "Gh Crews"
+        },
+        {
+          "scumm_id": 74,
+          "dir": "room_074_gh_storag",
+          "bank": 0,
+          "type": "single",
+          "name": "Gh Storag"
+        },
+        {
+          "scumm_id": 75,
+          "dir": "room_075_gh_hull",
+          "bank": 0,
+          "type": "wide",
+          "name": "Gh Hull",
+          "mask_bpr": 26
+        },
+        {
+          "scumm_id": 77,
+          "dir": "room_077_gh_deck",
+          "bank": 0,
+          "type": "wide",
+          "name": "Gh Deck",
+          "mask_bpr": 30
+        },
+        {
+          "scumm_id": 80,
+          "dir": "room_080_fort",
+          "bank": 0,
+          "type": "single",
+          "name": "Fort"
+        },
+        {
+          "scumm_id": 84,
+          "dir": "room_084_recipe",
+          "bank": 0,
+          "type": "single",
+          "name": "Recipe",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 86,
+          "dir": "room_086_cu_naviga",
+          "bank": 0,
+          "type": "single",
+          "name": "Cu Naviga",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 87,
+          "dir": "room_087_seamonkey",
+          "bank": 0,
+          "type": "single",
+          "name": "Seamonkey"
+        },
+        {
+          "scumm_id": 95,
+          "dir": "room_095_part4",
+          "bank": 0,
+          "type": "single",
+          "name": "Part4",
+          "fullscreen_ui": true
+        },
+        {
+          "scumm_id": 97,
+          "dir": "room_097_part2",
+          "bank": 0,
+          "type": "single",
+          "name": "Part2",
+          "fullscreen_ui": true
+        },
+        {
+          "scumm_id": 98,
+          "dir": "room_098_part3",
+          "bank": 0,
+          "type": "single",
+          "name": "Part3",
+          "fullscreen_ui": true
+        }
+      ]
+    },
+    {
+      "id": "cart3",
+      "_og_index_note": "Object-image (OG) index moved out of bank 8 ROMH ($B000-$BCFF, 3328 B = 665 entries, cart 1 had ~32 left) into a region of its own: ROML $8000 of a bank the room packers never touch; build_crt offers the rest of the bank to the pool.  The engine maps it from GAME_OG_BANK/ADDR (gen_game_limits).  4096 B = 819 entries at 5 B each.  Pick a bank that is wholly free in build/<game>/<cart>.freemap.json 'leftover'.  Cart 3: 8192 B = 1638 entries (the part-4 planted frames).",
+      "og_index": {
+       "bank": 63,
+       "offset": 0,
+       "size": 8192
+      },
+      "orphan_scripts": true,
+      "description": "Part 4 (Guybrush Kicks Butt) - the cart-3 hand-off target. Boots blank, loads the SLOT-1 seam save (written by cart 2's SC_128 seam) via the cart3-boot global blob, then runs SC_128 unmodified: Part4 card 95 -> Melee dock 83 -> SC_172. Room set from the 2026-09-24 script trace: Bit[453] (Var[168]&32) re-routes the town -- 35's archway (458) and every exit of 34 except the mansion path redirect to the church (obj 129 -> 78), voodoo 29 is shut, and the map 85 skips all its setup (flight backdrop only). Walkable: 83, 35, 34, 78 (+45 close-up); the mansion (36, 53) is not on this cart: the arch is blocked in part 4. Fight: SC_124/125/126/130 fling the ego via 85 to 43/59/32/83; SC_122 re-punches the instant the ego moves, so no exit out of those rooms is ever taken. Ending: SC_129 -> SC_134 (85, 10) + SC_148 -> 89 -> SC_135 -> SC_142 (83), SC_143 (27, 130 = beach alias of 1) -> SC_127 credits (room 0). Audio on since 2026-10-18 (per-cart track list: 103 110 112 114 117 118 + SFX).",
+      "global_blob": "global_scripts_cart3boot",
+      "audio": true,
+      "rooms": [
+        {
+          "scumm_id": 1,
+          "dir": "room_001_beach",
+          "bank": 0,
+          "type": "single",
+          "name": "Beach"
+        },
+        {
+          "scumm_id": 10,
+          "dir": "room_010_logo",
+          "bank": 0,
+          "type": "wide",
+          "name": "Logo",
+          "mask_bpr": 40,
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 27,
+          "dir": "room_027_hut",
+          "bank": 0,
+          "type": "single",
+          "name": "Hut"
+        },
+        {
+          "scumm_id": 32,
+          "dir": "room_032_alley",
+          "bank": 0,
+          "type": "wide",
+          "name": "Alley",
+          "mask_bpr": 22
+        },
+        {
+          "scumm_id": 34,
+          "dir": "room_034_village",
+          "bank": 0,
+          "type": "wide",
+          "name": "Village",
+          "mask_bpr": 50
+        },
+        {
+          "scumm_id": 35,
+          "dir": "room_035_village_street",
+          "bank": 0,
+          "type": "wide",
+          "name": "Village Street",
+          "mask_bpr": 0
+        },
+        {
+          "scumm_id": 43,
+          "dir": "room_043_trainers_house",
+          "bank": 0,
+          "type": "single",
+          "name": "Trainers House"
+        },
+        {
+          "scumm_id": 45,
+          "dir": "room_045_cu_church",
+          "bank": 0,
+          "type": "single",
+          "name": "CU Church"
+        },
+        {
+          "scumm_id": 59,
+          "dir": "room_059_stans",
+          "bank": 0,
+          "type": "wide",
+          "name": "Stan's",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 78,
+          "dir": "room_078_church",
+          "bank": 0,
+          "type": "single",
+          "name": "Church"
+        },
+        {
+          "scumm_id": 83,
+          "dir": "room_083_cu_dock",
+          "bank": 0,
+          "type": "single",
+          "name": "CU Dock"
+        },
+        {
+          "scumm_id": 85,
+          "dir": "room_085_melee",
+          "bank": 0,
+          "type": "single",
+          "name": "Melee Overview",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 89,
+          "dir": "room_089_cu_works",
+          "bank": 0,
+          "type": "single",
+          "name": "CU Works",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 95,
+          "dir": "room_095_part4",
+          "bank": 0,
+          "type": "single",
+          "name": "Part4",
+          "fullscreen_ui": true
+        }
+      ]
+    }
+  ],
+  "limits": {
+    "debug_gate_in_main": true,
+    "_note": "Engine capacity tuned to this game; tools/build/gen_game_limits.py generates src/game/game_limits.{h,inc} from these at build time (single source, replaces hand-synced equates). The bit-pack window base moved to global_space.bit_vars.base (PACKED_BIT_BASE = globals base + 2*base).",
+    "_compact_id_base_note": "First SCUMM64 compact object id. SCUMM shares one id space between objects and actors — ids below NUM_ACTORS ARE actors — so gen_object_defs_wholegame.py assigns compact ids in [compact_id_base, max_objects) and leaves the range below free for actor ids. obj_get_name() uses it to decide that an id under the base is an ACTOR and may be named by the room bundle, while [base, max_objects) must come from the ROM name bank (only that copy carries the \\x01 count/name escapes).",
+    "compact_id_base": 20,
+    "max_objects": 236,
+    "obj_state_core": 236,
+    "obj_ext_state_slots": 0,
+    "_max_inventory_note": "80 = ScummVM _numInventory for v4 (resource_v4.cpp), i.e. the original engine capacity. MUST stay >= the number of objects any script can ever give an owner (66 for MI1 EGA, from a pickupObject/setOwnerOf literal-target scan) — inv_add() SILENTLY DROPS past the cap and the item becomes unreachable while obj_state still says you own it. It was 20, and a 22-item part-2 inventory lost the flaming mass that way.",
+    "max_inventory": 80,
+    "_object_state_bits_note": "Whole-game object-state bitset (game/objbits.s, SAV_VERSION 10): one drawn bit per object whose state lives in the per-room EXT2 table (ids >= max_objects and pool ids), so it survives leaving the room as SCUMM's does (the sunk ship at the vista, the open monkey head). Costs ceil(bits/8) B off the top of HIRAM; tools/build/gen_game_limits.py sizes it from object_defs.json.",
+    "object_state_bits": true,
+    "visible_inv": 6,
+    "_saveload_vars_note": "Script-facing save/load var-mailbox (real SCUMM v4 has a saveLoadGame opcode; SCUMM64 routes the same commands through globals so no VM opcode is needed). Scripts write $80|slot (save) / $40|slot (load) / $60|slot (state-only load: restore state but do NOT re-enter the saved room — the requesting script drives the next loadRoom, used by the cart-2 handoff boot) / $C0|slot (probe: header-only validity check, real v4's 'test if save exists'; the seam save verifies its write with it) to Var[saveload_req_var]; save_poll consumes it and writes the SAVE_* result code (saveload.h) to Var[saveload_res_var]. Script protocol: preset res var to 255, write req var, yield until res var != 255. Slots 62/63 verified free: no game-script use (script_scan whole-.dmp scan), no converter claim (global_registry, which also enforces this at build time), no nearby indexed-array base. 0 = feature disabled (engine compiles the mailbox check out).",
+    "saveload_req_var": 62,
+    "saveload_res_var": 63,
+    "_local_frames_note": "SCUMM Local[7..max_local] live in a pool of local_frames frames of 2*(max_local-6) bytes each, $1D46-$1D9F (90 B; docs/archive/plan_vm_high_locals.md). max_local = the highest local any script touches (the converter checks it); a script whose top local is >= 7 takes a frame with OP_LOCALS at its start and waits there while the pool is full. local_frames * 2*(max_local-6) must be <= 90 (gen_game_limits.py).",
+    "max_local": 11,
+    "local_frames": 9
+  },
+  "global_space": {
+    "_note": "Placement of every converter/engine-reserved SCUMM global (plan_loom_ega_v3.md M2.5). Read by tools/convert/scumm2mi64/global_space.py (converter: opcodes.py, global_registry.py, class_alloc.py) and tools/build/gen_game_limits.py (engine: game_limits.{h,inc}). PINNED values: moving one changes converted bytecode and savegame meaning. Check with `python3 tools/checks/check_global_space.py [--propose]`. Slot provenance and vetting history: comments in opcodes.py / global_registry.py. Also per-game but kept elsewhere: high-local pool + preposition overlay (patches.json), save mailbox (limits.saveload_*_var), remap targets (patches.json global_remap / indexed_array_map).",
+    "bit_vars": {
+      "base": 140,
+      "window": [
+        140,
+        176
+      ]
+    },
+    "class_bits": [
+      176
+    ],
+    "conv_scratch": [
+      248,
+      249
+    ],
+    "arg_staging": [
+      20,
+      25
+    ],
+    "script_args_flag": 41,
+    "dialogue_slot": 205,
+    "verb_mailbox": 193,
+    "mouse_mirror": [
+      72,
+      112
+    ],
+    "cursor_state": 52,
+    "userput": 53,
+    "talk_actor": 25,
+    "_arg_overflow_note": "startScript args 5.. of a room-local callee (scumm2mi64/high_locals.py); the callee prologue copies them into Local[5..]. Only user: room 11 LS_201 (vista rock arc, 8 args). Three of the eleven globals the retired high-local pool held (64-71, 91, 98, 99), all verified clean against the whole-.dmp scan; 67-71, 91, 98, 99 are free again.",
+    "arg_overflow": [
+      64,
+      65,
+      66
+    ],
+    "accepted_overlaps": {
+      "_note": "Known LATENT overlaps with the game's own use (global_registry.KNOWN_GAME_OVERLAPS): MI1 writes Var[248] and a Var[249+i] array (set_var_range(249,9) in SC_014/SC_032/LF_078); the converter stages operands in 248/249 only for the duration of one opcode. Unresolved, not new.",
+      "conv_scratch": [
+        248,
+        249
+      ],
+      "_cursor_state_note": "Var[52] IS MI1's VAR_CURSORSTATE (v4 engine var): the engine's cursor refcount lives in the game's own var by design (SC_023 gates its hover loop on it > 0).",
+      "cursor_state": [
+        52
+      ],
+      "_userput_note": "Var[53] IS MI1's VAR_USERPUT (v4 engine var, boot-seeded 1): the converter maps UserputOn/Off/SoftOn/SoftOff onto it and handle_input gates cutscene clicks on it > 0, as ScummVM's checkExecVerbs does with _userPut.",
+      "userput": [
+        53
+      ],
+      "_talk_actor_note": "Var[25] IS MI1's VAR_TALK_ACTOR (v3-v5 engine var): the engine keeps the current speaker there (ScummVM setTalkingActor/stopTalk), and room 71's LS_201/LS_202 reset and read it (the ghost guard snores only while the ego is not talking).",
+      "talk_actor": [
+        25
+      ]
+    },
+    "print_capture": 67,
+    "_print_capture_note": "Engine-private: the PRINT handlers snapshot the last written global into this cell at print time and bmptext_font.s var_to_digits reads it for %d text expansion. It was a hardcoded $CE1E = Var[255] until 2026-10-18 -- which is where global_remap sends SCUMM Var[146], the first entry of SC_037's setVarRange table, so every print clobbered it. Var[67] is one of the slots the VM local frame pool freed (plan_vm_high_locals.md); no MI1 script touches it (check_global_space)."
+  },
+  "sentence_vars": {
+    "_note": "MI1's OWN live sentence globals, as its scripts use them (SC_004 builds clicks from verb/obj1/obj2/awaiting, SC_011 resets verb to default_verb, SC_023 owns hover_obj, object handlers set remembered_verb). SCUMM v3-v5 keep none of these in the engine (ScummVM sets VAR_ACTIVE_* for v0-v2 only; the sentence script gets verb/objA/objB as args), so they are game data: the converter's doSentence lowering (bare OP_DO_SENTENCE re-dispatches verb/obj1/obj2; doSentence(STOP) signals through verb) and the engine's post-dispatch reset (verb = default_verb; obj1/obj2/awaiting/remembered_verb cleared -- what SC_011 does on the paths SCUMM64's dispatch short-circuits) and room-change hover clear read their slots from here (tools/build/gen_game_limits.py GS_SENT_*). null = none, and the engine write is compiled out. Indy3 uses 59..61 and keeps 107..111/180/181 as ordinary variables, which the old fixed addresses would have corrupted.",
+    "verb": 107,
+    "obj1": 108,
+    "obj2": 109,
+    "awaiting": 110,
+    "default_verb": 111,
+    "hover_obj": 180,
+    "remembered_verb": 181
+  },
+  "boot_vars": {
+    "_note": "SCUMM globals the engine seeds at boot, after vm_init clears $CC20-$CE1F and before SC_001 runs. tools/build/gen_game_limits.py generates GAME_BOOT_VAR_TABLE in src/game/game_limits.h from this list; game.c seeds them in one table loop. Var IDs are this game's dialect numbering (MI1 EGA = v4: CURSORSTATE 52 / USERPUT 53, not v5 60/61) and values are game facts (cutscene hook script numbers, starting money). Order preserved; all values 16-bit.",
+    "vars": [
+      {
+        "var": 1,
+        "value": 1,
+        "name": "VAR_EGO",
+        "why": "actor 1 is the player character"
+      },
+      {
+        "var": 6,
+        "value": 2,
+        "name": "VAR_MACHINE_SPEED",
+        "why": "always fastest; ghost-door NPC curation relies on this"
+      },
+      {
+        "var": 48,
+        "value": 3,
+        "name": "VAR_SOUNDCARD"
+      },
+      {
+        "var": 35,
+        "value": 18,
+        "name": "VAR_CUTSCENE_START_SCRIPT",
+        "why": "SC_018 cutscene-begin hook"
+      },
+      {
+        "var": 36,
+        "value": 19,
+        "name": "VAR_CUTSCENE_END_SCRIPT",
+        "why": "SC_019 cutscene-end hook"
+      },
+      {
+        "var": 24,
+        "value": 27,
+        "name": "VAR_CUTSCENEEXIT_KEY",
+        "why": "ESC"
+      },
+      {
+        "var": 42,
+        "value": 322,
+        "name": "VAR_RESTART_KEY"
+      },
+      {
+        "var": 43,
+        "value": 32,
+        "name": "VAR_PAUSE_KEY",
+        "why": "SPACE"
+      },
+      {
+        "var": 52,
+        "value": 1,
+        "name": "VAR_CURSORSTATE",
+        "why": "positive counter; SC_023 gates its body on >0"
+      },
+      {
+        "var": 53,
+        "value": 1,
+        "name": "VAR_USERPUT",
+        "why": "user input enabled"
+      },
+      {
+        "var": 176,
+        "value": 1,
+        "name": "class bit (636, class 24)",
+        "why": "Global[176] bit 0 SET = troll blocks path initially"
+      }
+    ],
+    "_vars_disabled_note": "DISABLED for replay record/playback testing. JSON has no comments, so the entry below is parked here instead of deleted: tools/build/gen_game_limits.py reads ONLY boot_vars.vars, so anything in 'vars_disabled' is inert but preserved verbatim. To restore the debug starting money, move the entry back into 'vars'. This does NOT affect SAVE_MAP_HASH (computed from object_defs only), so existing saves stay loadable.",
+    "vars_disabled": [
+      {
+        "var": 194,
+        "value": 478,
+        "name": "starting pieces of eight",
+        "why": "read by the money-amount object name formatter"
+      }
+    ]
+  },
+  "_input_script_fallback_note": "Global script ui_send_scumm_input runs when VAR_VERB_SCRIPT (Var[32]) is 0 or names a missing room-local script (plan_loom_ega_v3.md M3.9); 0 = none. MI1's SC_001 sets VAR_VERB_SCRIPT = 4 (SC_004); SCUMM64 also runs SC_004 while Var[32] is still 0 and when Var[32] names a room-local script the current room lacks.",
+  "input_script_fallback": 4,
+  "script_timers": {
+    "_note": "VAR_TMR_1..3 = Var[11..13] (plan_loom_ega_v3.md M3.3). ScummVM ticks them every pass for v3+, but SCUMM64 has never ticked them for MI1 and MI1 depends on that today: SC_149's intro benchmark times a loadRoom with VAR_TMR_1 and would classify SCUMM64's slow room load as a 'Molasses machine' and drop the ambient NPCs (see data/mi1-ega/regenerate_scripts.sh, room 34 SC_047 note). Turning them on for MI1 is a project decision.",
+    "first_var": 11,
+    "count": 0
+  },
+  "room_hooks": {
+    "_note": "Room-change hook scripts (plan_loom_ega_v3.md M3.4). MI1's SC_001 sets VAR_ENTRY_SCRIPT=5 / ENTRY_SCRIPT2=6 / EXIT_SCRIPT=7 and SCUMM64 runs them as ScummVM does (switched 2026-10-12 after the replay A/B, plan_loom_ega_v3.md M3 'MI1 room hooks'). walkto_obj_var 38 = VAR_WALKTO_OBJ, set from the exit object during the room change; SC_006 copies it into Var[113]. The former engine port of SC_007/SC_006's effects (Var[101], Var[113]) is gone.",
+    "walkto_obj_var": 38
+  },
+  "_inventory_script_var_note": "VAR_INVENTORY_SCRIPT (ScummVM vars.cpp, v4/v5: 34). SC_001 sets it to 9; MAIN runs that script after an ownership change, arg 1 after a pickup (runInventoryScript), and MI1's SC_009 fills the inventory window: scroll Var[118], slot objects Var[134..139], verbs 101-108.",
+  "inventory_script_var": 34,
+  "_actor_palette_note": "actorOps Palette(slot, colour) recolours an NPC sprite: a C64 multicolour sprite has ONE per-sprite colour, so only a remap of the costume's main spr-code EGA colour shows (build_crt fills the VM's costume -> main-colour table). MI1 uses it for the room-58 fireflies, the village pirates' random shirts (SC_046/SC_051) and the storekeeper's map walker. false = the converter drops Palette ops and the engine code compiles out.",
+  "actor_palette": true,
+  "_sprite_ink_pairs_note": "Per-half sprite inks (docs/plans/plan_sprite_budget_fourth_colour.md section 1): an actor's two stacked hardware sprites take their own $D027+n, so a costume can carry a fourth colour on its lower half (catalog field spr_lo, set in the curator; ego.spr may be [upper, lower]). Off = one ink per actor and the engine code compiles out.",
+  "sprite_ink_pairs": true,
+  "_sprite_talk_anims_note": "Sprite NPCs play their talk chores (actorOps TalkAnimNr / the 4,5 defaults) through the curated CX rows of their pool costume. A talk chore with no curated row leaves the sprite as it is. MI1: only the lookout (CO_033) has curated talk rows today.",
+  "sprite_talk_anims": true,
+  "verb_slots": {
+    "_note": "SCUMM verb id -> verb-table slot map (plan_loom_ega_v3.md M3.2; emitted by gen_game_limits.py into game_limits.inc, walked by vm_verb_slot_index in vm/vm_slot_helpers.s). Slots are assigned in range order. MI1: 1..13 main verbs (SC_022 colours 1..13), 18..29 the alt-taunt set, 60 'Hypnotize' (room 53's LS_210/LS_211 New() it so SC_012's getVerb(Var[107]) can name it on the sentence line; never drawn), 62 <ADVERTISEMENT>, 100 sentence line, 101..106 inventory items, 107..108 inventory arrows, 129..132 in/with/on/to connectors = 40 slots. 14..17 are never touched by any MI1 script and were dropped to make room for 60: the table holds at most 43 slots x 5 arrays. Ids outside every range map to no slot (VerbOps no-ops).",
+    "ranges": [
+      [
+        1,
+        13
+      ],
+      [
+        18,
+        29
+      ],
+      [
+        60,
+        60
+      ],
+      [
+        62,
+        62
+      ],
+      [
+        100,
+        108
+      ],
+      [
+        129,
+        132
+      ]
+    ],
+    "_labels_note": "Text-verb labels: verb-id ranges whose VerbOps Name text the engine keeps; the first range is the clickable grid, the others are drawn through templates (step 5: the sentence verb 100, built by SC_012 from getVerb/getName, and the prepositions 129..132 it names). Originally ([1,12]): verb ids [first, last] whose VerbOps Name text the engine keeps, as ScummVM keeps a verb's name. The converter lowers each literal-id Name in this range to setObjectName on the reserved verb id $FExx; MAIN copies the resolved message into a 16-byte label (15 chars + NUL) that the verb grid and the sentence line draw. MI1: the 12 grid verbs (SCUMM64 ids, Talk to = 12). SC_022 names them at boot; room 42's game-over gag renames six of them (Float/Bloat/Decompose/Bob/Stare/Order hint book).",
+    "labels": [
+      [
+        1,
+        12
+      ],
+      [
+        60,
+        60
+      ],
+      [
+        100,
+        100
+      ],
+      [
+        129,
+        132
+      ]
+    ],
+    "save_restore": true,
+    "_save_restore_note": "saveVerbs/restoreVerbs (0xAB) are lowered to OP_SAVE_VERBS; each verb's save id lives in the high nibble of its hi-colour byte (vm_rom.c). MI1's SC_018/SC_019 (the cutscene hooks) save and restore verbs 1..128 under id 2 for cutscene(1)/(3) only; cutscene() and cutscene(2) keep the panel drawn but inert (SC_018's CursorSoftOff/UserputSoftOff), exactly as in ScummVM. Enabled with ui_strip 'verbs'."
+  },
+  "spawn_fallbacks": {
+    "_note": "Ego spawn positions applied by game_change_room.s ONLY when a room load arrives with spawn coords (0,0) and VM_LDROOM_PRESERVE_ACTORS is clear — a dev-aid fallback kept from before script-driven loadRoomWithEgo covered every flow. tools/build/gen_game_limits.py emits these as the GAME_SPAWN_TABLE macro in src/game/game_limits.inc. Coords are game-world actor coords (x may exceed 159 in wide rooms, y 0-199); x/y must fit one byte each.",
+    "rooms": [
+      {
+        "room": 38,
+        "x": 160,
+        "y": 72,
+        "name": "Lookout"
+      },
+      {
+        "room": 32,
+        "x": 80,
+        "y": 130,
+        "name": "Alley"
+      },
+      {
+        "room": 59,
+        "x": 200,
+        "y": 100,
+        "name": "Stan's"
+      },
+      {
+        "room": 33,
+        "x": 50,
+        "y": 128,
+        "name": "Archway"
+      },
+      {
+        "room": 41,
+        "x": 70,
+        "y": 130,
+        "name": "Kitchen"
+      },
+      {
+        "room": 28,
+        "x": 35,
+        "y": 130,
+        "name": "Bar"
+      },
+      {
+        "room": 85,
+        "x": 109,
+        "y": 21,
+        "name": "Melee Overview - box 0 near village"
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "comment": [
+    "MI2 SID manifest (tools/audio/gen_snd_tracks.py): each song names the carts that hold it. tools/tests/test_mi2_songs.py checks it against the scripts.",
+    "Regions: bank 3 ROML after the iMUSE driver's window (src/snd/sndrom_fmtc.cfg), and high ROMH banks. Only iMUSE carts use them, but every cart's packer keeps out.",
+    "jumps: where scripts can jump a song. beats: scripts read its beat. tail: voices the old song keeps until its last note; the curation overrides it with switch.tail_voices."
+  ],
+  "regions": [
+    {"bank": 3, "addr": "0x8D00", "size": 4864},
+    {"bank": 60, "addr": "0xA000", "size": 8192},
+    {"bank": 61, "addr": "0xA000", "size": 8192},
+    {"bank": 59, "addr": "0xA000", "size": 8192},
+    {"bank": 53, "addr": "0xA000", "size": 8192},
+    {"bank": 51, "addr": "0xA000", "size": 8192},
+    {"bank": 40, "addr": "0xA000", "size": 8192}
+  ],
+  "tracks": [
+    {"id": 100, "carts": ["part1"], "jumps": [[0, 5, 0], [5, 5, 0]]},
+    {"id": 101, "carts": ["part1"], "jumps": [[1, 4, 400], [2, 4, 400], [3, 4, 400], [4, 4, 400], [5, 4, 400], [6, 4, 400]]},
+    {"id": 102, "carts": ["part1"], "jumps": [[0, 8, 400]]},
+    {"id": 103, "carts": ["part1"], "tail": ["V3"]},
+    {"id": 104, "carts": ["part1"], "tail": ["V3"]},
+    {"id": 106, "carts": ["part1"]},
+    {"id": 107, "carts": ["part1"]},
+    {"id": 108, "carts": ["part1"]},
+    {"id": 110, "carts": ["part1"], "tail": ["V3"]},
+    {"id": 111, "carts": ["part1"], "tail": ["V3"]},
+    {"id": 115, "carts": ["part1"]},
+    {"id": 118, "carts": ["part1"]},
+    {"id": 151, "carts": ["part1"]},
+    {"id": 152, "carts": ["part1"], "tail": ["V3"]},
+    {"id": 154, "carts": ["part1"], "beats": true, "jumps": [[0, 246, 0]]},
+    {"id": 162, "carts": ["part1"]},
+    {"id": 169, "carts": ["part1"]},
+    {"id": 175, "carts": ["part1"], "jumps": [[1, 5, 0]]},
+    {"id": 176, "carts": ["part1"], "beats": true},
+    {"id": 182, "carts": ["part1"]},
+    {"id": 183, "carts": ["part1"]},
+    {"id": 186, "carts": ["part1"]},
+    {"id": 188, "carts": ["part1"]},
+    {"id": 190, "carts": ["part1"]},
+    {"id": 191, "carts": ["part1"]},
+    {"id": 201, "carts": ["part1"]},
+    {"id": 204, "carts": ["part1"]},
+    {"id": 224, "carts": ["part1"]}
+  ]
+}

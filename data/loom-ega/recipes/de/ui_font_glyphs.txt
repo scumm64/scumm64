@@ -1,0 +1,75 @@
+# Loom EGA German: the umlauts and sharp s of the release's text (CP437
+# codes), layered over the reference panel/talk font (recipes/de/recipe.json).
+# Lower case: the x-height letter on rows 2-6, the dots on row 0.  Capitals
+# have no room above a 7-row cap: the dots take row 0 and the letter rows
+# 1-6 (U keeps row 1 blank so the dots stay off its stems).
+
+: 0x84
+#.#..
+.....
+##...
+..#..
+.##..
+#.#..
+.##..
+.....
+
+: 0x94
+#.#..
+.....
+.#...
+#.#..
+#.#..
+#.#..
+.#...
+.....
+
+: 0x81
+#.#..
+.....
+#.#..
+#.#..
+#.#..
+#.#..
+.##..
+.....
+
+: 0x8e
+#.#..
+.#...
+#.#..
+###..
+#.#..
+#.#..
+#.#..
+.....
+
+: 0x99
+#.#..
+.#...
+#.#..
+#.#..
+#.#..
+#.#..
+.#...
+.....
+
+: 0x9a
+#.#..
+.....
+#.#..
+#.#..
+#.#..
+#.#..
+###..
+.....
+
+: 0xe1
+.#...
+#.#..
+#.#..
+##...
+#.#..
+#.#..
+##...
+#....

@@ -1,0 +1,6594 @@
+{
+ "animations": [
+  {
+   "room": 45,
+   "actor": 5,
+   "costume": 158,
+   "x": 256,
+   "y": 132,
+   "mirror": false,
+   "_why": "the distaff Mandible dropped, lying in room 45 after his death (room 45 EN: actor 5 in CO_158 at (256,132), chore 3 = anim 14, unless object 656 is class 24). Walking onto it (object 656) is what sets Bit[3425] and lets the room 43 doorway (object 639) start the chase, SC_096. As a sprite the 64x23 staff was squeezed to nothing and it was missed: planted full width. Only the lying staff is planted; the pick-up (chore 6, anim 26) stays as it was. Z-clipped: its tip ran over the tower pillar at x 282+, which the z-plane puts in front.",
+   "zclip": true,
+   "costume_gated": true,
+   "carts": [
+    "cart2"
+   ],
+   "base_obj_id": 2510,
+   "sequences": {
+    "rest": {
+     "anim": 14,
+     "steps": [
+      0
+     ]
+    },
+    "3": {
+     "as_rest": true
+    }
+   }
+  },
+  {
+   "room": 5,
+   "actor": 2,
+   "costume": 12,
+   "x": 190,
+   "y": 113,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1600,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "room": 5,
+   "actor": 3,
+   "costume": 12,
+   "x": 441,
+   "y": 91,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1603,
+   "sequences": {
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      2,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "room": 5,
+   "actor": 4,
+   "costume": 12,
+   "x": 533,
+   "y": 75,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1606,
+   "sequences": {
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      2,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 9,
+   "actor": 6,
+   "costume": 38,
+   "carts": [
+    "cart1"
+   ],
+   "x": 146,
+   "y": 100,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1612,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      3
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 9,
+   "actor": 6,
+   "costume": 37,
+   "carts": [
+    "cart1"
+   ],
+   "x": 92,
+   "y": 100,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1609,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 9,
+   "actor": 6,
+   "costume": 40,
+   "carts": [
+    "cart1"
+   ],
+   "x": 232,
+   "y": 100,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1618,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      1,
+      3,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 9,
+   "actor": 7,
+   "costume": 41,
+   "carts": [
+    "cart1"
+   ],
+   "x": 156,
+   "y": 109,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1625,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6,
+      7
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 9,
+   "actor": 7,
+   "costume": 43,
+   "carts": [
+    "cart1"
+   ],
+   "x": 146,
+   "y": 100,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1632,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 9,
+   "actor": 7,
+   "costume": 44,
+   "carts": [
+    "cart1"
+   ],
+   "x": 172,
+   "y": 100,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1636,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "room": 9,
+   "actor": 11,
+   "costume": 49,
+   "x": 224,
+   "y": 130,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "carts": [
+    "cart1"
+   ],
+   "base_obj_id": 1645,
+   "sequences": {
+    "3": {
+     "anim": 13,
+     "steps": [
+      0
+     ]
+    },
+    "6": {
+     "anim": 25,
+     "steps": [
+      0,
+      2,
+      4
+     ]
+    },
+    "7": {
+     "anim": 29,
+     "steps": [
+      0,
+      2,
+      4,
+      6,
+      9
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 9,
+   "actor": 6,
+   "costume": 39,
+   "carts": [
+    "cart1"
+   ],
+   "x": 168,
+   "y": 100,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1654,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      2,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "room": 9,
+   "actor": 9,
+   "costume": 50,
+   "x": 140,
+   "y": 134,
+   "mirror": false,
+   "_why": "curation: the egg (LS_203, LS_200, SC_047)",
+   "carts": [
+    "cart1"
+   ],
+   "base_obj_id": 1666,
+   "sequences": {
+    "3": {
+     "anim": 14,
+     "steps": [
+      0
+     ]
+    },
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6,
+      8
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ]
+    },
+    "8": {
+     "anim": 34,
+     "steps": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "room": 9,
+   "actor": 9,
+   "costume": 4,
+   "x": 140,
+   "y": 110,
+   "mirror": false,
+   "_why": "curation: SC_046's sparkle over Hetchel (putActor at her spot, y+1, Elevation 25)",
+   "carts": [
+    "cart1"
+   ],
+   "base_obj_id": 1688,
+   "sequences": {
+    "9": {
+     "anim": 38,
+     "steps": [
+      1,
+      3,
+      5
+     ]
+    },
+    "10": {
+     "anim": 42,
+     "steps": [
+      1,
+      4,
+      7,
+      10
+     ]
+    },
+    "11": {
+     "anim": 46,
+     "steps": [
+      1,
+      3,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "room": 3,
+   "actor": 12,
+   "costume": 5,
+   "x": 104,
+   "y": 32,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1699,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      3,
+      6
+     ]
+    },
+    "9": {
+     "anim": 38,
+     "steps": [
+      0,
+      4,
+      8
+     ]
+    }
+   }
+  },
+  {
+   "room": 3,
+   "actor": 4,
+   "costume": 9,
+   "x": 210,
+   "y": 114,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1640,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      3,
+      6,
+      9
+     ]
+    }
+   }
+  },
+  {
+   "room": 3,
+   "actor": 5,
+   "costume": 9,
+   "x": 270,
+   "y": 104,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1660,
+   "sequences": {
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      3,
+      6,
+      9
+     ]
+    }
+   }
+  },
+  {
+   "room": 3,
+   "actor": 6,
+   "costume": 9,
+   "x": 293,
+   "y": 101,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1712,
+   "sequences": {
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      3,
+      6,
+      9
+     ]
+    }
+   }
+  },
+  {
+   "room": 3,
+   "actor": 3,
+   "costume": 10,
+   "x": 208,
+   "y": 108,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1717,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      3,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 3,
+   "actor": 7,
+   "costume": 9,
+   "x": 316,
+   "y": 124,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1720,
+   "sequences": {
+    "9": {
+     "anim": 38,
+     "steps": [
+      0,
+      3,
+      6,
+      9
+     ]
+    }
+   }
+  },
+  {
+   "room": 8,
+   "actor": 6,
+   "costume": 34,
+   "x": 752,
+   "y": 40,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6); over_objects 259: the broken window SC_046 draws right after (the hole shows behind the shards)",
+   "carts": [
+    "cart1"
+   ],
+   "base_obj_id": 1730,
+   "sequences": {
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      4,
+      8,
+      11,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24
+     ],
+     "over_objects": [
+      259
+     ]
+    }
+   }
+  },
+  {
+   "room": 11,
+   "actor": 12,
+   "costume": 23,
+   "x": 58,
+   "y": 22,
+   "mirror": false,
+   "_why": "curation: SC_046's rift where the swans leave (LS_201 + SC_046 chores 6/7); planted so it frees a sprite slot for the swans",
+   "carts": [
+    "cart1"
+   ],
+   "base_obj_id": 1740,
+   "sequences": {
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "9": {
+     "anim": 38,
+     "steps": [
+      0,
+      2,
+      4,
+      6,
+      7
+     ]
+    },
+    "3": {
+     "anim": 14,
+     "steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6,
+      7
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      2,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "room": 9,
+   "actor": 10,
+   "costume": 54,
+   "x": 160,
+   "y": 50,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "carts": [
+    "cart1"
+   ],
+   "base_obj_id": 1770,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      4,
+      8,
+      12,
+      15,
+      16,
+      17,
+      18
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      1,
+      2
+     ]
+    },
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      5,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   }
+  },
+  {
+   "room": 8,
+   "actor": 4,
+   "costume": 31,
+   "x": 768,
+   "y": 126,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1630,
+   "sequences": {
+    "rest": {
+     "anim": 6,
+     "steps": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "room": 8,
+   "actor": 2,
+   "costume": 32,
+   "x": 760,
+   "y": 128,
+   "mirror": true,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1631,
+   "sequences": {
+    "rest": {
+     "anim": 4,
+     "steps": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "room": 8,
+   "actor": 5,
+   "costume": 33,
+   "x": 749,
+   "y": 124,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1644,
+   "sequences": {
+    "rest": {
+     "anim": 6,
+     "steps": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "room": 10,
+   "actor": 6,
+   "costume": 170,
+   "x": 65,
+   "y": 104,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1792,
+   "sequences": {
+    "rest": {
+     "anim": 6,
+     "steps": [
+      0
+     ]
+    },
+    "1": {
+     "anim": 6,
+     "steps": [
+      0
+     ]
+    },
+    "2": {
+     "anim": 10,
+     "steps": [
+      0
+     ]
+    },
+    "3": {
+     "anim": 14,
+     "steps": [
+      0
+     ]
+    },
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      1,
+      2
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      1,
+      2
+     ]
+    },
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      1,
+      2
+     ]
+    },
+    "9": {
+     "anim": 38,
+     "steps": [
+      0,
+      1,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "room": 2,
+   "actor": 4,
+   "costume": 141,
+   "x": 433,
+   "y": 129,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1726,
+   "sequences": {
+    "rest": {
+     "anim": 14,
+     "steps": [
+      0,
+      2,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "room": 62,
+   "actor": 4,
+   "costume": 26,
+   "x": 184,
+   "y": 112,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1810,
+   "sequences": {
+    "rest": {
+     "anim": 6,
+     "steps": [
+      0
+     ]
+    },
+    "3": {
+     "anim": 14,
+     "steps": [
+      0
+     ]
+    },
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      1,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "room": 6,
+   "actor": 2,
+   "costume": 24,
+   "x": 59,
+   "y": 78,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1788,
+   "sequences": {
+    "1": {
+     "anim": 6,
+     "steps": [
+      0
+     ]
+    },
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "room": 6,
+   "actor": 4,
+   "costume": 25,
+   "x": 185,
+   "y": 136,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1817,
+   "sequences": {
+    "3": {
+     "anim": 14,
+     "steps": [
+      0
+     ]
+    },
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      9
+     ]
+    }
+   }
+  },
+  {
+   "room": 8,
+   "actor": 3,
+   "costume": 30,
+   "x": 739,
+   "y": 126,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1664,
+   "sequences": {
+    "rest": {
+     "anim": 5,
+     "steps": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "room": 12,
+   "actor": 9,
+   "costume": 19,
+   "x": 64,
+   "y": 119,
+   "mirror": true,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1824,
+   "sequences": {
+    "rest": {
+     "anim": 24,
+     "steps": [
+      0,
+      2
+     ]
+    },
+    "6": {
+     "anim": 24,
+     "steps": [
+      0,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "room": 10,
+   "actor": 3,
+   "costume": 19,
+   "x": 228,
+   "y": 120,
+   "mirror": true,
+   "_why": "curation GUI: planted chore sequences (M6); placed by LS_202 (started with 228,120 by EN, 390,120 by SC_050, which then walks it to object 295 at 228,120); chores 7/3 are SC_052's boarding",
+   "base_obj_id": 1828,
+   "sequences": {
+    "rest": {
+     "anim": 24,
+     "steps": [
+      0,
+      2
+     ]
+    },
+    "6": {
+     "anim": 24,
+     "steps": [
+      0,
+      2
+     ]
+    },
+    "7": {
+     "anim": 28,
+     "steps": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      14
+     ]
+    },
+    "3": {
+     "anim": 12,
+     "steps": [
+      0,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "room": 12,
+   "actor": 1,
+   "costume": 19,
+   "x": 64,
+   "y": 119,
+   "mirror": true,
+   "costume_gated": true,
+   "_why": "curation GUI: planted chore sequences (M6); the ego wears the log in object 322's script (boards at its walk spot 64,119, then slides off to x -88); chore 2 (the walk off to x -88) shows the stand pose: a glide was tried, but the ego's walk lands at once and its stand/walk chores re-posted, so the glide restarted and flickered; base moved to 3700",
+   "base_obj_id": 3700,
+   "sequences": {
+    "7": {
+     "anim": 28,
+     "steps": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      14
+     ]
+    },
+    "3": {
+     "anim": 12,
+     "steps": [
+      0,
+      2
+     ]
+    },
+    "2": {
+     "as": "3"
+    }
+   }
+  },
+  {
+   "room": 81,
+   "actor": 10,
+   "costume": 144,
+   "x": 319,
+   "y": 143,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6); spot row (with its mirror at x 0, below): SC_047 moves the cygnet between x 319 and x 0",
+   "carts": [
+    "cart1"
+   ],
+   "base_obj_id": 1852,
+   "sequences": {
+    "rest": {
+     "anim": 4,
+     "steps": [
+      0
+     ]
+    },
+    "6": {
+     "anim": 24,
+     "steps": [
+      0,
+      2,
+      4,
+      6,
+      9
+     ],
+     "delta": true
+    },
+    "7": {
+     "anim": 9,
+     "steps": [
+      0,
+      1,
+      2
+     ],
+     "delta": true
+    },
+    "8": {
+     "anim": 9,
+     "steps": [
+      0,
+      2,
+      4
+     ],
+     "delta": true
+    }
+   },
+   "spot": true
+  },
+  {
+   "room": 81,
+   "actor": 10,
+   "costume": 144,
+   "x": 0,
+   "y": 143,
+   "mirror": true,
+   "_why": "Room 81, Hetchel as a cygnet (SC_047): from 'We can embrace it. Or ... escape!' on, putActor(10,0,143) puts her at the LEFT edge, facing into the room, and the lines go right (x 319, the recipe's close-up text patch). The x 319 row mirrored, as its spot partner; before, the planted cygnet stayed at x 319 and those lines covered her face.",
+   "carts": [
+    "cart1"
+   ],
+   "base_obj_id": 3830,
+   "sequences": {
+    "rest": {
+     "anim": 4,
+     "steps": [
+      0
+     ]
+    },
+    "6": {
+     "anim": 24,
+     "steps": [
+      0,
+      2,
+      4,
+      6,
+      9
+     ],
+     "delta": true
+    },
+    "7": {
+     "anim": 9,
+     "steps": [
+      0,
+      1,
+      2
+     ],
+     "delta": true
+    },
+    "8": {
+     "anim": 9,
+     "steps": [
+      0,
+      2,
+      4
+     ],
+     "delta": true
+    }
+   },
+   "spot": true
+  },
+  {
+   "room": 13,
+   "actor": 2,
+   "costume": 58,
+   "x": 105,
+   "y": 95,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1865,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "under_objects": [
+      327,
+      328,
+      329
+     ]
+    }
+   }
+  },
+  {
+   "room": 16,
+   "actor": 3,
+   "costume": 86,
+   "x": 389,
+   "y": 30,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1873,
+   "sequences": {
+    "rest": {
+     "anim": 6,
+     "steps": [
+      0
+     ]
+    },
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+     ]
+    }
+   }
+  },
+  {
+   "room": 18,
+   "actor": 4,
+   "costume": 71,
+   "x": 40,
+   "y": 102,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6); spot group: LS_203 (one bell) plays chores 8/9 here",
+   "carts": [
+    "cart1"
+   ],
+   "base_obj_id": 1888,
+   "sequences": {
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      2,
+      4
+     ]
+    },
+    "9": {
+     "anim": 38,
+     "steps": [
+      0,
+      2,
+      4,
+      5
+     ]
+    }
+   },
+   "spot": true
+  },
+  {
+   "room": 18,
+   "actor": 4,
+   "costume": 71,
+   "x": 148,
+   "y": 99,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6); spot group: LS_202 (the other bell) plays chores 6/7 at (148, 99)",
+   "carts": [
+    "cart1"
+   ],
+   "base_obj_id": 2086,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      3
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      2,
+      3,
+      4
+     ]
+    }
+   },
+   "spot": true
+  },
+  {
+   "room": 18,
+   "actor": 2,
+   "costume": 63,
+   "x": 204,
+   "y": 50,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1849,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   },
+   "spot": true
+  },
+  {
+   "room": 18,
+   "actor": 2,
+   "costume": 63,
+   "x": 79,
+   "y": 28,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6); spot group: LS_200 puts actor 2 at one of five spots at random",
+   "base_obj_id": 1904,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   },
+   "spot": true
+  },
+  {
+   "room": 18,
+   "actor": 2,
+   "costume": 63,
+   "x": 260,
+   "y": 29,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6); spot group: LS_200 puts actor 2 at one of five spots at random",
+   "base_obj_id": 1908,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   },
+   "spot": true
+  },
+  {
+   "room": 18,
+   "actor": 2,
+   "costume": 63,
+   "x": 83,
+   "y": 58,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6); spot group: LS_200 puts actor 2 at one of five spots at random",
+   "base_obj_id": 1912,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   },
+   "spot": true
+  },
+  {
+   "room": 18,
+   "actor": 2,
+   "costume": 63,
+   "x": 244,
+   "y": 119,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6); spot group: LS_200 puts actor 2 at one of five spots at random",
+   "base_obj_id": 1916,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   },
+   "spot": true
+  },
+  {
+   "room": 15,
+   "actor": 2,
+   "costume": 63,
+   "x": 341,
+   "y": 58,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 1880,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 15,
+   "actor": 2,
+   "costume": 63,
+   "x": 365,
+   "y": 83,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 1884,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 15,
+   "actor": 2,
+   "costume": 63,
+   "x": 322,
+   "y": 69,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 1920,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 15,
+   "actor": 2,
+   "costume": 63,
+   "x": 287,
+   "y": 80,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 1924,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 15,
+   "actor": 2,
+   "costume": 63,
+   "x": 315,
+   "y": 86,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 1928,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 16,
+   "actor": 2,
+   "costume": 63,
+   "x": 478,
+   "y": 10,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 1932,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 16,
+   "actor": 2,
+   "costume": 63,
+   "x": 309,
+   "y": 35,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 1936,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 16,
+   "actor": 2,
+   "costume": 63,
+   "x": 215,
+   "y": 81,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 1940,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 16,
+   "actor": 2,
+   "costume": 63,
+   "x": 335,
+   "y": 25,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 1944,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 16,
+   "actor": 2,
+   "costume": 63,
+   "x": 234,
+   "y": 81,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 1948,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 17,
+   "actor": 2,
+   "costume": 63,
+   "x": 37,
+   "y": 75,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 1952,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 17,
+   "actor": 2,
+   "costume": 63,
+   "x": 115,
+   "y": 51,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 1956,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 17,
+   "actor": 2,
+   "costume": 63,
+   "x": 264,
+   "y": 66,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 1960,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 17,
+   "actor": 2,
+   "costume": 63,
+   "x": 179,
+   "y": 80,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 1964,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 17,
+   "actor": 2,
+   "costume": 63,
+   "x": 109,
+   "y": 83,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 1968,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 18,
+   "actor": 3,
+   "costume": 63,
+   "x": 110,
+   "y": 75,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 1972,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 18,
+   "actor": 3,
+   "costume": 63,
+   "x": 98,
+   "y": 89,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 1976,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 18,
+   "actor": 3,
+   "costume": 63,
+   "x": 93,
+   "y": 80,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 1980,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 18,
+   "actor": 3,
+   "costume": 63,
+   "x": 111,
+   "y": 80,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 1984,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 22,
+   "actor": 2,
+   "costume": 63,
+   "x": 142,
+   "y": 35,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 1992,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 22,
+   "actor": 2,
+   "costume": 63,
+   "x": 166,
+   "y": 70,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 1996,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 22,
+   "actor": 2,
+   "costume": 63,
+   "x": 36,
+   "y": 40,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 2000,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 22,
+   "actor": 2,
+   "costume": 63,
+   "x": 44,
+   "y": 88,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 2004,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 22,
+   "actor": 2,
+   "costume": 63,
+   "x": 187,
+   "y": 54,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 2008,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 22,
+   "actor": 3,
+   "costume": 63,
+   "x": 275,
+   "y": 73,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 2012,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 22,
+   "actor": 3,
+   "costume": 63,
+   "x": 283,
+   "y": 72,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 2016,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 22,
+   "actor": 3,
+   "costume": 63,
+   "x": 278,
+   "y": 82,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 2020,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 22,
+   "actor": 3,
+   "costume": 63,
+   "x": 281,
+   "y": 89,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 2028,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 23,
+   "actor": 10,
+   "costume": 63,
+   "x": 406,
+   "y": 70,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 2032,
+   "carts": [
+    "cart1"
+   ],
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 23,
+   "actor": 10,
+   "costume": 63,
+   "x": 424,
+   "y": 30,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 2036,
+   "carts": [
+    "cart1"
+   ],
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 23,
+   "actor": 10,
+   "costume": 63,
+   "x": 409,
+   "y": 56,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 2040,
+   "carts": [
+    "cart1"
+   ],
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 23,
+   "actor": 10,
+   "costume": 63,
+   "x": 400,
+   "y": 40,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 2044,
+   "carts": [
+    "cart1"
+   ],
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 23,
+   "actor": 10,
+   "costume": 63,
+   "x": 409,
+   "y": 17,
+   "mirror": false,
+   "spot": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group copied from room 18 actor 2 (the scripts put the sparkle at one of these spots at random)",
+   "base_obj_id": 2048,
+   "carts": [
+    "cart1"
+   ],
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 20,
+   "actor": 4,
+   "costume": 72,
+   "x": 48,
+   "y": 118,
+   "mirror": true,
+   "_why": "curation GUI: planted chore sequences (M6); spot group: LS_201 (one bell) at (48, 118), facing W",
+   "carts": [
+    "cart1"
+   ],
+   "base_obj_id": 2056,
+   "sequences": {
+    "6": {
+     "anim": 24,
+     "steps": [
+      0,
+      2,
+      4
+     ]
+    },
+    "7": {
+     "anim": 28,
+     "steps": [
+      0,
+      2,
+      4
+     ]
+    }
+   },
+   "spot": true
+  },
+  {
+   "room": 20,
+   "actor": 4,
+   "costume": 72,
+   "x": 262,
+   "y": 118,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6); spot group: LS_200 (the other bell) at (262, 118), facing E (flip of the W one)",
+   "carts": [
+    "cart1"
+   ],
+   "base_obj_id": 1896,
+   "sequences": {
+    "6": {
+     "anim": 24,
+     "steps": [
+      0,
+      2,
+      4
+     ]
+    },
+    "7": {
+     "anim": 28,
+     "steps": [
+      0,
+      2,
+      4
+     ]
+    }
+   },
+   "spot": true
+  },
+  {
+   "room": 20,
+   "actor": 2,
+   "costume": 73,
+   "x": 82,
+   "y": 144,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6); spot group, EN: on the scaffold (Elevation 46)",
+   "carts": [
+    "cart1"
+   ],
+   "base_obj_id": 2069,
+   "sequences": {
+    "rest": {
+     "anim": 4,
+     "steps": [
+      0
+     ],
+     "offset": [
+      0,
+      -46
+     ]
+    },
+    "8": {
+     "anim": 32,
+     "steps": [
+      0,
+      5,
+      13,
+      19
+     ],
+     "offset": [
+      0,
+      -46
+     ]
+    },
+    "14": {
+     "anim": 58,
+     "steps": [
+      3,
+      5
+     ],
+     "offset": [
+      0,
+      -46
+     ]
+    },
+    "9": {
+     "as_rest": true
+    }
+   },
+   "spot": true,
+   "over_actors": [
+    {
+     "actor": 3,
+     "x": 116,
+     "y": 144
+    }
+   ]
+  },
+  {
+   "room": 20,
+   "actor": 3,
+   "costume": 73,
+   "x": 116,
+   "y": 144,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6); spot group, EN: on the scaffold (Elevation 46)",
+   "carts": [
+    "cart1"
+   ],
+   "base_obj_id": 2080,
+   "sequences": {
+    "rest": {
+     "anim": 5,
+     "steps": [
+      0
+     ],
+     "offset": [
+      0,
+      -46
+     ]
+    },
+    "12": {
+     "anim": 49,
+     "steps": [
+      0,
+      3,
+      6
+     ],
+     "offset": [
+      0,
+      -46
+     ]
+    },
+    "18": {
+     "anim": 74,
+     "steps": [
+      0,
+      2
+     ],
+     "offset": [
+      0,
+      -46
+     ]
+    },
+    "13": {
+     "as_rest": true
+    }
+   },
+   "spot": true,
+   "over_actors": [
+    {
+     "actor": 2,
+     "x": 82,
+     "y": 144
+    }
+   ]
+  },
+  {
+   "room": 2,
+   "actor": 2,
+   "costume": 150,
+   "x": 687,
+   "y": 37,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "carts": [
+    "cart1"
+   ],
+   "base_obj_id": 2097,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      14,
+      15
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      8,
+      17,
+      23,
+      26,
+      28
+     ]
+    }
+   }
+  },
+  {
+   "room": 23,
+   "actor": 4,
+   "costume": 64,
+   "x": 144,
+   "y": 107,
+   "mirror": false,
+   "_why": "room 23 shepherds circling Bobbin, planted throughout: source patches keep them in CO_064 (no outline costume, no sparkle) and shepherd 3 an actor instead of object 426, so all four stand here as planted figures; their walks land at once. Talk is a head overlay in the one facing the costume animates. ",
+   "carts": [
+    "cart1"
+   ],
+   "base_obj_id": 2110,
+   "costume_gated": true,
+   "over_actors": [
+    {
+     "actor": 5,
+     "x": 164,
+     "y": 124,
+     "costume": 64
+    }
+   ],
+   "erase_without": [
+    5
+   ],
+   "sequences": {
+    "rest": {
+     "anim": 82,
+     "steps": [
+      0
+     ]
+    },
+    "3": {
+     "as_rest": true
+    },
+    "20": {
+     "as_rest": true
+    },
+    "22": {
+     "anim": 90,
+     "steps": [
+      0,
+      1,
+      4,
+      5,
+      10,
+      11
+     ],
+     "overlay": true
+    },
+    "23": {
+     "anim": 94,
+     "steps": [
+      0
+     ],
+     "overlay": true
+    }
+   }
+  },
+  {
+   "room": 23,
+   "actor": 5,
+   "costume": 64,
+   "x": 164,
+   "y": 124,
+   "mirror": true,
+   "_why": "room 23 shepherds circling Bobbin, planted throughout: source patches keep them in CO_064 (no outline costume, no sparkle) and shepherd 3 an actor instead of object 426, so all four stand here as planted figures; their walks land at once. Talk is a head overlay in the one facing the costume animates. Actor 5 stands at (164,140) with Elevation 16, so the row is at y 124.",
+   "carts": [
+    "cart1"
+   ],
+   "base_obj_id": 2122,
+   "costume_gated": true,
+   "over_actors": [
+    {
+     "actor": 4,
+     "x": 144,
+     "y": 107,
+     "costume": 64
+    }
+   ],
+   "sequences": {
+    "rest": {
+     "anim": 96,
+     "steps": [
+      0
+     ]
+    },
+    "3": {
+     "as_rest": true
+    },
+    "24": {
+     "as_rest": true
+    },
+    "26": {
+     "anim": 104,
+     "steps": [
+      0,
+      1,
+      4,
+      5,
+      10,
+      11
+     ],
+     "overlay": true
+    },
+    "27": {
+     "anim": 108,
+     "steps": [
+      0
+     ],
+     "overlay": true
+    }
+   }
+  },
+  {
+   "room": 19,
+   "actor": 6,
+   "costume": 154,
+   "x": 174,
+   "y": 89,
+   "mirror": false,
+   "costume_gated": true,
+   "_why": "crystal ball vision (SC_065, Var[198]==0): the four tiny shepherds around Bobbin as ONE row (planted_sequences `group`; room 19 would otherwise need 9 rows and game.c plays 6), baked over the vision image (object 379, entry-level over_objects). Carried by actor 6; actors 4, 5, 7 are hidden in room 19 (actor_obj_map). Their flee walks land at once: the group goes when SC_065 takes actor 6 out of the room.",
+   "carts": [
+    "cart1"
+   ],
+   "base_obj_id": 1711,
+   "over_objects": [
+    379
+   ],
+   "sequences": {
+    "rest": {
+     "group": {
+      "members": [
+       {
+        "actor": 4,
+        "anim": 13,
+        "x": 130,
+        "y": 96
+       },
+       {
+        "actor": 5,
+        "anim": 26,
+        "x": 142,
+        "y": 86
+       },
+       {
+        "actor": 6,
+        "anim": 34,
+        "x": 174,
+        "y": 89
+       },
+       {
+        "actor": 7,
+        "anim": 40,
+        "x": 190,
+        "y": 96
+       }
+      ]
+     }
+    },
+    "8": {
+     "as_rest": true
+    }
+   }
+  },
+  {
+   "room": 19,
+   "actor": 6,
+   "costume": 163,
+   "x": 160,
+   "y": 113,
+   "mirror": false,
+   "costume_gated": true,
+   "_why": "crystal ball vision (SC_065, Var[198]==1): the five fires as ONE looping row (planted_sequences `group`), baked over the Crystalgard image (object 380, entry-level over_objects). Carried by actor 6; actors 4, 5, 7, 8 are hidden in room 19. Actor 8 is phase-shifted against actor 5 (same anim).",
+   "carts": [
+    "cart1"
+   ],
+   "base_obj_id": 2136,
+   "over_objects": [
+    380
+   ],
+   "sequences": {
+    "rest": {
+     "group": {
+      "members": [
+       {
+        "actor": 4,
+        "anim": 26,
+        "x": 132,
+        "y": 106,
+        "steps": [
+         0,
+         2,
+         3,
+         5
+        ]
+       },
+       {
+        "actor": 5,
+        "anim": 30,
+        "x": 146,
+        "y": 110,
+        "steps": [
+         0,
+         1,
+         2,
+         4
+        ]
+       },
+       {
+        "actor": 6,
+        "anim": 34,
+        "x": 160,
+        "y": 113,
+        "steps": [
+         0,
+         1,
+         2,
+         4
+        ]
+       },
+       {
+        "actor": 7,
+        "anim": 38,
+        "x": 174,
+        "y": 108,
+        "steps": [
+         0,
+         1,
+         3,
+         4
+        ]
+       },
+       {
+        "actor": 8,
+        "anim": 30,
+        "x": 188,
+        "y": 110,
+        "steps": [
+         2,
+         4,
+         0,
+         1
+        ]
+       }
+      ]
+     },
+     "tick": 2
+    },
+    "8": {
+     "as_rest": true
+    }
+   }
+  },
+  {
+   "room": 23,
+   "actor": 2,
+   "costume": 64,
+   "x": 72,
+   "y": 118,
+   "mirror": false,
+   "_why": "room 23 shepherds circling Bobbin, planted throughout: source patches keep them in CO_064 (no outline costume, no sparkle) and shepherd 3 an actor instead of object 426, so all four stand here as planted figures; their walks land at once. Talk is a head overlay in the one facing the costume animates. ",
+   "carts": [
+    "cart1"
+   ],
+   "base_obj_id": 2140,
+   "costume_gated": true,
+   "over_actors": [
+    {
+     "actor": 3,
+     "x": 92,
+     "y": 92,
+     "costume": 64
+    }
+   ],
+   "erase_without": [
+    3
+   ],
+   "sequences": {
+    "rest": {
+     "anim": 49,
+     "steps": [
+      0
+     ]
+    },
+    "3": {
+     "as_rest": true
+    },
+    "12": {
+     "as_rest": true
+    },
+    "14": {
+     "anim": 57,
+     "steps": [
+      0,
+      1,
+      4,
+      5,
+      10,
+      11
+     ],
+     "overlay": true
+    },
+    "15": {
+     "anim": 61,
+     "steps": [
+      0
+     ],
+     "overlay": true
+    }
+   }
+  },
+  {
+   "room": 23,
+   "actor": 3,
+   "costume": 64,
+   "x": 92,
+   "y": 92,
+   "mirror": false,
+   "_why": "room 23 shepherds circling Bobbin, planted throughout: source patches keep them in CO_064 (no outline costume, no sparkle) and shepherd 3 an actor instead of object 426, so all four stand here as planted figures; their walks land at once. Talk is a head overlay in the one facing the costume animates. ",
+   "carts": [
+    "cart1"
+   ],
+   "base_obj_id": 2152,
+   "costume_gated": true,
+   "over_actors": [
+    {
+     "actor": 2,
+     "x": 72,
+     "y": 118,
+     "costume": 64
+    }
+   ],
+   "sequences": {
+    "rest": {
+     "anim": 66,
+     "steps": [
+      0
+     ]
+    },
+    "3": {
+     "as_rest": true
+    },
+    "16": {
+     "as_rest": true
+    },
+    "18": {
+     "anim": 74,
+     "steps": [
+      0,
+      1,
+      4,
+      5,
+      10,
+      11
+     ],
+     "overlay": true
+    },
+    "19": {
+     "anim": 78,
+     "steps": [
+      0
+     ],
+     "overlay": true
+    }
+   }
+  },
+  {
+   "room": 23,
+   "actor": 1,
+   "costume": 76,
+   "x": 121,
+   "y": 117,
+   "mirror": false,
+   "_why": "Bobbin as the dragon after he plays Terror at the shepherds (room 23 LS_210: ActorOps(1,[Costume(76)]), facing S, chore 3 = anim 14, the wing-beat loop). Planted, not pooled: 80x77 shrank to ~69% in the sprite cell. LS_210 puts the dragon at the ego's spot +3,-5; a source patch pins that spot to (118,122), the path through the shepherds' circle, so the row has one place.",
+   "costume_gated": true,
+   "carts": [
+    "cart1"
+   ],
+   "base_obj_id": 2160,
+   "sequences": {
+    "rest": {
+     "anim": 14,
+     "steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "3": {
+     "as_rest": true
+    }
+   }
+  },
+  {
+   "room": 19,
+   "actor": 1,
+   "costume": 2,
+   "x": 160,
+   "y": 97,
+   "mirror": false,
+   "_why": "the small Bobbin in the crystal ball's first vision (SC_065): put at (214,97), walks to (160,97), turns S, raises the distaff (chore 6, anim 26), plays the draft (SC_031 chore 11, anim 46), holds (13, anim 54), lowers it (7, anim 30). The ego sprite did not show there; planted at the spot he plays from, the walks land at once.",
+   "costume_gated": true,
+   "carts": [
+    "cart1"
+   ],
+   "base_obj_id": 2170,
+   "over_objects": [
+    379
+   ],
+   "over_actors": [
+    {
+     "actor": 6,
+     "costume": 154
+    }
+   ],
+   "sequences": {
+    "rest": {
+     "anim": 14,
+     "steps": [
+      0
+     ]
+    },
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      1,
+      2
+     ],
+     "mode": "once"
+    },
+    "11": {
+     "anim": 46,
+     "steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      3,
+      2,
+      1
+     ]
+    },
+    "13": {
+     "anim": 54,
+     "steps": [
+      0
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      1,
+      2
+     ],
+     "mode": "once",
+     "bare": true
+    }
+   }
+  },
+  {
+   "room": 25,
+   "actor": 4,
+   "costume": 93,
+   "x": 62,
+   "y": 133,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1724,
+   "sequences": {
+    "rest": {
+     "anim": 6,
+     "steps": [
+      0
+     ]
+    },
+    "3": {
+     "anim": 14,
+     "steps": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "room": 27,
+   "actor": 8,
+   "costume": 76,
+   "x": 352,
+   "y": 128,
+   "mirror": true,
+   "_why": "The dragon carrying Bobbin across room 27 (global SC_070, after the cart seam): ActorOps(8,[Costume(76),WalkSpeed(8,2),WalkAnimNr(6)]), putActor(8,352,128), walkActorTo(8,-32,128), WaitForActor(8); then actor 8 turns into CO_067. Walking west = chore 6 facing W = anim 24 (steps 0/2/4/6 are its 4 wing poses), drawn X-flipped as ScummVM does for West. A planted figure cannot walk, so the rest is a once_clear glide over the walk: 384 px at 8 px per step = 48 steps, 16 frames x 3 passes. Costume-gated: it goes when the script dresses actor 8 in CO_067. zclip false: SC_070 makes it NeverClip (setClass 148) while it wears CO_076; the AlwaysClip (149) the baker infers is the CO_067 leg after it.",
+   "costume_gated": true,
+   "base_obj_id": 2200,
+   "sequences": {
+    "rest": {
+     "anim": 24,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "mode": "once_clear",
+     "tick": 3,
+     "glide": {
+      "frames": 16,
+      "dx": -384,
+      "dy": 0
+     }
+    }
+   },
+   "zclip": false
+  },
+  {
+   "room": 25,
+   "actor": 6,
+   "costume": 137,
+   "x": 201,
+   "y": 133,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 2130,
+   "sequences": {
+    "rest": {
+     "anim": 6,
+     "steps": [
+      0
+     ]
+    },
+    "3": {
+     "anim": 14,
+     "steps": [
+      0,
+      5,
+      12
+     ]
+    },
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      6,
+      13
+     ]
+    }
+   }
+  },
+  {
+   "room": 24,
+   "actor": 8,
+   "costume": 67,
+   "x": 173,
+   "y": 55,
+   "mirror": false,
+   "zclip": false,
+   "_why": "The dragon in the meadow (global SC_070 on cart 1, after the sheep draft): ActorOps(8,[Costume(67),WalkSpeed(8,2),WalkAnimNr(2)]), putActor(8,173,55), walkActorTo(8,352,98) facing E = chore 2 = anim 9; Bobbin goes off-screen (putActorAtObject(1,430)), WalkAnimNr(6) = the dragon carrying him, walkActorTo(8,531,55) = anim 25; then the cart-1 seam. A planted figure cannot walk, so the rest is one once_clear glide along both legs (each ~23 walk steps): 24 frames x 2 passes, 12 poses per leg, the wing cycle steps 0/2/4/6. NeverClip (setClass 148) so zclip false. Costume-gated: actor 8 wears CO_083 (the sparkles) just before. Baked over the green flock (437/439): the low frames reach its strip.",
+   "costume_gated": true,
+   "base_obj_id": 2220,
+   "sequences": {
+    "rest": {
+     "poses": [
+      "9:0",
+      "9:2",
+      "9:4",
+      "9:6",
+      "9:0",
+      "9:2",
+      "9:4",
+      "9:6",
+      "9:0",
+      "9:2",
+      "9:4",
+      "9:6",
+      "25:0",
+      "25:2",
+      "25:4",
+      "25:6",
+      "25:0",
+      "25:2",
+      "25:4",
+      "25:6",
+      "25:0",
+      "25:2",
+      "25:4",
+      "25:6"
+     ],
+     "mode": "once_clear",
+     "tick": 2,
+     "glide": {
+      "frames": 24,
+      "path": [
+       [
+        0,
+        0
+       ],
+       [
+        179,
+        43
+       ],
+       [
+        358,
+        0
+       ]
+      ]
+     }
+    }
+   },
+   "over_objects": [
+    437,
+    439
+   ]
+  },
+  {
+   "room": 24,
+   "actor": 8,
+   "costume": 83,
+   "x": 272,
+   "y": 112,
+   "mirror": false,
+   "zclip": false,
+   "_why": "Sheep-draft sparkles (global SC_070 on cart 1): actors 8-10 in CO_083 at (272/360/448,112), animateCostume(a,6) = chore 6 facing S = anim 26 (12 frames); after 6 passes the script draws objects 437/439 (the flock dyed green) over 436/438 (white), 6 passes later it takes the actors away. One row per actor (no hiding: room 24's LS_215/LS_216 use actors 8-11 for other drafts). Baked over the GREEN flock (437/439) without unify, so every erase lands on it: for the first 6 passes, before the script draws it, the sparkles' own cells show green early. Every other step (6 frames, 2 passes each, same length): 12 steps of scattered dots cost ~9 KB a row.",
+   "costume_gated": true,
+   "base_obj_id": 2250,
+   "over_objects": [
+    437,
+    439
+   ],
+   "sequences": {
+    "rest": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+     ],
+     "unify": false
+    },
+    "6": {
+     "as_rest": true
+    }
+   }
+  },
+  {
+   "room": 24,
+   "actor": 9,
+   "costume": 83,
+   "x": 360,
+   "y": 112,
+   "mirror": false,
+   "zclip": false,
+   "_why": "Sheep-draft sparkles (global SC_070 on cart 1): actors 8-10 in CO_083 at (272/360/448,112), animateCostume(a,6) = chore 6 facing S = anim 26 (12 frames); after 6 passes the script draws objects 437/439 (the flock dyed green) over 436/438 (white), 6 passes later it takes the actors away. One row per actor (no hiding: room 24's LS_215/LS_216 use actors 8-11 for other drafts). Baked over the GREEN flock (437/439) without unify, so every erase lands on it: for the first 6 passes, before the script draws it, the sparkles' own cells show green early. Every other step (6 frames, 2 passes each, same length): 12 steps of scattered dots cost ~9 KB a row.",
+   "costume_gated": true,
+   "base_obj_id": 2265,
+   "over_objects": [
+    437,
+    439
+   ],
+   "sequences": {
+    "rest": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+     ],
+     "unify": false
+    },
+    "6": {
+     "as_rest": true
+    }
+   }
+  },
+  {
+   "room": 24,
+   "actor": 10,
+   "costume": 83,
+   "x": 448,
+   "y": 112,
+   "mirror": false,
+   "zclip": false,
+   "_why": "Sheep-draft sparkles (global SC_070 on cart 1): actors 8-10 in CO_083 at (272/360/448,112), animateCostume(a,6) = chore 6 facing S = anim 26 (12 frames); after 6 passes the script draws objects 437/439 (the flock dyed green) over 436/438 (white), 6 passes later it takes the actors away. One row per actor (no hiding: room 24's LS_215/LS_216 use actors 8-11 for other drafts). Baked over the GREEN flock (437/439) without unify, so every erase lands on it: for the first 6 passes, before the script draws it, the sparkles' own cells show green early. Every other step (6 frames, 2 passes each, same length): 12 steps of scattered dots cost ~9 KB a row.",
+   "costume_gated": true,
+   "base_obj_id": 2280,
+   "over_objects": [
+    437,
+    439
+   ],
+   "sequences": {
+    "rest": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+     ],
+     "unify": false
+    },
+    "6": {
+     "as_rest": true
+    }
+   }
+  },
+  {
+   "room": 27,
+   "actor": 8,
+   "costume": 67,
+   "x": -16,
+   "y": 68,
+   "mirror": false,
+   "_why": "The dragon's second leg over room 27 (global SC_070, cart 2): after the CO_076 flight, ActorOps(8,[Costume(67),WalkSpeed(8,2),WalkAnimNr(6),StandAnimNr(6)]), putActor(8,-32,68), walkActorTo(8,174,68), WaitForActor(8), walkActorTo(8,255,108), WaitForActor(8), putActorInRoom(8,0). Both walks face E: chore 6 facing E = anim 25 (the dragon carrying Bobbin, as in room 24), wing cycle steps 0/2/4/6. A planted figure cannot walk, so it is one glide along both legs: 206 px at 8 px per step = 26 steps, then 81x40 px at 8/2 = 20 steps; 46 passes. The glide starts at x=-16, not -32: a frame wholly off the room cannot be baked, and the walk's first 16 px are off-screen anyway; 21 frames x 2 passes at equal distances along the path (so the second leg runs a little fast); the walk's last frame, wholly behind the mountain's z-plane, is left out (the baker refuses an empty frame), so the path ends at +259,+34. Mode once: it holds the landing pose until the room gate drops it when SC_070 puts actor 8 in room 0. AlwaysClip (setClass 149) before this leg, so zclip is inferred: it goes behind the mountain. Without this row the unpooled CO_067 drew as the outline placeholder.",
+   "costume_gated": true,
+   "base_obj_id": 2300,
+   "sequences": {
+    "rest": {
+     "poses": [
+      "25:0",
+      "25:2",
+      "25:4",
+      "25:6",
+      "25:0",
+      "25:2",
+      "25:4",
+      "25:6",
+      "25:0",
+      "25:2",
+      "25:4",
+      "25:6",
+      "25:0",
+      "25:2",
+      "25:4",
+      "25:6",
+      "25:0",
+      "25:2",
+      "25:4",
+      "25:6",
+      "25:0"
+     ],
+     "mode": "once",
+     "tick": 2,
+     "glide": {
+      "frames": 21,
+      "path": [
+       [
+        0,
+        0
+       ],
+       [
+        190,
+        0
+       ],
+       [
+        259,
+        34
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "room": 30,
+   "actor": 3,
+   "costume": 98,
+   "x": 404,
+   "y": 22,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1665,
+   "sequences": {
+    "rest": {
+     "anim": 6,
+     "steps": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "room": 28,
+   "actor": 2,
+   "costume": 77,
+   "x": 312,
+   "y": 77,
+   "mirror": false,
+   "_why": "The dragon on the gold in the cave (room 28, cart 2). EN dresses actor 2 in CO_077 (init 1, walk 2, stand 3, talk 4/5), puts it at 312,77 and animates 7 (asleep, Bit[3476]) or 3 (awake). LS_210: chore 6 (yawn, lies down) then LS_212 loops chore 8 (snore puff); LS_209/LS_212: chore 9 (wakes) then 3; it speaks in SC_074 and the room's dialogue (talk 4/5). Facing index 2 (anims chore*4+2). Single-limb costume, so the duplicate cels within a play-once anim are left out (a repeat cel cannot be baked twice in one sequence): yawn keeps the cels 2,3,0 then the lie-down 9..15; wake keeps 14..9,2,3,0; talk cycles the four mouth cels 4,5,6,7. Its coiled body is painted into the pile object images, so the frames are baked over the gold pile (objects 476..481, shown while G202 = 0); the straw twin is the CO_175 row (source patches on LF_028 EN/LS_200/LS_201 switch the costume with the pile). Without this row the unpooled CO_077 drew as the outline placeholder. Yawn (6) and wake (9) keep each frame's own cells (unify false: the union cost 18 KB more; the cave floor is black, so erase-then-draw barely shows).",
+   "base_obj_id": 2330,
+   "sequences": {
+    "rest": {
+     "anim": 14,
+     "steps": [
+      0
+     ]
+    },
+    "1": {
+     "as_rest": true
+    },
+    "3": {
+     "as_rest": true
+    },
+    "4": {
+     "anim": 18,
+     "steps": [
+      0,
+      1,
+      6,
+      7
+     ],
+     "mode": "loop",
+     "tick": 2
+    },
+    "5": {
+     "as_rest": true
+    },
+    "6": {
+     "anim": 26,
+     "steps": [
+      1,
+      3,
+      8,
+      10,
+      11,
+      12,
+      13,
+      17,
+      18
+     ],
+     "mode": "once",
+     "tick": 2,
+     "unify": false
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0
+     ],
+     "mode": "once"
+    },
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "mode": "once",
+     "tick": 1
+    },
+    "9": {
+     "anim": 38,
+     "steps": [
+      1,
+      2,
+      6,
+      7,
+      8,
+      9,
+      12,
+      18
+     ],
+     "mode": "once",
+     "tick": 2,
+     "unify": false
+    }
+   },
+   "costume_gated": true,
+   "over_objects": [
+    476,
+    477,
+    478,
+    479,
+    480,
+    481
+   ]
+  },
+  {
+   "room": 28,
+   "actor": 2,
+   "costume": 175,
+   "x": 312,
+   "y": 77,
+   "mirror": false,
+   "_why": "Twin of the CO_077 row above for the straw pile (objects 483..488, shown while G202 = 1, after LS_200 spins the gold): CO_175 is CO_077 under another id (patches.json costume_variants) and the LF_028 EN/LS_200 source patches dress the dragon in it, so the costume gate draws these straw-baked frames instead. Same sequences; this is the state where the snoring sets the straw on fire (LS_212/LS_211) and the dragon wakes (chore 9).",
+   "base_obj_id": 2600,
+   "sequences": {
+    "rest": {
+     "anim": 14,
+     "steps": [
+      0
+     ]
+    },
+    "1": {
+     "as_rest": true
+    },
+    "3": {
+     "as_rest": true
+    },
+    "4": {
+     "anim": 18,
+     "steps": [
+      0,
+      1,
+      6,
+      7
+     ],
+     "mode": "loop",
+     "tick": 2
+    },
+    "5": {
+     "as_rest": true
+    },
+    "6": {
+     "anim": 26,
+     "steps": [
+      1,
+      3,
+      8,
+      10,
+      11,
+      12,
+      13,
+      17,
+      18
+     ],
+     "mode": "once",
+     "tick": 2,
+     "unify": false
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0
+     ],
+     "mode": "once"
+    },
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "mode": "once",
+     "tick": 1
+    },
+    "9": {
+     "anim": 38,
+     "steps": [
+      1,
+      2,
+      6,
+      7,
+      8,
+      9,
+      12,
+      18
+     ],
+     "mode": "once",
+     "tick": 2,
+     "unify": false
+    }
+   },
+   "costume_gated": true,
+   "over_objects": [
+    483,
+    484,
+    485,
+    486,
+    487,
+    488
+   ]
+  },
+  {
+   "room": 33,
+   "actor": 2,
+   "costume": 78,
+   "x": 134,
+   "y": 118,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 2368,
+   "sequences": {
+    "6": {
+     "delta": true,
+     "anim": 26,
+     "steps": [
+      0,
+      4,
+      8
+     ],
+     "over_objects": [
+      549,
+      550,
+      551,
+      545,
+      546
+     ]
+    },
+    "7": {
+     "delta": true,
+     "anim": 30,
+     "steps": [
+      0,
+      3
+     ],
+     "over_objects": [
+      549,
+      550,
+      551,
+      545,
+      546,
+      552,
+      553,
+      554
+     ],
+     "offset": [
+      80,
+      8
+     ]
+    },
+    "8": {
+     "delta": true,
+     "anim": 34,
+     "steps": [
+      0,
+      3
+     ],
+     "over_objects": [
+      551,
+      552,
+      553,
+      554,
+      545,
+      546,
+      549,
+      550
+     ],
+     "offset": [
+      80,
+      8
+     ]
+    },
+    "9": {
+     "delta": true,
+     "anim": 38,
+     "steps": [
+      0,
+      4,
+      8
+     ],
+     "over_objects": [
+      551,
+      552,
+      553,
+      554,
+      545,
+      546,
+      549,
+      550,
+      547,
+      548
+     ]
+    }
+   }
+  },
+  {
+   "room": 34,
+   "actor": 9,
+   "costume": 118,
+   "x": 542,
+   "y": 79,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6); one spot group over CO_118/CO_119: room 34's EN puts actor 9 either at (553,95) in CO_119 or at (542,79) in CO_118 and never walks it, so the place says which row plays; that frees a row group for the ending's CO_087 flight (room 34 had 6, MAX_ANIMS)",
+   "spot": true,
+   "costume_gated": false,
+   "base_obj_id": 1870,
+   "sequences": {
+    "3": {
+     "delta": true,
+     "anim": 14,
+     "over_objects": [
+      573,
+      574,
+      575,
+      576
+     ],
+     "steps": [
+      0,
+      2,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "room": 34,
+   "actor": 9,
+   "costume": 119,
+   "x": 553,
+   "y": 95,
+   "mirror": true,
+   "_why": "curation GUI: planted chore sequences (M6); one spot group over CO_118/CO_119: room 34's EN puts actor 9 either at (553,95) in CO_119 or at (542,79) in CO_118 and never walks it, so the place says which row plays; that frees a row group for the ending's CO_087 flight (room 34 had 6, MAX_ANIMS)",
+   "spot": true,
+   "costume_gated": false,
+   "base_obj_id": 2077,
+   "sequences": {
+    "3": {
+     "delta": true,
+     "anim": 12,
+     "over_objects": [
+      577,
+      578,
+      579,
+      580,
+      581
+     ],
+     "steps": [
+      0,
+      3,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "room": 31,
+   "actor": 4,
+   "costume": 151,
+   "x": 77,
+   "y": 115,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 2188,
+   "sequences": {
+    "6": {
+     "delta": true,
+     "anim": 26,
+     "steps": [
+      0,
+      3,
+      6,
+      9,
+      13,
+      16
+     ]
+    }
+   },
+   "over_objects": [
+    530,
+    531,
+    532,
+    533
+   ]
+  },
+  {
+   "room": 31,
+   "actor": 7,
+   "costume": 101,
+   "x": 124,
+   "y": 119,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 2208,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      1,
+      2
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      3
+     ]
+    },
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      1,
+      2
+     ]
+    }
+   },
+   "over_objects": [
+    526,
+    527,
+    528,
+    529
+   ]
+  },
+  {
+   "room": 34,
+   "actor": 3,
+   "costume": 112,
+   "x": 72,
+   "y": 106,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1766,
+   "sequences": {
+    "2": {
+     "anim": 10,
+     "steps": [
+      0
+     ]
+    },
+    "3": {
+     "anim": 14,
+     "steps": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "room": 34,
+   "actor": 4,
+   "costume": 120,
+   "x": 72,
+   "y": 106,
+   "mirror": false,
+   "costume_gated": true,
+   "base_obj_id": 3340,
+   "sequences": {
+    "rest": {
+     "anim": 26,
+     "steps": [
+      0
+     ]
+    },
+    "6": {
+     "as_rest": true
+    },
+    "7": {
+     "as_rest": true
+    }
+   },
+   "_why": "The dead boy (room 34, after the dragon, cart 2): actor 4 in CO_120 lies at (36,106); the entry script and SC_088 post chore 6 (the corpse), SC_088 chore 7 first (the ghost rising, anim 30). As a sprite it showed CO_120's standing ghost cut to a sprite cell, on every visit to the end. Planted as the corpse alone (anim 26); the ghost itself is actor 3, a sprite, when it stands up. Room 34's 7th row group: actor 8's forge spark trail was dropped for it."
+  },
+  {
+   "room": 34,
+   "actor": 7,
+   "costume": 94,
+   "x": 511,
+   "y": 116,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6); the forge sparks: lone 1-px dots, so `fatten` (else every frame bakes to zero cells), over the citadel form the scripts draw with CO_118 (objects 573-576)",
+   "fatten": true,
+   "base_obj_id": 2195,
+   "sequences": {
+    "rest": {
+     "anim": 6,
+     "over_objects": [
+      573,
+      574,
+      575,
+      576
+     ],
+     "steps": [
+      0
+     ]
+    },
+    "6": {
+     "anim": 26,
+     "over_objects": [
+      573,
+      574,
+      575,
+      576
+     ],
+     "steps": [
+      0,
+      2,
+      5,
+      8
+     ]
+    }
+   }
+  },
+  {
+   "room": 52,
+   "actor": 10,
+   "costume": 147,
+   "x": 90,
+   "y": 143,
+   "mirror": true,
+   "_why": "curation GUI: planted chore sequences (M6); `palette`: SC_085 dresses actors 10/11 with Palette(5,1), so the irises' colour 5 draws dark blue (baked raw, one eye came out magenta); chores 4/5 hold their last frame (`once`) instead of looping the brow-raise/grin cycle every pass",
+   "palette": {
+    "5": 1
+   },
+   "base_obj_id": 2256,
+   "sequences": {
+    "rest": {
+     "anim": 4,
+     "steps": [
+      0
+     ]
+    },
+    "3": {
+     "as_rest": true
+    },
+    "4": {
+     "anim": 16,
+     "mode": "once",
+     "steps": [
+      0,
+      1,
+      2
+     ],
+     "delta": true
+    },
+    "5": {
+     "anim": 20,
+     "mode": "once",
+     "steps": [
+      0,
+      1,
+      2
+     ],
+     "delta": true
+    }
+   }
+  },
+  {
+   "room": 52,
+   "actor": 11,
+   "costume": 147,
+   "x": 61,
+   "y": 143,
+   "mirror": true,
+   "_why": "Rusty's close-up (SC_085): actor 11 is the shoulder wedge, chore 6 (anim 24), put beside actor 10's face; unplanted it drew costume 147's sprite frames, a shrunken face on the collar. No rest: the script posts chore 6 as it puts the actor",
+   "base_obj_id": 1698,
+   "sequences": {
+    "6": {
+     "anim": 24,
+     "steps": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "room": 35,
+   "actor": 5,
+   "costume": 135,
+   "x": 133,
+   "y": 135,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 2053,
+   "sequences": {
+    "rest": {
+     "anim": 6,
+     "steps": [
+      0
+     ]
+    },
+    "6": {
+     "anim": 26,
+     "steps": [
+      2,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "room": 36,
+   "actor": 4,
+   "costume": 108,
+   "x": 266,
+   "y": 77,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1988,
+   "sequences": {
+    "6": {
+     "delta": true,
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "room": 36,
+   "actor": 3,
+   "costume": 109,
+   "x": 186,
+   "y": 35,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1768,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "room": 36,
+   "actor": 2,
+   "costume": 97,
+   "x": 165,
+   "y": 135,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 2275,
+   "sequences": {
+    "6": {
+     "delta": true,
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      3,
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "room": 36,
+   "actor": 5,
+   "costume": 107,
+   "x": 434,
+   "y": 124,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1716,
+   "sequences": {
+    "rest": {
+     "anim": 6,
+     "steps": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "room": 37,
+   "actor": 7,
+   "costume": 114,
+   "x": 296,
+   "y": 94,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 2062,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      1,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "room": 68,
+   "actor": 2,
+   "costume": 117,
+   "x": 318,
+   "y": 14,
+   "mirror": false,
+   "zclip": false,
+   "_why": "The dragon's claw in room 68 (LS_201): actor 2, CO_117, NeverClip (setClass 148), moved by putActor every pass from (346,0) down to (282,56), then up to (285,47) where it stays, posting chores 3 -> 7 (y=28) -> 8 (y=48) -> 6. A planted figure cannot move, so the budget of 4 frames is one frame per chore, drawn at the middle of that chore's stretch of the path (`offset` from the chore-3 spot); chore 6 at the resting spot. Every posted chore is baked: a no-rest row after an unbaked chore shows the sprite again, and CO_117 has no pool frames (the outline placeholder). Chores 7/8 only move the finger limb, so they sit `under` the chore-3 claw (14:0); chore 7 holds its play-once end (step 2); chore 6 shows step 0 (its sparks flash on 2 of 7 steps in the original).",
+   "base_obj_id": 2024,
+   "sequences": {
+    "3": {
+     "anim": 14,
+     "steps": [
+      0
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "under": "14:0",
+     "steps": [
+      2
+     ],
+     "offset": [
+      -41,
+      24
+     ]
+    },
+    "8": {
+     "anim": 34,
+     "under": "14:0",
+     "steps": [
+      0
+     ],
+     "offset": [
+      -38,
+      38
+     ]
+    },
+    "6": {
+     "anim": 26,
+     "steps": [
+      0
+     ],
+     "offset": [
+      -33,
+      33
+     ]
+    }
+   }
+  },
+  {
+   "room": 39,
+   "actor": 10,
+   "costume": 153,
+   "x": 240,
+   "y": 124,
+   "mirror": false,
+   "_why": "Room 39's chimney (LS_200): actors 10 and 11 stand together at (240,124) in CO_153, actor 10 AlwaysClip posting chore 6 (anims 24/25: the embers, inside the stack), actor 11 NeverClip posting chore 7 (anims 28/29: the plume, drawn over the z-plane). Actor 11 has no slot; this one row shows both: `poses` 25+29 lock-step (their steps pair up), the embers clipped and the plume over them (`noclip_anims`). Steps 0=1, 2=3, 4=5 in both anims. The scripts flip the facing W/E every 6 passes (animateCostume 248/249), i.e. anims 24+28 half the time; the E pair alone is the budget.",
+   "base_obj_id": 2065,
+   "noclip_anims": [
+    28,
+    29
+   ],
+   "sequences": {
+    "6": {
+     "delta": true,
+     "poses": [
+      "25+29:0",
+      "25+29:2",
+      "25+29:4"
+     ]
+    }
+   }
+  },
+  {
+   "room": 40,
+   "actor": 6,
+   "costume": 153,
+   "x": 156,
+   "y": 145,
+   "mirror": false,
+   "_why": "Room 40's furnace smoke (LS_201): actor 6, CO_153, put at (156,145) with Elevation(40), so every frame is drawn 40 px up (`offset`). LS_200 redraws the fire (objects 624..629) every pass; the smoke stays out of the small fire's cells (625/627/629, `under_objects`) instead of fighting it there. The scripts flip the facing W/E every 6 passes (animateCostume 248/249: anims 12 and 13); anim 13 alone is the budget.",
+   "base_obj_id": 2119,
+   "sequences": {
+    "3": {
+     "anim": 13,
+     "steps": [
+      0,
+      2,
+      5
+     ],
+     "offset": [
+      0,
+      -40
+     ],
+     "under_objects": [
+      625,
+      627,
+      629
+     ]
+    }
+   }
+  },
+  {
+   "room": 41,
+   "actor": 2,
+   "costume": 111,
+   "x": 176,
+   "y": 98,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 2379,
+   "sequences": {
+    "3": {
+     "delta": true,
+     "anim": 14,
+     "steps": [
+      0,
+      1,
+      2
+     ]
+    },
+    "6": {
+     "delta": true,
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    },
+    "7": {
+     "delta": true,
+     "anim": 30,
+     "steps": [
+      0,
+      2,
+      4,
+      6
+     ]
+    },
+    "8": {
+     "delta": true,
+     "anim": 34,
+     "steps": [
+      0,
+      2,
+      5,
+      9,
+      10
+     ]
+    },
+    "9": {
+     "delta": true,
+     "anim": 38,
+     "steps": [
+      1,
+      2,
+      4,
+      6
+     ]
+    },
+    "10": {
+     "anim": 42,
+     "steps": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "room": 19,
+   "actor": 3,
+   "costume": 159,
+   "x": 151,
+   "y": 62,
+   "mirror": false,
+   "_why": "the roast swan's steam in the crystal sphere's second vision (SC_094, Var[198]==1, looked at from room 43, so cart 2 only; it had been cart 1, where SC_065's visions never show it, and cart 2 drew the placeholder sprite): actor 3 in CO_159 at (151,62), chore 3 = anim 14, over the roast (object 385, drawn by SC_094 just before). Two of the four steam frames.",
+   "costume_gated": true,
+   "base_obj_id": 2148,
+   "over_objects": [
+    385
+   ],
+   "sequences": {
+    "3": {
+     "anim": 14,
+     "steps": [
+      0,
+      4
+     ]
+    }
+   },
+   "carts": [
+    "cart2"
+   ]
+  },
+  {
+   "room": 19,
+   "actor": 3,
+   "costume": 160,
+   "x": 162,
+   "y": 27,
+   "mirror": false,
+   "_why": "the falling feather in the crystal sphere's third vision (SC_094, Var[198]==2, cart 2): actor 3 in CO_160, put at (162,27), walkActorTo(162,103) (walk = anim 10, the feather tilted), then chore 3 (stand, anim 14) at the bottom. The sprite was too narrow for an 88 px feather (planted, full size, 3 frames). A planted figure cannot walk: the rest is a 2-frame glide from 25 px down (the top of the sphere; the scripts' AlwaysClip, inferred, hides it outside the sphere) to 76 px, held until chore 3 shows the feather lying at y 103. Over the vision's backdrop (object 379, drawn by SC_094).",
+   "costume_gated": true,
+   "carts": [
+    "cart2"
+   ],
+   "base_obj_id": 2470,
+   "over_objects": [
+    379
+   ],
+   "sequences": {
+    "rest": {
+     "anim": 10,
+     "steps": [
+      0
+     ],
+     "mode": "once",
+     "tick": 13,
+     "offset": [
+      0,
+      25
+     ],
+     "glide": {
+      "frames": 2,
+      "dx": 0,
+      "dy": 51
+     }
+    },
+    "3": {
+     "anim": 14,
+     "steps": [
+      0
+     ],
+     "offset": [
+      0,
+      76
+     ]
+    }
+   }
+  },
+  {
+   "room": 34,
+   "actor": 5,
+   "costume": 146,
+   "x": 246,
+   "y": 46,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 2286,
+   "sequences": {
+    "7": {
+     "delta": true,
+     "anim": 30,
+     "steps": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   }
+  },
+  {
+   "room": 49,
+   "actor": 3,
+   "costume": 128,
+   "x": 106,
+   "y": 129,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 2403,
+   "sequences": {
+    "3": {
+     "anim": 14,
+     "steps": [
+      0
+     ]
+    },
+    "4": {
+     "delta": true,
+     "anim": 18,
+     "steps": [
+      0,
+      2,
+      5,
+      8,
+      15
+     ],
+     "under": 14
+    },
+    "6": {
+     "delta": true,
+     "anim": 26,
+     "steps": [
+      0,
+      5,
+      9
+     ]
+    },
+    "7": {
+     "delta": true,
+     "anim": 30,
+     "steps": [
+      0,
+      4,
+      7,
+      10,
+      12,
+      14,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "room": 43,
+   "actor": 11,
+   "costume": 4,
+   "x": 254,
+   "y": 73,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 2428,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      1,
+      3,
+      5
+     ]
+    },
+    "7": {
+     "delta": true,
+     "anim": 30,
+     "steps": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+     ]
+    },
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      2,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "room": 47,
+   "actor": 9,
+   "costume": 161,
+   "x": 475,
+   "y": 80,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6) | chore 3 moved to actor 10's row: room 47's entry posts chore 2 on actor 9, 3 on actor 10, 4 on actor 11 (three flock figures at one spot).",
+   "base_obj_id": 2362,
+   "sequences": {
+    "2": {
+     "anim": 10,
+     "steps": [
+      0,
+      3,
+      7,
+      11
+     ]
+    }
+   }
+  },
+  {
+   "room": 47,
+   "costume": 161,
+   "x": 475,
+   "y": 80,
+   "mirror": false,
+   "actor": 10,
+   "base_obj_id": 3320,
+   "_why": "Room 47 flock, actor 10: the entry puts actors 9..11 in CO_161 at (237,80) and animates 9/10/11 with chores 2/3/4; this is chore 3 (the group), moved off actor 9's row, which never plays it.",
+   "sequences": {
+    "3": {
+     "delta": true,
+     "anim": 14,
+     "steps": [
+      0,
+      3,
+      6,
+      9
+     ]
+    }
+   }
+  },
+  {
+   "room": 47,
+   "costume": 161,
+   "x": 475,
+   "y": 80,
+   "mirror": false,
+   "actor": 11,
+   "base_obj_id": 3330,
+   "_why": "Room 47 flock, actor 11: chore 4 (anim 18, the near pair, 28 steps, loops), 4 frames.",
+   "sequences": {
+    "4": {
+     "delta": true,
+     "anim": 18,
+     "steps": [
+      0,
+      7,
+      14,
+      21
+     ]
+    }
+   }
+  },
+  {
+   "room": 45,
+   "actor": 2,
+   "costume": 102,
+   "x": 243,
+   "y": 126,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6). Mandible's death in room 45 (SC_095): ActorOps(2,[Costume(102)]), chore 6 (anim 26, he comes apart, 11 passes), then chore 7 (anim 30, the remains swirl away and fade, 15 passes) and putActorInRoom(2,0): the corpse vanishing is the original. Chore 7 added and both runs delta (chore 6 23.8 -> 12.1 KB, same frames); ids moved from 2440 to 2960 (chore 7 would have run into room 43's 2450 block). Baked over object 657 (room 45 EN draws it, x 168-231 y 88-119): over the bare background the run's cells left a black 8x32 column at x 224-231 after the scene.",
+   "over_objects": [
+    657
+   ],
+   "base_obj_id": 2960,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21
+     ],
+     "delta": true
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      8,
+      12,
+      15
+     ],
+     "mode": "once",
+     "delta": true
+    }
+   }
+  },
+  {
+   "room": 41,
+   "actor": 8,
+   "costume": 79,
+   "x": 160,
+   "y": 131,
+   "spot": true,
+   "mirror": false,
+   "_why": "planted stand-in, spot row: room 41's curse scene (LS_204, patched in patches.json) moves the real actor out and puts this stand-in where it stood; the row plays only while the stand-in is at this spot. Faces its partner, as LS_204 turns them to talk. Bishop at Edgewise's first pause (LS_200 steps 5-8).",
+   "base_obj_id": 2422,
+   "over_actors": [
+    {
+     "actor": 9,
+     "x": 192,
+     "y": 131
+    }
+   ],
+   "sequences": {
+    "rest": {
+     "anim": 29,
+     "steps": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "room": 41,
+   "actor": 8,
+   "costume": 79,
+   "x": 68,
+   "y": 131,
+   "spot": true,
+   "mirror": false,
+   "_why": "planted stand-in, spot row: room 41's curse scene (LS_204, patched in patches.json) moves the real actor out and puts this stand-in where it stood; the row plays only while the stand-in is at this spot. Faces its partner, as LS_204 turns them to talk. Bishop after his return (LS_200 step 18, LS_209/LS_210).",
+   "base_obj_id": 2423,
+   "over_actors": [
+    {
+     "actor": 9,
+     "x": 112,
+     "y": 131
+    }
+   ],
+   "sequences": {
+    "rest": {
+     "anim": 29,
+     "steps": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "room": 41,
+   "actor": 8,
+   "costume": 84,
+   "x": 128,
+   "y": 93,
+   "spot": true,
+   "mirror": true,
+   "_why": "planted stand-in, spot row: room 41's curse scene (LS_204, patched in patches.json) moves the real actor out and puts this stand-in where it stood; the row plays only while the stand-in is at this spot. Faces its partner, as LS_204 turns them to talk. Bishop on the upper walkway (LS_200 steps 12-15, LS_203 costume).",
+   "base_obj_id": 2424,
+   "over_actors": [
+    {
+     "actor": 9,
+     "x": 112,
+     "y": 93
+    }
+   ],
+   "sequences": {
+    "rest": {
+     "anim": 12,
+     "steps": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "room": 41,
+   "actor": 9,
+   "costume": 105,
+   "x": 192,
+   "y": 131,
+   "spot": true,
+   "mirror": true,
+   "_why": "planted stand-in, spot row: room 41's curse scene (LS_204, patched in patches.json) moves the real actor out and puts this stand-in where it stood; the row plays only while the stand-in is at this spot. Faces its partner, as LS_204 turns them to talk. Foreman at Edgewise's first pause (LS_200 steps 5-8).",
+   "base_obj_id": 2425,
+   "over_actors": [
+    {
+     "actor": 8,
+     "x": 160,
+     "y": 131
+    }
+   ],
+   "sequences": {
+    "rest": {
+     "anim": 12,
+     "steps": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "room": 41,
+   "actor": 9,
+   "costume": 105,
+   "x": 112,
+   "y": 131,
+   "spot": true,
+   "mirror": true,
+   "_why": "planted stand-in, spot row: room 41's curse scene (LS_204, patched in patches.json) moves the real actor out and puts this stand-in where it stood; the row plays only while the stand-in is at this spot. Faces its partner, as LS_204 turns them to talk. Foreman after the return (LS_200 step 18, LS_209/LS_210).",
+   "base_obj_id": 2426,
+   "over_actors": [
+    {
+     "actor": 8,
+     "x": 68,
+     "y": 131
+    }
+   ],
+   "sequences": {
+    "rest": {
+     "anim": 12,
+     "steps": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "room": 41,
+   "actor": 9,
+   "costume": 106,
+   "x": 112,
+   "y": 93,
+   "spot": true,
+   "mirror": false,
+   "_why": "planted stand-in, spot row: room 41's curse scene (LS_204, patched in patches.json) moves the real actor out and puts this stand-in where it stood; the row plays only while the stand-in is at this spot. Faces its partner, as LS_204 turns them to talk. Foreman on the upper walkway (LS_200 steps 12-15, LS_203 costume).",
+   "base_obj_id": 2427,
+   "over_actors": [
+    {
+     "actor": 8,
+     "x": 128,
+     "y": 93
+    }
+   ],
+   "sequences": {
+    "rest": {
+     "anim": 13,
+     "steps": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "room": 46,
+   "actor": 2,
+   "costume": 122,
+   "x": 392,
+   "y": 81,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1808,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "room": 46,
+   "actor": 3,
+   "costume": 122,
+   "x": 600,
+   "y": 49,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1902,
+   "sequences": {
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "room": 46,
+   "actor": 4,
+   "costume": 122,
+   "x": 688,
+   "y": 97,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 2094,
+   "sequences": {
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "room": 43,
+   "actor": 1,
+   "costume": 145,
+   "x": 204,
+   "y": 125,
+   "mirror": false,
+   "zclip": false,
+   "_why": "curation GUI: planted chore sequences (M6). Expert-only unhooding (SC_093). zclip false: SC_091 sets Bobbin AlwaysClip for room 44 only and clears it (setClass [0,151]) before room 43, but costume_placements.actor_clips ignores order and the [0] clear, so it derived 'always' here and the bake cut the figure to room 43's z-planes.",
+   "costume_gated": true,
+   "base_obj_id": 2450,
+   "sequences": {
+    "6": {
+     "delta": true,
+     "anim": 25,
+     "mode": "once",
+     "steps": [
+      0,
+      4,
+      6,
+      8,
+      11,
+      15,
+      17,
+      18,
+      19,
+      21
+     ]
+    }
+   }
+  },
+  {
+   "room": 43,
+   "actor": 1,
+   "costume": 157,
+   "x": 128,
+   "y": 110,
+   "mirror": false,
+   "zclip": false,
+   "costume_gated": true,
+   "carts": [
+    "cart2"
+   ],
+   "base_obj_id": 3350,
+   "sequences": {
+    "6": {
+     "delta": true,
+     "anim": 25,
+     "mode": "once",
+     "steps": [
+      0,
+      2,
+      4
+     ]
+    }
+   },
+   "_why": "Bobbin leaving the cage (room 43, SC_091, cart 2): putActor(1,64,110) game px, actorOps Costume(157), animate chore 6 for ~5 passes, then Costume(1) and stand. CO_157 is Bobbin jumping out with a piece of the cage (anim 25, East: he walked east to the bars), x 0..40 / y -71..0 from the origin: too wide and tall for a sprite cell, so an ego row (no NPC row group), costume-gated beside the CO_145 unhooding row. Steps 0/2/4 (crouch, leap, landing), delta, 2,156 B (budget: about 2 KB)."
+  },
+  {
+   "room": 66,
+   "actor": 7,
+   "costume": 140,
+   "x": 74,
+   "y": 32,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 1729,
+   "sequences": {
+    "3": {
+     "anim": 15,
+     "steps": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "room": 66,
+   "actor": 4,
+   "costume": 130,
+   "carts": [
+    "cart2"
+   ],
+   "x": 274,
+   "y": 132,
+   "mirror": true,
+   "base_obj_id": 3150,
+   "sequences": {
+    "rest": {
+     "anim": 12,
+     "steps": [
+      0
+     ]
+    },
+    "3": {
+     "as_rest": true
+    },
+    "4": {
+     "anim": 16,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "overlay": true
+    },
+    "5": {
+     "as_rest": true
+    }
+   },
+   "_why": "Chaos in room 66 (the ending's doorway): the entry script puts actor 4 in CO_130 at (137,132), anim 248 (faces west) then 3 = stand chore 3; SC_106 has him speak two lines (talk chores 4/5). Planted so his sprite slot goes to the swans. West: mirrored (SCUMM flips West)."
+  },
+  {
+   "room": 66,
+   "actor": 12,
+   "costume": 139,
+   "carts": [
+    "cart2"
+   ],
+   "x": 168,
+   "y": 138,
+   "mirror": true,
+   "base_obj_id": 3190,
+   "sequences": {
+    "rest": {
+     "anim": 12,
+     "steps": [
+      0
+     ]
+    },
+    "3": {
+     "as_rest": true
+    }
+   },
+   "_why": "The thrown crescent in room 66: room 51's LS_201 parks actor 12 (CO_139) at (84,138) facing west, SC_102 walks it to (5,86). Rest = standing crescent, chore 2 a 7-frame spinning glide that stops short of the room's left edge. | spot A of two: where LS_201 (room 51) parks it, (84,138). SC_102's walkActorTo(12,5,86) lands at once (planted actor, no walk chore), so spot B at the walk's end plays the flight.",
+   "spot": true,
+   "costume_gated": true
+  },
+  {
+   "room": 66,
+   "actor": 12,
+   "costume": 139,
+   "carts": [
+    "cart2"
+   ],
+   "x": 10,
+   "y": 86,
+   "mirror": true,
+   "spot": true,
+   "costume_gated": true,
+   "base_obj_id": 3300,
+   "_why": "Room 66 crescent, spot B: SC_102 walks actor 12 from (84,138) to (5,86); a planted actor's walk lands at once, so this spot's rest is the flight, drawn back from the parked place (offset 158,52) and stopped short of the left edge as before, once then cleared. SC_102's waitForActor(12) became delay(168) (patches.json).",
+   "sequences": {
+    "rest": {
+     "anim": 8,
+     "steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "mode": "once_clear",
+     "tick": 7,
+     "offset": [
+      158,
+      52
+     ],
+     "glide": {
+      "frames": 7,
+      "dx": -120,
+      "dy": -39
+     }
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 66,
+   "actor": 2,
+   "costume": 5,
+   "carts": [
+    "cart2"
+   ],
+   "x": 300,
+   "y": 84,
+   "mirror": false,
+   "_why": "SC_42's twinkles in room 66 (5 spots, Var[179..183]/[187..191], x halved by a source patch): planted so the twinkle no longer takes the swans' or the crescent's NPC slot; actor 2 is hidden in room 66.",
+   "base_obj_id": 3200,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 66,
+   "actor": 2,
+   "costume": 5,
+   "carts": [
+    "cart2"
+   ],
+   "x": 284,
+   "y": 19,
+   "mirror": false,
+   "_why": "SC_42's twinkles in room 66 (5 spots, Var[179..183]/[187..191], x halved by a source patch): planted so the twinkle no longer takes the swans' or the crescent's NPC slot; actor 2 is hidden in room 66.",
+   "base_obj_id": 3212,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 66,
+   "actor": 2,
+   "costume": 5,
+   "carts": [
+    "cart2"
+   ],
+   "x": 34,
+   "y": 23,
+   "mirror": false,
+   "_why": "SC_42's twinkles in room 66 (5 spots, Var[179..183]/[187..191], x halved by a source patch): planted so the twinkle no longer takes the swans' or the crescent's NPC slot; actor 2 is hidden in room 66.",
+   "base_obj_id": 3224,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 66,
+   "actor": 2,
+   "costume": 5,
+   "carts": [
+    "cart2"
+   ],
+   "x": 76,
+   "y": 48,
+   "mirror": false,
+   "_why": "SC_42's twinkles in room 66 (5 spots, Var[179..183]/[187..191], x halved by a source patch): planted so the twinkle no longer takes the swans' or the crescent's NPC slot; actor 2 is hidden in room 66.",
+   "base_obj_id": 3236,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 66,
+   "actor": 2,
+   "costume": 5,
+   "carts": [
+    "cart2"
+   ],
+   "x": 138,
+   "y": 38,
+   "mirror": false,
+   "_why": "SC_42's twinkles in room 66 (5 spots, Var[179..183]/[187..191], x halved by a source patch): planted so the twinkle no longer takes the swans' or the crescent's NPC slot; actor 2 is hidden in room 66.",
+   "base_obj_id": 3248,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "room": 51,
+   "actor": 4,
+   "costume": 139,
+   "x": 90,
+   "y": 130,
+   "mirror": false,
+   "scale": 153,
+   "_why": "curation GUI: planted chore sequences (M6). Chaos casting at the Loom (room 51 LS_201): he walks to script (45,130) = (90,130) here (row x is in room pixels, twice the converted script's x), takes CO_139 for chore 6 (5 passes, the original's length) while actor 12's bolt flies to the Loom; x was 40, half of that, and the pose showed well left of him. scale 153 (0.6 of 255): the CO_130 sprite it replaces is drawn at 0.6 (costume_cell_scale), so the pose no longer grows for its 5 passes",
+   "base_obj_id": 2293,
+   "sequences": {
+    "3": {
+     "delta": true,
+     "anim": 13,
+     "steps": [
+      0,
+      2,
+      4,
+      7
+     ]
+    },
+    "6": {
+     "delta": true,
+     "anim": 25,
+     "steps": [
+      0,
+      2,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 51,
+   "actor": 2,
+   "costume": 5,
+   "carts": [
+    "cart2"
+   ],
+   "x": 164,
+   "y": 86,
+   "mirror": false,
+   "_why": "SC_42's twinkles over the torn Loom (room 51 EN starts it with 5 spots, Var[179..183]/[187..191]): actor 2 in CO_005, anim 6/7/8 = chores 6/7/8. Planted so the twinkle no longer takes the swan's NPC slot; actor 2 is hidden in room 51 (actor_obj_map).",
+   "base_obj_id": 3080,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 51,
+   "actor": 2,
+   "costume": 5,
+   "carts": [
+    "cart2"
+   ],
+   "x": 138,
+   "y": 39,
+   "mirror": false,
+   "_why": "SC_42's twinkles over the torn Loom (room 51 EN starts it with 5 spots, Var[179..183]/[187..191]): actor 2 in CO_005, anim 6/7/8 = chores 6/7/8. Planted so the twinkle no longer takes the swan's NPC slot; actor 2 is hidden in room 51 (actor_obj_map).",
+   "base_obj_id": 3092,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 51,
+   "actor": 2,
+   "costume": 5,
+   "carts": [
+    "cart2"
+   ],
+   "x": 202,
+   "y": 33,
+   "mirror": false,
+   "_why": "SC_42's twinkles over the torn Loom (room 51 EN starts it with 5 spots, Var[179..183]/[187..191]): actor 2 in CO_005, anim 6/7/8 = chores 6/7/8. Planted so the twinkle no longer takes the swan's NPC slot; actor 2 is hidden in room 51 (actor_obj_map).",
+   "base_obj_id": 3104,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 51,
+   "actor": 2,
+   "costume": 5,
+   "carts": [
+    "cart2"
+   ],
+   "x": 128,
+   "y": 120,
+   "mirror": false,
+   "_why": "SC_42's twinkles over the torn Loom (room 51 EN starts it with 5 spots, Var[179..183]/[187..191]): actor 2 in CO_005, anim 6/7/8 = chores 6/7/8. Planted so the twinkle no longer takes the swan's NPC slot; actor 2 is hidden in room 51 (actor_obj_map).",
+   "base_obj_id": 3116,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 51,
+   "actor": 2,
+   "costume": 5,
+   "carts": [
+    "cart2"
+   ],
+   "x": 196,
+   "y": 106,
+   "mirror": false,
+   "_why": "SC_42's twinkles over the torn Loom (room 51 EN starts it with 5 spots, Var[179..183]/[187..191]): actor 2 in CO_005, anim 6/7/8 = chores 6/7/8. Planted so the twinkle no longer takes the swan's NPC slot; actor 2 is hidden in room 51 (actor_obj_map).",
+   "base_obj_id": 3128,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "room": 51,
+   "actor": 4,
+   "costume": 130,
+   "carts": [
+    "cart2"
+   ],
+   "x": 90,
+   "y": 130,
+   "mirror": false,
+   "scale": 153,
+   "base_obj_id": 3170,
+   "sequences": {
+    "9": {
+     "delta": true,
+     "anim": 37,
+     "steps": [
+      0,
+      2,
+      4,
+      5,
+      7
+     ]
+    }
+   },
+   "_why": "Chaos's scythe swing before the throw (room 51 LS_201: animate(4, 9) in CO_130, chore 9 = anim 37, then CO_139's casting pose, the row above). Scale 153 like that row."
+  },
+  {
+   "room": 51,
+   "actor": 12,
+   "costume": 139,
+   "carts": [
+    "cart2"
+   ],
+   "x": 90,
+   "y": 130,
+   "mirror": false,
+   "base_obj_id": 3180,
+   "sequences": {
+    "rest": {
+     "anim": 9,
+     "steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "mode": "once_clear",
+     "tick": 6,
+     "glide": {
+      "frames": 7,
+      "dx": 110,
+      "dy": -36
+     }
+    }
+   },
+   "_why": "The crescent Chaos throws (room 51 LS_201: actor 12 in CO_139 walks (45,130) -> (109,88), walk chore 2 = anim 9, spinning). 7-frame glide; it ends behind the z-plane, as the original flies behind the Loom. | the flight is the rest, once then cleared: the crescent is planted, so LS_201's walkActorTo(12,109,88) lands at once and posts no walk chore; LS_201's waitForActor became delay(216) (patches.json) so the actor stays for the 42-step walk (7 frames x 6 passes)."
+  },
+  {
+   "room": 9,
+   "actor": 5,
+   "costume": 138,
+   "x": 136,
+   "y": 130,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6); cart 2 (endgame scene, Bit[3451]): the GUI stamped cart 1, its default cart | chore 6 (the crumble) moved to actor 3's CO_138 row: room 9's script plays it on actor 3, not on actor 5 (which only drops the feather, chore 2).",
+   "base_obj_id": 2480,
+   "sequences": {
+    "2": {
+     "anim": 10,
+     "steps": [
+      0,
+      2,
+      4,
+      6,
+      7
+     ],
+     "glide": {
+      "frames": 8,
+      "dx": 0,
+      "dy": 10,
+      "scale": [
+       255,
+       255
+      ]
+     },
+     "offset": [
+      0,
+      -10
+     ],
+     "unify": false
+    }
+   },
+   "carts": [
+    "cart2"
+   ]
+  },
+  {
+   "room": 9,
+   "actor": 3,
+   "costume": 52,
+   "carts": [
+    "cart2"
+   ],
+   "x": 230,
+   "y": 132,
+   "mirror": false,
+   "costume_gated": true,
+   "base_obj_id": 3280,
+   "_why": "Hetchel roasted (room 9 LS_227): actor 3 in CO_052 is the roast alone (chore 10) lowered onto the plate (actor 5, CO_052 chore 11, then chore 12 the roast on the plate) at (115,132), elevation 20 held through the sparkle, then 18..3. As a third sprite (with the plate and Chaos) it starved Chaos; planted, 3 drop frames.",
+   "sequences": {
+    "10": {
+     "anim": 41,
+     "steps": [
+      0
+     ],
+     "mode": "once",
+     "tick": 10,
+     "offset": [
+      0,
+      -20
+     ],
+     "glide": {
+      "frames": 3,
+      "dx": 0,
+      "dy": 17
+     }
+    }
+   }
+  },
+  {
+   "room": 9,
+   "actor": 3,
+   "costume": 138,
+   "carts": [
+    "cart2"
+   ],
+   "x": 136,
+   "y": 85,
+   "mirror": true,
+   "costume_gated": true,
+   "base_obj_id": 3290,
+   "_why": "Hetchel crumbling (room 9, 'Here descends the Third Shadow!'): the script dresses actor 3 in CO_138 at (68,185) elevation 100, faces it West (248) and plays chore 6 for 20 passes, then removes it. The curated crumble frames (first curated on actor 5's row), moved here.",
+   "sequences": {
+    "6": {
+     "delta": true,
+     "anim": 24,
+     "steps": [
+      0,
+      3,
+      6,
+      9,
+      10,
+      12,
+      14,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 9,
+   "actor": 6,
+   "costume": 38,
+   "carts": [
+    "cart2"
+   ],
+   "x": 146,
+   "y": 100,
+   "mirror": false,
+   "_why": "cart 2 copy of the cart-1 Loom figure row (endgame, after the Loom is torn: LS_201/LS_202 pop actors 6/7 in and out; as sprites they took the NPC slots and Hetchel's swan / Chaos blinked). Cut to 1 frame per chore to fit cart 2 (decision: choppy is fine, <= 15 KB)",
+   "base_obj_id": 3060,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 9,
+   "actor": 6,
+   "costume": 37,
+   "carts": [
+    "cart2"
+   ],
+   "x": 92,
+   "y": 100,
+   "mirror": false,
+   "_why": "cart 2 copy of the cart-1 Loom figure row (endgame, after the Loom is torn: LS_201/LS_202 pop actors 6/7 in and out; as sprites they took the NPC slots and Hetchel's swan / Chaos blinked). Cut to 1 frame per chore to fit cart 2 (decision: choppy is fine, <= 15 KB)",
+   "base_obj_id": 3062,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      2
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 9,
+   "actor": 6,
+   "costume": 40,
+   "carts": [
+    "cart2"
+   ],
+   "x": 232,
+   "y": 100,
+   "mirror": false,
+   "_why": "cart 2 copy of the cart-1 Loom figure row (endgame, after the Loom is torn: LS_201/LS_202 pop actors 6/7 in and out; as sprites they took the NPC slots and Hetchel's swan / Chaos blinked). Cut to 2 frames per chore to fit cart 2 (decision: choppy is fine, <= 15 KB)",
+   "base_obj_id": 3063,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      2,
+      4
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      1,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 9,
+   "actor": 7,
+   "costume": 41,
+   "carts": [
+    "cart2"
+   ],
+   "x": 156,
+   "y": 109,
+   "mirror": false,
+   "_why": "cart 2 copy of the cart-1 Loom figure row (endgame, after the Loom is torn: LS_201/LS_202 pop actors 6/7 in and out; as sprites they took the NPC slots and Hetchel's swan / Chaos blinked). Cut to 2 frames per chore to fit cart 2 (decision: choppy is fine, <= 15 KB)",
+   "base_obj_id": 3067,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      7
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 9,
+   "actor": 7,
+   "costume": 43,
+   "carts": [
+    "cart2"
+   ],
+   "x": 146,
+   "y": 100,
+   "mirror": false,
+   "_why": "cart 2 copy of the cart-1 Loom figure row (endgame, after the Loom is torn: LS_201/LS_202 pop actors 6/7 in and out; as sprites they took the NPC slots and Hetchel's swan / Chaos blinked). Cut to 2 frames per chore to fit cart 2 (decision: choppy is fine, <= 15 KB)",
+   "base_obj_id": 3069,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 9,
+   "actor": 7,
+   "costume": 44,
+   "carts": [
+    "cart2"
+   ],
+   "x": 172,
+   "y": 100,
+   "mirror": false,
+   "_why": "cart 2 copy of the cart-1 Loom figure row (endgame, after the Loom is torn: LS_201/LS_202 pop actors 6/7 in and out; as sprites they took the NPC slots and Hetchel's swan / Chaos blinked). Cut to 2 frames per chore to fit cart 2 (decision: choppy is fine, <= 15 KB)",
+   "base_obj_id": 3071,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 9,
+   "actor": 6,
+   "costume": 39,
+   "carts": [
+    "cart2"
+   ],
+   "x": 168,
+   "y": 100,
+   "mirror": false,
+   "_why": "cart 2 copy of the cart-1 Loom figure row (endgame, after the Loom is torn: LS_201/LS_202 pop actors 6/7 in and out; as sprites they took the NPC slots and Hetchel's swan / Chaos blinked). Cut to 1 frame per chore to fit cart 2 (decision: choppy is fine, <= 15 KB)",
+   "base_obj_id": 3073,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "room": 9,
+   "actor": 12,
+   "costume": 54,
+   "carts": [
+    "cart2"
+   ],
+   "x": 160,
+   "y": 80,
+   "mirror": false,
+   "palette": {
+    "14": 1
+   },
+   "base_obj_id": 3270,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      9,
+      18
+     ],
+     "mode": "once",
+     "tick": 10
+    }
+   },
+   "_why": "The Loom tearing open (SC_104: actor 12 in CO_054 at (80,110), Elevation 30, Palette 14->1, animate 6 = chore 6, anim 26, 19 steps: a star that grows and splits into the rift; animate 7 just before the room change). Actor 12 is hidden in room 9, so on cart 2 nothing showed: two frames only, the star (step 9) and the rift opening (step 18)."
+  },
+  {
+   "room": 14,
+   "actor": 12,
+   "costume": 61,
+   "x": 212,
+   "y": 53,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6); cart 2 (endgame scene, Bit[3451]): the GUI stamped cart 1, its default cart",
+   "base_obj_id": 2325,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      5,
+      9,
+      12,
+      14,
+      15
+     ],
+     "delta": true
+    }
+   },
+   "carts": [
+    "cart2"
+   ]
+  },
+  {
+   "room": 20,
+   "actor": 12,
+   "costume": 162,
+   "x": 153,
+   "y": 110,
+   "mirror": false,
+   "_why": "the cable the scythe hangs from, in Goodmold's scythe story (SC_099, room 20, cart 2 only): actor 12 in CO_162 at (153,110), chore 6 (anim 26) after objects 392-396. Curated for cart 1 by the GUI's default cart and on ids 2138-2139, which room 19's fire group (2136-2139) owns: moved to cart 2 and 2950.",
+   "base_obj_id": 2950,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      3
+     ]
+    }
+   },
+   "carts": [
+    "cart2"
+   ],
+   "costume_gated": true
+  },
+  {
+   "room": 20,
+   "actor": 11,
+   "costume": 129,
+   "x": 155,
+   "y": 99,
+   "mirror": false,
+   "_why": "Goodmold's scythe story (SC_099, room 20, cart 2): actor 11 walks in as CO_130 to (155,99) (sprite), turns S, then ActorOps(11,[Costume(129)]) and chore 6 (anim 26): the figure steps forward and takes the scythe. Planted: the sprite has no frames for it and vanished. 2 of 9 frames (3: reaching, 6: holding the scythe), delta; budget 6 KB; AlwaysClip inferred (SC_099 setClass 149). Back in CO_130 the sprite walks off.",
+   "costume_gated": true,
+   "carts": [
+    "cart2"
+   ],
+   "base_obj_id": 2900,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      3,
+      6
+     ],
+     "mode": "once",
+     "delta": true
+    }
+   }
+  },
+  {
+   "room": 20,
+   "actor": 2,
+   "costume": 129,
+   "x": 80,
+   "y": 129,
+   "mirror": false,
+   "_why": "room 20 after Crystalgard falls (EN with Bit[3451], cart 2): actor 2 in CO_129 chore 7 facing S = anim 30, a dead glassmaker. The sprite drew CO_129's standing figure instead (a second Chaos was seen).",
+   "costume_gated": true,
+   "carts": [
+    "cart2"
+   ],
+   "base_obj_id": 2940,
+   "sequences": {
+    "7": {
+     "anim": 30,
+     "steps": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "room": 20,
+   "actor": 3,
+   "costume": 129,
+   "x": 212,
+   "y": 129,
+   "mirror": false,
+   "_why": "room 20 after Crystalgard falls (EN with Bit[3451], cart 2): actor 3 in CO_129 chore 8 facing S = anim 34, a dead glassmaker. The sprite drew CO_129's standing figure instead (a third Chaos was seen).",
+   "costume_gated": true,
+   "carts": [
+    "cart2"
+   ],
+   "base_obj_id": 2942,
+   "sequences": {
+    "8": {
+     "anim": 34,
+     "steps": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "room": 11,
+   "actor": 4,
+   "costume": 168,
+   "x": 71,
+   "y": 95,
+   "mirror": true,
+   "_why": "curation GUI: planted chore sequences (M6); cart 2 (endgame scene, Bit[3451]): the GUI stamped cart 1, its default cart",
+   "base_obj_id": 2150,
+   "sequences": {
+    "3": {
+     "delta": true,
+     "anim": 12,
+     "steps": [
+      0,
+      3,
+      7
+     ]
+    }
+   },
+   "carts": [
+    "cart2"
+   ]
+  },
+  {
+   "room": 61,
+   "actor": 4,
+   "costume": 148,
+   "x": 80,
+   "y": 137,
+   "mirror": true,
+   "_why": "the swan close-up (room 61, cart 2): SC_100's first close-up, facing W (animateCostume 248). Mirrored: CO_148 has no header mirror bit, so the original flips every West frame (ScummVM ClassicCostumeRenderer::setFacing) and this swan heads right; unmirrored it showed the head cut off at its back. The swan is two actors in CO_148: the head (actor 4 at (80,137)) and the neck (actor 5 at (17,143)); as sprites they shrank to two tiny partial swans. One planted frame each, every chore on it (budget: rooms 20 and 61 within 20 KB together); facing W = anims 8/32. Head and neck are baked over each other (over_actors) so their shared cells agree.",
+   "costume_gated": true,
+   "carts": [
+    "cart2"
+   ],
+   "base_obj_id": 2700,
+   "zclip": false,
+   "over_actors": [
+    {
+     "actor": 5,
+     "x": 17,
+     "y": 143,
+     "costume": 148
+    }
+   ],
+   "sequences": {
+    "rest": {
+     "anim": 8,
+     "steps": [
+      0
+     ]
+    },
+    "2": {
+     "as_rest": true
+    },
+    "3": {
+     "as_rest": true
+    },
+    "4": {
+     "as_rest": true
+    },
+    "5": {
+     "as_rest": true
+    },
+    "7": {
+     "as_rest": true
+    }
+   },
+   "spot": true
+  },
+  {
+   "room": 61,
+   "actor": 5,
+   "costume": 148,
+   "x": 17,
+   "y": 143,
+   "mirror": true,
+   "_why": "the swan close-up (room 61, cart 2): SC_100's first close-up, facing W (animateCostume 248). Mirrored: CO_148 has no header mirror bit, so the original flips every West frame (ScummVM ClassicCostumeRenderer::setFacing) and this swan heads right; unmirrored it showed the head cut off at its back. The swan is two actors in CO_148: the head (actor 4 at (80,137)) and the neck (actor 5 at (17,143)); as sprites they shrank to two tiny partial swans. One planted frame each, every chore on it (budget: rooms 20 and 61 within 20 KB together); facing W = anims 8/32. Head and neck are baked over each other (over_actors) so their shared cells agree.",
+   "costume_gated": true,
+   "carts": [
+    "cart2"
+   ],
+   "base_obj_id": 2701,
+   "zclip": false,
+   "over_actors": [
+    {
+     "actor": 4,
+     "x": 80,
+     "y": 137,
+     "costume": 148
+    }
+   ],
+   "sequences": {
+    "rest": {
+     "anim": 32,
+     "steps": [
+      0
+     ]
+    },
+    "8": {
+     "as_rest": true
+    },
+    "9": {
+     "as_rest": true
+    },
+    "11": {
+     "as_rest": true
+    }
+   },
+   "spot": true
+  },
+  {
+   "room": 61,
+   "actor": 4,
+   "costume": 148,
+   "x": 225,
+   "y": 137,
+   "mirror": false,
+   "_why": "the swan close-up (room 61, cart 2): SC_100's second close-up, facing E (249). The swan is two actors in CO_148: the head (actor 4 at (225,137)) and the neck (actor 5 at (288,143)); as sprites they shrank to two tiny partial swans. One planted frame each, every chore on it (budget: rooms 20 and 61 within 20 KB together); facing E = anims 9/33. Head and neck are baked over each other (over_actors) so their shared cells agree.",
+   "costume_gated": true,
+   "carts": [
+    "cart2"
+   ],
+   "base_obj_id": 2702,
+   "zclip": false,
+   "over_actors": [
+    {
+     "actor": 5,
+     "x": 288,
+     "y": 143,
+     "costume": 148
+    }
+   ],
+   "sequences": {
+    "rest": {
+     "anim": 9,
+     "steps": [
+      0
+     ]
+    },
+    "2": {
+     "as_rest": true
+    },
+    "3": {
+     "as_rest": true
+    },
+    "4": {
+     "as_rest": true
+    },
+    "5": {
+     "as_rest": true
+    },
+    "7": {
+     "as_rest": true
+    }
+   },
+   "spot": true
+  },
+  {
+   "room": 61,
+   "actor": 5,
+   "costume": 148,
+   "x": 288,
+   "y": 143,
+   "mirror": false,
+   "_why": "the swan close-up (room 61, cart 2): SC_100's second close-up, facing E (249). The swan is two actors in CO_148: the head (actor 4 at (225,137)) and the neck (actor 5 at (288,143)); as sprites they shrank to two tiny partial swans. One planted frame each, every chore on it (budget: rooms 20 and 61 within 20 KB together); facing E = anims 9/33. Head and neck are baked over each other (over_actors) so their shared cells agree.",
+   "costume_gated": true,
+   "carts": [
+    "cart2"
+   ],
+   "base_obj_id": 2703,
+   "zclip": false,
+   "over_actors": [
+    {
+     "actor": 4,
+     "x": 225,
+     "y": 137,
+     "costume": 148
+    }
+   ],
+   "sequences": {
+    "rest": {
+     "anim": 33,
+     "steps": [
+      0
+     ]
+    },
+    "8": {
+     "as_rest": true
+    },
+    "9": {
+     "as_rest": true
+    },
+    "11": {
+     "as_rest": true
+    }
+   },
+   "spot": true
+  },
+  {
+   "room": 61,
+   "actor": 6,
+   "costume": 148,
+   "x": 207,
+   "y": 137,
+   "mirror": false,
+   "_why": "the swan close-up (room 61, cart 2): SC_104's close-up, facing E (249), on actors 6/7. The swan is two actors in CO_148: the head (actor 6 at (207,137)) and the neck (actor 7 at (270,143)); as sprites they shrank to two tiny partial swans. One planted frame each, every chore on it (budget: rooms 20 and 61 within 20 KB together); facing E = anims 9/33. Head and neck are baked over each other (over_actors) so their shared cells agree.",
+   "costume_gated": true,
+   "carts": [
+    "cart2"
+   ],
+   "base_obj_id": 2704,
+   "zclip": false,
+   "over_actors": [
+    {
+     "actor": 7,
+     "x": 270,
+     "y": 143,
+     "costume": 148
+    }
+   ],
+   "sequences": {
+    "rest": {
+     "anim": 9,
+     "steps": [
+      0
+     ]
+    },
+    "2": {
+     "as_rest": true
+    },
+    "3": {
+     "as_rest": true
+    },
+    "4": {
+     "as_rest": true
+    },
+    "5": {
+     "as_rest": true
+    },
+    "7": {
+     "as_rest": true
+    }
+   }
+  },
+  {
+   "room": 61,
+   "actor": 7,
+   "costume": 148,
+   "x": 270,
+   "y": 143,
+   "mirror": false,
+   "_why": "the swan close-up (room 61, cart 2): SC_104's close-up, facing E (249), on actors 6/7. The swan is two actors in CO_148: the head (actor 6 at (207,137)) and the neck (actor 7 at (270,143)); as sprites they shrank to two tiny partial swans. One planted frame each, every chore on it (budget: rooms 20 and 61 within 20 KB together); facing E = anims 9/33. Head and neck are baked over each other (over_actors) so their shared cells agree.",
+   "costume_gated": true,
+   "carts": [
+    "cart2"
+   ],
+   "base_obj_id": 2705,
+   "zclip": false,
+   "over_actors": [
+    {
+     "actor": 6,
+     "x": 207,
+     "y": 137,
+     "costume": 148
+    }
+   ],
+   "sequences": {
+    "rest": {
+     "anim": 33,
+     "steps": [
+      0
+     ]
+    },
+    "8": {
+     "as_rest": true
+    },
+    "9": {
+     "as_rest": true
+    },
+    "11": {
+     "as_rest": true
+    }
+   }
+  },
+  {
+   "room": 44,
+   "actor": 11,
+   "costume": 126,
+   "x": 128,
+   "y": 96,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 2137,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4
+     ],
+     "delta": true
+    }
+   }
+  },
+  {
+   "room": 42,
+   "actor": 11,
+   "costume": 126,
+   "x": 153,
+   "y": 98,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 2166,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      4
+     ],
+     "delta": true
+    }
+   }
+  },
+  {
+   "room": 2,
+   "actor": 12,
+   "costume": 87,
+   "x": 555,
+   "y": 106,
+   "mirror": true,
+   "_why": "The ending (global SC_106, cart 2): after 'Fly away while you can', actor 12 in CO_087 (the swans carrying the torn piece of the Pattern, a 9-step flapping cloth; two sizes: walk chore 2 = the near, big one, chore 6 = the far, small one) walks across rooms 2, 23, 34 and 2 again under a fixed camera (setCameraAt x = view centre, view x-160..x+160). CO_087 is out of the NPC pool (pool_exclude). A planted figure cannot walk and its walkActorTo lands at once, so each leg is a once_clear glide and patches.json turns the script's waitForActor/getActorY poll into a delay of the walk's length (one main-loop pass per walk step, 6 jiffies, as the room 24/27 dragon). 9 frames per leg (14 was a third too many), each glide only over the stretch where the figure is inside the view. zclip: SC_106 makes actor 12 AlwaysClip (setClass 149) before the first flight and again on the last one at y <= 72. CO_087 has no header mirror bit, so West frames are drawn flipped (ScummVM ClassicCostumeRenderer::setFacing). Room 2 holds two legs. Leg 1 (camera 392, view 232..552): StepDist(5,1), putActor(12,555,106), walkActorTo(12,160,106) = 79 steps; the big cloth (about +-62 px) is in view from the start until x ~170: rest = walk chore 2 facing W (anim 8), glide 555 -> 176, 9 frames x tick 8 = 72 passes. Leg 4 (camera 160, view 0..320): StepDist(4,1), putActor(12,355,128), walkActorTo(12,-1,39) = 89 steps, the small cloth fading into the z-plane's dithered top-left: chore 7 = anim 24 (chore 6 facing W), glide (355,128) -> (0,39), 9 frames x tick 10 = 90 passes. Same actor, costume and setup, so a source patch makes leg 4 post chore 7 (animateActor(12,7) after putActorInRoom). Leg 1's rest frame 0 (x 555) is off camera on the second visit. | zclip_skip the crescent's horizon block (BM x 106..215, y 72..143, room 2's z-plane): the swans fly in front of it; only the top-left fade still clips them.",
+   "costume_gated": true,
+   "carts": [
+    "cart2"
+   ],
+   "base_obj_id": 3000,
+   "zclip": true,
+   "sequences": {
+    "rest": {
+     "anim": 8,
+     "steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "mode": "once_clear",
+     "tick": 8,
+     "glide": {
+      "frames": 9,
+      "dx": -379,
+      "dy": 0
+     }
+    },
+    "7": {
+     "anim": 24,
+     "steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "mode": "once_clear",
+     "tick": 10,
+     "glide": {
+      "frames": 9,
+      "path": [
+       [
+        -200,
+        22
+       ],
+       [
+        -555,
+        -67
+       ]
+      ]
+     }
+    }
+   },
+   "zclip_skip": [
+    [
+     100,
+     0,
+     222,
+     144
+    ]
+   ]
+  },
+  {
+   "room": 2,
+   "actor": 7,
+   "costume": 140,
+   "carts": [
+    "cart2"
+   ],
+   "x": 160,
+   "y": 32,
+   "mirror": false,
+   "base_obj_id": 3160,
+   "sequences": {
+    "rest": {
+     "anim": 15,
+     "steps": [
+      0
+     ]
+    },
+    "2": {
+     "anim": 11,
+     "steps": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "mode": "once_rest",
+     "tick": 4,
+     "offset": [
+      0,
+      66
+     ],
+     "glide": {
+      "frames": 6,
+      "dx": 0,
+      "dy": -66
+     }
+    },
+    "3": {
+     "as_rest": true
+    }
+   },
+   "_why": "The crescent moon in room 2 (actor 7 in CO_140): SC_106 puts it at (80,131) and walks it up to (80,32) (walk chore 2), room 2's entry shows it standing at (80,32) on 'The End' (chore 3). The sprite never showed: planted, anchored at the top; chore 2 is a 4-frame rise from 66 px lower, z-clipped behind the horizon like the AlwaysClip sprite. | chore 2 is the rise, swinging through anim 11's steps 2..7 over 6 frames (ending on ')', the standing pose; steps 0/1 sit low and are hidden by the horizon there anyway; ~850 B a frame, budget 5 KB), then the standing rest; SC_106's walkActorTo(7,80,32) became animateActor(7,2) (patches.json), since a planted actor's walk lands at once and posts no chore."
+  },
+  {
+   "room": 23,
+   "actor": 12,
+   "costume": 87,
+   "x": 504,
+   "y": 66,
+   "mirror": true,
+   "_why": "The ending (global SC_106, cart 2): after 'Fly away while you can', actor 12 in CO_087 (the swans carrying the torn piece of the Pattern, a 9-step flapping cloth; two sizes: walk chore 2 = the near, big one, chore 6 = the far, small one) walks across rooms 2, 23, 34 and 2 again under a fixed camera (setCameraAt x = view centre, view x-160..x+160). CO_087 is out of the NPC pool (pool_exclude). A planted figure cannot walk and its walkActorTo lands at once, so each leg is a once_clear glide and patches.json turns the script's waitForActor/getActorY poll into a delay of the walk's length (one main-loop pass per walk step, 6 jiffies, as the room 24/27 dragon). 9 frames per leg (14 was a third too many), each glide only over the stretch where the figure is inside the view. zclip: SC_106 makes actor 12 AlwaysClip (setClass 149) before the first flight and again on the last one at y <= 72. CO_087 has no header mirror bit, so West frames are drawn flipped (ScummVM ClassicCostumeRenderer::setFacing). Leg 2 (camera 312, view 152..472; room 23 ends at x=480): StepDist(4,1), putActor(12,520,70), walkActorTo(12,320,20) = 50 steps, Bishop Mandible below. A frame wholly off the room cannot be baked, so the glide starts 4 steps in at (504,66): chore 6 facing W = anim 24, rising into the distance behind the z-plane's sky gap (AlwaysClip): wholly hidden from about x 336, so the glide ends at (348,27), 156x39 px = 39 steps, 9 frames x tick 4 = 36 passes.",
+   "costume_gated": true,
+   "carts": [
+    "cart2"
+   ],
+   "base_obj_id": 3030,
+   "zclip": true,
+   "sequences": {
+    "rest": {
+     "anim": 24,
+     "steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "mode": "once_clear",
+     "tick": 4,
+     "glide": {
+      "frames": 9,
+      "dx": -156,
+      "dy": -39
+     }
+    }
+   }
+  },
+  {
+   "room": 34,
+   "actor": 12,
+   "costume": 87,
+   "x": 270,
+   "y": 90,
+   "mirror": false,
+   "_why": "The ending (global SC_106, cart 2): after 'Fly away while you can', actor 12 in CO_087 (the swans carrying the torn piece of the Pattern, a 9-step flapping cloth; two sizes: walk chore 2 = the near, big one, chore 6 = the far, small one) walks across rooms 2, 23, 34 and 2 again under a fixed camera (setCameraAt x = view centre, view x-160..x+160). CO_087 is out of the NPC pool (pool_exclude). A planted figure cannot walk and its walkActorTo lands at once, so each leg is a once_clear glide and patches.json turns the script's waitForActor/getActorY poll into a delay of the walk's length (one main-loop pass per walk step, 6 jiffies, as the room 24/27 dragon). 9 frames per leg (14 was a third too many), each glide only over the stretch where the figure is inside the view. zclip: SC_106 makes actor 12 AlwaysClip (setClass 149) before the first flight and again on the last one at y <= 72. CO_087 has no header mirror bit, so West frames are drawn flipped (ScummVM ClassicCostumeRenderer::setFacing). Leg 3 (camera 464, view 304..624; room 34 ends at 624): StepDist(5,1), putActor(12,270,90), walkActorTo(12,700,90) = 86 steps; the big cloth (about +-62 px) is in view from x ~242 to ~686: walk chore 2 facing E = anim 9, glide 270 -> 680, 9 frames x tick 9 = 81 passes.",
+   "costume_gated": true,
+   "carts": [
+    "cart2"
+   ],
+   "base_obj_id": 3050,
+   "zclip": true,
+   "sequences": {
+    "rest": {
+     "anim": 9,
+     "steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "mode": "once_clear",
+     "tick": 9,
+     "glide": {
+      "frames": 9,
+      "dx": 410,
+      "dy": 0
+     }
+    }
+   }
+  },
+  {
+   "room": 44,
+   "actor": 11,
+   "costume": 134,
+   "x": 128,
+   "y": 96,
+   "mirror": false,
+   "_why": "curation GUI: planted chore sequences (M6)",
+   "base_obj_id": 2272,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      5,
+      13
+     ],
+     "delta": true
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 4,
+   "actor": 2,
+   "costume": 5,
+   "carts": [
+    "cart1"
+   ],
+   "x": 470,
+   "y": 39,
+   "mirror": false,
+   "_why": "SC_42's sky twinkles in room 4 (EN starts it with 5 spots, Var[179..183]/[187..191], x halved by a source patch): planted so the twinkle no longer takes an NPC slot (room 4: the rabbit's). Actor 2 is hidden in room 4 (actor_obj_map).",
+   "base_obj_id": 3520,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 4,
+   "actor": 2,
+   "costume": 5,
+   "carts": [
+    "cart1"
+   ],
+   "x": 158,
+   "y": 8,
+   "mirror": false,
+   "_why": "SC_42's sky twinkles in room 4 (EN starts it with 5 spots, Var[179..183]/[187..191], x halved by a source patch): planted so the twinkle no longer takes an NPC slot (room 4: the rabbit's). Actor 2 is hidden in room 4 (actor_obj_map).",
+   "base_obj_id": 3532,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 4,
+   "actor": 2,
+   "costume": 5,
+   "carts": [
+    "cart1"
+   ],
+   "x": 288,
+   "y": 43,
+   "mirror": false,
+   "_why": "SC_42's sky twinkles in room 4 (EN starts it with 5 spots, Var[179..183]/[187..191], x halved by a source patch): planted so the twinkle no longer takes an NPC slot (room 4: the rabbit's). Actor 2 is hidden in room 4 (actor_obj_map).",
+   "base_obj_id": 3544,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 4,
+   "actor": 2,
+   "costume": 5,
+   "carts": [
+    "cart1"
+   ],
+   "x": 34,
+   "y": 24,
+   "mirror": false,
+   "_why": "SC_42's sky twinkles in room 4 (EN starts it with 5 spots, Var[179..183]/[187..191], x halved by a source patch): planted so the twinkle no longer takes an NPC slot (room 4: the rabbit's). Actor 2 is hidden in room 4 (actor_obj_map).",
+   "base_obj_id": 3556,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "spot": true,
+   "costume_gated": false,
+   "room": 4,
+   "actor": 2,
+   "costume": 5,
+   "carts": [
+    "cart1"
+   ],
+   "x": 120,
+   "y": 31,
+   "mirror": false,
+   "_why": "SC_42's sky twinkles in room 4 (EN starts it with 5 spots, Var[179..183]/[187..191], x halved by a source patch): planted so the twinkle no longer takes an NPC slot (room 4: the rabbit's). Actor 2 is hidden in room 4 (actor_obj_map).",
+   "base_obj_id": 3568,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "7": {
+     "anim": 30,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "8": {
+     "anim": 34,
+     "steps": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "room": 10,
+   "actor": 1,
+   "costume": 15,
+   "x": 182,
+   "y": 53,
+   "mirror": false,
+   "costume_gated": true,
+   "carts": [
+    "cart1"
+   ],
+   "_why": "room 10 LS_200: Bobbin (with the distaff) dives off the pier end into the water (chore 6 = anim 26, 26 steps; the figure drops 61 px below its origin, beyond a sprite cell). LS_200 puts the ego at (182,53) first (source patch).",
+   "base_obj_id": 3720,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      25
+     ],
+     "unify": false
+    }
+   }
+  },
+  {
+   "room": 10,
+   "actor": 1,
+   "costume": 16,
+   "x": 182,
+   "y": 53,
+   "mirror": false,
+   "costume_gated": true,
+   "carts": [
+    "cart1"
+   ],
+   "_why": "room 10 LS_200: Bobbin (without the distaff) dives off the pier end into the water (chore 6 = anim 26, 26 steps; the figure drops 61 px below its origin, beyond a sprite cell). LS_200 puts the ego at (182,53) first (source patch).",
+   "base_obj_id": 3740,
+   "sequences": {
+    "6": {
+     "anim": 26,
+     "steps": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      25
+     ],
+     "unify": false
+    }
+   }
+  },
+  {
+   "room": 24,
+   "actor": 8,
+   "costume": 179,
+   "x": 173,
+   "y": 59,
+   "mirror": false,
+   "zclip": false,
+   "costume_gated": true,
+   "carts": [
+    "cart1"
+   ],
+   "_why": "The dragon taking a sheep (SC_073, during Fleece's story SC_069): actor 8 in CO_179 (= CO_067, costume_variants) at (173,59), walkActorTo(8,352,103) facing E (anim 9), then WalkAnimNr(7) = carrying the sheep (anim 29) to (531,59). A planted figure cannot walk, so it is one once_clear glide along both legs, as SC_070's row (24 frames x 2 passes). Baked over the white flock SC_069 draws (436/440).",
+   "base_obj_id": 3800,
+   "sequences": {
+    "rest": {
+     "poses": [
+      "9:0",
+      "9:2",
+      "9:4",
+      "9:6",
+      "9:0",
+      "9:2",
+      "9:4",
+      "9:6",
+      "9:0",
+      "9:2",
+      "9:4",
+      "9:6",
+      "29:0",
+      "29:2",
+      "29:4",
+      "29:6",
+      "29:0",
+      "29:2",
+      "29:4",
+      "29:6",
+      "29:0",
+      "29:2",
+      "29:4",
+      "29:6"
+     ],
+     "mode": "once_clear",
+     "tick": 2,
+     "glide": {
+      "frames": 24,
+      "path": [
+       [
+        0,
+        0
+       ],
+       [
+        179,
+        44
+       ],
+       [
+        358,
+        0
+       ]
+      ]
+     }
+    }
+   },
+   "over_objects": [
+    436,
+    440
+   ]
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "_comment": [
+  "Converter warning census (plan docs/plans/plan_loom_ega_v3.md M2.13), checked by tools/checks/check_warning_census.py.",
+  "Every diagnostic from a full Loom conversion (global scripts + every room) must match a bucket; counts and sites are exact.",
+  "When a fix retires warnings, lower the count / drop the sites in the same commit. Buckets are tried in order; first match wins."
+ ],
+ "buckets": [
+  {
+   "id": "setclass_actor_flip_player",
+   "match": "setClass\\((?:[1-9]|1[0-2]),\\[(?:18|23|146|151)\\]\\) DROPPED",
+   "milestone": "M6",
+   "reason": "v3/v4 class renumbering (object.cpp putClass): 18 = YFlip, 23 = Player. Set-only; rendering/isPlayer flags SCUMM64 does not model yet.",
+   "count": 23,
+   "sites": [
+    "SC_046",
+    "SC_049",
+    "SC_072",
+    "SC_078",
+    "SC_079",
+    "SC_091",
+    "SC_093",
+    "SC_098",
+    "room 15",
+    "room 22",
+    "room 24",
+    "room 32",
+    "room 34",
+    "room 43",
+    "room 9"
+   ]
+  },
+  {
+   "id": "actor_ops_var_other",
+   "match": "actor_ops drop sub=0x[0-9A-F]+: non-literal",
+   "milestone": "M6",
+   "reason": "Other ActorOps sub-ops (costume 0x01, walk animation 0x04, stand animation 0x06, init animation 0x0E) with variable operands.  TalkAnimNr (0x05) converts since 2026-10-21 (plan_planted_chore_sequences M1: SC_017's Var[117]/[118]).  Room 34 LS_202's ActorOps(1,[Costume(Var[125])]) (the swap spell) is a source patch since 2026-11-27 (count 6 -> 5); room 34's remaining site is LS_217's actor-3 costume.",
+   "count": 5,
+   "sites": [
+    "SC_017",
+    "room 34"
+   ]
+  },
+  {
+   "id": "actor_ops_oc_skipped",
+   "match": "actor_ops skipped in OC",
+   "milestone": "M6",
+   "reason": "oc.py lowers only the ego walk-speed actorOps sub-op; costume/palette setup inside object scripts is skipped (MI1 has 12 such sites too).",
+   "count": 2,
+   "sites": [
+    "room 12",
+    "room 33"
+   ]
+  },
+  {
+   "id": "recursive_start_global",
+   "match": "recursive startScript\\(global",
+   "milestone": "M3.6",
+   "reason": "startScript(30) with the recursive flag: OP_START_GLOBAL has no recursive variant, so a second instance collapses into the first.",
+   "count": 8,
+   "sites": [
+    "room 24"
+   ]
+  },
+  {
+   "id": "message_truncated",
+   "match": "message truncated",
+   "milestone": "M5.5",
+   "reason": "Messages longer than the 163-char engine limit (long narration); v3 has no auto word-wrap (plan 5.9). Printed in the global build's message pass, so the site is unattributed.",
+   "count": 7,
+   "sites": [
+    "global (unattributed)"
+   ],
+   "by_input": {
+    "loom-ega-de": {
+     "count": 11,
+     "sites": [
+      "global (unattributed)"
+     ],
+     "_note": "The German text is longer: 4 more global messages pass the 163-char limit and lose their tails. Fix: split long messages in the converter."
+    }
+   }
+  },
+  {
+   "id": "save_load_game",
+   "match": "DROPPED save_load_game",
+   "milestone": "M9.3",
+   "reason": "Loom's own save/load (SC_4 and the room-70 save screen). Replaced by SCUMM64's F5 menu (decision Q4).",
+   "count": 5,
+   "sites": [
+    "SC_004",
+    "room 70"
+   ]
+  },
+  {
+   "id": "get_string_width",
+   "match": "DROPPED get_string_width",
+   "milestone": "M9.3",
+   "reason": "Room 70 LS_201 (the save screen SCUMM64's F5 menu replaces) measures a save-name string to centre it. 0xE7 is getStringWidth (script_v5.cpp:330); the reader decoded it as setState until 2026-10-16 (Indy3 M0.2), which the converter also dropped, so the converted bytes are unchanged.",
+   "count": 1,
+   "sites": [
+    "room 70"
+   ]
+  },
+  {
+   "id": "loadstring_var_slot",
+   "match": "loadString with var slot",
+   "milestone": "M9.3",
+   "reason": "loadString into a variable-numbered string slot (SC_4 save/load menu, room 70 save screen). Retired with Loom's save UI by the SCUMM64 F5 menu (decision Q4).",
+   "count": 2,
+   "sites": [
+    "SC_004",
+    "room 70"
+   ]
+  },
+  {
+   "id": "ls_leading_stop",
+   "match": "leading STOP",
+   "milestone": "benign",
+   "reason": "Room 70 LS_203 starts with a STOP (dead script); entry point adjusted.",
+   "count": 1,
+   "sites": [
+    "room 70"
+   ]
+  },
+  {
+   "id": "glyph_print_room70_save_screen",
+   "match": "WARNING: glyph print (?:text '\\{getStringVar\\(\\d+\\)\\}' has an unsupported escape|with no position); label dropped",
+   "milestone": "M9.3 (won't fix)",
+   "reason": "Room 70 is Loom's typed-name save/load screen: its labels print the save-slot names (getString) and a cursor glyph. SCUMM64 replaces the screen with its F5 menu (decision Q4), so these labels never run.",
+   "count": 9,
+   "sites": [
+    "room 70"
+   ]
+  }
+ ]
+}

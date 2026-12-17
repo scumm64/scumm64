@@ -1,0 +1,76 @@
+diff --git a/color.go b/color.go
+index f36d642..1f1666c 100644
+--- a/color.go
++++ b/color.go
+@@ -204,9 +204,17 @@ func (p Palette) NumColors() int {
+ }
+ 
+ // Colors returns the Palette's colors, the order is undefined.
++// SCUMM64 determinism patch: iterate in C64Color order. Ranging over the map
++// directly gave a random order, and callers such as findBgCandidates pick
++// the first entry, so the chosen background varied from run to run.
+ func (p Palette) Colors() (cc Colors) {
+-	for _, c := range p.c642col {
+-		cc = append(cc, c)
++	keys := make([]int, 0, len(p.c642col))
++	for k := range p.c642col {
++		keys = append(keys, int(k))
++	}
++	sort.Ints(keys)
++	for _, k := range keys {
++		cc = append(cc, p.c642col[C64Color(k)])
+ 	}
+ 	return cc
+ }
+diff --git a/convert.go b/convert.go
+index f4903dc..44ce06b 100644
+--- a/convert.go
++++ b/convert.go
+@@ -31,6 +31,17 @@ func (bp bitpairs) color(bitpair byte) (Color, bool) {
+ 	return v, ok
+ }
+ 
++// sortedBitpairs returns the bitpairs in use in ascending order (SCUMM64
++// determinism patch: map iteration order is random in Go).
++func (bp *bitpairs) sortedBitpairs() []byte {
++	keys := make([]byte, 0, len(bp.bitpair2color))
++	for k := range bp.bitpair2color {
++		keys = append(keys, k)
++	}
++	slices.Sort(keys)
++	return keys
++}
++
+ // add adds bitpair/Color to bitpairs.
+ func (bp *bitpairs) add(bitpair byte, col Color) {
+ 	if bp.bitpair2color == nil {
+@@ -96,7 +107,8 @@ func (img *sourceImage) newBitpairs(char int, cc Colors, forcePreferred bool) (*
+ 
+ 	// update bpcCache
+ 	defer func() {
+-		for bitp, col := range bp.bitpair2color {
++		for _, bitp := range bp.sortedBitpairs() {
++			col := bp.bitpair2color[bitp]
+ 			img.bpcCache[char][col.C64Color] = bitp
+ 		}
+ 	}()
+@@ -439,7 +451,8 @@ func (img *sourceImage) Koala() (Koala, error) {
+ 			log.Printf("warning: char %d: prevbp numColors is not 4: %v", char, prevbp)
+ 		}
+ 
+-		for bitp, col := range bp.bitpair2color {
++		for _, bitp := range bp.sortedBitpairs() {
++			col := bp.bitpair2color[bitp]
+ 			img.bpcBitpairCount[col.C64Color][bitp]++
+ 			prevbp.add(bitp, col)
+ 		}
+@@ -490,7 +503,8 @@ func (img *sourceImage) Hires() (Hires, error) {
+ 		} else if !h.opt.disableRepeatingBitpairColors {
+ 			h.ScreenColor[char] |= byte(prevbp.bitpair2color[0].C64Color)
+ 		}
+-		for bitp, col := range bp.bitpair2color {
++		for _, bitp := range bp.sortedBitpairs() {
++			col := bp.bitpair2color[bitp]
+ 			prevbp.add(bitp, col)
+ 		}
+ 	}

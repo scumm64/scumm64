@@ -1,0 +1,9 @@
+{
+  "defaults": {},
+  "rooms": {
+    "70": {
+      "bgcolor": "auto",
+      "_why": "The art has no black, so the default black background ($D021 = 0, 'legacy blanket black') cannot be baked: the object images failed with 'no palette entry maps to C64 colour 0'. 'auto' keeps png2prg's own background for the view and bakes the object images against it."
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+ "_doc": "Curated object fields over the scan (docs/archive/plan_vanilla_and_recipes.md M3): names (e.g. the '@' padding a script renames into), flags the script scan cannot see, initial rooms.  Each entry records in _scanned the value it replaces; on another release or language where the scan differs, tools/convert/gen_object_defs_wholegame.py reports it as STALE and does not apply it.  Frozen from the committed object_defs.json on 2026-11-16.",
+ "68": {
+  "_scanned": {
+   "name": "package@@@@"
+  },
+  "name": "package____"
+ },
+ "239": {
+  "_scanned": {
+   "name": "book@@@@@@@@"
+  },
+  "name": "book________"
+ },
+ "240": {
+  "_scanned": {
+   "name": "book@@"
+  },
+  "name": "book__"
+ },
+ "241": {
+  "_scanned": {
+   "name": "book@@@@@@"
+  },
+  "name": "book______"
+ },
+ "357": {
+  "_scanned": {
+   "name": "uniform@@"
+  },
+  "name": "uniform__"
+ },
+ "403": {
+  "_scanned": {
+   "name": "IndyWear\u0010\u0011 by Lucasfilm"
+  },
+  "name": "IndyWear__ by Lucasfilm"
+ },
+ "676": {
+  "_scanned": {
+   "name": "arm@"
+  },
+  "name": "arm_"
+ },
+ "719": {
+  "_scanned": {
+   "name": "grating@@@@"
+  },
+  "name": "grating____"
+ },
+ "842": {
+  "_scanned": {
+   "name": "money (##### Marks)@@"
+  },
+  "name": "money ______ Marks___"
+ },
+ "889": {
+  "_scanned": {
+   "name": "Dented, shallow pewter bowl with engraving"
+  },
+  "name": "Dented_ shallow pewter bowl with engraving"
+ },
+ "892": {
+  "_scanned": {
+   "name": "Silver bowl, carved with spells of blessing"
+  },
+  "name": "Silver bowl_ carved with spells of blessing"
+ },
+ "896": {
+  "_scanned": {
+   "name": "Plain, shallow bronze vessel"
+  },
+  "name": "Plain_ shallow bronze vessel"
+ }
+}

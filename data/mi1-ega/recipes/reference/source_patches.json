@@ -1,0 +1,508 @@
+{
+ "_doc": "Reference recipe source patches (curation): byte find/replace on the unpacked .dmp scripts, same contract as data/mi1-ega/patches.json source_patches (find_hex / replace_hex / count). tools/lib/source_patches.py applies the port entries (patches.json) first, then each active recipe's, in file order; a vanilla build applies only the port ones. tag: 'recipe item' (with the item slug) or 'recipe editorial'. plan_vanilla_and_recipes.md M4.",
+ "source_patches": [
+  {
+   "tag": "recipe item",
+   "item": "room70-bob-zap",
+   "file": "LF_070/RO/scripts/LS_204.dmp",
+   "find_hex": "9e01005c006200ae810100910100f5",
+   "replace_hex": "9e010076006300ae810100910100f5",
+   "count": 1,
+   "desc": "Room 70 Bob zap, planted (actor_animations room 70 actor 1, CO_101). The zap walk goes to (118,99) instead of (92,98): that is where walkActorToActor(ego,Bob,40) leaves the ego for 'Have a taste of root beer', so one costume-gated ego row (fixed place) serves both sprays."
+  },
+  {
+   "tag": "recipe item",
+   "item": "room70-bob-zap",
+   "file": "LF_070/RO/scripts/LS_204.dmp",
+   "find_hex": "1a01400a00ac024081014001190004ff1306930240ff01069e00630080c601407801400000deff",
+   "replace_hex": "11063c2e420000181d008080808080808080808080808080808080808080808080808080808080",
+   "count": 1,
+   "desc": "Room 70 Bob zap. The shrink loop (Scale(Local*25) for Local 10..0, putActor, breakHere: 11 passes) becomes animateCostume(6,60) (Bob's planted shrink glide, 10 frames) + delay(66) and a jump over the padding."
+  },
+  {
+   "tag": "recipe item",
+   "item": "room70-crew-ending",
+   "file": "LF_070/RO/scripts/LS_206.dmp",
+   "find_hex": "2d04460e04e9024d0401002d80808080808080802d08460e08e9024d0801003cae01051105f9ae01041104f9ae01081108f9",
+   "replace_hex": "2d04460e04e9024d0401002d11043c80808080802d08460e08e9024d0801003c11083cae01051105f9180600808080808080",
+   "count": 1,
+   "desc": "Room 70 crew ending, Otis (4) and Meathook (8) planted (hidden: no sprite). Their walkActorToActor lands at once, so animateCostume(4,60) (a blank) and (8,60) (both walking in from the cave) are posted in the tick each is put in the room, before any anim_tick sees the row (no rest-frame flash).  WaitForActor(4)/(8) (immediate for a slotless actor) and their animate(249) turns (the rows face E) give the bytes; a jump skips the padding."
+  },
+  {
+   "tag": "recipe item",
+   "item": "room70-crew-ending",
+   "retire_when": "slotless walkActorToObject (plan_slotless_walk_to)",
+   "file": "LF_070/RO/scripts/LS_206.dmp",
+   "find_hex": "3604e9023608e902",
+   "replace_hex": "11083d11043d8080",
+   "count": 1,
+   "desc": "Room 70 crew exit. walkActorToObject(4/8, cave) is dropped for slotless actors, so post chore 61 instead: Meathook's row draws both walking into the cave (once_clear), Otis's a blank; both end before Carla's walk does and putActorInRoom(...,0) takes nothing more off."
+  },
+  {
+   "tag": "recipe item",
+   "item": "room29-cauldron",
+   "count": 1,
+   "desc": "room 29 cauldron (actor 4, CO_030) as a planted figure. In the original, chore 6 (anim 26) is the rim alone, the cauldron sunk in its socket, and chore 7 (anim 30) the whole skull cauldron; LS_203 posts chore 7 and raises it by an Elevation loop (-19..0), LS_204 lowers it and posts chore 6 only when it is down. The rise already has its chore (7); a planted figure also needs one when the rise ends (the raised loop) and when the fall starts, so same-length rewrites post two chores CO_030 does not use (8 raised, 9 fall) for the planted row's offset/glide sequences. Raised: three of the four breakHere()s after setState(400,0) -> animateCostume(4,8), so the raised loop is drawn after the socket object is removed.",
+   "file": "LF_029/RO/scripts/LS_203.dmp",
+   "find_hex": "0790010080808080a0",
+   "replace_hex": "0790010011040880a0"
+  },
+  {
+   "tag": "recipe item",
+   "item": "room29-cauldron",
+   "count": 1,
+   "desc": "room 29 cauldron (actor 4, CO_030) as a planted figure. In the original, chore 6 (anim 26) is the rim alone, the cauldron sunk in its socket, and chore 7 (anim 30) the whole skull cauldron; LS_203 posts chore 7 and raises it by an Elevation loop (-19..0), LS_204 lowers it and posts chore 6 only when it is down. The rise already has its chore (7); a planted figure also needs one when the rise ends (the raised loop) and when the fall starts, so same-length rewrites post two chores CO_030 does not use (8 raised, 9 fall) for the planted row's offset/glide sequences. Fall: Local[0] = 0 (a script's locals are already 0 when it starts, vm_clear_locals) -> breakHere(); breakHere(); animateCostume(4,9), on the pass the descent loop starts.",
+   "file": "LF_029/RO/scripts/LS_204.dmp",
+   "find_hex": "1a004000001304",
+   "replace_hex": "80801104091304"
+  },
+  {
+   "tag": "recipe item",
+   "item": "room48-chicken-pulley",
+   "desc": "room 48 (the rope crossing) chicken-on-the-pulley slide. LS_203 dresses the ego in CO_036 (hanging from the chicken), faces it with animate(ego, Local[7]) (250/251, a direction set) and walks it along the rope boxes; no chore is posted, so the planted figure that plays the slide (CO_036 hangs below its origin, which a sprite cell cannot hold, and the room's ramp shrinks it to ~20%) had no trigger. Inserted animate(ego, Local[8]) right after animate(ego, Local[7]): Local[8] is 5 on the box-6 branch (slide out) and 6 on the box-9 branch (slide back), set by the original script and read nowhere else. CO_036 defines no anims for chores 5/6, so in SCUMM the call does nothing; SCUMM64 posts chore 5/6 and the room-48 planted ego row plays it. 5 bytes inserted at $DE; the jump at $90 (to endCutscene) re-targeted +5, block size +5.",
+   "applies_to": ["mi1-ega-en"],
+   "file": "LF_048/RO/scripts/LS_203.dmp",
+   "expect_hex": "730100004c53cb40010200fffb00000100480000060039001a0740fb001a084005001a0140f8001a024015001a034099001a04402b001a054099001a06403300ac0040010000010a0003ff0ac9ff184200fb00000100480000090033001a0740fa001a084006001a014099001a02402b001a0340f8001a044015001a0540f8001a064049001a00400a000acaff18030018de0030410a084030410b084030410c084030410d084030410e084030410f084014ff0f20009301000123ffd101000740910100082e3c00009301000124041004ffe1010001400240d1010007401c0afe010003400440ae8101003c0a480740fb0002001c0c80808080809301000101040802ffe1010005400640910100fa1a2000ce0030010a8030010b8030010c8030010d8030010e8030010f80480740fa003e0028e08139001ae0810100d80f576f77212020497420776f726b7320626f746820776179732eff0354686174277320736f6d6520636869636b656e2e00ae02c0a0",
+   "file_hex": "780100004c53cb40010200fffb00000100480000060039001a0740fb001a084005001a0140f8001a024015001a034099001a04402b001a054099001a06403300ac0040010000010a0003ff0ac9ff184200fb00000100480000090033001a0740fa001a084006001a014099001a02402b001a0340f8001a044015001a0540f8001a064049001a00400a000acaff18030018e30030410a084030410b084030410c084030410d084030410e084030410f084014ff0f20009301000123ffd101000740910100082e3c00009301000124041004ffe1010001400240d101000740d1010008401c0afe010003400440ae8101003c0a480740fb0002001c0c80808080809301000101040802ffe1010005400640910100fa1a2000ce0030010a8030010b8030010c8030010d8030010e8030010f80480740fa003e0028e08139001ae0810100d80f576f77212020497420776f726b7320626f746820776179732eff0354686174277320736f6d6520636869636b656e2e00ae02c0a0"
+  },
+  {
+   "tag": "recipe item",
+   "item": "room48-chicken-pulley",
+   "applies_to": ["mi1-ega-it"],
+   "desc": "The Italian release's version of the mi1-ega-en entry above: the same LS_203 code (only the closing line differs: 'Wow!  Funziona in entrambe le direzioni. Che pollo.'), the same 5-byte animate(ego, Local[8]) inserted at $DE, the jump at $88 (to endCutscene) re-targeted +5, block size +5.",
+   "file": "LF_048/RO/scripts/LS_203.dmp",
+   "expect_hex": "780100004c53cb40010200fffb00000100480000060039001a0740fb001a084005001a0140f8001a024015001a034099001a04402b001a054099001a06403300ac0040010000010a0003ff0ac9ff184200fb00000100480000090033001a0740fa001a084006001a014099001a02402b001a0340f8001a044015001a0540f8001a064049001a00400a000acaff18030018e30030410a084030410b084030410c084030410d084030410e084030410f084014ff0f20009301000123ffd101000740910100082e3c00009301000124041004ffe1010001400240d1010007401c0afe010003400440ae8101003c0a480740fb0002001c0c80808080809301000101040802ffe1010005400640910100fa1a2000ce0030010a8030010b8030010c8030010d8030010e8030010f80480740fa00430028e0813e001ae0810100d80f576f7721202046756e7a696f6e6120696e20656e7472616d6265206c6520646972657a696f6e692eff0343686520706f6c6c6f2e00ae02c0a0",
+   "file_hex": "7d0100004c53cb40010200fffb00000100480000060039001a0740fb001a084005001a0140f8001a024015001a034099001a04402b001a054099001a06403300ac0040010000010a0003ff0ac9ff184200fb00000100480000090033001a0740fa001a084006001a014099001a02402b001a0340f8001a044015001a0540f8001a064049001a00400a000acaff18030018e80030410a084030410b084030410c084030410d084030410e084030410f084014ff0f20009301000123ffd101000740910100082e3c00009301000124041004ffe1010001400240d101000740d1010008401c0afe010003400440ae8101003c0a480740fb0002001c0c80808080809301000101040802ffe1010005400640910100fa1a2000ce0030010a8030010b8030010c8030010d8030010e8030010f80480740fa00430028e0813e001ae0810100d80f576f7721202046756e7a696f6e6120696e20656e7472616d6265206c6520646972657a696f6e692eff0343686520706f6c6c6f2e00ae02c0a0"
+  },
+  {
+   "tag": "recipe editorial",
+   "item": "room42-plant",
+   "retire_when": "a pooled CO_064 or a third hidden-actor slot",
+   "file": "LF_042/RO/scripts/EN.dmp",
+   "desc": "room 42 (underwater) — the moving plant (actor 8, CO_064) stays the static baked bitmap (obj 1515). The entry script's VAR_MACHINE_SPEED==2 block dresses actor 8 and puts it in the room; once LS_203 takes actor 11 (the idol holder) out, the freed NPC sprite slot bound actor 8 and drew the placeholder (CO_064 is not pooled). The room's actor_obj_map already holds the runtime cap of 3 hidden actors (5/6/7), so the plant cannot be hidden there. Same-length rewrite: the 8-byte actorOps(8,...) becomes jumpRelative(+27) to the first startScript(206,[3]) plus five breakHere fillers; the skipped setClass/animate/putActorInRoom/putActor(8) stay intact so the stream still decodes. The block's LS_206 starts (the fish, actors 3/4) still run.",
+   "find_hex": "48060002002a0013080a014013ffff",
+   "replace_hex": "48060002002a00181b008080808080",
+   "count": 1
+  },
+  {
+   "tag": "recipe item",
+   "item": "room64-dig",
+   "file": "LF_064/RO/scripts/LS_200.dmp",
+   "desc": "room 64 dig cutscene (LS_200) as a planted ego figure (CO_043, the shovel costume). The script digs twice with the same chores: at the X (392,108: chore 6 takes the shovel out, chore 2 digs) and, after the T-shirt, from inside the hole (395,140) to put the dirt back. A planted row is baked at one spot, so the second dig posts two chores CO_043 does not have (12 for 6, 13 for 2), which the row draws offset (+3,+32). Same-length rewrite of the two animate(ego,...) bytes; delay(120) in the match keeps it off the first dig (delay 180). In SCUMM a chore the costume lacks plays nothing, as the sprite path does here.",
+   "find_hex": "9101000680808080808080910100022e780000",
+   "replace_hex": "9101000c808080808080809101000d2e780000",
+   "count": 1
+  },
+  {
+   "tag": "recipe item",
+   "item": "room64-dig",
+   "file": "LF_064/RO/scripts/LS_200.dmp",
+   "desc": "room 64 dig cutscene, with the patch above. After \"Hours pass\" LS_200 puts the ego (still in CO_043, the dig loop still playing) into the hole at (395,140) and pans back; SCUMM shows the loop there, but the planted row would keep drawing chore 2 at the X until the costume changes. Same-length rewrite of breakHere, breakHere, panCamera(336), waitCamera, breakHere, waitCamera into animate(ego,13), panCamera(336), waitCamera, breakHere: chore 13 is the row's dig loop at the hole (a chore CO_043 lacks, a no-op in SCUMM); two frames of slack and the second waitCamera (the camera is already still after the first) go.",
+   "find_hex": "8080125001ae0380ae03",
+   "replace_hex": "9101000d125001ae0380",
+   "count": 1
+  },
+  {
+   "tag": "recipe item",
+   "item": "room51-cannon-flight",
+   "file": "LF_051/RO/scripts/LS_203.dmp",
+   "desc": "room 51 cannon flight. After the flier (actor 11, CO_040) hits the pole LS_203 pauses 3 breakHeres, then slides him down it with a putActor loop (170,48) -> (170,105); the planted row plays the slide as its own glide (the flight's glide is 4x faster), so the 3 breakHeres become animate(11,12): a chore CO_040 lacks (anims 48+), a no-op in SCUMM. The slide starts as he reaches the pole instead of 3 passes later. Match includes stopSound(61) startSound(62) so it is the pole pause.",
+   "find_hex": "3c3d1c3e808080",
+   "replace_hex": "3c3d1c3e110b0c",
+   "count": 1
+  },
+  {
+   "tag": "recipe item",
+   "item": "room18-crack-climbs",
+   "retire_when": "sprite cells taller than ~13 px",
+   "file": "LF_018/RO/scripts/LS_201.dmp",
+   "desc": "Room 18 (the crack) stepped climbs. Chore 9 (down) and 11 (up) move the figure up to 36 px from the actor origin, past the sprite cell's ~13 px reach, so their frames were cut off. CO_079's frames are baked shifted back into the cell (animation_overrides frame_shift) and these scripts move the ego instead: IgnoreBoxes (setClass 150; a mid-gap put would otherwise snap into a box), two putActors as the two frames play, the same 18/17 breakHeres split, then FollowBoxes (setClass 22) before the script's own landing put. Offsets are the cels' own: leg 1 full scale, leg 2 x0.55 (box scale 140). Jumps re-derived from descumm -4 -i -o; each put's spot is the frame shift times the box's scale.",
+   "expect_hex": "250200004c53c948024002000f00286e000a00a8b50005009a6b00b500086b000a000c004204810040810140810240ff08004002000c004204810040810140810240ff19fe620262cbf5054014001500a805400c004204810040810140810240ff0a0bff0a0cff9a064014009a074015001a0340000030810340124603404403400600f1ff2d0b12610b140015007b04400b2d0b00fb034001000ac8810340ff0403400400640044044004005a00b60100fe00ae8101001dfe00010600ff480040010200ff910100088080808080910100098080808080808080808080808080808080800ac8010500ff8101007f005900910100fa9101000a8080808080808091010003c01862001812013803400600580078044006004e00b601000301ae81010040010200ff9101000880808080800ac8010500ff8e0100ff00910100fa9101000b80808080808080808080808080808080809101000a8080808080808091010003c018030018b30038044006005a00b60100ff00ae8101001dff00010600ff450040010200ff910100088080808080910100098080808080808080808080808080808080800ac8010600ff81010092003f00910100fa9101000a8080808080808091010003c018520004044004004b00b601000201ae81010040010200ff9101000880808080800ac8010400ff8e0100fe00910100fa9101000b80808080808080808080808080808080809101000a8080808080808091010003c0fe010006400740a0",
+   "file_hex": "a30200004c53c948024002000f00286e000a00a8b50005009a6b00b500086b000a000c004204810040810140810240ff08004002000c004204810040810140810240ff19fe620262cbf5054014001500a805400c004204810040810140810240ff0a0bff0a0cff9a064014009a074015001a0340000030810340124603404403400600f1ff2d0b12610b140015007b04400b2d0b00fb034001000ac8810340ff0403400400800044044004007600b60100fe00ae8101001dfe00010600ff640040010200ff91010008808080808091010009dd0100019600ff81010075006a008080808080808080808101007c006a008080808080808080800ac8010500ffdd0100011600ff8101007f005900910100fa9101000a8080808080808091010003c018850018740138034006007b0078044006007100b601000301ae81010040010200ff9101000880808080800ac8010500ff8e0100ff00910100fa9101000bdd0100019600ff8101008e004d00808080808080808081010089004d00808080808080808080dd0100011600ff81010081004d009101000a8080808080808091010003c018030018f20038044006007600b60100ff00ae8101001dff00010600ff610040010200ff91010008808080808091010009dd0100019600ff8101008b004d008080808080808080808101008f004d008080808080808080800ac8010600ffdd0100011600ff81010092003f00910100fa9101000a8080808080808091010003c018750004044004006e00b601000201ae81010040010200ff9101000880808080800ac8010400ff8e0100fe00910100fa9101000bdd0100019600ff81010079006a00808080808080808081010071006a00808080808080808080dd0100011600ff81010063006a009101000a8080808080808091010003c0fe010006400740a0"
+  },
+  {
+   "tag": "recipe item",
+   "item": "room18-crack-climbs",
+   "retire_when": "sprite cells taller than ~13 px",
+   "file": "LF_018/RO/scripts/LS_203.dmp",
+   "desc": "Room 18 (the crack) stepped climbs. Chore 9 (down) and 11 (up) move the figure up to 36 px from the actor origin, past the sprite cell's ~13 px reach, so their frames were cut off. CO_079's frames are baked shifted back into the cell (animation_overrides frame_shift) and these scripts move the ego instead: IgnoreBoxes (setClass 150; a mid-gap put would otherwise snap into a box), two putActors as the two frames play, the same 18/17 breakHeres split, then FollowBoxes (setClass 22) before the script's own landing put. Offsets are the cels' own: leg 1 full scale, leg 2 x0.55 (box scale 140). Jumps re-derived from descumm -4 -i -o; each put's spot is the frame shift times the box's scale.",
+   "expect_hex": "4d0200004c53cb62029a0540014090000001400800000f001600a80240110090000002404800000f0005009a0540024090000005404800000f00fa01480540fc0008001a04400400186900480540000108001a04400400185a00480540010108001a04400500184b00480540fd0008001a04400600183c00480540490008001a04400600182d004805404a0008001a04400600181e00480540720008001a04400600180f00480540730008001a04400600180000fb034001000403400400640044044004005a00b60100fe00ae8101001dfe00010600ff480040010200ff910100088080808080910100098080808080808080808080808080808080800ac8010500ff8101007f005900910100fa9101000a8080808080808091010003c01862001812013803400600580078044006004e00b601000301ae81010040010200ff9101000880808080800ac8010500ff8e0100ff00910100fa9101000b80808080808080808080808080808080809101000a8080808080808091010003c018030018b30038044006005a00b60100ff00ae8101001dff00010600ff450040010200ff910100088080808080910100098080808080808080808080808080808080800ac8010600ff81010092003f00910100fa9101000a8080808080808091010003c018520004044004004b00b601000201ae81010040010200ff9101000880808080800ac8010400ff8e0100fe00910100fa9101000b80808080808080808080808080808080809101000a8080808080808091010003c00a02810040810140810240ff8068000002280000f6ffa0",
+   "file_hex": "cb0200004c53cb62029a0540014090000001400800000f001600a80240110090000002404800000f0005009a0540024090000005404800000f007802480540fc0008001a04400400186900480540000108001a04400400185a00480540010108001a04400500184b00480540fd0008001a04400600183c00480540490008001a04400600182d004805404a0008001a04400600181e00480540720008001a04400600180f00480540730008001a04400600180000fb034001000403400400800044044004007600b60100fe00ae8101001dfe00010600ff640040010200ff91010008808080808091010009dd0100019600ff81010075006a008080808080808080808101007c006a008080808080808080800ac8010500ffdd0100011600ff8101007f005900910100fa9101000a8080808080808091010003c018850018740138034006007b0078044006007100b601000301ae81010040010200ff9101000880808080800ac8010500ff8e0100ff00910100fa9101000bdd0100019600ff8101008e004d00808080808080808081010089004d00808080808080808080dd0100011600ff81010081004d009101000a8080808080808091010003c018030018f20038044006007600b60100ff00ae8101001dff00010600ff610040010200ff91010008808080808091010009dd0100019600ff8101008b004d008080808080808080808101008f004d008080808080808080800ac8010600ffdd0100011600ff81010092003f00910100fa9101000a8080808080808091010003c018750004044004006e00b601000201ae81010040010200ff9101000880808080800ac8010400ff8e0100fe00910100fa9101000bdd0100019600ff81010079006a00808080808080808081010071006a00808080808080808080dd0100011600ff81010063006a009101000a8080808080808091010003c00a02810040810140810240ff8068000002280000f6ffa0"
+  },
+  {
+   "tag": "recipe item",
+   "item": "room25-three-headed-monkey",
+   "file": "LF_025/RO/scripts/LS_207.dmp",
+   "desc": "Room 25, the three-headed monkey's planted walk in (actor 8, CO_034; actor_animations room 25 row, chore 10). LS_207 only calls walkActorTo, which posts no chore, so a planted walk had no trigger. Inserts animateCostume(8,10) just before walkActorTo(8,540,143), the order room 60's SC_057 uses. Every jump in the script is relative and lies after the insert, so only the block size changes.",
+   "expect_hex": "810000004c53cf2e78000013080a012213ffff5d0800019600019500ff2d081901084e0288001e081c028f008043000008000400001e02f3ff5d0800011500019400ffae01082ef000001108068080808080808080808080808080808080808080808080808080808080110803ac004001c80006160000c802ff2b004018caffa0",
+   "file_hex": "840000004c53cf2e78000013080a012213ffff5d0800019600019500ff2d081901084e02880011080a1e081c028f008043000008000400001e02f3ff5d0800011500019400ffae01082ef000001108068080808080808080808080808080808080808080808080808080808080110803ac004001c80006160000c802ff2b004018caffa0"
+  },
+  {
+   "tag": "recipe item",
+   "item": "room25-three-headed-monkey",
+   "file": "LF_025/RO/scripts/LS_208.dmp",
+   "desc": "Room 25, the three-headed monkey's planted walk out (actor 8, CO_034; actor_animations room 25 row, chore 11). Inserts animateCostume(8,11) just before walkActorTo(8,610,138). The script's one jump is relative and lies after the insert, so only the block size changes.",
+   "expect_hex": "300000004c53d01a608101001e0862028a008043000008003800001e02f3ff5d0800011400019500ffae01082d0800a0",
+   "file_hex": "330000004c53d01a6081010011080b1e0862028a008043000008003800001e02f3ff5d0800011400019500ffae01082d0800a0"
+  },
+  {
+   "tag": "recipe item",
+   "item": "room25-cannibals",
+   "file": "LF_025/SC_102.dmp",
+   "find_hex": "1e0400008c001e0300008c0080b601",
+   "replace_hex": "1e0400008c0011053211033380b601",
+   "count": 1,
+   "desc": "Room 25 cannibals, planted. SC_102's escort to the guest hut: actor 3's walkActorTo(3,0,140) becomes animateCostume(5,50) + animateCostume(3,51). Actor 5's walk lands at once (slotless) on its (0,140) spot row, whose chore 50 draws all three walking beside Guybrush; actor 3, left standing, plays its blank chore 51 at the LS_202 spot. Same length; SC_102's jumps are untouched."
+  },
+  {
+   "tag": "recipe item",
+   "item": "room25-cannibals",
+   "file": "LF_025/SC_102.dmp",
+   "find_hex": "1e05bc0200001e04bc0200001e03bc020000",
+   "replace_hex": "1e0558020000110534110435110335110335",
+   "count": 1,
+   "desc": "Room 25 cannibals, SC_102 walk-off: walkActorTo(5,700,0) -> x=600 (actor positions past 511 are not stored, so x=700 would match no spot), and actors 4/3's walks become animateCostume(5,52) + (4,53) and (3,53) twice. Actor 5 lands on its (600,0) spot row, whose chore 52 draws all three walking east out of the view; 4 and 3 stay put and play blank chore 53. Same length."
+  },
+  {
+   "tag": "recipe item",
+   "item": "room25-cannibals",
+   "file": "LF_025/RO/scripts/LS_213.dmp",
+   "find_hex": "1e0400008d00c38c000100804300000500f800008c00f3ff910100f4804300000400780000a000f3ff",
+   "replace_hex": "110438910100f42e780000808080808080808080808080808080808080808080808080808080808080",
+   "count": 1,
+   "desc": "Room 25 cannibals, planted exits. LS_213 'Bye': actor 4's walk becomes animateCostume(4,56) (its LS_217 row draws the trio walking west out of the view); 5 and 3 still walk (they land at once).  The two getActorX polls end at once for slotless actors, so they become Guybrush's turn west + delay(120) (5 frames x 4 passes x 6 jiffies)."
+  },
+  {
+   "tag": "recipe item",
+   "item": "room25-cannibals",
+   "file": "LF_025/SC_101.dmp",
+   "find_hex": "1e0300008a0080801e0400008a0080801e0500008a00ac8c0081020001820003ff804300000500f800008c00f3ff",
+   "replace_hex": "1e0300008a0080801e0400008a0080801e0508018a001105372e7800008080808080808080808080808080808080",
+   "count": 1,
+   "desc": "Room 25 cannibals, planted exits. SC_101 first exit (the !Bit[450] path): actor 5 walks to the stop spot (264,138) instead of (0,138) (the original stops it at VAR_CAMERA_POS_X-130, camera ~405) and plays chore 55 there (the trio walking from the LS_217 lineup, then actor 5 facing east); the poll becomes delay(120)."
+  },
+  {
+   "tag": "recipe item",
+   "item": "room25-cannibals",
+   "file": "LF_025/SC_101.dmp",
+   "find_hex": "1e0500008a001e0400008a001e0300008a00ac8c0081020001af0003ff804300000500f800008c00f3ff",
+   "replace_hex": "1e0500008a001104388080801e0300008a002e7800008080808080808080808080808080808080808080",
+   "count": 1,
+   "desc": "Room 25 cannibals, planted exits. SC_101 final exit: actor 4's walk becomes animateCostume(4,56): at the LS_217 lineup (Bit[450] path) its row draws the trio leaving, at (0,138) (after the first exit) actor 5 alone leaving the stop spot.  The poll becomes delay(120)."
+  },
+  {
+   "tag": "recipe item",
+   "item": "room25-cannibals",
+   "file": "LF_025/RO/scripts/LS_205.dmp",
+   "find_hex": "1e03ac018500ae0103",
+   "replace_hex": "808080808080ae0103",
+   "count": 1,
+   "desc": "Room 25 cannibals. LS_205 (the idol): actor 3's walk to (428,133) is dropped and it talks from its lineup spot. At (428,133) it would stand half behind actor 5, whose row repaints its own background (actor 3 at its lineup spot) every time actor 5 talks: actor 3's overlapping half would be torn off."
+  },
+  {
+   "tag": "recipe item",
+   "item": "room25-cannibals",
+   "file": "LF_025/RO/scripts/LS_205.dmp",
+   "find_hex": "7e058c008d001e0300008d001e0400008d00ae01051e0500008d00910100f62e1e0000910100f4804300000400780000a000f3ff",
+   "replace_hex": "1e0500008d001e0300008d00110438910100f62e1e0000910100f42e8a0000808080808080808080808080808080808080808080",
+   "count": 1,
+   "desc": "Room 25 cannibals, planted exits. LS_205 exit: actor 5's walk to Guybrush is dropped, 5 and 3 walk straight off (they land at once), actor 4 stays and plays chore 56 on its lineup row (LS_202 or LS_217): the trio walking west out of the view. The a4 poll becomes Guybrush's turns + delay(138) (7 frames x 4 passes x 6 jiffies, less the 30 already waited)."
+  },
+  {
+   "tag": "recipe item",
+   "item": "room25-cannibals",
+   "file": "LF_025/SC_103.dmp",
+   "find_hex": "2d0519010532008a002d0419010414008a002d0319010300008a00",
+   "replace_hex": "2d05190105a50186002d04190104870189002d0319010363018b00",
+   "count": 1,
+   "desc": "Room 25 cannibals, planted exits. SC_103 walk-in dropped: the trio is put straight at the lineup (421,134)/(391,137)/(355,139), out of the view while Guybrush walks in from the west (the walks that follow land on the same spots)."
+  },
+  {
+   "tag": "recipe item",
+   "item": "room25-cannibals",
+   "file": "LF_025/SC_103.dmp",
+   "find_hex": "5e0564008a00ac8c0081020001b90003ff5e048c008a003a8c0014005e038c008a00ae01051105f580",
+   "replace_hex": "1e0582018a00ac8c0081020001b90003ff5e048c008a003a8c0014005e038c008a0011053b2e600000",
+   "count": 1,
+   "desc": "Room 25 cannibals, planted exits. SC_103 'Wait here': actor 5's walk to getActorX(5)-35 becomes (386,138) (its spot row), and WaitForActor(5) becomes animateCostume(5,59): the trio from the lineup, 5 to here, 4 and 3 west out of the view. animateCostume(5,245) (a turn: rows do not turn) + one breakHere become delay(96), so chore 59 (4 frames x 4 passes) ends before 'Wait here' starts: its talk chore would cut the walk mid-frame."
+  },
+  {
+   "tag": "recipe item",
+   "item": "room25-cannibals",
+   "file": "LF_025/SC_103.dmp",
+   "find_hex": "1e0500008a00ac8c0081020001af0003ff804300000500f800008c00f3ff",
+   "replace_hex": "1e0500008a0011053c2e4800008080808080808080808080808080808080",
+   "count": 1,
+   "desc": "Room 25 cannibals, planted exits. SC_103: actor 5 leaves 'Wait here' west: chore 60 on its (0,138) landing row; the poll becomes delay(72)."
+  },
+  {
+   "tag": "recipe item",
+   "item": "room25-cannibals",
+   "file": "LF_025/SC_103.dmp",
+   "find_hex": "4d05010024ac8c0081020001a00003ff804300000500c400008c00f3ff910100f44d040100428080804d03010060ae0105",
+   "replace_hex": "4d050100248011053d4d0401004a8011043d4d030100608011033d910100f42ea800008080808080808080808080808080",
+   "count": 1,
+   "desc": "Room 25 cannibals, planted exits. SC_103: the trio walks back to Guybrush (walkActorToActor 36/74/96: actor 4's 66 would land at (446,140), inside the spot tolerance of its SC_099 spot (445,138); landing at once on the return lineup), one breakHere apart: walkActorToObject/ToActor is ONE mailbox (VM_PENDING_WALKOBJ + the dist byte), drained once per main-loop pass, so three in one tick kept only the last.  Each actor's chore 61 is posted in the pass AFTER its walk lands (the drain runs after anim_tick, the VM before it): the new spot row then finds the post on its first look and draws no rest frame first (the flash).  Actor 5 plays chore 61 (the walk in from the west), 4 and 3 their blank 61, one pass apart, so the blanks end after 5's walk erase; the poll becomes Guybrush's turn + delay(168)."
+  },
+  {
+   "tag": "recipe item",
+   "item": "room25-cannibals",
+   "file": "LF_025/SC_103.dmp",
+   "find_hex": "1e0500008a001e0400008a001e0300008a00ac640081020001af0003ff804300000500f800006400f3ff",
+   "replace_hex": "1e0500008a001e0400008a001e0300008a0011053e2e7800008080808080808080808080808080808080",
+   "count": 1,
+   "desc": "Room 25 cannibals, planted exits. SC_103 end: the trio leaves the return lineup west: chore 62 on actor 5's (0,138) landing row; the poll becomes delay(120)."
+  },
+  {
+   "tag": "recipe item",
+   "item": "part4-room45-bride",
+   "file": "LF_045/RO/scripts/LS_200.dmp",
+   "find_hex": "1e02540169008080801109f5110af5ae0102",
+   "replace_hex": "11020a1109f5110af52e4800008080808080",
+   "count": 1,
+   "desc": "Cart 3 part 4, room 45. The monkeys run off: the bride is a planted row (actor 2, CO_011, hidden: no sprite), so walkActorTo(2,340,105) becomes animateCostume(2,10) -- chore 10 is the run-off glide (WalkAnimNr 10, 11 frames x 1 pass) -- and WaitForActor(2), which a slotless actor passes at once, becomes delay(72) (11 passes x 6 jiffies + slack) so putActorInRoom(2,0) takes the figure off after the glide."
+  },
+  {
+   "tag": "recipe item",
+   "item": "part4-fireworks",
+   "file": "LF_078/SC_159.dmp",
+   "find_hex": "ac014006160000a006160000a002ff16024032",
+   "replace_hex": "ac0140061600000201640004013c0002ff8080",
+   "count": 1,
+   "desc": "Cart 3 part 4 fireworks (rooms 10 and 89). SC_159 put each burst at x = rand(160)+rand(160), y = rand(50); a planted figure needs fixed places, so Local[1] = rand(2)*100+60 (x = 60/160/260) and Local[2] is no longer computed (two breakHeres pad the length); the putActor below takes y = 30. Rooms 10/89 carry a spot row for each place."
+  },
+  {
+   "tag": "recipe item",
+   "item": "part4-fireworks",
+   "file": "LF_078/SC_159.dmp",
+   "find_hex": "610c01400240",
+   "replace_hex": "410c01401e00",
+   "count": 1,
+   "desc": "Cart 3 part 4 fireworks: putActor(12,Local[1],Local[2]) becomes putActor(12,Local[1],30) (see the SC_159 patch above)."
+  },
+  {
+   "tag": "recipe item",
+   "item": "part4-dock-ghost",
+   "file": "LF_083/RO/scripts/LS_204.dmp",
+   "find_hex": "0e075f031107f858",
+   "replace_hex": "0e075f0311073e58",
+   "count": 1,
+   "desc": "Cart 3 part 4, room 83 dock ghost: the animateCostume(7,248) after putActorAtObject(7,863) becomes animateCostume(7,62), a held blank (2 empty frames, mode once): the original ghost waits at object 863, off the right edge, while Guybrush runs back in from the right, and the planted row would otherwise draw its standing pose at the end spot for those ten passes. The walk-in (chore 2) is posted where walkActorTo(7,...) was, ten passes later (patch below), so the ghost chases Guybrush in."
+  },
+  {
+   "tag": "recipe item",
+   "item": "part4-dock-ghost",
+   "file": "LF_083/RO/scripts/LS_204.dmp",
+   "find_hex": "1e07d20079001a0040",
+   "replace_hex": "1107028080801a0040",
+   "count": 1,
+   "desc": "Cart 3 part 4, room 83 dock ghost. The ghost is planted (actor 7 hidden in room 83): walkActorTo(7,210,121) becomes animateCostume(7,2), the walk-in glide from the right edge, + three breakHeres -- ten passes after Guybrush starts running back, as in the original. The Hey! loop's getActorMoving(7) is then false at once (one Hey!)."
+  },
+  {
+   "tag": "recipe item",
+   "item": "part4-dock-ghost",
+   "retire_when": "slotless walkActorToObject",
+   "file": "LF_083/RO/scripts/LS_204.dmp",
+   "find_hex": "36075f03ae0107",
+   "replace_hex": "11073d2e540000",
+   "count": 1,
+   "desc": "Cart 3 part 4, room 83 dock ghost: walkActorToObject(7,863) + WaitForActor(7) (a hidden actor's walk-to-object is dropped) become animateCostume(7,61), the legs walking back to the dock (WalkAnimNr 8), + delay(84) (7 frames x 2 passes x 6 jiffies) before putActorInRoom(7,0)."
+  },
+  {
+   "tag": "recipe item",
+   "item": "part4-church-ghost-guard",
+   "file": "LF_078/RO/scripts/LS_203.dmp",
+   "find_hex": "36073303ae0107",
+   "replace_hex": "1107082e6c0000",
+   "count": 1,
+   "desc": "Cart 3 part 4, room 78. The ghost guard's legs cross the church: actor 7 is planted and hidden in room 78, so walkActorToObject(7,819) + WaitForActor(7) become animateCostume(7,8) -- the legs glide (WalkAnimNr 8) -- + delay(108) (18 frames x 1 pass x 6 jiffies) before putActorInRoom(7,0)."
+  },
+  {
+   "tag": "recipe item",
+   "item": "part4-stan-flight",
+   "file": "LF_078/SC_130.dmp",
+   "find_hex": "110307",
+   "replace_hex": "11033e",
+   "count": 1,
+   "desc": "Cart 3 part 4, Stan's flight. animateCostume(3,7) -- LeChuck's punch sends Stan flying -- posts chore 62 instead: the planted flight row (room 59 actor 3) is keyed on 62 so no part-1 chore 7 on cart 1 can reach it. Stan is a bitmap actor here, so the unknown chore changes nothing else."
+  },
+  {
+   "tag": "recipe item",
+   "item": "part4-guybrush-landing",
+   "file": "LF_078/SC_132.dmp",
+   "find_hex": "910100faed",
+   "replace_hex": "9101003ced",
+   "count": 1,
+   "desc": "Cart 3 part 4, Guybrush's landing. SC_132 drops him by Elevation 200 -> 0 with no chore posted; he is planted (CO_102 ego rows, rooms 59/32/43/83), so animateCostume(VAR_EGO,250) becomes animateCostume(VAR_EGO,60), the fall glide (6 frames from 100 px up, tick 2). The S facing it set is the rows' own."
+  },
+  {
+   "tag": "recipe item",
+   "item": "part4-room59-lechuck",
+   "file": "LF_078/SC_126.dmp",
+   "find_hex": "910100f80a",
+   "replace_hex": "910100fa0a",
+   "count": 1,
+   "desc": "Cart 3 part 4, room 59: after getting up Guybrush faces S (animateCostume(VAR_EGO,250)), not W -- his planted standing row (CO_001, the fight) faces S everywhere, as after a landing."
+  },
+  {
+   "tag": "recipe item",
+   "item": "part4-room59-lechuck",
+   "file": "LF_078/SC_130.dmp",
+   "find_hex": "0a8501e10001",
+   "replace_hex": "0a8501e60001",
+   "count": 1,
+   "desc": "Cart 3 part 4, room 59. LeChuck lands at (225,105) to punch Stan; startScript(133,[225,105]) becomes [230,105], the landing spot of his planted wind-up/punch spot row there (room 59's object file has no room for a third spot)."
+  },
+  {
+   "tag": "recipe editorial",
+   "item": "part4-no-dock-landing",
+   "file": "LF_078/SC_125.dmp",
+   "find_hex": "1a03405300",
+   "replace_hex": "1a03402000",
+   "count": 1,
+   "desc": "Editorial: the punch flights never land on the dock close-up (83): the town destination's coin toss (32 or 83) becomes 32 both ways. retropixels bakes the dock's planted figures badly; LeChuck's death there would be a counter-climax."
+  },
+  {
+   "tag": "recipe item",
+   "item": "part4-map-flights",
+   "file": "LF_078/SC_131.dmp",
+   "find_hex": "c80040010026009300400a015aff16000002a800000b0093010006060806ff18080093010006070807ff180b009300400a015b06060806ff",
+   "replace_hex": "c8004001000a009300400a015aff1807009300400a015bffac0640810140010400810340040201040005ffd1004006401805000000000000",
+   "count": 1,
+   "desc": "Cart 3 part 4, the map flights are planted (room 85). SC_131's actor setup (if ego: Init+Costume(90) and a coin toss for WalkAnimNr 6/7, else Init+Costume(91)+WalkAnimNr 6) becomes: the costume per actor, Local[6] = (from_x + 4*to_x)/4 (game px: SCUMM64's getActorX now answers an object's walk point) -- a distinct chore for each of the nine fight pairs and three chase legs (43..171) -- and animateCostume(Local[0],Local[6]), then a jump over 5 pad bytes. Local[6], not Local[7]: SC_131 gets no Local[7+] frame (SCUMM64's frame pool), so Local[7] read back 0; Local[6] is only assigned later (getDist/2). The walk anim no longer matters: the planted rows draw the flights (one pose, option A)."
+  },
+  {
+   "tag": "recipe item",
+   "item": "part4-map-flights",
+   "retire_when": "slotless walkTo (plan_slotless_walk_to)",
+   "file": "LF_078/SC_131.dmp",
+   "find_hex": "48004009001600f8044002400400910040fbf8034001400400910040f8",
+   "replace_hex": "480040090016001a02400000804602404402400700f5ff808080808080",
+   "count": 1,
+   "desc": "Cart 3 part 4, LeChuck's map flights (SC_130 legs, chores 187/140): planted, he holds no sprite slot, so his walkActorTo lands at once (docs/plans/plan_slotless_walk_to.md) and the getDist loops ended after a frame or two -- putActorInRoom(9,0) cut his glide in half. The actor-9-only facing posts (meaningless for a planted glide) become a 14-frame wait (8 looped breakHeres + 6), the glide's length. Remove when slotless walks take time."
+  },
+  {
+   "tag": "recipe item",
+   "item": "part4-blimp-kaboom",
+   "file": "LF_078/SC_134.dmp",
+   "find_hex": "13090a01741305ff5d0900019600019400ff1109fa",
+   "replace_hex": "13090a0174ff5d0900019600019400ff5109014080",
+   "count": 1,
+   "desc": "Cart 3 part 4, the blimp-cam KABOOM (room 85, actor 9, CO_116). ActorOps(9,[Init(),Costume(116),Scale(5)]); setClass(9,[150,148]); animateCostume(9,250) becomes ActorOps(9,[Init(),Costume(116)]); the same setClass; animateCostume(9,Local[1]); breakHere -- the chore is the map point's y (house 107, lights 147, village 126): the converter halves the village's x but not the other two, so a spot group keyed on x matched only one point. The planted row draws its own scale (25 -> 245)."
+  },
+  {
+   "tag": "recipe item",
+   "item": "part4-room59-lechuck",
+   "file": "LF_078/SC_130.dmp",
+   "find_hex": "1e09f3006800",
+   "replace_hex": "1e09e6006900",
+   "count": 1,
+   "desc": "Cart 3 part 4, room 59 after the grog machine: walkActorTo(9,243,104) becomes (230,105), LeChuck's landing spot, so Stan's only ever has him at one place -- room 59's object file (255 max) cannot hold a second spot's wind-up, punch and squeeze besides his landing (CO_093)."
+  },
+  {
+   "tag": "recipe item",
+   "item": "part4-room59-lechuck",
+   "file": "LF_078/SC_130.dmp",
+   "find_hex": "1e09f7006600ae0109",
+   "replace_hex": "808080808080808080",
+   "count": 1,
+   "desc": "Cart 3 part 4, room 59: walkActorTo(9,247,102) + WaitForActor(9) (LeChuck to the grog machine) become nine breakHeres -- he stays planted (CO_032 standing spot row) instead of showing as a walking sprite for a moment; the CO_099 pull-out that follows draws him at the machine."
+  },
+  {
+   "tag": "recipe item",
+   "item": "part4-room59-lechuck",
+   "file": "LF_078/SC_130.dmp",
+   "find_hex": "0109e1006800",
+   "replace_hex": "0109e6006900",
+   "count": 1,
+   "desc": "Cart 3 part 4, room 59 after the pull-out: putActor(9,225,104) becomes (230,105), his planted spot, so he never shows as a sprite between the pull-out and his standing row (the walk there is already patched away)."
+  },
+  {
+   "tag": "recipe item",
+   "item": "part4-stan-plunge",
+   "file": "LF_089/SC_142.dmp",
+   "find_hex": "1103fa1103031103042e3c0000",
+   "replace_hex": "1103042e3c000011033f808080",
+   "count": 1,
+   "desc": "Cart 3 part 4, Stan plunging into the water (SC_142, room 83, after Guybrush's 'I hope Stan's OK'). animateCostume(3,250); animateCostume(3,3); animateCostume(3,4); delay(60) becomes animateCostume(3,4) (the planted hover at the top, flailing), delay(60), animateCostume(3,63) (the planted fall, 14 passes at scale 50) and three breakHeres; the putActor loop that drops him stays (actor 3 is hidden in room 83)."
+  },
+  {
+   "tag": "recipe editorial",
+   "item": "part4-fireworks-mute-under-love-theme",
+   "retire_when": "more SID voices than the music needs",
+   "file": "LF_089/SC_135.dmp",
+   "find_hex": "2a8cff0c0d8c",
+   "replace_hex": "2a8cff466300",
+   "count": 1,
+   "desc": "Cart 3 part 4, no fireworks sounds once the love theme plays (SID: each burst steals a music voice; AdLib had channels to spare). Right after startScript(140) (the love theme, at 'Yes, it's very romantic.'), Resource.unlockScript(140) becomes Var[99]++ (a global MI1 never uses: check_global_space free slot). SC_159 reads it (next patch)."
+  },
+  {
+   "tag": "recipe editorial",
+   "item": "part4-fireworks-mute-under-love-theme",
+   "retire_when": "more SID voices than the music needs",
+   "file": "LF_078/SC_159.dmp",
+   "find_hex": "ac0440011100061600000302ff130c850440ff",
+   "replace_hex": "160440035a04401100a8630005001a0440c800",
+   "count": 1,
+   "desc": "Cart 3 part 4, see the SC_135 patch above: Local[4] = 17 + rand(3); ActorOps(12,[Sound(Local[4])]) (19 bytes; SCUMM64 drops ActorOps Sound) becomes Local[4] = rand(3); Local[4] += 17; if (Var[99]) Local[4] = 200 -- both branches' startSound(Local[4]) then name an id >= 128, which the sound player ignores, from the love theme on (the rest of room 89 and the credits rooms)."
+  },
+  {
+   "tag": "recipe item",
+   "item": "room72-floating-key",
+   "file": "LF_072/RO/scripts/EN.dmp",
+   "find_hex": "010595003c00",
+   "replace_hex": "010595004500",
+   "count": 1,
+   "desc": "Room 72's floating key (actor 5, CO_056) hangs below its origin, which the sprite cell drew as one line. Entry putActor(5,149,60) -> (5,149,69). cell_anchor_drop[56] = 9 (actor_overrides.json) keeps 9 of the key's rows under the CO_056 origin inside the sprite cell, so the cell's bottom row sits 9 rows below the origin; the engine pins that bottom row on the actor's y, so the scripts place the key 9 lower (60 -> 69) and it is drawn exactly where the original draws it. Nothing reads actor 5's y back (getActorY is never asked; the ego walks to fixed points). Keep 69 - 60 equal to cell_anchor_drop[56]."
+  },
+  {
+   "tag": "recipe item",
+   "item": "room72-floating-key",
+   "file": "LF_072/RO/scripts/LS_202.dmp",
+   "find_hex": "010594003c0080010595003c0080010596003c0080010595003c00804603404403400300daff1a05403c00",
+   "replace_hex": "010594004500800105950045008001059600450080010595004500804603404403400300daff1a05404500",
+   "count": 1,
+   "desc": "Room 72's floating key, see the EN patch above. LS_202 (taking the key) jiggles it with putActor(5,148..150,60) x4 and flies it to the ego from Local[5] = 60 (+4 per step): all five 60s -> 69, the bytes between are unchanged. cell_anchor_drop[56] = 9 (actor_overrides.json) keeps 9 of the key's rows under the CO_056 origin inside the sprite cell, so the cell's bottom row sits 9 rows below the origin; the engine pins that bottom row on the actor's y, so the scripts place the key 9 lower (60 -> 69) and it is drawn exactly where the original draws it. Nothing reads actor 5's y back (getActorY is never asked; the ego walks to fixed points). Keep 69 - 60 equal to cell_anchor_drop[56]."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["mi1-ega-en"],
+   "desc": "Give handling",
+   "file": "LF_038/RO/objects/0498_*/OC.dmp",
+   "expect_hex": "5e0000004f43f201000b0803008d006200281d092f000d25005a2900006c6f6f6b6f7574002acaff001ab5000d0000d80f49276d206e6f7420737572652c206275742049207468696e6b206865206d61792062652061736c6565702e0000",
+   "file_hex": "800000004f43f201000b0803008d00620028200932000d28005a2c00506100006c6f6f6b6f7574002acaff001ab5000d0000d80f49276d206e6f7420737572652c206275742049207468696e6b206865206d61792062652061736c6565702e00003800407501110004004079010a000a4381004001f201ff000a03010300ff00"
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["mi1-ega-en"],
+   "desc": "Give handling",
+   "file": "LF_035/RO/objects/0448_*/OC.dmp",
+   "expect_hex": "590000004f43c00100250706006b01700038200935000d31005a5200ff580000436974697a656e206f66204d886c8265000adaff0014030f576861742061726520594f55206c6f6f6b696e672061743f00001ab5000d000000",
+   "file_hex": "7b0000004f43c00100250706006b01700038230938000d34005a5500505c00ff5b0000436974697a656e206f66204d886c8265000adaff0014030f576861742061726520594f55206c6f6f6b696e672061743f00001ab5000d0000003800407501110004004079010a000a4381004001c001ff000a03010300ff00"
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["mi1-ega-en"],
+   "desc": "Give handling",
+   "file": "LF_035/RO/objects/0460_*/OC.dmp",
+   "expect_hex": "860000004f43cc0100000a09004d007e0040200945000d41005a7f00ff8500004d656e206f66204c6f77204d6f72616c20466962657220287069726174657329000ad8ff0040010200ff130a0706050e0dff140a0f576861742061726520594f55206c6f6f6b696e672061743f00ae02110a0148060000000300110a05c0001ab5000d000000",
+   "file_hex": "a80000004f43cc0100000a09004d007e0040230948000d44005a8200508900ff8800004d656e206f66204c6f77204d6f72616c20466962657220287069726174657329000ad8ff0040010200ff130a0706050e0dff140a0f576861742061726520594f55206c6f6f6b696e672061743f00ae02110a0148060000000300110a05c0001ab5000d0000003800407501110004004079010a000a4381004001cc01ff000a03010300ff00"
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["mi1-ega-en"],
+   "desc": "Give handling",
+   "file": "LF_031/SC_067.dmp",
+   "expect_hex": "9e04000053439d0040010c00ff2600d80f54686973206d75672069736e2774206d7563682075736520616e796d6f72652e001868049d0040011200ff2700d80f416e20656d707479206d75672069736e2774206d7563682075736520686572652e001838044801409e01860240ff1a4c80010062c89e010062007f001e0436007d00ae810100910100fb80930100012fff910100f8ae01041104f58007a3010111040a2e1200001304070c0dff2e1200009101000680808014040f4865792c2067726561742c2061206472696e6b21ff0349276d207265616c20746869727374792e00ae022e0c00009101000762410c0d42a9004000a900400f5d9e01010c00ff5da001010c00ff14040f596969696b6573210007a301001304070405ff1e040f00760080808080801c2f8080808080808080808080808080803c2f07a40101481482010019002e1e00009301000101ffd80f57686f6f70732e00ae021804002e7800001e0436007d00ae01041104f514040f576f772eff03416e6420746f207468696e6b2049207573656420746f206472696e6b20746861742073747566665e00ae020a19019e01ff8007a50101490401005d0400011600ff5da201019800010c00ff1e0448008800ae0104910100fa9301000101ff14040f49276d206672656521005d0400011500ff0104480088000a1a019e01ffae021e0496008800808080808080910100f5ae01041104f414040f4f6820796561682c207468616e6b732e00ae02c028dd81030042d0ff40ff1e04c8008800ae01041104f414040f5375636b6572212100ae021104f614040f484120484120484121212100ae0236049d01ac640006c300000100011e0002ffde010064007f0080d80f4275745e00ae01042d0400ae810100ae02d80f446f207765207374696c6c20686176652061206465616c3f00ae022e3c0000910100f6d80f49276d2073757265206865276c6c206265206261636b5eff0348652067617665206d652068697320776f72642061732061207069726174652e00ae02c018ab0162cc1a8680010040ff9e0100c2007800ae810100810100c2007800910100f42e120000930100012fff8091010006801e027e00700062c81e0436007d00ae01041104f58007a3010111040a8080809101000762410c0d42a9004000a900400f5d9f01010c00ff5da101010c00ff80808080801c2f8080808080808080808080808080803c2f07a601012e3c00009301000101ff079f01011c0207a701015d0200011600ff1e02ad007d00ae0102910100f61102f95d0200011500ff0102ad007d000a1a019f01ff2e3c00001102f42e3c000013020606ff36029d01ae01022d0200c0284c80c40040ff580118aa008080801304070c0dff14040f4f682067726561742c206a7573742067726561742eff0353617665207468652072617420616e64206c65617665206d6520696e206865726520746f20726f742eff03596f752772652061207265616c2068756d616e6974617269616e2c2062756464792e00ae0214040f49206775657373206d79206c6177796572207761732072696768745eff03492073686f756c64612073717565616c65642e00ae02a80500080014ff0f20001802005800c02ac8ffa0",
+   "file_hex": "2c0800005343480140f201030018c704480140c001030018bd04480140cc01030018b3044801409e0103001811004801409f0103001807000a03010300ffa09d0040010c00ff2600d80f54686973206d75672069736e2774206d7563682075736520616e796d6f72652e001868049d0040011200ff2700d80f416e20656d707479206d75672069736e2774206d7563682075736520686572652e001838044801409e01860240ff1a4c80010062c89e010062007f001e0436007d00ae810100910100fb80930100012fff910100f8ae01041104f58007a3010111040a2e1200001304070c0dff2e1200009101000680808014040f4865792c2067726561742c2061206472696e6b21ff0349276d207265616c20746869727374792e00ae022e0c00009101000762410c0d42a9004000a900400f5d9e01010c00ff5da001010c00ff14040f596969696b6573210007a301001304070405ff1e040f00760080808080801c2f8080808080808080808080808080803c2f07a40101481482010019002e1e00009301000101ffd80f57686f6f70732e00ae021804002e7800001e0436007d00ae01041104f514040f576f772eff03416e6420746f207468696e6b2049207573656420746f206472696e6b20746861742073747566665e00ae020a19019e01ff8007a50101490401005d0400011600ff5da201019800010c00ff1e0448008800ae0104910100fa9301000101ff14040f49276d206672656521005d0400011500ff0104480088000a1a019e01ffae021e0496008800808080808080910100f5ae01041104f414040f4f6820796561682c207468616e6b732e00ae02c028dd81030042d0ff40ff1e04c8008800ae01041104f414040f5375636b6572212100ae021104f614040f484120484120484121212100ae0236049d01ac640006c300000100011e0002ffde010064007f0080d80f4275745e00ae01042d0400ae810100ae02d80f446f207765207374696c6c20686176652061206465616c3f00ae022e3c0000910100f6d80f49276d2073757265206865276c6c206265206261636b5eff0348652067617665206d652068697320776f72642061732061207069726174652e00ae02c018ab0162cc1a8680010040ff9e0100c2007800ae810100810100c2007800910100f42e120000930100012fff8091010006801e027e00700062c81e0436007d00ae01041104f58007a3010111040a8080809101000762410c0d42a9004000a900400f5d9f01010c00ff5da101010c00ff80808080801c2f8080808080808080808080808080803c2f07a601012e3c00009301000101ff079f01011c0207a701015d0200011600ff1e02ad007d00ae0102910100f61102f95d0200011500ff0102ad007d000a1a019f01ff2e3c00001102f42e3c000013020606ff36029d01ae01022d0200c0284c80c40040ff580118aa008080801304070c0dff14040f4f682067726561742c206a7573742067726561742eff0353617665207468652072617420616e64206c65617665206d6520696e206865726520746f20726f742eff03596f752772652061207265616c2068756d616e6974617269616e2c2062756464792e00ae0214040f49206775657373206d79206c6177796572207761732072696768745eff03492073686f756c64612073717565616c65642e00ae02a80500080014ff0f20001802005800c02ac8ffa09d0040018c00ff45039d0040019200ff3c0340ff62410c0d42d400406d756700dd0040011200ffa9004000a900400f480140f201120114020f41682c20736f6d652067726f672c206a75737420776861742049206e65656465642100ae0214020f3c636875673e203c636875673e203c636875673e00ae0214020f7b205448524545204d454e20495320414c4c205448455920574552452e207dff037b205448524545204d454e204f5554204154205345412e207dff037b205448524545204d454e2043414d452041424f415244204d59205348495020414e4420544f4f4b204d592054525545204c4f56452046524f4d204d452e207dff037b204920434f554c444e27542042454c49455645207dff037b205348452057414e54454420544f204c45415645207dff037b205348452057414e54454420544f204c454156452e207d00ae02180402480140c001e40014030f41682c20736f6d652067726f672c206a75737420776861742049206e65656465642100ae0214030f3c636875673e203c636875673e203c636875673e00ae0214030f7b204f4345414e204d414e2c2054414b45204d45204259205448452048414e44207dff037b204c454144204d4520544f20544845204c414e44205448415420594f5520554e4445525354414e44207dff037b204f4345414e204d414e2c2054484520564f5941474520544f2054484520434f524e4552204f462054484520474c4f4245207dff037b2049532041205245414c2054524950207d00ae02181901130a0706050e0dff140a0f41682c20736f6d652067726f672c206a75737420776861742049206e65656465642100ae02140a0f3c636875673e203c636875673e203c636875673e00ae02140a0f7b20434f4c4420424c4f5753205448452057494e44204f564552204d592054525545204c4f5645207dff037b20434f4c4420424c4f5753205448452044524f5053204f46205241494e207dff037b2049204e455645522048414420425554204f4e452054525545204c4f564520414e4420494e2043414d5056494c4c452c205348452057415320534c41494e207dff037b2049274c4c20444f204153204d55434820464f52204d592054525545204c4f564520415320414e5920594f554e4720424f59204d4159207d00ae02c0a00a03010300ffa0"
+  },
+  {
+   "tag": "recipe editorial",
+   "file": "LF_028/RO/scripts/LS_214.dmp",
+   "find_hex": "14ff010b0018015000",
+   "replace_hex": "14ff010b0018014000",
+   "count": 1,
+   "desc": "Room 28 (SCUMM Bar), the cook's 'Hey!' / 'You can't come back here!' print(255,[Color(11),Pos(280,80),...]) moves up to Pos(280,64). SCUMM64 places the line at row y>>3, so y=80 (row 10) landed inside the kitchen door (object 323, y 72..136, rows 9..17), where the cook's sprite is drawn over the text; y=64 (row 8) sits just above the door top (48 was too high)."
+  }
+ ]
+}

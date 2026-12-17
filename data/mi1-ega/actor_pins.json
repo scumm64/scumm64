@@ -1,0 +1,3471 @@
+{
+ "_doc": "Values frozen from the hand-maintained actor_config.json that tools/graphics/gen_actor_config.py now generates (docs/archive/plan_vanilla_and_recipes.md M4). gen_actor_config applies them LAST, in every build (vanilla included), so its output reproduces the file as it was on 2026-11-16. Each op sets 'value' or removes ('drop') the item at 'path'. Each is either an unmarked hand edit or an older miner result; neither can be told from the file. Review room by room: delete a pin when the miner is right, or move the value to actor_overrides.json when it is curation.",
+ "ops": [
+  {
+   "path": [
+    "ego",
+    "_pool_costumes_comment"
+   ],
+   "value": "Costumes the ego's own scripts switch INTO via actorOps setCostume that are NOT the primary Bank-3 baked one (the map/overview figures). Baked into the shared costume pool so load_ego_frame can resolve them. 3 = Melee overview blob, 4 = Monkey Island overview, 51 = the outline Guybrush the necklace leaves on the ghost ship (SC_069 from the room 71/77 entry scripts; cart 2 only)."
+  },
+  {
+   "path": [
+    "ego",
+    "pool_costumes"
+   ],
+   "value": [
+    3,
+    4,
+    35,
+    51,
+    78,
+    79
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "1"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "2",
+    "notes"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "2",
+    "actors",
+    "2",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "2",
+    "actors",
+    "2",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "2",
+    "actors",
+    "2",
+    "_map_dot_note"
+   ],
+   "value": "CO_073 is the 2x2 light-grey dot the map rooms dress the following monkey in (rooms 2-6 EN: ActorOps(2,[Costume(73),WalkSpeed(1,1),Width(2)]), SC_034 carries it between map screens). Listed here so the pool bakes it; the setCostume override resolves it by id, so rooms 3-6 need no row of their own."
+  },
+  {
+   "path": [
+    "rooms",
+    "2",
+    "actors",
+    "2",
+    "costumes"
+   ],
+   "value": [
+    6,
+    73
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "2",
+    "actors",
+    "3",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "2",
+    "actors",
+    "3",
+    "anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "2",
+    "actors",
+    "3",
+    "synthetic_obj_id"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "2",
+    "actors",
+    "4",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "2",
+    "actors",
+    "4",
+    "anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "2",
+    "actors",
+    "4",
+    "synthetic_obj_id"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "3",
+    "notes"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "3",
+    "actors",
+    "3",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "3",
+    "actors",
+    "3",
+    "anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "3",
+    "actors",
+    "3",
+    "synthetic_obj_id"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "3",
+    "actors",
+    "4",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "3",
+    "actors",
+    "4",
+    "anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "3",
+    "actors",
+    "4",
+    "synthetic_obj_id"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "4",
+    "notes"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "4",
+    "actors",
+    "3"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "4",
+    "actors",
+    "4"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "4",
+    "actors",
+    "10",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "4",
+    "actors",
+    "10",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "5",
+    "notes"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "5",
+    "actors",
+    "3",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "5",
+    "actors",
+    "3",
+    "anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "5",
+    "actors",
+    "3",
+    "synthetic_obj_id"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "5",
+    "actors",
+    "4",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "5",
+    "actors",
+    "4",
+    "anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "5",
+    "actors",
+    "4",
+    "synthetic_obj_id"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "6",
+    "notes"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "6",
+    "actors",
+    "3",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "6",
+    "actors",
+    "3",
+    "anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "6",
+    "actors",
+    "3",
+    "synthetic_obj_id"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "6",
+    "actors",
+    "4",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "6",
+    "actors",
+    "4",
+    "anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "6",
+    "actors",
+    "4",
+    "synthetic_obj_id"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "11",
+    "notes"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "11",
+    "actors",
+    "7"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "11",
+    "actors",
+    "11",
+    "x"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "11",
+    "actors",
+    "11",
+    "y"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "11",
+    "actors",
+    "11",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "11",
+    "actors",
+    "11",
+    "anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "11",
+    "actors",
+    "11",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "11",
+    "actors",
+    "11",
+    "costumes"
+   ],
+   "value": [
+    12
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "11",
+    "actors",
+    "11",
+    "synthetic_obj_id"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "12",
+    "notes"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "12",
+    "actors",
+    "2",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "12",
+    "actors",
+    "2",
+    "_manual"
+   ],
+   "value": [
+    "costumes",
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "12",
+    "actors",
+    "7"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "14",
+    "notes"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "14",
+    "actors",
+    "3",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "14",
+    "actors",
+    "3",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "15",
+    "actors",
+    "9",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "15",
+    "actors",
+    "9",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "15",
+    "actors",
+    "10",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "15",
+    "actors",
+    "10",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "15",
+    "actors",
+    "11",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "15",
+    "actors",
+    "11",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "15",
+    "actors",
+    "12",
+    "x"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "15",
+    "actors",
+    "12",
+    "y"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "15",
+    "actors",
+    "12",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "15",
+    "actors",
+    "12",
+    "anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "15",
+    "actors",
+    "12",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "15",
+    "actors",
+    "12",
+    "synthetic_obj_id"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "16",
+    "actors",
+    "11",
+    "x"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "16",
+    "actors",
+    "11",
+    "y"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "16",
+    "actors",
+    "11",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "16",
+    "actors",
+    "11",
+    "anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "16",
+    "actors",
+    "11",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "16",
+    "actors",
+    "11",
+    "mirror"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "16",
+    "actors",
+    "11",
+    "synthetic_obj_id"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "16",
+    "actors",
+    "11",
+    "width_forced"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "16",
+    "actors",
+    "11",
+    "width_px"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "17",
+    "actors",
+    "3",
+    "x"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "17",
+    "actors",
+    "3",
+    "y"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "17",
+    "actors",
+    "3",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "17",
+    "actors",
+    "3",
+    "anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "17",
+    "actors",
+    "3",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "17",
+    "actors",
+    "3",
+    "mirror"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "17",
+    "actors",
+    "3",
+    "synthetic_obj_id"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "17",
+    "actors",
+    "3",
+    "width_forced"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "17",
+    "actors",
+    "3",
+    "width_px"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "18"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "notes"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "4",
+    "x"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "4",
+    "y"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "4",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "4",
+    "anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "4",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "4",
+    "costumes"
+   ],
+   "value": [
+    71
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "4",
+    "synthetic_obj_id"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "4",
+    "talk_anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "5",
+    "x"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "5",
+    "y"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "5",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "5",
+    "anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "5",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "5",
+    "costumes"
+   ],
+   "value": [
+    25
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "5",
+    "synthetic_obj_id"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "6",
+    "x"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "6",
+    "y"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "6",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "6",
+    "anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "6",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "6",
+    "synthetic_obj_id"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "7",
+    "x"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "7",
+    "y"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "7",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "7",
+    "anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "7",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "7",
+    "synthetic_obj_id"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "8",
+    "x"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "8",
+    "y"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "8",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "8",
+    "anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "8",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "8",
+    "costumes"
+   ],
+   "value": [
+    69
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "8",
+    "synthetic_obj_id"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "19",
+    "actors",
+    "8",
+    "talk_anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "20",
+    "notes"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "20",
+    "actors",
+    "2",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "20",
+    "actors",
+    "2",
+    "name"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "20",
+    "actors",
+    "2",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "20",
+    "actors",
+    "3"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "20",
+    "actors",
+    "4"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "20",
+    "actors",
+    "7"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "21",
+    "actors",
+    "2",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "21",
+    "actors",
+    "2",
+    "_manual"
+   ],
+   "value": [
+    "costumes",
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "25",
+    "notes"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "25",
+    "actors",
+    "3"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "25",
+    "actors",
+    "4"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "25",
+    "actors",
+    "5",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "25",
+    "actors",
+    "5",
+    "name"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "25",
+    "actors",
+    "5",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "25",
+    "actors",
+    "5",
+    "costumes"
+   ],
+   "value": [
+    25
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "25",
+    "actors",
+    "5",
+    "talk_anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "25",
+    "actors",
+    "7"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "25",
+    "actors",
+    "8",
+    "x"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "25",
+    "actors",
+    "8",
+    "y"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "25",
+    "actors",
+    "8",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "25",
+    "actors",
+    "8",
+    "anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "25",
+    "actors",
+    "8",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "25",
+    "actors",
+    "8",
+    "synthetic_obj_id"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "27",
+    "notes"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "27",
+    "actors",
+    "5",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "27",
+    "actors",
+    "5",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "27",
+    "actors",
+    "8",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "27",
+    "actors",
+    "8",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "28",
+    "actors",
+    "3",
+    "talk_anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "30",
+    "notes",
+    "nonlit_places"
+   ],
+   "value": 2
+  },
+  {
+   "path": [
+    "rooms",
+    "32",
+    "notes",
+    "nonlit_places"
+   ],
+   "value": 2
+  },
+  {
+   "path": [
+    "rooms",
+    "32",
+    "actors",
+    "10"
+   ],
+   "value": {
+    "role": "sprite",
+    "costumes": [
+     77
+    ],
+    "_why": "Cart 3 part 4: SC_148 puts Elaine (actor 10, CO_077) here to walk up to Guybrush after LeChuck explodes; with no entry she never showed.",
+    "_manual": [
+     "role"
+    ]
+   }
+  },
+  {
+   "path": [
+    "rooms",
+    "37",
+    "notes",
+    "nonlit_places"
+   ],
+   "value": 6
+  },
+  {
+   "path": [
+    "rooms",
+    "37",
+    "notes",
+    "nonlit_walks"
+   ],
+   "value": 3
+  },
+  {
+   "path": [
+    "rooms",
+    "37",
+    "actors",
+    "3",
+    "_manual"
+   ],
+   "value": [
+    "costumes",
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "38",
+    "_scale_comment"
+   ],
+   "value": "SCUMM actor scale the room's own scripts set (LS_201 `13 03 11 80 80` = 50% for the campfire, `13 02 11 EF EF` = 94% for the lookout). build_crt quantizes onto SCALE_TIERS and bakes the costume smaller; 239 snaps to 255 = unchanged. Find every one with tools/checks/scan_actor_scales.py."
+  },
+  {
+   "path": [
+    "rooms",
+    "38",
+    "actors",
+    "2",
+    "scale"
+   ],
+   "value": 239
+  },
+  {
+   "path": [
+    "rooms",
+    "38",
+    "actors",
+    "2",
+    "_manual"
+   ],
+   "value": [
+    "role",
+    "scale"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "38",
+    "actors",
+    "3",
+    "scale"
+   ],
+   "value": 128
+  },
+  {
+   "path": [
+    "rooms",
+    "38",
+    "actors",
+    "3",
+    "_manual"
+   ],
+   "value": [
+    "role",
+    "scale"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "39"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "40"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "41",
+    "notes",
+    "nonlit_places"
+   ],
+   "value": 2
+  },
+  {
+   "path": [
+    "rooms",
+    "41",
+    "notes",
+    "nonlit_walks"
+   ],
+   "value": 9
+  },
+  {
+   "path": [
+    "rooms",
+    "42",
+    "notes",
+    "nonlit_places"
+   ],
+   "value": 9
+  },
+  {
+   "path": [
+    "rooms",
+    "42",
+    "notes",
+    "nonlit_walks"
+   ],
+   "value": 7
+  },
+  {
+   "path": [
+    "rooms",
+    "42",
+    "actors",
+    "3",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "42",
+    "actors",
+    "3",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "42",
+    "actors",
+    "4",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "42",
+    "actors",
+    "4",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "42",
+    "actors",
+    "8"
+   ],
+   "value": {
+    "role": "bitmap",
+    "costumes": [
+     64
+    ],
+    "width_forced": true,
+    "costume": 64,
+    "anim": 6,
+    "mirror": false,
+    "width_px": 71,
+    "x": 220,
+    "y": 120,
+    "synthetic_obj_id": 1515
+   }
+  },
+  {
+   "path": [
+    "rooms",
+    "43"
+   ],
+   "value": {
+    "actors": {
+     "10": {
+      "role": "sprite",
+      "costumes": [
+       77
+      ],
+      "_why": "Cart 3 part 4: SC_148 puts Elaine (actor 10, CO_077) here to walk up to Guybrush after LeChuck explodes; with no entry she never showed.",
+      "_manual": [
+       "role"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "path": [
+    "rooms",
+    "44",
+    "notes"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "44",
+    "actors",
+    "5",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "44",
+    "actors",
+    "5",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "44",
+    "actors",
+    "11",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "44",
+    "actors",
+    "11",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "45",
+    "notes",
+    "overflow"
+   ],
+   "value": [
+    10
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "45",
+    "actors",
+    "2",
+    "x"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "45",
+    "actors",
+    "2",
+    "y"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "45",
+    "actors",
+    "2",
+    "anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "45",
+    "actors",
+    "2",
+    "role"
+   ],
+   "value": "sprite"
+  },
+  {
+   "path": [
+    "rooms",
+    "45",
+    "actors",
+    "2",
+    "synthetic_obj_id"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "45",
+    "actors",
+    "10",
+    "_why"
+   ],
+   "value": "Cart 3 part 4: only the rope descent (CO_109, objs 3100+) is planted in room 45; after it Elaine is this sprite (CO_077: standing, talking, the walk-off)."
+  },
+  {
+   "path": [
+    "rooms",
+    "45",
+    "actors",
+    "10",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "51",
+    "notes",
+    "nonlit_places"
+   ],
+   "value": 5
+  },
+  {
+   "path": [
+    "rooms",
+    "53",
+    "notes",
+    "nonlit_places"
+   ],
+   "value": 14
+  },
+  {
+   "path": [
+    "rooms",
+    "53",
+    "notes",
+    "nonlit_walks"
+   ],
+   "value": 12
+  },
+  {
+   "path": [
+    "rooms",
+    "53",
+    "actors",
+    "3",
+    "x"
+   ],
+   "value": 366
+  },
+  {
+   "path": [
+    "rooms",
+    "53",
+    "actors",
+    "3",
+    "y"
+   ],
+   "value": 144
+  },
+  {
+   "path": [
+    "rooms",
+    "53",
+    "actors",
+    "3",
+    "_why"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "53",
+    "actors",
+    "3",
+    "anim"
+   ],
+   "value": 6
+  },
+  {
+   "path": [
+    "rooms",
+    "53",
+    "actors",
+    "3",
+    "_manual"
+   ],
+   "value": [
+    "costumes",
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "53",
+    "actors",
+    "3",
+    "synthetic_obj_id"
+   ],
+   "value": 1519
+  },
+  {
+   "path": [
+    "rooms",
+    "53",
+    "actors",
+    "4"
+   ],
+   "value": {
+    "role": "bitmap",
+    "anim": 7,
+    "x": 31,
+    "y": 144,
+    "synthetic_obj_id": 1520
+   }
+  },
+  {
+   "path": [
+    "rooms",
+    "53",
+    "actors",
+    "5"
+   ],
+   "value": {
+    "role": "sprite",
+    "anim": 8,
+    "x": 16,
+    "y": 144,
+    "synthetic_obj_id": 1521,
+    "_manual": [
+     "role"
+    ]
+   }
+  },
+  {
+   "path": [
+    "rooms",
+    "53",
+    "actors",
+    "6",
+    "x"
+   ],
+   "value": 420
+  },
+  {
+   "path": [
+    "rooms",
+    "53",
+    "actors",
+    "6",
+    "y"
+   ],
+   "value": 144
+  },
+  {
+   "path": [
+    "rooms",
+    "53",
+    "actors",
+    "6",
+    "_why"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "53",
+    "actors",
+    "6",
+    "anim"
+   ],
+   "value": 9
+  },
+  {
+   "path": [
+    "rooms",
+    "53",
+    "actors",
+    "6",
+    "_manual"
+   ],
+   "value": [
+    "costumes",
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "53",
+    "actors",
+    "6",
+    "synthetic_obj_id"
+   ],
+   "value": 1522
+  },
+  {
+   "path": [
+    "rooms",
+    "53",
+    "actors",
+    "7"
+   ],
+   "value": {
+    "role": "bitmap",
+    "anim": 10,
+    "x": 567,
+    "y": 144,
+    "synthetic_obj_id": 1523
+   }
+  },
+  {
+   "path": [
+    "rooms",
+    "58",
+    "notes"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "58",
+    "actors",
+    "3",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "58",
+    "actors",
+    "3",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "58",
+    "actors",
+    "4",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "58",
+    "actors",
+    "4",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "59",
+    "actors",
+    "10"
+   ],
+   "value": {
+    "role": "sprite",
+    "costumes": [
+     77
+    ],
+    "_why": "Cart 3 part 4: SC_148 puts Elaine (actor 10, CO_077) here to walk up to Guybrush after LeChuck explodes; with no entry she never showed.",
+    "_manual": [
+     "role"
+    ]
+   }
+  },
+  {
+   "path": [
+    "rooms",
+    "61",
+    "actors",
+    "11",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "61",
+    "actors",
+    "11",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "70",
+    "notes",
+    "nonlit_places"
+   ],
+   "value": 1
+  },
+  {
+   "path": [
+    "rooms",
+    "70",
+    "actors",
+    "4",
+    "anim"
+   ],
+   "value": 249
+  },
+  {
+   "path": [
+    "rooms",
+    "70",
+    "actors",
+    "8",
+    "anim"
+   ],
+   "value": 249
+  },
+  {
+   "path": [
+    "rooms",
+    "72",
+    "notes",
+    "nonlit_places"
+   ],
+   "value": 1
+  },
+  {
+   "path": [
+    "rooms",
+    "72",
+    "actors",
+    "6",
+    "_why"
+   ],
+   "value": "curation GUI: actor placed by a global script — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "72",
+    "actors",
+    "6",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "73",
+    "actors",
+    "3",
+    "x"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "73",
+    "actors",
+    "3",
+    "y"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "73",
+    "actors",
+    "3",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "73",
+    "actors",
+    "3",
+    "anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "73",
+    "actors",
+    "3",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "73",
+    "actors",
+    "3",
+    "mirror"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "73",
+    "actors",
+    "3",
+    "synthetic_obj_id"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "73",
+    "actors",
+    "3",
+    "width_forced"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "73",
+    "actors",
+    "3",
+    "width_px"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "74",
+    "notes"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "74",
+    "actors",
+    "3",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "74",
+    "actors",
+    "3",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "75",
+    "actors",
+    "3",
+    "x"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "75",
+    "actors",
+    "3",
+    "y"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "75",
+    "actors",
+    "3",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "75",
+    "actors",
+    "3",
+    "anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "75",
+    "actors",
+    "3",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "75",
+    "actors",
+    "3",
+    "synthetic_obj_id"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "76",
+    "actors",
+    "12",
+    "costumes"
+   ],
+   "value": [
+    76,
+    0
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "77",
+    "actors",
+    "3",
+    "x"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "77",
+    "actors",
+    "3",
+    "y"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "77",
+    "actors",
+    "3",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "77",
+    "actors",
+    "3",
+    "anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "77",
+    "actors",
+    "3",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "77",
+    "actors",
+    "3",
+    "synthetic_obj_id"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "77",
+    "actors",
+    "6",
+    "x"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "77",
+    "actors",
+    "6",
+    "y"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "77",
+    "actors",
+    "6",
+    "_why"
+   ],
+   "value": "curation GUI: actor placed by a global script — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "77",
+    "actors",
+    "6",
+    "anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "77",
+    "actors",
+    "6",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "77",
+    "actors",
+    "6",
+    "synthetic_obj_id"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "78",
+    "actors",
+    "7",
+    "anim"
+   ],
+   "value": 4
+  },
+  {
+   "path": [
+    "rooms",
+    "80",
+    "actors",
+    "7"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "80",
+    "actors",
+    "11",
+    "x"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "80",
+    "actors",
+    "11",
+    "y"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "80",
+    "actors",
+    "11",
+    "_why"
+   ],
+   "value": "curation GUI: actor id computed at runtime (global script or start arg) — not mined from the room scripts"
+  },
+  {
+   "path": [
+    "rooms",
+    "80",
+    "actors",
+    "11",
+    "anim"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "80",
+    "actors",
+    "11",
+    "_manual"
+   ],
+   "value": [
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "80",
+    "actors",
+    "11",
+    "synthetic_obj_id"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "83",
+    "notes",
+    "nonlit_places"
+   ],
+   "value": 20
+  },
+  {
+   "path": [
+    "rooms",
+    "83",
+    "notes",
+    "nonlit_walks"
+   ],
+   "value": 10
+  },
+  {
+   "path": [
+    "rooms",
+    "83",
+    "notes",
+    "overflow"
+   ],
+   "value": [
+    7
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "83",
+    "actors",
+    "5",
+    "x"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "83",
+    "actors",
+    "5",
+    "y"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "83",
+    "actors",
+    "7",
+    "anim"
+   ],
+   "value": 248
+  },
+  {
+   "path": [
+    "rooms",
+    "83",
+    "actors",
+    "8",
+    "x"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "83",
+    "actors",
+    "8",
+    "y"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "rooms",
+    "85",
+    "_comment"
+   ],
+   "value": "The overview wanderers: room 85's LS_202 puts them in costume 3 (`93 00 00 01 03`), the ~3 px map blob, so they render through the sprite pool like the ego does here. Only sprite_slots (2) of the three can be on screen at once — the map is content with a couple of wandering pirates."
+  },
+  {
+   "path": [
+    "rooms",
+    "85",
+    "actors",
+    "8",
+    "role"
+   ],
+   "value": "sprite"
+  },
+  {
+   "path": [
+    "rooms",
+    "85",
+    "actors",
+    "8",
+    "_manual"
+   ],
+   "value": [
+    "costumes",
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "85",
+    "actors",
+    "8",
+    "costume"
+   ],
+   "value": 3
+  },
+  {
+   "path": [
+    "rooms",
+    "85",
+    "actors",
+    "8",
+    "costumes"
+   ],
+   "value": [
+    3
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "85",
+    "actors",
+    "9",
+    "role"
+   ],
+   "value": "sprite"
+  },
+  {
+   "path": [
+    "rooms",
+    "85",
+    "actors",
+    "9",
+    "_manual"
+   ],
+   "value": [
+    "costumes",
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "85",
+    "actors",
+    "9",
+    "costume"
+   ],
+   "value": 3
+  },
+  {
+   "path": [
+    "rooms",
+    "85",
+    "actors",
+    "9",
+    "costumes"
+   ],
+   "value": [
+    3
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "85",
+    "actors",
+    "10",
+    "role"
+   ],
+   "value": "sprite"
+  },
+  {
+   "path": [
+    "rooms",
+    "85",
+    "actors",
+    "10",
+    "_manual"
+   ],
+   "value": [
+    "costumes",
+    "role"
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "85",
+    "actors",
+    "10",
+    "costume"
+   ],
+   "value": 3
+  },
+  {
+   "path": [
+    "rooms",
+    "85",
+    "actors",
+    "10",
+    "costumes"
+   ],
+   "value": [
+    3
+   ]
+  },
+  {
+   "path": [
+    "rooms",
+    "87"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "_comment"
+   ],
+   "value": "DRAFT generated by tools/graphics/gen_actor_config.py from the IR. role: sprite=hardware sprite walker; bitmap=pre-baked object-image (static); bitmap_fallback=overflow mover rendered as coarse bitmap. Hand-curate; static mover counts overcount simultaneity."
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "6"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "9"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "12"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "14",
+    "anims",
+    "4",
+    "_manual"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "14",
+    "anims",
+    "8",
+    "_manual"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "14",
+    "anims",
+    "16",
+    "_manual"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "14",
+    "_forced"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "14",
+    "_manual"
+   ],
+   "value": "force_class: SPRITE"
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "15",
+    "anims",
+    "4",
+    "_manual"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "15",
+    "anims",
+    "16",
+    "_manual"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "15",
+    "_forced"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "15",
+    "_manual"
+   ],
+   "value": "force_class: SPRITE"
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "20",
+    "anims",
+    "4",
+    "_manual"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "20",
+    "anims",
+    "12",
+    "_manual"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "20",
+    "anims",
+    "16",
+    "_manual"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "20",
+    "_forced"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "20",
+    "_manual"
+   ],
+   "value": "force_class: SPRITE"
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "34"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "39",
+    "anims",
+    "4",
+    "_manual"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "39",
+    "anims",
+    "8",
+    "_manual"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "39",
+    "anims",
+    "16",
+    "_manual"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "39",
+    "_forced"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "39",
+    "_manual"
+   ],
+   "value": "force_class: SPRITE"
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "48",
+    "anims",
+    "4",
+    "_manual"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "48",
+    "_forced"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "48",
+    "_manual"
+   ],
+   "value": "force_class: SPRITE"
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "50"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "52"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "53"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "55"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "56",
+    "anims",
+    "4",
+    "class"
+   ],
+   "value": "BITMAP_PLANTED"
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "56",
+    "default_class"
+   ],
+   "value": "BITMAP_PLANTED"
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "57"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "58"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "64"
+   ],
+   "value": {
+    "widest_native_px": 71,
+    "default_class": "BITMAP_PLANTED",
+    "anims": {
+     "4": {
+      "class": "BITMAP_PLANTED",
+      "w": 71,
+      "fits_8_sprites": true
+     }
+    }
+   }
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "65"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "68"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "69"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "70"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "71"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "73"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "74"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "76",
+    "anims",
+    "4",
+    "_manual"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "76",
+    "anims",
+    "16",
+    "_manual"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "76",
+    "_forced"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "76",
+    "_manual"
+   ],
+   "value": "force_class: SPRITE"
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "81"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "89",
+    "anims",
+    "4",
+    "_manual"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "89",
+    "anims",
+    "16",
+    "_manual"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "89",
+    "_forced"
+   ],
+   "drop": true
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "89",
+    "_manual"
+   ],
+   "value": "force_class: SPRITE"
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "105",
+    "anims",
+    "4",
+    "class"
+   ],
+   "value": "BITMAP_PLANTED"
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "105",
+    "anims",
+    "8",
+    "class"
+   ],
+   "value": "BITMAP_PLANTED"
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "105",
+    "anims",
+    "16",
+    "class"
+   ],
+   "value": "BITMAP_PLANTED"
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "105",
+    "default_class"
+   ],
+   "value": "BITMAP_PLANTED"
+  },
+  {
+   "path": [
+    "render_classes",
+    "costumes",
+    "108"
+   ],
+   "drop": true
+  }
+ ]
+}

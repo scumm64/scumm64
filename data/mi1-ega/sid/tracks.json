@@ -1,0 +1,135 @@
+{
+  "comment": [
+    "SID sound manifest (music = Format B).",
+    "Consumed by tools/audio/gen_snd_tracks.py.  Each music track is {\"id\": sound id}: built from the",
+    "game's AdLib resource through tools/audio/music_curation.py (the curation, else the curator's",
+    "A track ships on every cart whose game.json rooms[] contains its home room or a byte-identical copy (gen_snd_tracks.py --cart), unless the entry names its carts with \"carts\": [...].  The home room is only where the resource is stored: MI1 starts music through Var[75..97] (set in SC_001) from any room, so run tools/audio/audit_music_carts.py after changing a cart's room list -- it derives each cart's needs from the scripts.",
+    "starting entry), encoded in Format B and placed whole in the first region with room.",
+    "Sound ids are GAME data (MI1 EGA resource numbers); the engine never names them.",
+    "",
+    "Regions are known-free cart ranges, asserted free at pack time by tools/build/build_crt.py (which",
+    "withdraws them from the objimg pool before packing rooms) and byte-checked when placed.",
+    "  bank 3  $8900  ROML tail behind the SID driver (capped by snd/sndrom.cfg)",
+    "  bank 43 $A200  ROMH above its first 512 B, which hold the >8 KB mask tails (room 033 on",
+    "                cart 1, 012 on cart 2) continuing the bank's ROML (build_crt.py Phase 3b)",
+    "  bank 5/6/7 $A100  ROMH tails above the $A000 blob page",
+    "sfx_manifest points at render_sfx_stream.py --emit-all output; SFX minis (Format A",
+    "records) pack contiguously after the music."
+  ],
+  "regions": [
+    {
+      "bank": 3,
+      "addr": "0x8900",
+      "size": 5888
+    },
+    {
+      "bank": 43,
+      "addr": "0xA200",
+      "size": 7680
+    },
+    {
+      "bank": 5,
+      "addr": "0xA100",
+      "size": 7936
+    },
+    {
+      "bank": 6,
+      "addr": "0xA100",
+      "size": 7936
+    },
+    {
+      "bank": 7,
+      "addr": "0xA100",
+      "size": 7936
+    }
+  ],
+  "sfx_manifest": "sfx/sfx_manifest.json",
+  "audit_ignore_scripts": {
+    "4": "debug key handler (Local[1] = key: 'Machine rating', 'Trials completed', 'You beat the Sword Master', room 89 + credits): its credits shortcuts are not reachable in play"
+  },
+  "tracks": [
+    {
+      "id": 110,
+      "note": "intro music (SC_149 via Var[87]); Format B from the curation model.  Cart 1 only: cart 3 packs the home room (10) but nothing there starts it",
+      "carts": [
+        "cart1"
+      ]
+    },
+    {
+      "id": 101,
+      "note": "Scumm Bar music (room-28 EN guard via Var[75]); Format B from the curation model (the authored Pedro PSID was a placeholder)"
+    },
+    {
+      "id": 100,
+      "note": "hell cliff (room 70): the part-1 LeChuck cutscenes SC_117/SC_118, room 45 (church close-up) entry and the credits SC_127 -> cart3. Rooms 70/72 are on cart 2 for part 3, where nothing starts it",
+      "carts": [
+        "cart1",
+        "cart3"
+      ]
+    },
+    {
+      "id": 103,
+      "note": "church (room 78)"
+    },
+    {
+      "id": 104,
+      "note": "part card (room 96; same music as 105-107)"
+    },
+    {
+      "id": 108,
+      "note": "lookout (room 38)"
+    },
+    {
+      "id": 109,
+      "note": "forest (room 58)"
+    },
+    {
+      "id": 112,
+      "note": "Melee map (room 85)"
+    },
+    {
+      "id": 113,
+      "note": "circus tent (room 51); also the end credits SC_127 (part 4 ending SC_135) -> cart3",
+      "carts": [
+        "cart1",
+        "cart3"
+      ]
+    },
+    {
+      "id": 114,
+      "note": "high street (room 34)"
+    },
+    {
+      "id": 115,
+      "note": "fortune teller (room 29); also room 65 (hell hall) entry and the pass-out cutscene SC_105 (room 14's pot) -> cart2",
+      "carts": [
+        "cart1",
+        "cart2"
+      ]
+    },
+    {
+      "id": 117,
+      "note": "cu-dock, one-shot (room 83)"
+    },
+    {
+      "id": 118,
+      "note": "cu-dock, loop (room 83)"
+    },
+    {
+      "id": 53,
+      "note": "ghost ship hull (room 75)"
+    },
+    {
+      "id": 102,
+      "note": "Sea Monkey deck (room 19)"
+    },
+    {
+      "id": 111,
+      "note": "ghost ship deck (room 77)"
+    },
+    {
+      "id": 116,
+      "note": "Monkey Island arrival (room 2)"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# VM opcode tracepoint for VICE interactive monitor.
+# Load via: -moncommands tools/emulator/trace_opcodes.mon
+# Or paste in the VICE monitor (Alt+H):
+#   trace store 3F83 3F87
+# Output appears in the monitor window.
+# Fields: $3F83=slot, $3F84=script_id, $3F87=opcode (the store that triggers).
+# PC is NOT in the $3F8x trace any more (the PC store was dropped 2026-06-16 to
+# fit the trace back into VM ROM after SC_056 support). Read the live PC from
+# $CF4E (PC_LO) / $CF4F (PC_HI) instead — at trace time _vm_cache_opcode has
+# just fetched the opcode, so VM_PC holds the same value the old trace captured.
+trace store 3F83 3F87
+g

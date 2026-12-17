@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "id": "de",
+ "title": "Loom EGA German: the release's own text drawn with its umlauts",
+ "authors": [
+  "the SCUMM64 project"
+ ],
+ "version": "2026.12.08",
+ "game": "loom-ega",
+ "applies_to": [
+  "loom-ega-de"
+ ],
+ "layers_on": [
+  "reference"
+ ],
+ "files": {
+  "source_patches": "source_patches.json"
+ },
+ "assets": {
+  "font/panel+": "ui_font_glyphs.txt"
+ },
+ "_doc": "The German release (game.json extract.inputs loom-ega-de, charset cp437) reuses the reference recipe's curation; this recipe only adds the letters its text prints to the panel/talk font, as a glyph layer (GamePaths.ui_font_path): CP437 0x81 u-umlaut, 0x84 a-umlaut, 0x8E A-umlaut, 0x94 o-umlaut, 0x99 O-umlaut, 0x9A U-umlaut, 0xE1 sharp s.  The converter renumbers them to runtime codes 0x80.. and the font table moves to Bank 4 ROMH.  Its source_patches.json holds the reference recipe's editorial patches carried over to the German scripts by tools/convert/port_source_patches.py (the English text inside their patterns differs); the port profile's ported entries are in patches.json with applies_to loom-ega-de.  Build: unpack the German input, then make RECIPES=\"reference de\"."
+}

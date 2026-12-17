@@ -1,0 +1,1067 @@
+{
+  "id": "zak-towns",
+  "title": "Zak McKracken and the Alien Mindbenders (FM-Towns)",
+  "scumm_version": 3,
+  "scummvm_class": "ScummEngine_v3",
+  "graphics": "towns256",
+  "x_scale": 0.5,
+  "extract": {
+    "tool": "tools/unpack/unpack_v3towns.py",
+    "invocation": "make GAME=zak-towns unpack  (= python3 tools/unpack/unpack_v3towns.py --game zak-towns [--src DIR] [--input-id NEW])",
+    "source_hint": "00.LFL (index) + 01..59.LFL (RO + SC/SO/CO, plain small-header blocks; 47.LFL holds no room) + 98/99.LFL charsets; Track*.fla CD audio is not read. ScummVM 'zak' FM-TOWNS: ScummEngine_v3, GF_OLD256 | GF_AUDIOTRACKS.",
+    "inputs": {
+      "zak-towns-en": {
+        "00.LFL": "2d4536a56e01da4b02eb021e7770afa2",
+        "lang": "en"
+      }
+    },
+    "reproducible": "yes: deterministic; data/zak-towns/unpacked/ is NOT committed (regenerate it)."
+  },
+  "dialect": {
+    "actor_costume_var": true,
+    "_actor_costume_var_note": "actorOps Costume from a variable (indexed too) is converted, as for v5: room 27 (Mars landing site) gives the kid the small far-away costume Var[226 + ego + 4] on entry and restores Var[226 + ego] on exit; dropped, the girls kept the tiny sprite in the hostel.",
+    "_note": "Reader dialect (scumm_reader._dialect_of). towns_start_music_result: 0x02 startMusic is the FM-Towns v3 CD status query and stores a result first (ScummVM o5_startMusic, platform FMTowns + version 3; Zak SC_009/015/038, rooms 16/50 EN). descumm_flags: descumm's Zak256 mode, the parity reference. Plan scouting said Loom's dialect with no Zak-only operand rules; M0 parity found this one plus two reader gaps shared with every game (0x66 getClosestObjActor in v3/v4, resourceRoutines ops >= 32).",
+    "towns_start_music_result": true,
+    "chain_local_renames": true,
+    "state_read_nibble": true,
+    "descumm_flags": [
+      "-z"
+    ],
+    "room_resource": true,
+    "_room_resource_note": "VAR_ROOM_RESOURCE (Var[22]) is read 5 times for pseudo-room checks; the engine writes the loaded room there (global_map pins 22 -> 161).",
+    "xcoord_literal_tests": true,
+    "_xcoord_literal_tests_note": "scumm2mi64/ls.py _local_reused_off_axis: a getActorX local tested against a literal is still an X carrier, so literals moved into it are scaled (SC_070's 1000 sentinels).",
+    "callee_object_args": true,
+    "_callee_object_args_note": "scumm2mi64/util.py callee_object_arg_indices: a startScript/chainScript literal whose callee uses that Local as a state/class operand is an object (full id map). The doors: startScript(31,[84]) / (32,[84]) with door 84 = pool 40084.",
+    "sentence_stack": true,
+    "_sentence_stack_note": "ScummVM _sentence[]: doSentence pushes, the last pushed runs first, and only when no unfrozen sentence script runs. SC_015 pushes Give then Pick up for an object still in the room; the one-entry mailbox lost the Give (SC_073: Annie hands Zak the crystal).",
+    "actor_width_default": true,
+    "_actor_width_default_note": "getActorWidth is ScummVM's default 24: no Zak script has an actorOps Width. SC_015's Give reach test.",
+    "wait_sentence_in_cutscene": true,
+    "_wait_sentence_in_cutscene_note": "ScummVM o3_waitForSentence has no cutscene test: SC_073 does doSentence + WaitForSentence inside its own cutscene. MI1 keeps SCUMM64's bridge (the room-48 cable crossing).",
+    "do_sentence_continues": true,
+    "_do_sentence_continues_note": "ScummVM: doSentence queues and the caller goes on, and the sentence runs in a cutscene too. SC_073 (Annie at the bus stop) does doSentence(6,783,0) ... WaitForSentence inside its cutscene and waited forever without it.",
+    "verb_new_existing_noop": true,
+    "_verb_new_existing_noop_note": "ScummVM o5_verbOps SO_VERB_NEW on FM-Towns v3: `if (slot) continue` -- New() on a verb that exists and is not saved keeps it. SC_015 re-News verb 1 (Push) with no SetXY after a kid switch.",
+    "oc_shared_code": true,
+    "_oc_shared_code_note": "scumm2mi64/oc.py: an object verb handler that jumps outside its own bytes (into another verb's handler or code above its entry, 18 in Zak) is converted with its slice widened to cover the targets, not clamped. Off for MI1/Indy3 until replays check their candidates (MI1 room 75 glowing crate, Indy3 x10).",
+    "prologue_clamp_to_callers": true,
+    "_prologue_clamp_to_callers_note": "build_global_scripts._prologue_arg_cap: a global script's arg prologue copies at most the most args any literal call site passes (engine-started scripts excluded). SCUMM zeroes unpassed locals; SCUMM64's callers can only zero-fill Global[20..21]. Without it SC_022 (object under the cursor) inherited Global[22] = 2 as Local[2], skipped findObject, and scene clicks picked object 2: the 'lost clicks'. Zak only: other games' prologues would change."
+  },
+  "global_space": {
+    "_note": "PROVISIONAL (M2). Bits stay in ScummVM's v3 place (bit_vars.base 0, patches.json global_map.bits_identity): SC_167 sets Var[175] bit by bit and then copies the whole word, so a squeezed bit window would break it. The generated global_map.json owns bit_vars (window + holes) and class_bits. Zak leaves only 113/153/154/155 untouched below 256, plus 254/255 once Var[254..275] moves to RAM; the other roles take Var[75] (never read), Var[77] (never written) and the lightly used 158..160, whose game values gen_global_map moves elsewhere. Zak has no MI1 dialogue protocol, but the engine writes the verb mailbox / dialogue slot unconditionally, so both are real slots.",
+    "bit_vars": {
+      "base": 0,
+      "window": [
+        56,
+        176
+      ]
+    },
+    "class_bits": [
+      160,
+      162,
+      163,
+      157,
+      156,
+      114,
+      78
+    ],
+    "conv_scratch": [
+      153,
+      154
+    ],
+    "arg_staging": [
+      20,
+      25
+    ],
+    "script_args_flag": 77,
+    "dialogue_slot": 158,
+    "verb_mailbox": 159,
+    "mouse_mirror": [
+      254,
+      255
+    ],
+    "cursor_state": 113,
+    "userput": 75,
+    "print_capture": 155,
+    "_class_bits_note": "7 x 16 runtime class bits (class_alloc: about 100 set-and-tested (object, class) pairs, mostly classes 6 and 24). The table is full, so these take the least-referenced globals (3..13 refs), which gen_global_map moves to RAM.",
+    "int_scratch": [
+      115
+    ],
+    "_int_scratch_note": "A print's getInt(Local[n]) / getName(Local[n]) local, copied here just before the print (Zak: SC_073, SC_138, room 15 LS_200 print getName of a local). One slot: no Zak print names two locals."
+  },
+  "limits": {
+    "_note": "PROVISIONAL (M2): Indy3's capacities as the starting point (tools/build/gen_game_limits.py). Object capacities are measured at M4 (770 objects / 585 images unpacked). max_inventory 80 = ScummVM _numInventory. max_local 10: Zak's top local (SC_011 / SC_015, the input and sentence scripts, and SC_169), so a frame is 8 B; 5 frames as Indy3 until a co-activity census.",
+    "object_ids": "per_cart",
+    "compact_id_base": 14,
+    "max_objects": 236,
+    "obj_state_core": 236,
+    "obj_ext_state_slots": 0,
+    "max_inventory": 64,
+    "visible_inv": 6,
+    "seed_pool_untouchable": true,
+    "_seed_pool_untouchable_note": "game/obj_class.s _obj_seed_untouchable: pool objects (owner mode makes most of Zak's objects pool ids) start untouchable from their DOBJ class 24, as in ScummVM. Without it room 1's rope (110) was clickable from the start and dropped Zak through the closed floor.",
+    "save_cart_id": true,
+    "boot_menu": true,
+    "trip_save_in_cutscene": true,
+    "_boot_menu_note": "MI2's hub-cart model (docs/plans/plan_mi2_hub_carts.md section 9): a save records the cart that wrote it; each cart's SC_002 boot (tools/games/zak_seams.py) opens the load menu when slot 9 holds no trip for it ($11 with New game on sanfran, $10 on world/mars).",
+    "saveload_req_var": 80,
+    "saveload_res_var": 87,
+    "_saveload_vars_note": "Script-facing save/load mailbox for the cart seams (MI1/MI2 protocol, game/saveload.s): Var[80] request, Var[87] result (255 = pending); Var[84] holds the travel destination cart. The three slots are reserved in patches.json global_map.reserved_slots. save_delete: each cart's SC_1 handshake deletes the travel slot once loaded. Zak's own save room 50 is not kept (plan 1.5).",
+    "max_local": 10,
+    "local_frames": 5,
+    "compact_identity": true,
+    "stable_needs_cart": true,
+    "_capacity_note": "CAPACITY DEBT (M2): Zak has 220 'stable' objects (61 pickupable, 211 referenced outside their room, mostly by global scripts) against 216 compact slots [20, 236). stable_needs_cart keeps the ones whose room is on no cart in the pool, as MI2's boot slice did; the full-game cart layout (plan M9, R1) must repay it. compact_identity as MI2: Zak's object ids start at 1, so a compare's literal (Var[116] == 11, a verb) would otherwise be rewritten as an object id. max_objects 236 = MI2's (the VM local-frame map caps obj_state at 238).",
+    "object_names": {
+      "bytes": 255,
+      "saved": true
+    },
+    "_object_names_note": "setObjectName's table (game/name_override.s) as MI2: 255 B of packed {id, text} entries in MAIN and in every save, so a renamed item survives a room change and a kid switch. Zak reserves rename room with '@' padding throughout (actor and object names). It also moves the old four 31-char slots out of HIRAM's BSS, which the 32 verb labels (512 B at the top of HIRAM) leave short.",
+    "persist_min_id": 236,
+    "_persist_min_id_note": "build_crt.py scan_persist_allowlist: GETSTATE targets at or above this id need the persist table (48 entries); below it they are obj_state slots (compact_identity: ids 20..235). The default 58 is MI1's old object space; with it Zak listed 105 ids.",
+    "_compact_id_base_note": "14 = Zak's lowest object id (VAR_NUM_ACTOR is 12; ids below this are actors to the engine, objects.c). With compact_identity every Zak object keeps its SCUMM id, so no compare literal is rewritten as an object id: with the default 20, objects 14..19 got compact ids 20..25 and SC_015's `getDist(...) > 16` became `> 22`; verb compares (`Var[116] == 14`) were exposed the same way.",
+    "object_cart_plan": {
+      "aliases": {"viewer": "sanfran"},
+      "_note": "Three hub carts (docs/plans/plan_zak_fmtowns_v3.md 'Cart layout'): sanfran = San Francisco, travel, Seattle, London, Bermuda, intro/credits; world = Katmandu, the jungles (Mexico, Peru, Kinshasa), Egypt + the pyramid art hosts, travel; mars = Mars + the pyramid hosts. Shared art hosts ride the carts of every place that uses them (14: Seattle/Mars; 23-25: Egypt/Mars); the teleport map 52, the map-drawing room 48 and room 45 ride all three. Two carts did not fit: wide-room columns only use the ROML half of a bank (45 columns a bank). gen_object_defs_wholegame.py derives each object's carts and reuses a compact id between objects that never share a cart (MI2's mechanism). Seam census 2026-11-24 (tools/checks/seam_census.py): 33 (close-ups, the cashcard bill SC_164) on every cart; 16 (the Caponian cutaways, played from all three carts' contexts) on world and mars; 21 on mars (Mars pyramid alias 183 shares Egypt's art); 14 on world (Mexico's chamber, alias 130).",
+      "carts": {
+        "sanfran": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16,
+          31,
+          33,
+          40,
+          41,
+          44,
+          45,
+          46,
+          48,
+          49,
+          50,
+          51,
+          52,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ],
+        "world": [
+          8,
+          9,
+          10,
+          11,
+          14,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          33,
+          37,
+          38,
+          39,
+          40,
+          42,
+          43,
+          45,
+          48,
+          52,
+          53,
+          54
+        ],
+        "mars": [
+          14,
+          15,
+          16,
+          21,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          32,
+          33,
+          34,
+          35,
+          36,
+          45,
+          48,
+          52
+        ]
+      }
+    },
+    "object_state_bits": true,
+    "object_state_bits_boot": true,
+    "spawn_edge_clamp": false,
+    "_spawn_edge_clamp_note": "No 13-unit edge clamp after loadRoomWithEgo (ScummVM has none): the Shuttle Bug (room 30) puts the ego at (4,0), where every object's (0,0) walk point snaps; clamped, the glove compartment was out of reach.",
+    "_object_state_bits_boot_note": "Boot sets the bitset bits of the objects the original starts in a nonzero state (dobj.xml), as obj_state[] is seeded for compact ids: 72 objects, among them the Mars hostel's outer door 449 and Mars door 463 (open; the girls walk in to mend the fuse).",
+    "_max_inventory_note": "64, not ScummVM's 80: Zak has 61 pickupable objects in the whole game; the 16 bytes keep HIRAM's BSS inside its cap once the object-state bitset is carved off it.",
+    "persist_cross_room_only": true,
+    "persist_union_carts": true,
+    "_persist_union_carts_note": "Every cart patches the union of the carts' persist allowlists (sorted), so PERSIST_VAL's positional slots mean the same objects after a cart swap; Mars's list is that union, so Mars saves keep their order.",
+    "_persist_note": "build_crt.py scan_persist_allowlist: GETSTATE targets at or above persist_min_id (236: the compact ids below are obj_state slots) that some script reads from OUTSIDE their own room. In-room reads find the object in EXT2, seeded from the object-state bitset at room entry. Without the filter the table needed 101 of 48 entries.",
+    "save_delete": true
+  },
+  "sprite_shared_inks": [0, 10],
+  "_sprite_shared_inks_note": "Black + light red: skin next to the outline.",
+  "tall_sprites": {
+    "ego_t": [1, 2, 3, 4, 30, 37],
+    "pre_chores": {"3": [1, 8], "4": [1, 8]},
+    "_note": "Characters at the original's size (NPCs stretched, the ego as the T); docs/architecture.md \"Full-size characters\". ego_t: the costumes the playable kids wear at full size (Zak 1, Annie 2, Melissa 3, Leslie 4, Zak's CO_030 in the intro and the wet suit 37); the small-view ones (5-9, 36, 38, 39) fit the normal cell. pre_chores: chore 8 puts the space helmets of CO_003 / CO_004 on; the init chore alone leaves the suits headless."
+  },
+  "ego": {
+    "costume": 1,
+    "stand_anim": 6,
+    "dynamic": true,
+    "playable": [1, 2, 3, 4, 5, 6],
+    "_dynamic_note": "M5, the kid switch (docs/plans/plan_zak_fmtowns_v3.md section 2): the converter keeps Var[1] a runtime value and the engine's ego object binds to the playable actor the camera follows (game/ego_bind.s). 1 Zak, 2 Annie, 3 Melissa, 4 Leslie, 5 the dolphin, 6 the bird; any other actor the scripts make VAR_EGO or follow stays an NPC.",
+    "_note": "PROVISIONAL (M2): actor 1 Zak wears CO_001 (SC_007 ActorOps(1,[Costume(1)])); stand_anim follows MI1's convention. The other kids (2 Annie CO_002, 3 Melissa, 4 Leslie) become ego through the kid switch (plan section 2, M5).",
+    "spr": 14,
+    "_spr_note": "Light blue (C64 14): Zak's blue shirt. The default 10 (light red, MI1's Guybrush) vanished against room 2's pink wall. Colours are revisited at curation."
+  },
+  "ui_personality": "indy3",
+  "_ui_personality_note": "The generic text-verb personality (src/game/pers/indy3/): every labelled On verb drawn at its SetXY, inventory rows as name-var verbs, the sentence line 100, clicks to the game's VAR_VERB_SCRIPT (Zak: SC_011). Zak's interface is the same model (plan 1.3).",
+  "ui_strip": "engine",
+  "text": {
+    "_note": "v3: no automatic word wrap; the converter breaks lines over 40 cells at the last space (as Loom/Indy3). charinc_var: SC_001 sets VAR_CHARINC (Var[37]) = 9 - Var[76]. position 'pos' as Indy3.",
+    "wrap_column": 40,
+    "charinc_var": 37,
+    "position": "pos"
+  },
+  "object_scan": {
+    "backend": "reader",
+    "talk_verb": null,
+    "give_fallback_verb": 11,
+    "_note": "Zak has no Talk verb (verbs 1..17: Push Open Walk-to Put-on Turn-on Pull Close Pick-up Take-off Turn-off Give Read What-is Use Buy Sell Teleport-to; 36 Switch). 11 = Give.",
+    "compact": "owner",
+    "_compact_note": "MI1's rule: only objects needing more than one bit (an owner written, a containment parent, a pin) take a compact id; Zak's 0/1 objects keep their state in the whole-game bitset (limits.object_state_bits). With 'stateful' even the two-cart plan ran out of ids on the Earth cart.",
+    "cl24_var_me": true,
+    "_cl24_var_me_note": "class24_targets counts setClass(VAR_ME, [untouchable]) in an object's own handler as that object (the converter resolves VAR_ME so): room 35's large key 544."
+  },
+  "input_script_fallback": 0,
+  "inventory_script_var": 34,
+  "_inventory_script_var_note": "VAR_INVENTORY_SCRIPT (Var[34]); SC_001 sets 20 (SC_020 fills Var[102..111] and verbs 101..110).",
+  "room_hooks": {
+    "_note": "SC_001/SC_007 set VAR_ENTRY_SCRIPT 33, ENTRY_SCRIPT2 34, EXIT_SCRIPT 35; the engine runs them like ScummVM's startScene. walkto_obj_var = VAR_WALKTO_OBJ (Var[38]).",
+    "walkto_obj_var": 38
+  },
+  "verb_slots": {
+    "save_restore": true,
+    "_save_restore_note": "saveVerbs/restoreVerbs (0xAB) lowered to OP_SAVE_VERBS as Indy3: SC_023 swaps the verb grid for the kid names with them (M5), SC_028/029 hide and restore the interface around cutscenes.",
+    "_note": "PROVISIONAL (M2): Zak's scripts name 43 verbs (VerbOps scan): 1..17 (the grid + Buy/Sell/Teleport), 31..34 (context verbs: Done/To Zak/Chew/Play...), 36..40 (Switch + the four kid names), 100 (sentence line), 101..110 (inventory rows), 115/116 (arrows), 129..132 (prepositions). Labels come at M3.",
+    "ranges": [
+      [
+        1,
+        17
+      ],
+      [
+        31,
+        34
+      ],
+      [
+        36,
+        40
+      ],
+      [
+        100,
+        110
+      ],
+      [
+        115,
+        116
+      ],
+      [
+        129,
+        132
+      ]
+    ],
+    "image_verbs": false,
+    "labels": [
+      [
+        1,
+        16
+      ],
+      [
+        31,
+        34
+      ],
+      [
+        36,
+        40
+      ],
+      [
+        100,
+        100
+      ],
+      [
+        115,
+        116
+      ],
+      [
+        129,
+        132
+      ]
+    ],
+    "_labels_note": "32 labels, the store's maximum: the grid 1..16 (SC_007's 14 verbs + Buy/Sell; verb_at indexes at most 16), the context verbs 31..34, Switch + the kid names 36..40, the sentence line 100, the arrows 115/116 and the prepositions 129..132 that getVerb names. NOT labelled: 17 'Teleport to' (Mars) -- one over the store; a packed label pool would lift it."
+  },
+  "actor_classes_from_scripts": true,
+  "_actor_classes_from_scripts_note": "SC_007 gives the kids and the NPCs class 133 (a person one can give things to) and SC_015's Give asks classOfIs(actor, [133]); SCUMM64 keeps no runtime actor classes but 20-22, so the literal ones go into the class table (as MI2).",
+  "text_verb_ui": {
+    "_note": "Ids the text-verb personality draws and clicks (SC_036 / SC_020): sentence line 100, inventory rows 101..106 (2 columns of 19 cells at x 0 / 168, y 176/184/192), arrows 115/116. 6 rows: ScummVM's 200-line trim; SC_020's 10-row limit and verb 116's position are patched to match (plan Q3).",
+    "sentence_verb": 100,
+    "inv_first_verb": 101,
+    "inv_rows": 6,
+    "inv_cols": 19,
+    "inv_up_verb": 115,
+    "inv_down_verb": 116,
+    "saved_verbs_repaint": true,
+    "_saved_verbs_repaint_note": "SC_023 saves verbs 1..19 and draws the kid names over their cells (the Switch menu); the strip must drop the saved labels. Indy3 keeps its old repaint until its replays gate it.",
+    "sentence_clickable": true,
+    "_sentence_clickable_note": "A click on the sentence line runs the sentence: SC_011 treats verb 100 as 'execute' (Local[6] = 1), as the original does."
+  },
+  "spawn_fallbacks": {
+    "_note": "Dev-aid ego spawn positions; none yet.",
+    "rooms": []
+  },
+  "boot_vars": {
+    "_note": "Seeded before SC_1 (game.c GAME_BOOT_VAR_SEED). VAR_EGO declares VAR_EGO_ADDR for the engine (pickups, printEgo, the kid switch). VAR_MACHINE_SPEED: SC_001 sets 65 itself.",
+    "vars": [
+      {
+        "var": 1,
+        "value": 1,
+        "name": "VAR_EGO",
+        "why": "actor 1 (Zak) at boot; gives the engine VAR_EGO_ADDR"
+      }
+    ]
+  },
+  "script_timers": {
+    "_note": "VAR_TMR_1..3 = Var[11..13]; Zak's scripts never read them, nor Var[39..41] (plan 1.5). count 0.",
+    "first_var": 11,
+    "count": 0
+  },
+  "sentence_vars": {
+    "_note": "Zak's own sentence globals (SC_011/SC_018/SC_019): Var[116] verb, Var[117] first object, Var[118] second object, Var[119] the preposition verb, Var[120] the default verb (SC_018: Var[116] = Var[120]). awaiting/hover/remembered PROVISIONAL null.",
+    "verb": 116,
+    "obj1": 117,
+    "obj2": 118,
+    "awaiting": null,
+    "default_verb": null,
+    "hover_obj": null,
+    "remembered_verb": null
+  },
+  "gscript_first_bank": 34,
+  "default_cart": "sanfran",
+  "carts": [
+    {
+      "id": "viewer",
+      "description": "Room-viewer cart (plan M2): boots the viewer_boot global blob, whose SC_2 (the intro) is a stub (patches.json global_script_replacements[2], when viewer_boot) = SC_2's own setup block + the costume line of its skip path + its own chainScript(7): SC_7 sets up the verbs, actors and kids and brings Zak into his bedroom (room 1). Rooms 1-3 (Zak's bedroom, his living room / kitchen, the street) for the M3 exit tests, and room 16 (the Caponians' secret room): SC_078's timed cutaway from room 2 loads it, and without it the cutaway never ends and VAR_EGO stays 7. Rooms a script asks for that are not on the cart are refused. audio:false (plan M8).",
+      "global_blob": "global_scripts_viewerboot",
+      "audio": false,
+      "rooms": [
+        {
+          "scumm_id": 1,
+          "dir": "room_001_room001",
+          "bank": 0,
+          "type": "single",
+          "name": "room001"
+        },
+        {
+          "scumm_id": 2,
+          "dir": "room_002_room002",
+          "bank": 0,
+          "type": "wide",
+          "name": "room002",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 3,
+          "dir": "room_003_room003",
+          "bank": 0,
+          "type": "wide",
+          "name": "room003",
+          "mask_bpr": 60
+        },
+        {
+          "scumm_id": 5,
+          "dir": "room_005_room005",
+          "bank": 0,
+          "type": "wide",
+          "name": "room005",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 6,
+          "dir": "room_006_room006",
+          "bank": 0,
+          "type": "single",
+          "name": "room006"
+        },
+        {
+          "scumm_id": 16,
+          "dir": "room_016_room016",
+          "bank": 0,
+          "type": "wide",
+          "name": "room016",
+          "mask_bpr": 50
+        }
+      ]
+    },
+    {
+      "id": "sanfran",
+      "description": "San Francisco cart (hub plan): the normal boot (intro, then Zak's bedroom); San Francisco, the airports and plane, Seattle, London, Bermuda, the credits. A trip to a room on another cart saves to slot 9 and asks for that cartridge (SC_030, tools/games/zak_seams.py); the boot probes slot 9 for a trip coming back. audio:false.",
+      "audio": false,
+      "orphan_scripts": true,
+      "rooms": [
+        {
+          "scumm_id": 1,
+          "dir": "room_001_room001",
+          "bank": 0,
+          "type": "single",
+          "name": "room001"
+        },
+        {
+          "scumm_id": 2,
+          "dir": "room_002_room002",
+          "bank": 0,
+          "type": "wide",
+          "name": "room002",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 3,
+          "dir": "room_003_room003",
+          "bank": 0,
+          "type": "wide",
+          "name": "room003",
+          "mask_bpr": 60
+        },
+        {
+          "scumm_id": 4,
+          "dir": "room_004_room004",
+          "bank": 0,
+          "type": "single",
+          "name": "room004"
+        },
+        {
+          "scumm_id": 5,
+          "dir": "room_005_room005",
+          "bank": 0,
+          "type": "wide",
+          "name": "room005",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 6,
+          "dir": "room_006_room006",
+          "bank": 0,
+          "type": "single",
+          "name": "room006"
+        },
+        {
+          "scumm_id": 7,
+          "dir": "room_007_room007",
+          "bank": 0,
+          "type": "wide",
+          "name": "room007",
+          "mask_bpr": 30
+        },
+        {
+          "scumm_id": 8,
+          "dir": "room_008_room008",
+          "bank": 0,
+          "type": "single",
+          "name": "room008"
+        },
+        {
+          "scumm_id": 9,
+          "dir": "room_009_room009",
+          "bank": 0,
+          "type": "single",
+          "name": "room009"
+        },
+        {
+          "scumm_id": 10,
+          "dir": "room_010_room010",
+          "bank": 0,
+          "type": "wide",
+          "name": "room010",
+          "mask_bpr": 48
+        },
+        {
+          "scumm_id": 11,
+          "dir": "room_011_room011",
+          "bank": 0,
+          "type": "wide",
+          "name": "room011",
+          "mask_bpr": 50
+        },
+        {
+          "scumm_id": 12,
+          "dir": "room_012_room012",
+          "bank": 0,
+          "type": "single",
+          "name": "room012"
+        },
+        {
+          "scumm_id": 13,
+          "dir": "room_013_room013",
+          "bank": 0,
+          "type": "wide",
+          "name": "room013",
+          "mask_bpr": 30
+        },
+        {
+          "scumm_id": 14,
+          "dir": "room_014_room014",
+          "bank": 0,
+          "type": "single",
+          "name": "room014"
+        },
+        {
+          "scumm_id": 16,
+          "dir": "room_016_room016",
+          "bank": 0,
+          "type": "wide",
+          "name": "room016",
+          "mask_bpr": 50
+        },
+        {
+          "scumm_id": 31,
+          "dir": "room_031_room031",
+          "bank": 0,
+          "type": "single",
+          "name": "room031"
+        },
+        {
+          "scumm_id": 33,
+          "dir": "room_033_room033",
+          "bank": 0,
+          "type": "single",
+          "name": "room033"
+        },
+        {
+          "scumm_id": 40,
+          "dir": "room_040_room040",
+          "bank": 0,
+          "type": "wide",
+          "name": "room040",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 41,
+          "dir": "room_041_room041",
+          "bank": 0,
+          "type": "wide",
+          "name": "room041",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 44,
+          "dir": "room_044_room044",
+          "bank": 0,
+          "type": "wide",
+          "name": "room044",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 45,
+          "dir": "room_045_room045",
+          "bank": 0,
+          "type": "single",
+          "name": "room045"
+        },
+        {
+          "scumm_id": 46,
+          "dir": "room_046_room046",
+          "bank": 0,
+          "type": "single",
+          "name": "room046"
+        },
+        {
+          "scumm_id": 48,
+          "dir": "room_048_room048",
+          "bank": 0,
+          "type": "single",
+          "name": "room048"
+        },
+        {
+          "scumm_id": 49,
+          "dir": "room_049_room049",
+          "bank": 0,
+          "type": "single",
+          "name": "room049"
+        },
+        {
+          "scumm_id": 50,
+          "dir": "room_050_room050",
+          "bank": 0,
+          "type": "single",
+          "name": "room050"
+        },
+        {
+          "scumm_id": 51,
+          "dir": "room_051_room051",
+          "bank": 0,
+          "type": "wide",
+          "name": "room051",
+          "mask_bpr": 39
+        },
+        {
+          "scumm_id": 52,
+          "dir": "room_052_room052",
+          "bank": 0,
+          "type": "wide",
+          "name": "room052",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 54,
+          "dir": "room_054_room054",
+          "bank": 0,
+          "type": "single",
+          "name": "room054"
+        },
+        {
+          "scumm_id": 55,
+          "dir": "room_055_room055",
+          "bank": 0,
+          "type": "single",
+          "name": "room055"
+        },
+        {
+          "scumm_id": 56,
+          "dir": "room_056_room056",
+          "bank": 0,
+          "type": "wide",
+          "name": "room056",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 57,
+          "dir": "room_057_room057",
+          "bank": 0,
+          "type": "single",
+          "name": "room057"
+        },
+        {
+          "scumm_id": 58,
+          "dir": "room_058_room058",
+          "bank": 0,
+          "type": "single",
+          "name": "room058"
+        },
+        {
+          "scumm_id": 59,
+          "dir": "room_059_room059",
+          "bank": 0,
+          "type": "single",
+          "name": "room059"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "description": "World cart (hub plan): Katmandu, Mexico, Peru, Kinshasa, Egypt and the pyramids, the airports and plane. Boots global_scripts_worldboot: SC_002's setup and SC_007's quiet path, then the trip in slot 9 (state-only load, delete, the door exit replayed); with no trip, the load menu (tools/games/zak_seams.py). audio:false.",
+      "audio": false,
+      "orphan_scripts": true,
+      "rooms": [
+        {
+          "scumm_id": 8,
+          "dir": "room_008_room008",
+          "bank": 0,
+          "type": "single",
+          "name": "room008"
+        },
+        {
+          "scumm_id": 9,
+          "dir": "room_009_room009",
+          "bank": 0,
+          "type": "single",
+          "name": "room009"
+        },
+        {
+          "scumm_id": 10,
+          "dir": "room_010_room010",
+          "bank": 0,
+          "type": "wide",
+          "name": "room010",
+          "mask_bpr": 48
+        },
+        {
+          "scumm_id": 11,
+          "dir": "room_011_room011",
+          "bank": 0,
+          "type": "wide",
+          "name": "room011",
+          "mask_bpr": 50
+        },
+        {
+          "scumm_id": 14,
+          "dir": "room_014_room014",
+          "bank": 0,
+          "type": "single",
+          "name": "room014"
+        },
+        {
+          "scumm_id": 16,
+          "dir": "room_016_room016",
+          "bank": 0,
+          "type": "wide",
+          "name": "room016",
+          "mask_bpr": 50
+        },
+        {
+          "scumm_id": 17,
+          "dir": "room_017_room017",
+          "bank": 0,
+          "type": "wide",
+          "name": "room017",
+          "mask_bpr": 60
+        },
+        {
+          "scumm_id": 18,
+          "dir": "room_018_room018",
+          "bank": 0,
+          "type": "single",
+          "name": "room018"
+        },
+        {
+          "scumm_id": 19,
+          "dir": "room_019_room019",
+          "bank": 0,
+          "type": "wide",
+          "name": "room019",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 20,
+          "dir": "room_020_room020",
+          "bank": 0,
+          "type": "wide",
+          "name": "room020",
+          "mask_bpr": 50
+        },
+        {
+          "scumm_id": 21,
+          "dir": "room_021_room021",
+          "bank": 0,
+          "type": "single",
+          "name": "room021"
+        },
+        {
+          "scumm_id": 22,
+          "dir": "room_022_room022",
+          "bank": 0,
+          "type": "single",
+          "name": "room022"
+        },
+        {
+          "scumm_id": 23,
+          "dir": "room_023_room023",
+          "bank": 0,
+          "type": "wide",
+          "name": "room023",
+          "mask_bpr": 60
+        },
+        {
+          "scumm_id": 24,
+          "dir": "room_024_room024",
+          "bank": 0,
+          "type": "wide",
+          "name": "room024",
+          "mask_bpr": 30
+        },
+        {
+          "scumm_id": 25,
+          "dir": "room_025_room025",
+          "bank": 0,
+          "type": "wide",
+          "name": "room025",
+          "mask_bpr": 24
+        },
+        {
+          "scumm_id": 33,
+          "dir": "room_033_room033",
+          "bank": 0,
+          "type": "single",
+          "name": "room033"
+        },
+        {
+          "scumm_id": 37,
+          "dir": "room_037_room037",
+          "bank": 0,
+          "type": "wide",
+          "name": "room037",
+          "mask_bpr": 32
+        },
+        {
+          "scumm_id": 38,
+          "dir": "room_038_room038",
+          "bank": 0,
+          "type": "wide",
+          "name": "room038",
+          "mask_bpr": 60
+        },
+        {
+          "scumm_id": 39,
+          "dir": "room_039_room039",
+          "bank": 0,
+          "type": "wide",
+          "name": "room039",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 40,
+          "dir": "room_040_room040",
+          "bank": 0,
+          "type": "wide",
+          "name": "room040",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 42,
+          "dir": "room_042_room042",
+          "bank": 0,
+          "type": "wide",
+          "name": "room042",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 43,
+          "dir": "room_043_room043",
+          "bank": 0,
+          "type": "wide",
+          "name": "room043",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 45,
+          "dir": "room_045_room045",
+          "bank": 0,
+          "type": "single",
+          "name": "room045"
+        },
+        {
+          "scumm_id": 48,
+          "dir": "room_048_room048",
+          "bank": 0,
+          "type": "single",
+          "name": "room048"
+        },
+        {
+          "scumm_id": 52,
+          "dir": "room_052_room052",
+          "bank": 0,
+          "type": "wide",
+          "name": "room052",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 53,
+          "dir": "room_053_room053",
+          "bank": 0,
+          "type": "wide",
+          "name": "room053",
+          "mask_bpr": 60
+        },
+        {
+          "scumm_id": 54,
+          "dir": "room_054_room054",
+          "bank": 0,
+          "type": "single",
+          "name": "room054"
+        }
+      ],
+      "global_blob": "global_scripts_worldboot"
+    },
+    {
+      "id": "mars",
+      "description": "Mars cart (hub plan): Mars and the pyramid art hosts. Boots global_scripts_marsboot, like the World cart: the trip in slot 9, else the load menu (tools/games/zak_seams.py). audio:false.",
+      "audio": false,
+      "orphan_scripts": true,
+      "rooms": [
+        {
+          "scumm_id": 14,
+          "dir": "room_014_room014",
+          "bank": 0,
+          "type": "single",
+          "name": "room014"
+        },
+        {
+          "scumm_id": 15,
+          "dir": "room_015_room015",
+          "bank": 0,
+          "type": "wide",
+          "name": "room015",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 16,
+          "dir": "room_016_room016",
+          "bank": 0,
+          "type": "wide",
+          "name": "room016",
+          "mask_bpr": 50
+        },
+        {
+          "scumm_id": 21,
+          "dir": "room_021_room021",
+          "bank": 0,
+          "type": "single",
+          "name": "room021"
+        },
+        {
+          "scumm_id": 23,
+          "dir": "room_023_room023",
+          "bank": 0,
+          "type": "wide",
+          "name": "room023",
+          "mask_bpr": 60
+        },
+        {
+          "scumm_id": 24,
+          "dir": "room_024_room024",
+          "bank": 0,
+          "type": "wide",
+          "name": "room024",
+          "mask_bpr": 30
+        },
+        {
+          "scumm_id": 25,
+          "dir": "room_025_room025",
+          "bank": 0,
+          "type": "wide",
+          "name": "room025",
+          "mask_bpr": 24
+        },
+        {
+          "scumm_id": 26,
+          "dir": "room_026_room026",
+          "bank": 0,
+          "type": "wide",
+          "name": "room026",
+          "mask_bpr": 55
+        },
+        {
+          "scumm_id": 27,
+          "dir": "room_027_room027",
+          "bank": 0,
+          "type": "wide",
+          "name": "room027",
+          "mask_bpr": 60
+        },
+        {
+          "scumm_id": 28,
+          "dir": "room_028_room028",
+          "bank": 0,
+          "type": "wide",
+          "name": "room028",
+          "mask_bpr": 46
+        },
+        {
+          "scumm_id": 29,
+          "dir": "room_029_room029",
+          "bank": 0,
+          "type": "wide",
+          "name": "room029",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 30,
+          "dir": "room_030_room030",
+          "bank": 0,
+          "type": "single",
+          "name": "room030"
+        },
+        {
+          "scumm_id": 32,
+          "dir": "room_032_room032",
+          "bank": 0,
+          "type": "wide",
+          "name": "room032",
+          "mask_bpr": 60
+        },
+        {
+          "scumm_id": 33,
+          "dir": "room_033_room033",
+          "bank": 0,
+          "type": "single",
+          "name": "room033"
+        },
+        {
+          "scumm_id": 34,
+          "dir": "room_034_room034",
+          "bank": 0,
+          "type": "single",
+          "name": "room034"
+        },
+        {
+          "scumm_id": 35,
+          "dir": "room_035_room035",
+          "bank": 0,
+          "type": "wide",
+          "name": "room035",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 36,
+          "dir": "room_036_room036",
+          "bank": 0,
+          "type": "wide",
+          "name": "room036",
+          "mask_bpr": 60
+        },
+        {
+          "scumm_id": 45,
+          "dir": "room_045_room045",
+          "bank": 0,
+          "type": "single",
+          "name": "room045"
+        },
+        {
+          "scumm_id": 48,
+          "dir": "room_048_room048",
+          "bank": 0,
+          "type": "single",
+          "name": "room048"
+        },
+        {
+          "scumm_id": 52,
+          "dir": "room_052_room052",
+          "bank": 0,
+          "type": "wide",
+          "name": "room052",
+          "mask_bpr": 40
+        }
+      ],
+      "global_blob": "global_scripts_marsboot"
+    }
+  ],
+  "objimg_bg_strip": false,
+  "_objimg_bg_strip_note": "build_crt.py strip_objimg_bg: SC_32 hides an object it is passed, and room 11's LS_220 passes variables, so no object can be proven never hidden (tools/build/objimg_hide_mine.py). Every object image keeps its 10-byte background half per cell; the cost is cart space, measured at the cart layout (M9). Revisit if the call sites resolve.",
+  "music_timer": "cd",
+  "_music_timer_note": "VAR_MUSIC_TIMER is the FM-Towns CD timer (ScummVM SoundCD, GF_AUDIOTRACKS): it counts frames from the last startSound whether or not audio plays. SC_002's intro waits on it (> 4, >= 24); copying the SID clock left it 0 on a silent cart and the intro stopped on the title."
+}

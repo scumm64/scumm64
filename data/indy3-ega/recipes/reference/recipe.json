@@ -1,0 +1,16 @@
+{
+ "schema": 1,
+ "id": "reference",
+ "title": "SCUMM64 reference curation (Indiana Jones and the Last Crusade EGA)",
+ "authors": [
+  "the SCUMM64 project"
+ ],
+ "version": "2026.12.16",
+ "game": "indy3-ega",
+ "applies_to": [
+  "indy3-ega-en"
+ ],
+ "layers_on": [],
+ "files": {},
+ "_note": "Curation has not started for this game; bg_curation.json holds the one setting a fresh build needs."
+}

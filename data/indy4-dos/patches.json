@@ -1,0 +1,265 @@
+{
+  "_comment": [
+    "Indy4 converter patches (docs/plans/plan_indy4_dos_v5.md). M1 skeleton: every section game_config.section() requires is declared; PROVISIONAL ones are revisited at M3/M5."
+  ],
+  "source_patches": [
+    {
+      "tag": "port",
+      "retire_when": "verb labels expand getString escapes (ui_sentence.s)",
+      "file": "LF_068/SC_014.dmp",
+      "find_hex": "ff072000",
+      "replace_hex": "ff066c00",
+      "count": 1,
+      "desc": "SC_014 (the sentence line, verb 100): its Text() names the objects through strings 32/33 (getString escapes), which SC_014 fills from getName(Var[108])/getName(Var[109]) unless the object is 933 (shown as 'orichalcum'). SCUMM64's verb labels expand only getVerb/getName of a global (15-byte store), so the escapes FF 07 20 00 / FF 07 21 00 become getName(Var[108]) / getName(Var[109]) (FF 06 6C 00 / FF 06 6D 00), the same length. Lost: object 933's special sentence name. This entry: string 32 -> Var[108]."
+    },
+    {
+      "tag": "port",
+      "retire_when": "verb labels expand getString escapes (ui_sentence.s)",
+      "file": "LF_068/SC_014.dmp",
+      "find_hex": "ff072100",
+      "replace_hex": "ff066d00",
+      "count": 2,
+      "desc": "SC_014: string 33 -> getName(Var[109]); see the entry above."
+    },
+    {
+      "tag": "port",
+      "retire_when": "never: SCUMM64 has no boot parameter; this is the original 'no copy protection' boot path",
+      "file": "LF_068/SC_001.dmp",
+      "find_hex": "4800403fe1",
+      "replace_hex": "4800400000",
+      "count": 2,
+      "desc": "SC_001: `if (Local[0] == -7873)` (twice) skips the copy-protection room 81 and its memory warning; -7873 is the boot parameter the original passes when copy protection is off (ScummVM scumm.cpp sets _bootParam = -7873 for GID_INDY4 unless copy_protection is on). SCUMM64 starts SC_1 with Local[0] = 0, so the literal becomes 0, same length."
+    }
+  ],
+  "stateful_pins": {},
+  "class_pins": [],
+  "global_script_replacements": {
+    "1": [
+      {
+        "when": "tour_boot",
+        "desc": "Room tour stub (plan M1): SCUMM v5 bytes converted by the normal path (generator: docs/plans/plan_indy4_dos_v5.md section 8). VAR_TIMER_NEXT 6, VAR_EGO 1, Bit[69] 1 (the opening is over: rooms 1-7 take their normal entry branch instead of chaining the opening's cutscenes), then forever, rooms 68 4 5 6 7 2 3 10 1 8 9 74 (the close-ups last: each runs a scripted beat that loads room 1 back): put the ego in R, loadRoom(R), SetScreen(0,200) (0,144 for room 10, as the game sets them), cursor and userput on, delay(1200); rooms 2 and 10 also show their right edge. In room 10 Indy walks to (300,135) and back to (150,110) (M2).",
+        "scumm_hex": "1a130006001a010001001a458001002d01440101a0006400724433030000c8002c012c032eb004002d01040101a0006400720433030000c8002c012c032eb004002d01050101a0006400720533030000c8002c012c032eb004002d01060101a0006400720633030000c8002c012c032eb004002d01070101a0006400720733030000c8002c012c032eb004002d01020101a0006400720233030000c8002c012c032eb004003288012eb004002d01030101a0006400720333030000c8002c012c032eb004002d010a0101a0006400720a3303000090002c012c032eb004001e012c0187002e5802001e0196006e002e58020032e0012eb004002d01010101a0006400720133030000c8002c012c032eb004002d01080101a0006400720833030000c8002c012c032eb004002d01090101a0006400720933030000c8002c012c032eb004002d014a0101a0006400724a33030000c8002c012c032eb0040018affea0"
+      },
+      {
+        "when": "ny_boot",
+        "desc": "New York test boot (plan M5): SC_001's own init up to its copy-protection skip (the two -7873 tests compare with 0), its charset/cursor setup, then room 1 LS_220's exit block verbatim (Bit[19], object 23, SC_085, VAR_VERB_SCRIPT 4, Indy's suit), Var[224] = 1 (came from the office) and loadRoom(10): New York with the verb panel in seconds instead of the whole opening.",
+        "scumm_hex": "2c0d011a130006001a18001b001a2a0000001a2b0020001a39002e00270125496e64792041746c616e7469732c2056312e3020342d33302d39322048ff042800204dff0444002056ff044500204aff040600001a3a00b00027010447616d65205061757365642e2020507265737320535041434520746f20436f6e74696e75652e0027010541726520796f75207375726520796f752077616e7420746f20726573746172743f202028592f4e29590027010641726520796f75207375726520796f752077616e7420746f20717569743f202028592f4e29590027010753617665002701084c6f616400270109506c61790027010a43616e63656c0027010b517569740027010c4f4b0027010d496e7365727420736176652f6c6f61642067616d65206469736b0027010e596f75206d75737420656e7465722061206e616d650027010f5468652067616d6520776173204e4f54207361766564002701105468652067616d6520776173204e4f54206c6f6164656400270111536176696e672027257327002701124c6f6164696e672027257327002701134e616d6520796f757220534156452067616d650027011453656c65637420612067616d6520746f204c4f41440027011c496e6469616e61204a6f6e657320616e64207468652046617465206f662041746c616e7469730027011540404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040400027011f646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464640027011e6464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646400270315000727031501002703150208270315030027031504072703150508270315060e2703150707270315080027031509072703150a082703150b0e2703150c072703150d0f2703150e082703150f0f2703151008270315110f2703151208270315130f27031514082703151508270315160f2703151708270315180f27031519082703151a072703151b0f2703151c082703151d0f2703151e082703151f042703152007270315210f2703152208270315230f270315240827031525082703152607270315270f2703152808270315290f2703152a081a18001b001a2b0020001a32000000267f000700b0b0b0b0b0b026860007009ca5aeb7c0c0330e1f69712d706f696e7473001a250003001a6f000a001aa3000b001a230014001a240015001a1c0021001a1d0005001a1e0017001a200004001a210002001a08000c001a41012c011a440164001a430105001a45010a001a530164001a520105001a56010a009a420141011aed0001001ad58000001ad68000000a4bffcc1482838400cc1485868700cc1488898a00cc148b00cc328c8d8e00cc328f909100cc3292939400cc3295969700cc3298999a00cc329b9c9d00cc329e9fa000cc32a100cc33a2a3a400cc33a5a6a700cc33a8a9aa00cc33abacad00cc33aeafb000cc33b100cc48b2b3b4b5b600cc5cc0c1c2c3c4c500cc5cc6c7c8c9cacb00cc5ccccdcecfd0d100cc5cd2d3d4d5d6d700cc5fb7b8b900cc5fbabbbc00cc5fbdbebf00cc5ddadbdcdd00cc5ededfe0e100cc2ee2e3e400cc2ee5e6e7001acd8101000c11330a01011a0100010013010801020c0f0d496e647900ff130208011c0c0d0d536f7068696100ffd201001ab600020013040c0eff5d0200018d00ff0a12ff784300020008001a6b8000001805001a6b80010048004000000300186400782800590146007200acba0101590181280003ff14fc0f414c4552542120ff04ba014b206d6f7265206d656d6f7279206e656564656420746f2072756e2067616d6520736d6f6f74686c792e001a4580000072514800400000030018060080a8bc01faff2c0d021a3b0102002c012c031a13800100100000170008000001000400251700011a390101001a380101001a3c0101000a55ff1a698001001a3c0101001a200004001301010115ff2d0300071b00002d0400330a81811ae0000100720ad20100a0"
+      }
+    ]
+  },
+  "global_script_patches": [],
+  "global_script_appends": [],
+  "global_script_adopt": [],
+  "global_constants": {
+    "_comment": "Unmapped SCUMM globals > 255 read as a constant (tools/convert/scumm2mi64/util.py _global_constants); none for this game."
+  },
+  "verb_remap": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 4,
+    "5": 5,
+    "6": 6,
+    "7": 7,
+    "8": 8,
+    "9": 9,
+    "10": 10,
+    "11": 11,
+    "12": 12
+  },
+  "global_remap": {
+    "20": 125,
+    "21": 126,
+    "22": 120,
+    "24": 121
+  },
+  "indexed_array_map": {},
+  "synthetic_class_remap": {
+    "_note": "PROVISIONAL empty (Loom's choice). MI1/MI2's sentence model (Indy4 SC_18: prepositions 129-132) is MI1-like (prepositions 129-132 in SC_096, VAR_SENTENCE_SCRIPT 2); whether MI1's synthetic tier applies is an M2 census question."
+  },
+  "dynamic_classes": {
+    "_note": "MI1's corroding-mug mechanism; none known in Indy4.",
+    "ram_base": "0x1DF7",
+    "obj_base": 0,
+    "obj_count": 0,
+    "class_bits": {}
+  },
+  "preposition_overlay": {
+    "_note": "PROVISIONAL: no runtime-mutated preposition classes known yet (MI1 has eight objects).",
+    "globals": []
+  },
+  "class_alloc": {
+    "var_tested_promote": {
+      "enabled": false,
+      "exclude_classes": [
+        24
+      ]
+    },
+    "retired_bits": [],
+    "game_max_bit": 799,
+    "extra_gaps": []
+  },
+  "global_registry": {
+    "_note": "No baseline collisions; no MI1-style safe puzzle (empty range).",
+    "baseline_remap_collisions": [],
+    "safe_puzzle_slots": [
+      0,
+      0
+    ]
+  },
+  "startobject_inline": [],
+  "dialogue_bridge": {},
+  "closeup_startscript_to_room": {},
+  "global_script_setstate": {},
+  "name_var_escapes": {},
+  "string_slots": {
+    "_note": "PROVISIONAL: no byte-array string slot yet (null = setStringChar/getStringChar dropped). Indy4's SC_1 fills strings 21/30/31 (copy protection / IQ data) and SC_167 builds strings: census at M3.",
+    "byte_array_slot": null
+  },
+  "startscript_coord_args": {},
+  "literal_compare_no_remap": {
+    "_comment": "Locals that never hold an object id (scumm2mi64/ls.py _LITERAL_COMPARE_NO_REMAP). SC_004 Local[1] = the input code (verb id, key code, 0 for a scene click): its compares against the keys 'm'/'f' (109/102), 53/54 (fight strip), 110 (last inventory slot) and 111/112 (inventory arrows) were rewritten to the compact ids of objects with those SCUMM ids (42/43/69/70/71), so an inventory click fell through to `Var[107] = code` and the arrows did nothing (plan M5). Indy4 has no limits.compact_identity yet; with it these collisions would vanish below max_objects.",
+    "SC_004": [
+      1
+    ]
+  },
+  "maze_oracle": {},
+  "walkbox_layout_scripts": {},
+  "anim_throttle": {
+    "enabled": false,
+    "default_ticks": 18,
+    "ticks": {},
+    "exclude": []
+  },
+  "literal_compare_pool_remap": {
+    "_comment": "see mi1-ega: locals holding an object id that maps to a pool id; none here"
+  },
+  "prologue_free_scripts": {
+    "_note": "Global scripts whose locals the ENGINE writes, so their argument prologue is gated on SCRIPT_ARGS_FLAG, as MI1 and MI2: 2 = VAR_SENTENCE_SCRIPT's target (SC_001 sets it to 2; verb_dispatch.s / vm_tick_phase1.s write Local[0..2] = verb/objA/objB from the doSentence mailbox), 3 = SC_002's chainScript(3,[Local[0]]) target (reads Local[0] only). Without it the prologue reloaded Local[0..4] from Global[20..24] (the dispatcher's objA there) and every sentence ran as verb = object (plan M5).",
+    "2": 3,
+    "3": 1
+  },
+  "scumm_unit_x_scripts": {
+    "_comment": "PROVISIONAL none: scripts whose variable walkActorTo/putActor x is SCUMM-scale (VAR_VIRT_MOUSE_X walks). Census item.",
+    "scripts": []
+  },
+  "label_no_bg": {
+    "_note": "Room:script pairs whose print(254) labels draw with no black cell background. None yet.",
+    "scripts": []
+  },
+  "global_map": {
+    "_note": "Input of tools/convert/gen_global_map.py (writes global_map.json). PROVISIONAL first cut (plan M1): v5 engine facts as MI2 audited them; arrays and sinks from the generator's own report.",
+    "dead_scripts": [],
+    "dead_ranges": {},
+    "engine_var_limit": 100,
+    "first_free_slot": 55,
+    "low_free_slots": [],
+    "reserved_slots": [],
+    "spare_slots": 0,
+    "pinned": {
+      "20": 125,
+      "21": 126
+    },
+    "zero_vars": [],
+    "sink_vars": [
+      8,
+      24,
+      42,
+      43,
+      57
+    ],
+    "dropped_vars": [],
+    "bit_arrays": {
+      "0": 13,
+      "7": 9,
+      "37": 32,
+      "87": 9,
+      "111": 9,
+      "233": 10,
+      "244": 8,
+      "450": 10,
+      "510": 9
+    },
+    "table_arrays": {},
+    "ram_arrays": [
+      {
+        "start": 141,
+        "words": 10
+      },
+      {
+        "start": 167,
+        "words": 9
+      },
+      {
+        "start": 189,
+        "words": 20
+      },
+      {
+        "start": 209,
+        "words": 11,
+        "bases": [
+          209,
+          212,
+          214,
+          216,
+          218
+        ]
+      },
+      {
+        "start": 419,
+        "words": 4
+      },
+      {
+        "start": 453,
+        "words": 11
+      }
+    ],
+    "unmapped_bases": [],
+    "ram_regions": [
+      {
+        "addr": "0x170A",
+        "bytes": 32
+      },
+      {
+        "addr": "0x1DB0",
+        "bytes": 48
+      },
+      {
+        "addr": "0x190E",
+        "bytes": 98
+      },
+      {
+        "addr": "0x4171",
+        "bytes": 512
+      }
+    ],
+    "_bit_arrays_note": "Extents read from the scripts (plan section 8): 0 per-actor flag (SC_2/SC_4 index by actor, 13 actors); 7 dialogue-choice used flags (choice slot k-1, slots 1..9, parallel to Var[167]); 37 literal 0..31; 87 literal 0..8 (+Var[209]/[210], 1..2); 111 literal 0..8; 233 literal 0..9, loop 0..1; 244 literal 0..7, loop 2..5; 450 room 43 LS_200: obj - 502 for entrances 502..511 (Bit[460] is literal elsewhere); 510 room 92: VAR_ROOM - 195, pseudo-rooms 195..203.",
+    "_ram_arrays_note": "141 inventory slot -> item (SC_10 slots 0..9, SC_59 col + row*5); 167 dialogue-choice active flags (slots 0..8); 189 room 10 LS_218 Local[1] and Local[1]+10 (two runs of 10); 209..219 one block: room 19 clears 209..214 in a loop, rooms 27/29 index 212/214/216/218 by actor - 5 or - 7 (0..1); 419 room 85 loop 0..3 and Var[423]; 453 SC_192/SC_135 1..10.",
+    "_sink_vars_note": "Interpreter settings SC_1 writes and nothing in SCUMM64 reads (as MI2): actor count, cutscene-exit, restart, pause and talk-stop keys.",
+    "print_actor_not_escape": true,
+    "_print_actor_not_escape_note": "tools/convert/gen_global_map.py: a print's literal actor byte 255 followed by Center() and a variable Pos() (14 FF 04 C0 00, room 71 LS_206) is not a getInt(Var[192]) escape.",
+    "overflow_any": true,
+    "_overflow_any_note": "As Zak: the table is short by more than the room-only scalars (39 after 99 overflowed), so the least-referenced global-script scalars overflow to RAM too (never a text-escape var). keep_in_table: from the converter census (plan M3).",
+    "keep_in_table": []
+  },
+  "static_object_classes": {
+    "_note": "build_class_table.py: classes baked into an object's ROM row (see mi2-dos). None yet."
+  },
+  "verb_delete_text": {},
+  "single_holder_classes": {
+    "_comment": "Class to global naming the one object in that class (see mi2-dos). None yet."
+  },
+  "objid_globals": {
+    "_comment": "Globals that hold an object (a literal stored in or compared with one remaps like an object id). Var[308]: each opening room's EN stores its credit-eraser object (rooms 1-7: 29, 39, 58, 73, 89, 110, 134) and SC_094/SC_129 drawObject(Var[308]) to erase the print(254) credit headers; raw, drawObject reached no object (object 73 is compact 53).",
+    "*": [
+      308
+    ]
+  },
+  "object_literals": {
+    "_comment": "Rooms whose objects pass their own number as a literal argument (see mi2-dos). None yet."
+  },
+  "sound_only_stubs": [],
+  "locals_in_globals": {
+    "_comment": "room.script: local to global (see mi2-dos). None yet."
+  }
+}

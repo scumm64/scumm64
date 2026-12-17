@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>iMUSE player</title>
+<style>
+  :root {
+    --bg:#14141c; --panel:#1c1c26; --panel2:#232330; --line:#33334a;
+    --fg:#d8d8e4; --dim:#8a8aa0; --accent:#7fd4ff; --ok:#6ee7a0;
+    --warn:#ffcc66; --bad:#ff7a7a;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:13px/1.45 ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
+  button { font:inherit; background:var(--panel2); color:var(--fg);
+           border:1px solid var(--line); border-radius:4px; padding:2px 8px; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:#25506b; border-color:var(--accent); }
+  button.armed { background:#4a3b12; border-color:var(--warn); color:var(--warn); }
+  button.off { color:var(--dim); text-decoration:line-through; }
+  button:disabled { opacity:.4; cursor:default; }
+  input,select { font:inherit; background:var(--bg); color:var(--fg);
+           border:1px solid var(--line); border-radius:4px; padding:1px 4px; }
+  input[type=range] { padding:0; vertical-align:middle; }
+  header { padding:6px 12px; border-bottom:1px solid var(--line); background:var(--panel);
+           display:flex; gap:10px; align-items:center; flex-wrap:wrap; height:42px; }
+  header b { font-size:15px; }
+  .sep { width:1px; height:22px; background:var(--line); }
+  #status { color:var(--dim); }
+  #status.err { color:var(--bad); }
+  main { display:grid; grid-template-columns:270px 1fr 360px; height:calc(100vh - 42px); }
+  main > section { overflow:auto; border-right:1px solid var(--line); }
+  h3 { margin:12px 0 6px; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--dim); }
+  .dim { color:var(--dim); }
+  .warn { color:var(--warn); }
+  .ok { color:var(--ok); }
+  /* song list */
+  #songfilter { position:sticky; top:0; background:var(--panel); padding:6px; border-bottom:1px solid var(--line);
+                display:flex; gap:6px; align-items:center; }
+  #songfilter input[type=text] { flex:1; min-width:0; }
+  #songfilter label { white-space:nowrap; }
+  .song { padding:3px 8px; cursor:pointer; border-bottom:1px solid #1f1f2a; display:flex; gap:6px; }
+  .song:hover { background:var(--panel2); }
+  .song.sel { background:#1d3344; }
+  .song .id { width:30px; color:var(--accent); }
+  .song .nm { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .song .meta { color:var(--dim); font-size:11px; }
+  .song.playing .id::after { content:" ▶"; color:var(--ok); }
+  .star { color:var(--warn); }
+  /* center */
+  #center { padding:6px 14px 40px; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:4px 0; }
+  .row label { color:var(--dim); }
+  .track { margin:6px 0 2px; }
+  .track .lbl { color:var(--dim); font-size:11px; display:flex; justify-content:space-between; }
+  canvas.tl { width:100%; height:54px; background:#101018; border:1px solid var(--line); border-radius:3px;
+              cursor:crosshair; display:block; }
+  #tlinfo { color:var(--dim); min-height:18px; font-size:11px; }
+  table { border-collapse:collapse; }
+  td, th { padding:1px 6px; border-bottom:1px solid #22222e; text-align:left; }
+  th { color:var(--dim); font-weight:normal; }
+  .script { border:1px solid var(--line); border-radius:4px; margin:6px 0; background:var(--panel); }
+  .script .hd { padding:3px 8px; display:flex; gap:8px; align-items:center; border-bottom:1px solid var(--line); }
+  .script .hd b { color:var(--accent); }
+  .action { padding:3px 8px; border-bottom:1px solid #22222e; }
+  .action:last-child { border-bottom:none; }
+  .cmd { padding-left:12px; white-space:pre; }
+  .cmd input { width:58px; }
+  .guess { color:var(--warn); }
+  pre.ctx { margin:4px 0 6px; padding:6px; background:#101018; border:1px solid var(--line);
+            max-height:260px; overflow:auto; font-size:11.5px; }
+  pre.ctx .hl { background:#3a3014; color:var(--warn); display:block; }
+  /* right */
+  #right { padding:6px 10px; }
+  .player { border:1px solid var(--line); border-radius:4px; padding:4px 6px; margin:4px 0; background:var(--panel); }
+  .player .pos { color:var(--accent); }
+  .voices { display:grid; grid-template-columns:repeat(9,1fr); gap:3px; }
+  .voice { height:34px; border:1px solid var(--line); border-radius:3px; font-size:10px; text-align:center;
+           padding-top:2px; color:var(--dim); }
+  .voice.on { background:#1d3a2c; color:var(--ok); }
+  #log { font-size:11.5px; max-height:40vh; overflow:auto; white-space:pre; }
+  #log .jump { color:var(--accent); } #log .marker { color:var(--dim); }
+  #log .trigger_fired { color:var(--warn); } #log .command { color:#c9a6ff; }
+  #log .started, #log .stopped { color:var(--ok); } #log .loop { color:#6ee7a0; }
+  #raw { width:100%; }
+  .panel { border:1px solid var(--line); border-radius:4px; background:var(--panel); padding:6px 8px; margin:6px 0; }
+  .panel .title { color:var(--accent); }
+  .recipe { border-top:1px solid #22222e; padding:4px 0; }
+  .recipe:first-child { border-top:none; }
+  .lines { white-space:pre; padding-left:12px; }
+  .lines input { width:58px; }
+  .runner { border-top:1px dashed var(--line); padding:6px 8px; }
+  .runner .lines { margin-top:4px; }
+  .runner input[type=text] { width:70px; }
+  .note { color:var(--warn); }
+  .empty { color:var(--dim); padding:20px; }
+</style>
+</head>
+<body>
+<header>
+  <b>iMUSE player</b><span id="game" class="dim"></span>
+  <div class="sep"></div>
+  <button id="btnAudio" class="primary">▶ audio</button>
+  <label class="dim">out <input id="gain" type="range" min="0" max="100" value="70"></label>
+  <div class="sep"></div>
+  <button id="btnStopAll" title="doCommand 11">stop all</button>
+  <button id="btnReset" title="fresh engine: no players, empty queue">reset engine</button>
+  <div class="sep"></div>
+  <span id="status">click ▶ audio to start the stream</span>
+</header>
+<main>
+  <section id="left">
+    <div id="songfilter">
+      <input id="q" type="text" placeholder="filter: id, name, room">
+      <label class="dim" title="songs with script-settable hooks or markers"><input id="inter" type="checkbox"> ★ only</label>
+    </div>
+    <div id="songs"></div>
+  </section>
+  <section id="center"><div class="empty">Pick a song on the left.</div></section>
+  <section id="right">
+    <h3>players</h3><div id="players" class="dim">none</div>
+    <h3>AdLib voices</h3><div id="voices" class="voices"></div>
+    <h3>trigger queue <span id="qinfo" class="dim"></span></h3><div id="queue" class="dim">empty</div>
+    <h3>raw doCommand batch</h3>
+    <input id="raw" type="text" placeholder="a0,a1,... ; a0,a1,...   e.g. 268,113,0,2">
+    <div id="rawres" class="dim"></div>
+    <h3>events <button id="btnClearLog" style="float:right">clear</button></h3>
+    <div id="log"></div>
+  </section>
+</main>
+<script>
+"use strict";
+const RATE = 44100, CHUNK = 2048, LEAD = 0.25;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+// doCommand a0 codes (param << 8 | cmd)
+const C = { start:8, stop:9, stopAll:11, status:13, getParam:256, setVolume:258, setTranspose:260,
+            setSpeed:262, jump:263, partOnoff:267, setHook:268, fade:269, partVolume:278 };
+const HOOK_CLASS = { jump:0, transpose_global:1, part_onoff:2, volume:3, program:4, transpose_part:5 };
+
+let songs = [], selected = null, detail = null, scriptCache = {};
+let live = null;                       // latest displayed engine state
+let ctx = null, gainNode = null, running = false, nextTime = 0, inflight = false;
+const pendingStates = [];
+
+function status(msg, err) { const s = $("status"); s.textContent = msg; s.className = err ? "err" : ""; }
+
+// ---------------------------------------------------------------- audio pump
+async function startAudio() {
+  if (!ctx) {
+    ctx = new AudioContext();
+    gainNode = ctx.createGain(); gainNode.connect(ctx.destination); setGain();
+  }
+  await ctx.resume();
+  running = true; nextTime = ctx.currentTime + 0.05;
+  $("btnAudio").textContent = "❚❚ audio"; status("streaming");
+}
+async function pauseAudio() {
+  running = false; if (ctx) await ctx.suspend();
+  $("btnAudio").textContent = "▶ audio"; status("paused: the engine is frozen where you hear it");
+}
+function setGain() { if (gainNode) gainNode.gain.value = ($("gain").value / 100) ** 2 * 1.5; }
+
+async function pump() {
+  if (!running || inflight || !ctx) return;
+  if (nextTime - ctx.currentTime > LEAD) return;
+  inflight = true;
+  try {
+    const r = await fetch("/api/pull?frames=" + CHUNK);
+    const buf = await r.arrayBuffer();
+    const n = new DataView(buf).getUint32(0, true);
+    const st = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n)));
+    const pcm = new Int16Array(buf.slice(4 + n));
+    const frames = pcm.length / 2;
+    const ab = ctx.createBuffer(2, frames, RATE);
+    const L = ab.getChannelData(0), R = ab.getChannelData(1);
+    for (let i = 0; i < frames; i++) { L[i] = pcm[2*i] / 32768; R[i] = pcm[2*i+1] / 32768; }
+    const src = ctx.createBufferSource(); src.buffer = ab; src.connect(gainNode);
+    if (nextTime < ctx.currentTime + 0.01) nextTime = ctx.currentTime + 0.05;   // underrun
+    src.start(nextTime);
+    nextTime += frames / RATE;
+    pendingStates.push({ at: nextTime, st });
+  } catch (e) { status("pull failed: " + e, true); running = false; }
+  inflight = false;
+  pump();
+}
+setInterval(pump, 15);
+
+function frame() {
+  if (ctx) {
+    const now = ctx.currentTime;
+    while (pendingStates.length && pendingStates[0].at <= now + 0.005) applyState(pendingStates.shift().st);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// ---------------------------------------------------------------- commands
+async function kludge(batch, label) {
+  if (!running) await startAudio();
+  const r = await fetch("/api/cmd", { method:"POST", headers:{"Content-Type":"application/json"},
+                                      body: JSON.stringify({ kludge: batch }) });
+  const j = await r.json();
+  if (label) status(label + "  → results " + JSON.stringify(j.results));
+  return j;
+}
+
+// ---------------------------------------------------------------- song list
+async function loadSongs() {
+  const j = await (await fetch("/api/songs")).json();
+  songs = j.songs; $("game").textContent = j.game;
+  renderSongs();
+}
+function renderSongs() {
+  const q = $("q").value.toLowerCase(), only = $("inter").checked;
+  const playing = new Set((live ? live.players : []).map(p => p.id));
+  $("songs").innerHTML = songs.filter(s => (!only || s.interactive) &&
+      (!q || String(s.id).includes(q) || s.name.toLowerCase().includes(q) ||
+       s.rooms.join(" ").toLowerCase().includes(q)))
+    .map(s => `<div class="song${s.id === selected ? " sel" : ""}${playing.has(s.id) ? " playing" : ""}" data-id="${s.id}">
+        <span class="id">${s.id}</span>
+        <span class="nm">${s.interactive ? '<span class="star">★</span> ' : ""}${esc(s.name || s.rooms.join(", ") || "—")}
+          <div class="meta">${s.tracks} trk · ${s.beats} beats${s.refs ? " · " + s.refs + " script refs" : ""}</div></span>
+      </div>`).join("");
+}
+$("songs").addEventListener("click", e => { const d = e.target.closest(".song"); if (d) selectSong(+d.dataset.id); });
+$("songs").addEventListener("dblclick", e => { const d = e.target.closest(".song"); if (d) kludge([[C.start, +d.dataset.id]], "start " + d.dataset.id); });
+$("q").addEventListener("input", renderSongs); $("inter").addEventListener("change", renderSongs);
+
+// ---------------------------------------------------------------- song detail
+async function selectSong(id) {
+  selected = id;
+  document.querySelectorAll(".song").forEach(d => d.classList.toggle("sel", +d.dataset.id === id));
+  detail = await (await fetch("/api/song/" + id)).json();
+  renderDetail();
+}
+
+const HOOK_LABEL = { jump: "J", transpose_global: "T", part_onoff: "P", volume: "Vol", program: "Prg", transpose_part: "Tp" };
+const CLASS_OF = ["jump", "transpose_global", "part_onoff", "volume", "program", "transpose_part"];
+const posText = tk => `${Math.floor(tk / 480) + 1}.${String(tk % 480).padStart(3, "0")}`;
+function hookInventory() {
+  // hook ids per class in this song, from the stream itself, plus who arms them
+  const inv = { jump: new Map(), part_onoff: new Map(), volume: new Map(), program: new Map(),
+                transpose_part: new Map(), transpose_global: new Map() };
+  for (const t of detail.tracks) for (const e of t.events) {
+    if (!(e.kind in inv) || !e.hook) continue;
+    const m = inv[e.kind];
+    if (!m.has(e.hook)) m.set(e.hook, { n: 0, chans: new Set(), where: [], users: new Set(), absent: false });
+    const h = m.get(e.hook); h.n++; if (e.chan >= 0) h.chans.add(e.chan);
+    if (h.where.length < 6) h.where.push(`t${t.index} ${posText(e.tick)}` + (e.kind === "jump" ? ` → t${e.to[0]} ${e.to[1]}.${e.to[2]}` : ""));
+  }
+  for (const c of detail.controls) {
+    if (c.cmd !== "set_hook" || c.args[2] == null || !c.args[3]) continue;
+    const m = inv[CLASS_OF[c.args[2]]]; if (!m) continue;
+    if (!m.has(c.args[3])) m.set(c.args[3], { n: 0, chans: new Set(), where: [], users: new Set(), absent: true });
+    const h = m.get(c.args[3]); h.users.add(c.script);
+    if (h.absent && c.args[2] > 1 && c.args[4] != null) h.chans.add(c.args[4]);
+  }
+  return inv;
+}
+function loopInfo() {
+  const inStream = [];
+  for (const t of detail.tracks) for (const e of t.events)
+    if (e.kind === "loop") inStream.push({ track: t.index, at: e.tick, count: e.count, to: [e.to_beat, e.to_tick], from: [e.from_beat, e.from_tick] });
+  const bySc = detail.controls.filter(c => c.cmd === "set_loop" || c.cmd === "clear_loop");
+  return { inStream, bySc };
+}
+
+function renderDetail() {
+  const s = songs.find(x => x.id === selected) || {};
+  const inv = hookInventory();
+  let hooksHtml = "";
+  for (const [cls, m] of Object.entries(inv)) {
+    for (const [h, info] of [...m.entries()].sort((a, b) => a[0] - b[0])) {
+      const chans = [...info.chans].sort((a, b) => a - b);
+      const users = [...info.users];
+      const tip = info.absent
+        ? `${users.join(", ")} arm${users.length === 1 ? "s" : ""} this, but the song has no ${cls} hook ${h}: it does nothing`
+        : `set_hook(${selected}, ${cls}=${h}${chans.length ? ", chan " + chans.join("/") : ""}) — ${info.n} place(s) in the stream: ${info.where.join(", ")}${info.n > info.where.length ? ", …" : ""}` +
+          (users.length ? `\narmed in the game by ${users.join(", ")}` : "\nno script arms it");
+      hooksHtml += `<button class="hook" data-cls="${cls}" data-hook="${h}" data-chans="${chans.join(",")}" title="${esc(tip)}"${info.absent ? " disabled" : ""}>
+        ${users.length ? '<span class="star">★</span>' : ""}${HOOK_LABEL[cls]}${h}${chans.length ? ":" + chans.join("/") : ""} <span class="dim">×${info.n}</span></button>`;
+    }
+  }
+  const tracksHtml = detail.tracks.map(t => `
+    <div class="track"><div class="lbl"><span>track ${t.index}</span>
+      <span>${Math.ceil(t.length / detail.ticks_per_beat)} beats · chans ${t.chans.join(" ")}</span></div>
+      <canvas class="tl" data-track="${t.index}"></canvas></div>`).join("");
+  $("center").innerHTML = `
+    <h3>song ${selected} ${esc(s.name || "")} <span class="dim">${esc(s.rooms ? s.rooms.join(", ") : "")}</span></h3>
+    <div class="row">
+      <button class="primary" id="bStart">start</button><button id="bStop">stop</button>
+      <button id="bFade" title="doCommand 1/13: fade to 0 over 2 s (stops the song)">fade out 2 s</button>
+      <label>vol <input id="sVol" type="range" min="0" max="127" value="127"></label>
+      <label>speed <input id="sSpeed" type="range" min="32" max="255" value="${detail.mdhd.speed || 128}"></label><span id="vSpeed" class="dim"></span>
+      <label>transpose <input id="sTr" type="number" min="-24" max="24" value="0" style="width:48px"></label>
+    </div>
+    <div class="dim">MDhd ${esc(JSON.stringify(detail.mdhd))}</div>
+    <h3>switch to song ${selected}</h3>
+    <div class="panel" id="switch"><span class="dim">loading…</span></div>
+    <h3>hooks <span class="dim">(armed = yellow · ★ = a game script arms it · hover for where it sits; hook 0 always fires, so only non-zero ids are listed)</span></h3>
+    <div class="row">${hooksHtml || '<span class="dim">this song has no script-settable hooks</span>'}
+      <button id="bClearJump" title="set_hook(jump=0)">clear jump hook</button></div>
+    <h3>loop</h3><div class="row" id="loopRow">${renderLoopRow()}</div>
+    <h3>timeline <span class="dim">— click to jump there (doCommand 1/7) · ▼ markers · │ jumps, colour = hook id, grey = hook 0</span></h3>
+    ${tracksHtml}
+    <div id="tlinfo"></div>
+    <h3>parts</h3><div id="parts" class="dim">start the song to see its parts</div>
+    <h3>what the game's scripts do with song ${selected} <span class="dim">(${detail.scripts.length} scripts)</span></h3>
+    <div id="scripts">${renderScripts()}</div>`;
+  $("bStart").onclick = () => kludge([[C.start, selected]], "start " + selected);
+  $("bStop").onclick = () => kludge([[C.stop, selected]], "stop " + selected);
+  $("bFade").onclick = () => kludge([[C.fade, selected, 0, 120]], "fade " + selected);
+  $("sVol").onchange = e => kludge([[C.setVolume, selected, +e.target.value]], "volume");
+  $("sSpeed").oninput = e => $("vSpeed").textContent = e.target.value;
+  $("sSpeed").onchange = e => kludge([[C.setSpeed, selected, +e.target.value]], "speed");
+  $("sTr").onchange = e => kludge([[C.setTranspose, selected, 0, +e.target.value]], "transpose");
+  $("bClearJump").onclick = () => kludge([[C.setHook, selected, 0, 0, 0]], "clear jump hook");
+  bindLoopRow();
+  document.querySelectorAll("button.hook").forEach(b => b.onclick = () => {
+    const cls = HOOK_CLASS[b.dataset.cls], h = +b.dataset.hook;
+    const chans = b.dataset.chans ? b.dataset.chans.split(",").map(Number) : [0];
+    const batch = (cls <= 1 ? [0] : chans).map(c => [C.setHook, selected, cls, h, c]);
+    kludge(batch, "arm " + b.textContent.trim());
+  });
+  document.querySelectorAll("canvas.tl").forEach(cv => {
+    cv.addEventListener("click", e => {
+      const t = detail.tracks[+cv.dataset.track], x = e.offsetX / cv.clientWidth;
+      const tick = Math.max(0, Math.round(x * t.length));
+      const beat = Math.floor(tick / 480) + 1;
+      kludge([[C.jump, selected, t.index, beat, tick % 480]], `jump to track ${t.index} ${beat}.${tick % 480}`);
+    });
+    cv.addEventListener("mousemove", e => tlHover(cv, e));
+  });
+  bindScripts();
+  drawTimelines();
+  switchFrom = defaultFrom();
+  loadSwitch();
+}
+
+function renderLoopRow() {
+  const L = loopInfo(), me = live && live.players.find(p => p.id === selected);
+  const parts = [];
+  for (const l of L.inStream) parts.push(`<span class="dim">the song sets a loop at t${l.track} ${posText(l.at)}: ${l.count}× from ${l.from[0]}.${l.from[1]} back to ${l.to[0]}.${l.to[1]}</span>`);
+  parts.push(!me ? `<span class="dim" id="loopLive">not playing</span>` : me.loop ? `<span class="warn" id="loopLive">looping: ${me.loop} left, ${me.loop_from[0]}.${me.loop_from[1]} → ${me.loop_to[0]}.${me.loop_to[1]}</span>` : `<span class="dim" id="loopLive">no loop active</span>`);
+  parts.push(`<button id="bClearLoop" title="doCommand 1/10, as the scripts do">clear loop</button>`);
+  for (const [i, c] of L.bySc.filter(c => c.cmd === "set_loop").entries())
+    parts.push(`<button class="setloop" data-i="${i}" title="${esc(c.script)} @${c.offset.toString(16)}">set loop as ${esc(c.script)}: ${c.args[2]}× from ${c.args[5]}.${c.args[6]} back to ${c.args[3]}.${c.args[4]}</button>`);
+  const clr = [...new Set(L.bySc.filter(c => c.cmd === "clear_loop").map(c => c.script))];
+  if (clr.length) parts.push(`<span class="dim">cleared in the game by ${esc(clr.join(", "))}</span>`);
+  if (!L.inStream.length && !L.bySc.length) parts.push('<span class="dim">this song has no loop of its own and no script sets one</span>');
+  return parts.join(" ");
+}
+function bindLoopRow() {
+  const b = $("bClearLoop"); if (b) b.onclick = () => kludge([[266, selected]], "clear loop " + selected);
+  const sets = loopInfo().bySc.filter(c => c.cmd === "set_loop");
+  document.querySelectorAll("button.setloop").forEach(x => x.onclick = () => {
+    const a = sets[+x.dataset.i].args; kludge([[265, selected, ...a.slice(2, 7)]], "set loop");
+  });
+}
+
+const hookColor = h => h === 0 ? "#555566" : `hsl(${(h * 67) % 360} 80% 62%)`;
+
+function drawTimelines() {
+  if (!detail) return;
+  const me = live && live.players.find(p => p.id === selected);
+  const armed = me && me.hooks.jump ? me.hooks.jump[0] : 0;
+  document.querySelectorAll("canvas.tl").forEach(cv => {
+    const t = detail.tracks[+cv.dataset.track];
+    const W = cv.clientWidth, H = cv.clientHeight, dpr = window.devicePixelRatio || 1;
+    if (cv.width !== W * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
+    const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    const len = Math.max(1, t.length), X = tk => tk / len * W;
+    g.fillStyle = "#1b1b26";
+    for (let b = 0; b * 480 < len; b += 4) g.fillRect(X(b * 480), 0, 1, H);
+    for (const e of t.events) {
+      const x = X(e.tick);
+      if (e.kind === "marker") {
+        g.fillStyle = "#cfcfe0"; g.beginPath(); g.moveTo(x - 4, 0); g.lineTo(x + 4, 0); g.lineTo(x, 7); g.fill();
+      } else if (e.kind === "jump") {
+        g.fillStyle = hookColor(e.hook); g.globalAlpha = (e.hook && e.hook === armed) ? 1 : (e.hook ? .75 : .45);
+        g.fillRect(x, 10, e.hook === armed && e.hook ? 3 : 1.5, H - 20);
+        if (e.to[0] === t.index) {              // same-track target: a small arc
+          const x2 = X((e.to[1] - 1) * 480 + e.to[2]);
+          g.strokeStyle = hookColor(e.hook); g.beginPath(); g.moveTo(x, H - 10);
+          g.quadraticCurveTo((x + x2) / 2, H + 4, x2, H - 10); g.stroke();
+        }
+        g.globalAlpha = 1;
+      } else if (e.kind === "part_onoff" || e.kind === "volume" || e.kind === "program" || e.kind.startsWith("transpose")) {
+        g.fillStyle = hookColor(e.hook); g.fillRect(x - 2, H - 7, 4, 4);
+      } else if (e.kind === "loop") {
+        g.fillStyle = "#6ee7a0"; g.fillRect(x, 0, 2, H);
+      }
+    }
+    // loop range: the live one if active, else the one the song sets itself
+    let lp = null;
+    if (me && me.loop && me.track === t.index) lp = { to: me.loop_to, from: me.loop_from, live: true };
+    else for (const e of t.events) if (e.kind === "loop") lp = { to: [e.to_beat, e.to_tick], from: [e.from_beat, e.from_tick] };
+    if (lp) {
+      const x1 = X((lp.to[0] - 1) * 480 + lp.to[1]), x2 = X((lp.from[0] - 1) * 480 + lp.from[1]);
+      g.fillStyle = lp.live ? "rgba(110,231,160,.16)" : "rgba(110,231,160,.07)"; g.fillRect(x1, 0, x2 - x1, H);
+      g.fillStyle = "#6ee7a0"; g.font = "10px monospace"; g.fillText(lp.live ? "loop (live)" : "loop", x1 + 3, H - 3);
+    }
+    if (me && me.track === t.index) {
+      const x = X((me.beat - 1) * 480 + me.tick);
+      g.fillStyle = "#7fd4ff"; g.fillRect(x - 1, 0, 2, H);
+    }
+  });
+}
+
+function tlHover(cv, e) {
+  const t = detail.tracks[+cv.dataset.track], len = Math.max(1, t.length);
+  const tick = e.offsetX / cv.clientWidth * len, tol = 5 / cv.clientWidth * len;
+  const near = t.events.filter(ev => Math.abs(ev.tick - tick) <= tol);
+  const pos = tk => `${Math.floor(tk / 480) + 1}.${String(Math.round(tk) % 480).padStart(3, "0")}`;
+  $("tlinfo").textContent = `track ${t.index} @ ${pos(tick)}   ` + near.slice(0, 6).map(ev =>
+    ev.kind === "jump" ? `J${ev.hook} → t${ev.to[0]} ${ev.to[1]}.${ev.to[2]}` :
+    ev.kind === "marker" ? `marker ${ev.ids.join(",")}` :
+    `${ev.kind} hook ${ev.hook} ch${ev.chan} = ${ev.value}`).join("  |  ");
+}
+
+// ---------------------------------------------------------------- scripts
+function renderScripts() {
+  if (!detail.scripts.length) return '<div class="dim">no script references this song</div>';
+  return detail.scripts.map((s, si) => `<div class="script" data-si="${si}">
+    <div class="hd"><b>${esc(s.key)}</b><span class="dim">room ${s.room} ${esc(s.room_name)}${s.key.startsWith("SC_") ? " (where it is stored; a global script runs from anywhere)" : ""}</span>
+      <span style="flex:1"></span><button class="runb">run as the game would…</button></div>
+    <div class="runner" style="display:none"></div>
+    ${s.actions.map((a, ai) => `<div class="action" data-ai="${ai}">
+      <button class="ctxb">context</button>
+      <span class="dim">@${a.offset.toString(16).toUpperCase().padStart(4, "0")}</span>
+      ${a.kind === "batch" ? `<span class="dim">soundKludge batch (every branch, in script order)${a.result_reads ? `, result read ${a.result_reads}×` : ""}</span>
+        ${a.commands.map((c, ci) => `<div class="cmd">${esc(c.text)}   <span class="dim">[${c.args.map((v, k) =>
+            v === null ? esc(c.arg_text[k]) :
+            (c.arg_text[k].includes("=") ? `<span class="guess" title="${esc(c.arg_text[k])}: assigned earlier in the script; a branch may differ">≈${v}</span>` : v)).join(", ")}]</span></div>`).join("")}`
+        : `<span>${esc(a.text)}</span>`}
+      <div class="ctxbox"></div></div>`).join("")}</div>`).join("");
+}
+
+function bindScripts() {
+  document.querySelectorAll(".script").forEach(div => {
+    const s = detail.scripts[+div.dataset.si];
+    div.querySelector(".runb").onclick = () => toggleRunner(div, s.key);
+    div.querySelectorAll(".action").forEach(ad => {
+      const a = s.actions[+ad.dataset.ai];
+      ad.querySelector(".ctxb").onclick = async () => {
+        const box = ad.querySelector(".ctxbox");
+        if (box.innerHTML) { box.innerHTML = ""; return; }
+        if (!scriptCache[s.key]) scriptCache[s.key] = (await (await fetch("/api/script/" + encodeURIComponent(s.key))).json()).text;
+        const lines = scriptCache[s.key].split("\n");
+        const offs = new Set((a.commands || [a]).map(c => c.offset.toString(16).toUpperCase().padStart(4, "0")));
+        let first = lines.findIndex(l => offs.has(l.slice(1, 5)));
+        let last = first; lines.forEach((l, i) => { if (offs.has(l.slice(1, 5))) last = i; });
+        if (first < 0) first = last = 0;
+        const from = Math.max(0, first - 10), to = Math.min(lines.length, last + 8);
+        box.innerHTML = `<pre class="ctx">${lines.slice(from, to).map(l =>
+          offs.has(l.slice(1, 5)) ? `<span class="hl">${esc(l)}</span>` : esc(l) + "\n").join("")}</pre>`;
+      };
+    });
+  });
+}
+
+// ---------------------------------------------------------------- switch
+let switchFrom = null, switchData = null, composer = null, composed = null, composeSeq = 0;
+function playingIds() { return (live ? live.players : []).map(p => p.id); }
+const startOrder = [];                 // song ids in the order they started
+function defaultFrom() {
+  // the most recently started song that is still playing
+  const playing = new Set(playingIds().filter(id => id !== selected));
+  for (let i = startOrder.length - 1; i >= 0; i--) if (playing.has(startOrder[i])) return startOrder[i];
+  return playing.size ? [...playing][0] : null;
+}
+async function loadSwitch() {
+  const box = $("switch"); if (!box) return;
+  box.innerHTML = '<span class="dim">trying transitions on a copy of the engine…</span>';
+  const want = selected, from = switchFrom;
+  const d = await (await fetch(`/api/switch?from=${from ?? "none"}&to=${want}`)).json();
+  if (want !== selected || from !== switchFrom) return;          // superseded
+  switchData = d;
+  composer = Object.assign({ to_hook: "none" }, d.suggest);
+  composed = null;
+  renderSwitch();
+  recompose();
+}
+async function recompose() {
+  if (!switchData) return;
+  const seq = ++composeSeq;
+  const F = switchData.frm;
+  const r = await (await fetch("/api/compose", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ from: F ? F.id : null, to: switchData.to.id, options: composer }) })).json();
+  if (seq !== composeSeq) return;
+  composed = r;
+  const c = $("swCmds"), v = $("swVerdict");
+  if (c) c.textContent = cmdText(r.commands);
+  if (v) { v.textContent = r.verdict; v.className = r.verdict.startsWith("✓") ? "ok" : "note"; }
+}
+const cmdText = cmds => cmds.map(c => c.join(",")).join("; ");
+function renderSwitch() {
+  const box = $("switch"); if (!box || !switchData) return;
+  const F = switchData.frm, T = switchData.to, fid = F ? F.id : null;
+  const nameOf = id => (sg => sg ? sg.name || sg.rooms.join(", ") : "")(songs.find(x => x.id === id));
+  const fromOpts = ['<option value="none">nothing (just start it)</option>'].concat(
+    [...new Set([...playingIds(), ...(switchFrom !== null ? [switchFrom] : [])])].filter(id => id !== selected)
+      .map(id => `<option value="${id}"${id === switchFrom ? " selected" : ""}>${id} ${esc(nameOf(id))}${playingIds().includes(id) ? " ▶" : ""}</option>`));
+  const sel = (name, opts, cur) => `<select data-o="${name}">${opts.map(([v, l]) => `<option value="${v}"${v === cur ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
+  let comp = "";
+  if (F) {
+    const mk = F.markers.map(m => ["m:" + m, `at song ${fid}'s next marker ${m}`]);
+    const ends = [["play", "keeps playing"], ["cut", "stops"],
+      ...F.jump_hooks.map(h => ["hook:" + h, `arms its jump hook ${h}`]),
+      ...F.endings.map(k => ["jump:" + k, `jumps to its ending track ${k}`]),
+      ["fade:1", "fades out over 1 s"], ["fade:2", "fades out over 2 s"], ["fade:4", "fades out over 4 s"]];
+    comp = `<div class="row"><label>when</label>${sel("when", [["now", "now"], ...mk], composer.when)}
+        <label>song ${fid}</label>${sel("end", ends, composer.end)}
+        <label>start ${T.id}</label>${sel("start", [["with", "at that moment"],
+          ...F.markers.map(m => ["m:" + m, `when ${fid} reaches marker ${m} after that`])], composer.start)}</div>`;
+  } else comp = `<div class="row dim">nothing to switch from: this just starts song ${T.id}</div>`;
+  const th = [["none", "no hook"], ...T.jump_hooks.map(h => ["j:" + h, `jump hook ${h}`]),
+              ...Object.entries(T.part_hooks).map(([h, c]) => [`p:${h}:${c.join(",")}`, `part hook ${h} (chan ${c.join("/")})`])];
+  comp += `<div class="row"><label>and on song ${T.id} arm</label>${sel("to_hook", th, composer.to_hook)}</div>`;
+  const roll = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+  const recipe = (r, i) => `<div class="recipe" data-ri="${i}">
+      <button class="go">go</button> <b>${esc(r.script)}${r.args.length ? "(" + r.args.join(", ") + ")" : ""}</b>
+      <span class="dim">${esc(r.source)}</span> ${r.verdict ? `<span class="${r.verdict.startsWith("✓") ? "ok" : "note"}">${esc(r.verdict)}</span>` : ""}
+      <div class="lines">${r.batches.map((b, bi) => b.map((c, ci) => esc(describeLocal(c)) + "   <span class='dim'>[" +
+          c.map((v, k) => {
+            const rg = ((r.ranges[bi] || {})[ci] || {})[k];
+            if (rg) return `<input data-bi="${bi}" data-ci="${ci}" data-k="${k}" data-lo="${rg[0]}" data-hi="${rg[1]}" value="${roll(rg[0], rg[1])}" title="the game rolls ${rg[0]}–${rg[1]}">🎲${rg[0]}–${rg[1]}`;
+            return v === null ? `<input data-bi="${bi}" data-ci="${ci}" data-k="${k}" placeholder="?">` : v;
+          }).join(", ") + "]</span>").join("\n")).join("\n<span class='dim'>— flush —</span>\n")}</div></div>`;
+  box.innerHTML = `<div class="row"><label>from</label><select id="swFrom">${fromOpts.join("")}</select>
+      <button id="swCut" ${fid === null ? "disabled" : ""} title="stop ${fid}, start ${T.id}">hard cut</button></div>
+    ${F ? `<div class="title">game transitions ${fid} → ${T.id}</div>
+      <div>${switchData.direct.length ? switchData.direct.map(recipe).join("") :
+        '<span class="dim">no script moves the music from this song to that one; use the composer</span>'}</div>` : ""}
+    <div class="title" style="margin-top:6px">compose <span class="dim">(preset to the first option that works, tried on a copy of the engine)</span></div>${comp}
+    <div class="lines dim" id="swCmds">${composed ? esc(cmdText(composed.commands)) : ""}</div>
+    <div id="swVerdict" class="${(switchData.suggest_verdict || "").startsWith("✓") ? "ok" : "note"}">${esc(composed ? composed.verdict : switchData.suggest_verdict || "")}</div>
+    <div class="row"><button class="primary" id="swGo">go</button><button id="swRaw">copy to raw box</button>
+      <button id="swRetry" title="try the candidates again from where the music is now">re-suggest</button></div>
+    ${switchData.other_total ? `<details><summary class="dim">other ways the game starts song ${T.id} (${switchData.other_total})</summary>
+      ${switchData.other.map((r, i) => recipe(r, "o" + i)).join("")}</details>` : ""}`;
+  $("swFrom").onchange = e => { switchFrom = e.target.value === "none" ? null : +e.target.value; loadSwitch(); };
+  $("swCut").onclick = () => kludge([[C.stop, fid], [C.start, T.id]], `hard cut ${fid} → ${T.id}`);
+  box.querySelectorAll("select[data-o]").forEach(el => el.onchange = () => { composer[el.dataset.o] = el.value; recompose(); });
+  $("swGo").onclick = async () => { if (!composed) await recompose(); kludge(composed.commands, `switch ${fid ?? "-"} → ${T.id}`); };
+  $("swRaw").onclick = () => { if (composed) { $("raw").value = cmdText(composed.commands); $("raw").focus(); } };
+  $("swRetry").onclick = () => loadSwitch();
+  box.querySelectorAll(".recipe").forEach(div => div.querySelector(".go").onclick = async () => {
+    const id = div.dataset.ri, r = id.startsWith("o") ? switchData.other[+id.slice(1)] : switchData.direct[+id];
+    if (!running) await startAudio();
+    // the script itself runs, live: status checks answered by the engine,
+    // random values rolled -- exactly what the game would send now
+    const res = await (await fetch("/api/run", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ key: r.script, args: r.args, live: true }) })).json();
+    status(`${r.script}(${r.args.join(", ")}) ran: ` + res.batches.map(b => cmdText(b.commands)).join(" | "));
+  });
+}
+// describe a doCommand list (mirror of census.describe, enough for display)
+function describeLocal(a) {
+  const s = v => v === null || v === undefined ? "?" : v, n = a[0];
+  if (n === 8) return `start(${s(a[1])})`;
+  if (n === 9) return `stop(${s(a[1])})`;
+  if (n === 13) return `status(${s(a[1])})`;
+  if (n === 268) return `set_hook(song ${s(a[1])}, ${["jump","transpose","part_onoff","part_volume","part_program","part_transpose"][a[2]] || "class " + a[2]}=${s(a[3])}${a[2] > 1 ? ", chan " + s(a[4]) : ""})`;
+  if (n === 269) return `fade_volume(song ${s(a[1])}, to ${s(a[2])}, over ${s(a[3])}/60 s)`;
+  if (n === 263) return `jump(song ${s(a[1])}, track ${s(a[2])}, beat ${s(a[3])}, tick ${s(a[4])})`;
+  if (n === 270) return `on song ${s(a[1])} marker ${s(a[2])}:`;
+  if (n === 271) return a[1] === -1 ? "  (end of trigger)" : "  then " + describeLocal(a.slice(1));
+  if (n === 267) return `part_onoff(song ${s(a[1])}, chan ${s(a[2])}, ${s(a[3])})`;
+  if (n === 278) return `part_volume(song ${s(a[1])}, chan ${s(a[2])}, ${s(a[3])})`;
+  return `doCommand(${a.map(s).join(", ")})`;
+}
+
+// ---------------------------------------------------------------- script runner
+async function toggleRunner(div, key) {
+  const box = div.querySelector(".runner");
+  if (box.style.display !== "none") { box.style.display = "none"; return; }
+  box.style.display = "block";
+  const info = await (await fetch("/api/runner/" + encodeURIComponent(key))).json();
+  const dl = p => `<datalist id="dl_${key.replace(/\W/g, "_")}_${p.key.replace(":", "_")}">${p.values.map(v =>
+      `<option value="${v}">${esc(p.labels[v] ? "room " + p.labels[v] : "")}</option>`).join("")}</datalist>`;
+  box.innerHTML = `
+    ${info.callers.length ? `<div class="row"><label>called by</label><select class="callers"><option value="">—</option>${info.callers.map((c, i) =>
+        `<option value="${i}">${esc(c.caller)} (room ${c.room} ${esc(c.room_name)}): (${c.args.map(v => v ?? "var").join(", ")})</option>`).join("")}</select></div>` : ""}
+    <div class="row">${info.params.length ? info.params.map(p => `<label title="${esc(p.values.map(v => v + (p.labels[v] ? " " + p.labels[v] : "")).join(", "))}">${p.name}</label>
+        <input type="text" class="parg" data-key="${p.key}" list="dl_${key.replace(/\W/g, "_")}_${p.key.replace(":", "_")}" value="0">${dl(p)}`).join("")
+        : '<span class="dim">no arguments</span>'}</div>
+    ${info.state.length ? `<details><summary class="dim">game state it tests (${info.state.length}; 0 = fresh game, empty = unknown)</summary><div class="row">${info.state.map(v =>
+        `<label>${v.name}</label><input type="text" class="pstate" data-key="${v.key}" value="0">`).join("")}</div></details>` : ""}
+    <div class="row"><button class="prev">preview</button><button class="primary live">run live</button>
+      <span class="dim">live: sends each batch as the script flushes it, answering status/getParam checks from the engine</span></div>
+    <div class="out"></div>`;
+  const choices = {};
+  const collect = () => {
+    const args = [];
+    box.querySelectorAll(".parg").forEach(inp => { args[+inp.dataset.key.split(":")[1]] = inp.value.trim() === "" ? null : +inp.value; });
+    for (let i = 0; i < args.length; i++) if (args[i] === undefined) args[i] = 0;
+    const state = {};
+    box.querySelectorAll(".pstate").forEach(inp => state[inp.dataset.key] = inp.value.trim() === "" ? null : +inp.value);
+    return { key, args, state, choices };
+  };
+  const show = r => {
+    box.querySelector(".out").innerHTML = `
+      ${r.decisions.length ? `<div class="row">${r.decisions.map(d => `<label><input type="checkbox" class="dec" data-off="${d.offset}"${d.value ? " checked" : ""}> ${esc(d.text)} <span class="dim">@${d.offset.toString(16)}</span></label>`).join("")}</div>` : ""}
+      <div class="lines">${r.batches.length ? r.batches.map(b => b.text.map((t, i) => esc(t) + "   <span class='dim'>[" + b.commands[i].map(v => v ?? "?").join(", ") + "]</span>").join("\n") +
+        (b.results ? "\n<span class='ok'>results " + JSON.stringify(b.results) + "</span>" : "")).join("\n<span class='dim'>— flush —</span>\n")
+        : '<span class="dim">this path sends no sound commands</span>'}</div>
+      <div class="dim">ended: ${esc(r.ended)}</div>`;
+    box.querySelectorAll(".dec").forEach(cb => cb.onchange = () => { choices[cb.dataset.off] = cb.checked; go(false); });
+  };
+  const go = async live => {
+    if (live && !running) await startAudio();
+    const r = await (await fetch("/api/run", { method: "POST", headers: { "Content-Type": "application/json" },
+                                                body: JSON.stringify({ ...collect(), live }) })).json();
+    show(r);
+    if (live) status(`${key}(${collect().args.join(", ")}) ran live`);
+  };
+  const cs = box.querySelector(".callers");
+  if (cs) cs.onchange = () => {
+    const c = info.callers[+cs.value]; if (!c) return;
+    box.querySelectorAll(".parg").forEach(inp => { const v = c.args[+inp.dataset.key.split(":")[1]]; inp.value = v ?? ""; });
+    go(false);
+  };
+  box.querySelectorAll(".parg,.pstate").forEach(inp => inp.onchange = () => go(false));
+  box.querySelector(".prev").onclick = () => go(false);
+  box.querySelector(".live").onclick = () => go(true);
+  go(false);
+}
+
+// ---------------------------------------------------------------- live state
+const logLines = [];
+function applyState(st) {
+  const playingBefore = (live ? live.players.map(p => p.id) : []).join();
+  live = st;
+  // players
+  $("players").innerHTML = st.players.length ? st.players.map(p => `<div class="player">
+      <b>${p.id}</b> <span class="pos">t${p.track} ${p.beat}.${String(p.tick).padStart(3, "0")}</span>
+      <span class="dim">vol ${p.volume} spd ${p.speed}${p.transpose ? " tr " + p.transpose : ""}${p.loop ? " loop " + p.loop : ""}</span>
+      ${p.fading ? '<span class="warn">fading</span>' : ""}
+      ${Object.keys(p.hooks).length ? `<div class="warn">hooks ${esc(JSON.stringify(p.hooks))}</div>` : ""}</div>`).join("")
+    : '<span class="dim">none</span>';
+  // voices
+  $("voices").innerHTML = st.voices.map((v, i) => `<div class="voice${v.on ? " on" : ""}">${i}<br>${v.on ? `${v.song ?? "?"}:${v.chan ?? "?"}` : ""}</div>`).join("");
+  // queue
+  $("qinfo").textContent = `triggers ${st.trigger_count} · VAR_SOUNDRESULT ${st.sound_result}`;
+  $("queue").innerHTML = st.queue.length ? st.queue.map(q => q[0] === "trigger" ?
+      `<div class="warn">on song ${q[1]} marker ${q[2]}:</div>` : `<div>&nbsp; then [${q.slice(1).join(", ")}]</div>`).join("")
+    : '<span class="dim">empty</span>';
+  // log
+  for (const e of st.events) {
+    if (e.kind === "started") { const k = startOrder.indexOf(e.sound); if (k >= 0) startOrder.splice(k, 1); startOrder.push(e.sound); }
+    const d = Object.entries(e.data).map(([k, v]) => `${k}=${Array.isArray(v) ? "[" + v.join(",") + "]" : v}`).join(" ");
+    logLines.unshift(`<span class="${e.kind}">${e.t.toFixed(2).padStart(8)} s  #${String(e.sound).padEnd(4)} ${e.kind} ${esc(d)}</span>`);
+  }
+  if (st.events.length) { logLines.length = Math.min(logLines.length, 400); $("log").innerHTML = logLines.join("\n"); }
+  if (st.warnings.length) status("engine: " + st.warnings[st.warnings.length - 1], true);
+  // parts of the selected song
+  if (detail) {
+    const me = st.players.find(p => p.id === selected);
+    const pv = $("parts");
+    if (pv) {
+      if (!me) pv.innerHTML = '<span class="dim">not playing</span>';
+      else {
+        const vc = {}; st.voices.forEach(v => { if (v.on && v.song === selected) vc[v.chan] = (vc[v.chan] || 0) + 1; });
+        const sig = JSON.stringify(me.parts) + JSON.stringify(vc);
+        if (pv.dataset.sig !== sig) {
+          pv.dataset.sig = sig;
+          pv.innerHTML = `<table><tr><th>chan</th><th>on</th><th>vol</th><th>pri</th><th>tr</th><th>voices</th></tr>${me.parts.map(q => `
+            <tr><td>${q.chan}</td><td><button class="ponoff${q.on ? "" : " off"}" data-chan="${q.chan}" data-on="${q.on ? 1 : 0}">${q.on ? "on" : "off"}</button></td>
+            <td><input class="pvol" type="range" min="0" max="127" value="${q.vol}" data-chan="${q.chan}"></td>
+            <td class="dim">${q.pri}</td><td class="dim">${q.transpose}</td>
+            <td>${"■".repeat(vc[q.chan] || 0)}${q.has_mc ? "" : ' <span class="warn">no channel</span>'}</td></tr>`).join("")}</table>`;
+          pv.querySelectorAll(".ponoff").forEach(b => b.onclick = () =>
+            kludge([[C.partOnoff, selected, +b.dataset.chan, b.dataset.on === "1" ? 0 : 1]], "part " + b.dataset.chan));
+          pv.querySelectorAll(".pvol").forEach(r => r.onchange = () =>
+            kludge([[C.partVolume, selected, +r.dataset.chan, +r.value]], "part volume " + r.dataset.chan));
+        }
+      }
+    }
+    const ll = $("loopLive");
+    if (ll && !me) { ll.textContent = "not playing"; ll.className = "dim"; }
+    if (ll && me) { ll.textContent = me.loop ? `looping: ${me.loop} left, ${me.loop_from[0]}.${me.loop_from[1]} → ${me.loop_to[0]}.${me.loop_to[1]}` : "no loop active"; ll.className = me.loop ? "warn" : "dim"; }
+    // armed hook buttons
+    document.querySelectorAll("button.hook").forEach(b => {
+      const h = +b.dataset.hook, cls = b.dataset.cls;
+      let on = false;
+      if (me) {
+        if (cls === "jump") on = me.hooks.jump && me.hooks.jump[0] === h;
+        else if (cls === "transpose_global") on = me.hooks.transpose === h;
+        else {
+          const key = { part_onoff: "part_onoff", volume: "part_volume", program: "part_program", transpose_part: "part_transpose" }[cls];
+          const m = me.hooks[key] || {};
+          on = b.dataset.chans.split(",").some(c => m[c] === h);
+        }
+      }
+      b.classList.toggle("armed", !!on);
+    });
+    drawTimelines();
+  }
+  const playingNow = st.players.map(p => p.id).join();
+  if (playingNow !== playingBefore) {
+    renderSongs();
+    if (detail && switchData) {
+      const d = defaultFrom();
+      if (switchFrom === null && d !== null) { switchFrom = d; loadSwitch(); }
+      else if (switchFrom !== null && !switchData.from_playing && playingIds().includes(switchFrom)) loadSwitch();
+      else { const keep = composed; renderSwitch(); composed = keep; recompose(); }
+    }
+  }
+}
+
+// ---------------------------------------------------------------- header + raw
+$("btnAudio").onclick = () => running ? pauseAudio() : startAudio();
+$("gain").oninput = setGain;
+$("btnStopAll").onclick = () => kludge([[C.stopAll]], "stop all");
+$("btnReset").onclick = async () => {
+  await fetch("/api/cmd", { method:"POST", headers:{"Content-Type":"application/json"}, body:'{"reset":true}' });
+  logLines.length = 0; $("log").innerHTML = ""; status("engine reset");
+};
+$("btnClearLog").onclick = () => { logLines.length = 0; $("log").innerHTML = ""; };
+$("raw").addEventListener("keydown", async e => {
+  if (e.key !== "Enter") return;
+  try {
+    const batch = e.target.value.split(";").map(x => x.trim()).filter(Boolean)
+      .map(x => x.split(",").map(v => { const n = parseInt(v, 10); if (isNaN(n)) throw v; return n; }));
+    const j = await kludge(batch, "raw");
+    $("rawres").textContent = "results " + JSON.stringify(j.results);
+  } catch (err) { $("rawres").textContent = "not a number: " + err; }
+});
+window.addEventListener("resize", drawTimelines);
+loadSongs();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+ "comment": [
+  "Indy3 SID track manifest (consumed by tools/audio/gen_snd_tracks.py). EMPTY until M8 (AdLib -> SID, plan_indy3_ega_v3.md): no tracks, no SFX, no cart regions claimed, so every sound id is 'absent' and the build is silent (the viewer cart is audio:false anyway)."
+ ],
+ "regions": [],
+ "tracks": []
+}

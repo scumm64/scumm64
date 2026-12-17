@@ -1,0 +1,11 @@
+{
+ "_doc": "Curation items of the Zak reference recipe; `make WITHOUT=<slug>` leaves one out.",
+ "items": {
+  "c64-intro-snore": {
+   "_why": "The C64 intro plays Zak's snore (C64 81) in room 58 and starts the theme in room 51; Towns starts its CD theme (93) in room 58 instead. Restores the C64 order with a new sound id 5 for the snore."
+  },
+  "c64-jungle-loop": {
+   "_why": "Room 37 jungle: the C64 loop picks one of three jungle sounds at random (C64 106/107/108); Towns kept the loop with only one (Towns 106 = C64 108). Restores the other two as new ids 6/7."
+  }
+ }
+}

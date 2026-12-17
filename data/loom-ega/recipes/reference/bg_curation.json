@@ -1,0 +1,301 @@
+{
+  "defaults": {},
+  "rooms": {
+    "1": {
+      "palette": "PALette",
+      "colorspace": "xyz",
+      "zplane_objects": [
+        152
+      ],
+      "_why_zplane": "The swans (LS_210, class 21 AlwaysClip) fly through the LOOM logo and show only inside its letters. That mask is object 152's own z-plane, which SCUMM writes into the room mask when the logo is drawn; room 1's own z-plane is empty. Baked in: the only other actors in room 1 are the NeverClip sparkles."
+    },
+    "2": {
+      "palette": "PALette",
+      "dither_mode": "bayer8x8"
+    },
+    "3": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "4": {
+      "palette": "PALette"
+    },
+    "5": {
+      "palette": "PALette"
+    },
+    "6": {
+      "palette": "PALette",
+      "colorspace": "rgb",
+      "dither_mode": "bayer8x8"
+    },
+    "7": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "8": {
+      "palette": "PALette"
+    },
+    "9": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "10": {
+      "palette": "PALette",
+      "colorspace": "rgb",
+      "dither_mode": "bayer8x8"
+    },
+    "11": {
+      "palette": "PALette",
+      "colorspace": "oklab"
+    },
+    "12": {
+      "palette": "PALette",
+      "colorspace": "oklab"
+    },
+    "13": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "14": {
+      "palette": "PALette",
+      "colorspace": "oklab"
+    },
+    "15": {
+      "colorspace": "rgb"
+    },
+    "16": {
+      "palette": "PALette",
+      "colorspace": "rgb",
+      "dither_mode": "bayer8x8"
+    },
+    "17": {
+      "palette": "PALette",
+      "colorspace": "oklab"
+    },
+    "18": {
+      "palette": "PALette",
+      "colorspace": "oklab"
+    },
+    "19": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "20": {
+      "palette": "PALette",
+      "colorspace": "rgb",
+      "dither_mode": "none"
+    },
+    "22": {
+      "palette": "PALette",
+      "colorspace": "rgb",
+      "dither_mode": "none",
+      "dither_radius": 31
+    },
+    "23": {
+      "palette": "PALette",
+      "colorspace": "rgb",
+      "dither_mode": "none"
+    },
+    "24": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "25": {
+      "palette": "PALette",
+      "colorspace": "oklab",
+      "dither_mode": "none"
+    },
+    "26": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "27": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "28": {
+      "palette": "PALette",
+      "colorspace": "rgb",
+      "dither_mode": "none"
+    },
+    "29": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "30": {
+      "palette": "PALette",
+      "colorspace": "rgb",
+      "dither_mode": "none"
+    },
+    "31": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "32": {
+      "palette": "PALette",
+      "colorspace": "rgb",
+      "dither_radius": 31
+    },
+    "33": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "34": {
+      "palette": "PALette",
+      "colorspace": "rgb",
+      "dither_mode": "none"
+    },
+    "35": {
+      "palette": "PALette",
+      "colorspace": "rgb",
+      "dither_mode": "none"
+    },
+    "36": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "37": {
+      "palette": "PALette",
+      "colorspace": "rgb",
+      "dither_mode": "none"
+    },
+    "38": {
+      "palette": "PALette",
+      "colorspace": "rgb",
+      "dither_mode": "none"
+    },
+    "39": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "40": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "41": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "42": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "43": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "44": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "45": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "46": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "47": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "49": {
+      "palette": "PALette",
+      "colorspace": "oklab",
+      "dither_mode": "none"
+    },
+    "50": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "51": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "52": {
+      "palette": "PALette",
+      "colorspace": "rgb",
+      "dither_mode": "none",
+      "bgcolor": 2
+    },
+    "53": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "54": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "55": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "56": {
+      "palette": "PALette",
+      "colorspace": "rgb",
+      "bgcolor": "auto"
+    },
+    "57": {
+      "palette": "PALette",
+      "colorspace": "rgb",
+      "bgcolor": "auto"
+    },
+    "58": {
+      "palette": "colodore",
+      "colorspace": "rgb"
+    },
+    "59": {
+      "palette": "PALette",
+      "colorspace": "rgb",
+      "dither_radius": 30
+    },
+    "60": {
+      "palette": "PALette",
+      "colorspace": "rgb",
+      "bgcolor": "auto"
+    },
+    "62": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "63": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "64": {
+      "palette": "PALette",
+      "colorspace": "rgb",
+      "dither_mode": "none",
+      "dither_radius": 29
+    },
+    "66": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "67": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "68": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "79": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "81": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "86": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    },
+    "87": {
+      "palette": "PALette",
+      "colorspace": "rgb"
+    }
+  }
+}

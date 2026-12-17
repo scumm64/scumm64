@@ -1,0 +1,578 @@
+{
+  "id": "indy4-dos",
+  "title": "Indiana Jones and the Fate of Atlantis (DOS floppy, English)",
+  "scumm_version": 5,
+  "scummvm_class": "ScummEngine_v5",
+  "graphics": "mcga",
+  "x_scale": 0.5,
+  "ego": {
+    "costume": 2,
+    "stand_anim": 6,
+    "_note": "PROVISIONAL (M2): SC_1 gives actor 1 (Indy) CO_2 for the opening; room 1's LS_220 switches him to CO_1 before New York. stand_anim follows the MI1/MI2 convention.",
+    "spr": 9,
+    "_spr_note": "The ego's own sprite ink (GAME_EGO_SPR, default 10 = light red): 9 (brown) for Indy's leather jacket and fedora (extract.costume_clut_pins maps their CLUT browns to EGA 6 -> C64 9). With 10 he drew pink."
+  },
+  "ui_personality": "indy4",
+  "_ui_personality_note": "src/game/pers/indy4 (plan M5): MI2's mixed text + image verb design with Indy4's facts (SC_018 text verbs 3..12, sentence 100, SC_132's 2 x 5 icon grid 101..110, text arrows 111/112).",
+  "ui_strip": "engine",
+  "text": {
+    "_note": "As MI2 (v5 automatic word wrap).",
+    "position": "overhead",
+    "talk_y_var": 54
+  },
+  "object_scan": {
+    "backend": "reader",
+    "talk_verb": 12,
+    "give_fallback_verb": 5,
+    "_note": "SC_18: 5 Give, 3 Open, 4 Close, 11 Pick up, 12 Talk to, 9 Look at, 8 Use, 6 Push, 7 Pull, 10 Walk to."
+  },
+  "input_script_fallback": 0,
+  "inventory_script_var": 34,
+  "room_hooks": {
+    "_note": "SC_1 sets VAR_ENTRY_SCRIPT 33, ENTRY_SCRIPT2 5, EXIT_SCRIPT 23 (and CUTSCENE_START 20 / END 21).",
+    "walkto_obj_var": 38
+  },
+  "verb_slots": {
+    "_note": "Indy4's verbs (SC_018, SC_132, SC_010): 1/2 and 50..52 the panel art (images of room 98's 1262..1264, 1352, 1353), 3..12 the text verbs (10 Walk to off screen), 53..55 the fight strip (text), 100 the sentence line, 101..110 the inventory icons (images bound per item through its verb 91 handler), 111/112 the page arrows (text), 120..128 dialogue choices, 129..132 prepositions. 50..55 (panel-art variants, fight strip) have no slot: the 5 verb arrays hold 43, and the fight is out of scope (plan section 1.4).",
+    "ranges": [
+      [
+        1,
+        12
+      ],
+      [
+        100,
+        112
+      ],
+      [
+        120,
+        132
+      ]
+    ],
+    "image_verbs": true,
+    "mixed_verbs": true,
+    "labels": [
+      [
+        3,
+        12
+      ],
+      [
+        100,
+        100
+      ],
+      [
+        111,
+        112
+      ],
+      [
+        129,
+        132
+      ]
+    ],
+    "save_restore": true,
+    "image_rooms": [
+      98
+    ],
+    "image_exclude": [
+      1262,
+      1263,
+      1264,
+      1352,
+      1353
+    ],
+    "_image_exclude_note": "The panel art behind the verbs, left out as MI2's 955: bmptext paints text on black cells. Plan M5."
+  },
+  "spawn_fallbacks": {
+    "_note": "none yet",
+    "rooms": []
+  },
+  "carts": [
+    {
+      "id": "boot",
+      "description": "The real boot (plan M3): Indy4's own SC_1 (copy protection skipped by the SC_001 port patch), the LucasArts logo (SC_74, room 68), then the opening in room 4. Same 12 rooms as the tour cart; rooms a script asks for that are not on the cart are refused. audio:false.",
+      "audio": false,
+      "rooms": [
+        {
+          "scumm_id": 68,
+          "dir": "room_068_logo",
+          "bank": 0,
+          "type": "single",
+          "name": "logo",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 4,
+          "dir": "room_004_col_attic",
+          "bank": 0,
+          "type": "single",
+          "name": "col_attic",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 5,
+          "dir": "room_005_col_store",
+          "bank": 0,
+          "type": "single",
+          "name": "col_store",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 6,
+          "dir": "room_006_col_archi",
+          "bank": 0,
+          "type": "single",
+          "name": "col_archi",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 7,
+          "dir": "room_007_col_catro",
+          "bank": 0,
+          "type": "single",
+          "name": "col_catro",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 1,
+          "dir": "room_001_col_offic",
+          "bank": 0,
+          "type": "single",
+          "name": "col_offic",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 2,
+          "dir": "room_002_col_hall",
+          "bank": 0,
+          "type": "wide",
+          "name": "col_hall",
+          "mask_bpr": 35,
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 3,
+          "dir": "room_003_col_basem",
+          "bank": 0,
+          "type": "single",
+          "name": "col_basem",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 8,
+          "dir": "room_008_wallet",
+          "bank": 0,
+          "type": "single",
+          "name": "wallet",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 9,
+          "dir": "room_009_natl_geo",
+          "bank": 0,
+          "type": "single",
+          "name": "natl_geo",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 74,
+          "dir": "room_074_cu_microt",
+          "bank": 0,
+          "type": "single",
+          "name": "cu_microt",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 10,
+          "dir": "room_010_sop_theat",
+          "bank": 0,
+          "type": "wide",
+          "name": "sop_theat",
+          "mask_bpr": 40
+        }
+      ]
+    },
+    {
+      "id": "tour",
+      "description": "Room tour (plan M1): the global_scripts_tourboot SC_1 stub (patches.json global_script_replacements[1], when tour_boot) sets Bit[69] (the opening is over, so rooms take their normal entry branch) and cycles the ego through the 12 M1 rooms, delay(1200) each, wide rooms 2 and 10 also at their right edge, forever. Rooms a room's scripts ask for that are not on the cart are refused. audio:false.",
+      "global_blob": "global_scripts_tourboot",
+      "audio": false,
+      "rooms": [
+        {
+          "scumm_id": 68,
+          "dir": "room_068_logo",
+          "bank": 0,
+          "type": "single",
+          "name": "logo",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 4,
+          "dir": "room_004_col_attic",
+          "bank": 0,
+          "type": "single",
+          "name": "col_attic",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 5,
+          "dir": "room_005_col_store",
+          "bank": 0,
+          "type": "single",
+          "name": "col_store",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 6,
+          "dir": "room_006_col_archi",
+          "bank": 0,
+          "type": "single",
+          "name": "col_archi",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 7,
+          "dir": "room_007_col_catro",
+          "bank": 0,
+          "type": "single",
+          "name": "col_catro",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 2,
+          "dir": "room_002_col_hall",
+          "bank": 0,
+          "type": "wide",
+          "name": "col_hall",
+          "mask_bpr": 35,
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 3,
+          "dir": "room_003_col_basem",
+          "bank": 0,
+          "type": "single",
+          "name": "col_basem",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 10,
+          "dir": "room_010_sop_theat",
+          "bank": 0,
+          "type": "wide",
+          "name": "sop_theat",
+          "mask_bpr": 40
+        },
+        {
+          "scumm_id": 1,
+          "dir": "room_001_col_offic",
+          "bank": 0,
+          "type": "single",
+          "name": "col_offic",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 8,
+          "dir": "room_008_wallet",
+          "bank": 0,
+          "type": "single",
+          "name": "wallet",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 9,
+          "dir": "room_009_natl_geo",
+          "bank": 0,
+          "type": "single",
+          "name": "natl_geo",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 74,
+          "dir": "room_074_cu_microt",
+          "bank": 0,
+          "type": "single",
+          "name": "cu_microt",
+          "fullscreen_layout": true
+        }
+      ]
+    },
+    {
+      "id": "ny",
+      "description": "New York test cart (plan M5): the global_scripts_nyboot SC_1 (patches.json global_script_replacements[1], when ny_boot) skips the opening and does what room 1's LS_220 does on the way out, so it starts in room 10 with the verb panel. Same rooms as the boot cart. audio:false.",
+      "global_blob": "global_scripts_nyboot",
+      "audio": false,
+      "rooms": [
+        {
+          "scumm_id": 68,
+          "dir": "room_068_logo",
+          "bank": 0,
+          "type": "single",
+          "name": "logo",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 4,
+          "dir": "room_004_col_attic",
+          "bank": 0,
+          "type": "single",
+          "name": "col_attic",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 5,
+          "dir": "room_005_col_store",
+          "bank": 0,
+          "type": "single",
+          "name": "col_store",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 6,
+          "dir": "room_006_col_archi",
+          "bank": 0,
+          "type": "single",
+          "name": "col_archi",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 7,
+          "dir": "room_007_col_catro",
+          "bank": 0,
+          "type": "single",
+          "name": "col_catro",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 1,
+          "dir": "room_001_col_offic",
+          "bank": 0,
+          "type": "single",
+          "name": "col_offic",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 2,
+          "dir": "room_002_col_hall",
+          "bank": 0,
+          "type": "wide",
+          "name": "col_hall",
+          "mask_bpr": 35,
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 3,
+          "dir": "room_003_col_basem",
+          "bank": 0,
+          "type": "single",
+          "name": "col_basem",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 8,
+          "dir": "room_008_wallet",
+          "bank": 0,
+          "type": "single",
+          "name": "wallet",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 9,
+          "dir": "room_009_natl_geo",
+          "bank": 0,
+          "type": "single",
+          "name": "natl_geo",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 74,
+          "dir": "room_074_cu_microt",
+          "bank": 0,
+          "type": "single",
+          "name": "cu_microt",
+          "fullscreen_layout": true
+        },
+        {
+          "scumm_id": 10,
+          "dir": "room_010_sop_theat",
+          "bank": 0,
+          "type": "wide",
+          "name": "sop_theat",
+          "mask_bpr": 40
+        }
+      ]
+    }
+  ],
+  "gscript_first_bank": 34,
+  "extract": {
+    "tool": "tools/unpack/unpack_v5.py",
+    "invocation": "make GAME=indy4-dos unpack  (= python3 tools/unpack/unpack_v5.py --game indy4-dos [--src DIR] [--input-id NEW])",
+    "file_stem": "ATLANTIS",
+    "source_hint": "ATLANTIS.000 (index) + ATLANTIS.001 (data), XOR 0x69, SCUMM v5. ATLANTIS.000 md5 c63ee46143ba65f9ce14cf539ca51bd7 = ScummVM 'atlantis' Floppy, DOS EN ('Indy Atlantis, V1.0 4-30-92' in SC_1). The *.IMS sound-driver files are not read.",
+    "inputs": {
+      "indy4-dos-en": {
+        "ATLANTIS.000": "c63ee46143ba65f9ce14cf539ca51bd7",
+        "lang": "en"
+      }
+    },
+    "reproducible": "yes: deterministic; data/indy4-dos/unpacked/ is NOT committed (regenerate it).",
+    "costume_clut_pins": {
+      "_note": "tools/unpack/unpack_v5.py: CLUT index -> EGA index for costume palettes where nearest-RGB is wrong for the C64. Indy4's actor colours live in CLUT 192..255, the same in every room. 197..201 are the browns of Indy's leather jacket and fedora: nearest EGA is dark grey (8 -> C64 11); EGA 6 gives C64 brown (9).",
+      "197": 6,
+      "198": 6,
+      "199": 6,
+      "200": 6,
+      "201": 6
+    }
+  },
+  "boot_vars": {
+    "_note": "Seeded before SC_1. VAR_SOUNDCARD 1: the scripts' non-iMUSE branches (10 sites test != 4, 2 == 0). Indy4 never tests VAR_VIDEOMODE.",
+    "vars": [
+      {
+        "var": 1,
+        "value": 1,
+        "name": "VAR_EGO",
+        "why": "actor 1 is Indy; gives the engine VAR_EGO_ADDR"
+      },
+      {
+        "var": 48,
+        "value": 1,
+        "name": "VAR_SOUNDCARD",
+        "why": "PC speaker path"
+      }
+    ]
+  },
+  "script_timers": {
+    "first_var": 11,
+    "count": 0
+  },
+  "dialect": {
+    "_note": "No game-specific operand rules: plain v5, descumm -5 (parity 0 after the 0x6B debug / 0x7F drawBox reader fixes, plan section 2.2).",
+    "oc_chain_script": true,
+    "_oc_chain_script_note": "scumm2mi64/oc.py: chainScript(N, args) in an object handler = startScript + stop (ScummVM o5_chainScript), instead of being dropped. The room 7 figurines chain to LS_201 (the cat's 'PFFFFT!' and the drop to room 3) after LS_207 picks the real one; dropped, the opening never left room 7. Indy4 only until the other games' replays run with it."
+  },
+  "limits": {
+    "_note": "PROVISIONAL (M3): MI2's M1 values; compact ids are per cart.",
+    "object_ids": "per_cart",
+    "stable_needs_cart": true,
+    "compact_id_base": 20,
+    "max_objects": 229,
+    "obj_state_core": 229,
+    "obj_ext_state_slots": 0,
+    "max_inventory": 80,
+    "visible_inv": 10,
+    "saveload_req_var": 0,
+    "saveload_res_var": 0,
+    "max_local": 15,
+    "local_frames": 5,
+    "room_msg_wide": [
+      1,
+      10
+    ],
+    "_room_msg_wide_note": "As MI2: rooms over 255 messages or 16 KB take 16-bit message ids through OP_MSGHI and keep their table in the next bank. Room 1 (the office: Kerner/Sophia scene) and room 10 (New York: Biff and the ticket taker) are ~19 KB of bytecode each.",
+    "seed_pool_untouchable": true,
+    "_seed_pool_untouchable_note": "As Zak (game/obj_class.s _obj_seed_untouchable): pool objects start untouchable from their DOBJ class (v5 class 32, which build_class_table maps to SCUMM64's 24), as in ScummVM. Without it the attic's title logo (object 62, pool 40062, class 0x80000000) took the hover label and the clicks meant for the statue behind it.",
+    "object_id_walks": [
+      {
+        "lo": 116,
+        "hi": 119,
+        "why": "room 7 cat figurines: the opening's LS_207 computes Var[212] = (Var[209] - 116) + 5 and loops Local[1] 116..119, LS_216 loops Var[442] 116..119 (the skip path's random pick); compact ids broke the arithmetic (Var[212] = -36)"
+      }
+    ]
+  },
+  "global_space": {
+    "_note": "PROVISIONAL (M1). bit_vars.base and the role slots are hand-placed; the bit window size and class_bits come from global_map.json (tools/convert/gen_global_map.py; 22 class words for Indy4's 338 runtime class pairs, plan section 2.6). Check with tools/checks/check_global_space.py.",
+    "bit_vars": {
+      "base": 192,
+      "window": [
+        192,
+        242
+      ]
+    },
+    "class_bits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "conv_scratch": [
+      249,
+      250
+    ],
+    "arg_staging": [
+      20,
+      25
+    ],
+    "script_args_flag": 124,
+    "dialogue_slot": 122,
+    "verb_mailbox": 123,
+    "mouse_mirror": [
+      125,
+      126
+    ],
+    "cursor_state": 52,
+    "userput": 53,
+    "print_capture": 255,
+    "accepted_overlaps": {
+      "_note": "Var[52]/[53] ARE VAR_CURSORSTATE / VAR_USERPUT (v4/v5 engine vars), as MI1.",
+      "cursor_state": [
+        52
+      ],
+      "userput": [
+        53
+      ]
+    }
+  },
+  "sentence_vars": {
+    "_note": "SC_004 / SC_014: Var[107] verb, Var[108] / [109] objects, Var[110] the preposition verb (awaited), Var[111] the default verb SC_004 resets to, Var[120] the hover cache (-1 = none). MI1's scheme (107..111) with the hover at 120.",
+    "verb": 107,
+    "obj1": 108,
+    "obj2": 109,
+    "awaiting": 110,
+    "default_verb": 111,
+    "hover_obj": 120,
+    "remembered_verb": null
+  },
+  "objimg_full_objects": {
+    "_note": "tools/graphics/gen_object_patches.py: objects baked with every cell of their bounding box. The opening rooms' credit erasers: each room's EN sets Var[308] to an object whose image equals the background, and SC_094/SC_129 drawObject(Var[308]) to erase the print(254) credit headers (the original's fade hides the rest). Diffed against the background they had 0 cells and the credits overprinted (plan section 11).",
+    "1": [
+      29
+    ],
+    "2": [
+      39
+    ],
+    "3": [
+      58
+    ],
+    "4": [
+      73
+    ],
+    "5": [
+      89
+    ],
+    "6": [
+      110
+    ],
+    "7": [
+      134
+    ]
+  },
+  "ui_font": "ui_font.txt",
+  "_ui_font_note": "MI1's proportional font (recipes/reference/ui_font.txt, a copy of mi2-dos's) for the verb panel too: SC_018 places the verbs for the original's narrow font (Give at x 15, Pick up 54, Use 108), and in 8-px cells their labels ran into each other."
+}

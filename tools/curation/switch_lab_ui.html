@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCUMM64 — switch lab</title>
+<style>
+  :root {
+    --bg:#14141c; --panel:#1c1c26; --panel2:#232330; --line:#33334a;
+    --fg:#d8d8e4; --dim:#8a8aa0; --accent:#7fd4ff; --ok:#6ee7a0;
+    --warn:#ffcc66; --bad:#ff7a7a; --old:#ffb86b; --new:#7fd4ff;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:13px/1.45 ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
+  button { font:inherit; background:var(--panel2); color:var(--fg);
+           border:1px solid var(--line); border-radius:4px; padding:6px 12px; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button:disabled { opacity:.45; cursor:default; }
+  button.sel { background:#25506b; border-color:var(--accent); }
+  input,select { font:inherit; background:var(--bg); color:var(--fg);
+                 border:1px solid var(--line); border-radius:4px; padding:3px 5px; }
+  input[type=range] { padding:0; vertical-align:middle; width:150px; }
+  input[type=number] { width:64px; }
+  a { color:var(--accent); }
+  header { padding:8px 16px; border-bottom:1px solid var(--line); background:var(--panel);
+           display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  header b { font-size:15px; }
+  #status { color:var(--dim); }
+  #status.busy { color:var(--warn); }
+  #status.err { color:var(--bad); }
+  main { padding:14px 16px; max-width:980px; }
+  section { margin-bottom:16px; }
+  h3 { font-size:12px; font-weight:normal; color:var(--dim); margin:0 0 6px; }
+  .pairs { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:6px; }
+  .pairs button { text-align:left; }
+  .pairs small { color:var(--dim); display:block; }
+  .row { display:flex; gap:18px; flex-wrap:wrap; align-items:center; }
+  .row label { color:var(--dim); }
+  .row label output { color:var(--fg); display:inline-block; min-width:44px; }
+  .policies { display:flex; gap:6px; flex-wrap:wrap; }
+  .hint { color:var(--dim); margin-top:6px; min-height:1.45em; }
+  audio { width:100%; margin-top:4px; }
+  svg { display:block; width:100%; height:112px; background:var(--panel);
+        border:1px solid var(--line); border-radius:4px; }
+  svg text { font:11px ui-monospace,Menlo,Consolas,monospace; fill:var(--dim); }
+  table { border-collapse:collapse; }
+  td { padding:2px 14px 2px 0; }
+  td:first-child { color:var(--dim); }
+  @media (max-width:560px) { .row { gap:10px; } }
+</style>
+</head>
+<body>
+<header>
+  <b>Switch lab</b>
+  <span id="gameSel"></span>
+  <a href="/">Curator</a>
+  <span id="status"></span>
+</header>
+<main>
+  <section>
+    <h3>Door</h3>
+    <div class="pairs" id="pairs"></div>
+  </section>
+  <section class="row">
+    <label>Door at <input id="door" type="range" min="4" max="60" step="0.5" value="12">
+      <output id="doorv"></output></label>
+    <label title="Which ending the game's dice choose">Dice <input id="seed" type="number" min="1" value="1"></label>
+    <label title="Music plays on, and the change is only armed this long after the door">Hold change
+      <input id="load" type="range" min="0" max="3" step="0.25" value="0"><output id="loadv"></output></label>
+    <label title="Music freezes this long at the door, like a room load">Freeze
+      <input id="stall" type="range" min="0" max="2" step="0.1" value="0"><output id="stallv"></output></label>
+  </section>
+  <section>
+    <h3>Play</h3>
+    <div class="policies" id="policies"></div>
+    <div class="hint" id="hint"></div>
+    <label id="chipv" hidden>Chip <select id="chip"><option>6581</option><option>8580</option></select></label>
+  </section>
+  <section>
+    <audio id="audio" controls></audio>
+    <svg id="tl" viewBox="0 0 960 112" preserveAspectRatio="none" role="img" aria-label="Transition timeline"></svg>
+  </section>
+  <section>
+    <table id="facts"></table>
+  </section>
+</main>
+<script>
+const NAMES = {101:"Street",104:"Cartographer",103:"Bar",152:"Inn",110:"Laundry",111:"Woodshop",107:"Map",0:"nothing",182:"Largo",121:"Tree base",112:"Tree base 2",211:"Underworld",222:"Underworld 2"};
+const INSIDE = [104,103,152,110,111];
+const PAIRS = INSIDE.map(s => [101,s]).concat(INSIDE.map(s => [s,101]),
+  [[101,107],[107,101],[107,0],[152,182],[121,112],[211,222]]);
+const FADE = "The script fades the old song. ";
+const POLICIES = [
+  ["original","AdLib original","The game's own transition on the OPL emulator."],
+  ["cut","cut","The new song's start silences the old one."],
+  ["steal","steal","The old song keeps each voice until the new song's first note on it."],
+  ["tail:0","tail V1","As steal, but V1 stays with the old song until its last note."],
+  ["tail:1","tail V2","As steal, but V2 stays with the old song until its last note."],
+  ["tail:2","tail V3","As steal, but V3 stays with the old song until its last note."],
+  ["sequential","sequential","The new song waits for the old song's last note."],
+  ["player","Player: steal","The compiled songs on the player: exactly the writes the 6502 core makes. Hold and Freeze do not apply."],
+  ["player:2","Player: tail V3","The compiled songs on the player, V3 kept by the old song: exactly the writes the 6502 core makes. Hold and Freeze do not apply."],
+  ["fade:master","Fade: master",FADE+"$D418 turns every voice down, then comes back up before the new song. The notes keep playing."],
+  ["fade:wait","Fade: wait",FADE+"Master, with the new song held back until the whole fade is over."],
+  ["fade:short","Fade: short",FADE+"Master squeezed to half a second, the new song held back only for that."],
+  ["fade:sustain","Fade: sustain",FADE+"Each voice's sustain steps down and notes tie on. Plucked notes keep their peak, and drop out halfway."],
+  ["fade:release","Fade: release",FADE+"The old song stops and its last notes die away on a long release."],
+  ["fade:filter","Fade: filter",FADE+"Only the old song's voices go through a closing low-pass filter, so it goes dull more than quiet."],
+];
+const $ = id => document.getElementById(id);
+let pair = PAIRS[5], policy = "steal", shown = null, token = 0;
+
+const fades = p => PAIRS.indexOf(p) >= 11;
+const allowed = (name, p) => name === "original" ? true
+  : name === "fade" ? fades(p)
+  : name === "player" ? p[1] !== 0
+  : p[1] !== 0;
+
+function label(p) { return `${NAMES[p[0]]} → ${NAMES[p[1]]}`; }
+$("pairs").innerHTML = PAIRS.map((p,i) =>
+  `<button data-i="${i}">${label(p)}<small>${p[0]} → ${p[1]}</small></button>`).join("");
+$("policies").innerHTML = POLICIES.map(p => `<button data-p="${p[0]}">${p[1]}</button>`).join("");
+
+function marks() {
+  document.querySelectorAll("#pairs button").forEach((b,i) =>
+    b.classList.toggle("sel", PAIRS[i] === pair));
+  if (!allowed(policy.split(":")[0], pair)) policy = fades(pair) ? "fade:master" : "steal";
+  document.querySelectorAll("#policies button").forEach(b => {
+    b.classList.toggle("sel", b.dataset.p === policy);
+    b.disabled = !allowed(b.dataset.p.split(":")[0], pair);
+  });
+  $("hint").textContent = POLICIES.find(p => p[0] === policy)[2];
+  $("doorv").textContent = $("door").value + " s";
+  $("loadv").textContent = $("load").value + " s";
+  $("stallv").textContent = $("stall").value + " s";
+  $("chipv").hidden = !policy.startsWith("fade");
+}
+
+function status(text, cls) { $("status").textContent = text; $("status").className = cls || ""; }
+
+async function play() {
+  marks();
+  const mine = ++token;
+  const [name, voice] = policy.split(":");
+  const fixed = name === "original" || name === "player" || name === "fade";
+  status("rendering…", "busy");
+  try {
+    const r = await fetch("/api/switch/render", {method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({from:pair[0], to:pair[1], door:+$("door").value, seed:+$("seed").value,
+        policy:name, tail: voice === undefined || name === "fade" ? [] : [+voice],
+        method: name === "fade" ? voice : undefined,
+        chip: name === "fade" ? $("chip").value : undefined,
+        load: fixed ? 0 : +$("load").value,
+        stall: fixed ? 0 : +$("stall").value})});
+    const d = await r.json();
+    if (mine !== token) return;
+    if (!r.ok) throw new Error(d.error || r.statusText);
+    shown = d.report;
+    const a = $("audio");
+    a.src = d.url;
+    a.play().catch(() => {});
+    draw(); facts();
+    status(`${label(pair)}, ${POLICIES.find(p => p[0] === policy)[1]}`);
+  } catch (e) {
+    if (mine === token) status(e.message, "err");
+  }
+}
+
+function x(t) { return 8 + (t - shown.window_start) / shown.window_length * 944; }
+
+function draw() {
+  const r = shown; if (!r) return;
+  const end = r.window_start + r.window_length;
+  const clampX = t => x(Math.min(end, Math.max(r.window_start, t)));
+  const oldEnd = r.old_last_note == null ? end : r.old_last_note;
+  const newStart = r.first_new_note == null ? r.to_start : r.first_new_note;
+  let s = "";
+  s += `<rect x="${clampX(r.window_start)}" y="24" width="${clampX(oldEnd)-clampX(r.window_start)}" height="16" fill="var(--old)" opacity=".75"/>`;
+  s += `<text x="${clampX(r.window_start)+4}" y="19">${r.from} old song</text>`;
+  if (r.turn != null)
+    s += `<rect x="${clampX(r.turn)}" y="24" width="${Math.max(0,clampX(oldEnd)-clampX(r.turn))}" height="16" fill="var(--warn)"/>`;
+  if (newStart != null) {
+    s += `<rect x="${clampX(newStart)}" y="52" width="${clampX(end)-clampX(newStart)}" height="16" fill="var(--new)" opacity=".8"/>`;
+    s += `<text x="${clampX(newStart)+4}" y="82">${r.to} first note</text>`;
+  }
+  const v = (t, c, name, y) => t == null ? "" :
+    `<line x1="${clampX(t)}" x2="${clampX(t)}" y1="10" y2="92" stroke="${c}" stroke-width="1.5"/>` +
+    `<text x="${clampX(t)+4}" y="${y}" style="fill:${c}">${name}</text>`;
+  s += v(r.door, "var(--fg)", "door", 104);
+  if (r.armed !== r.door) s += v(r.armed, "var(--dim)", "armed", 92);
+  if (r.turn != null) s += v(r.turn, "var(--warn)", "ending", 92);
+  if (r.fade_at != null) {
+    const a = clampX(r.fade_at), b = clampX(r.fade_at + r.fade_length);
+    s += `<rect x="${a}" y="24" width="${b-a}" height="16" fill="var(--warn)"/>`;
+    s += `<text x="${a+4}" y="92" style="fill:var(--warn)">fade</text>`;
+  }
+  s += `<line id="head" x1="8" x2="8" y1="0" y2="112" stroke="var(--ok)" stroke-width="1.5"/>`;
+  $("tl").innerHTML = s;
+}
+
+function sec(v) { return v == null ? "—" : v.toFixed(2) + " s"; }
+
+function facts() {
+  const r = shown;
+  const rows = [
+    ["Ending track", r.ending == null ? "—" : r.ending],
+    ["Door → music turns", sec(r.door_to_turn)],
+    ["Door → new song's first note", sec(r.door_to_first_note)],
+    ["Overlap: new song's first note to old song's last", sec(r.overlap)],
+    ["Script's fade", r.fade_length == null ? "—" : sec(r.fade_length)],
+    ["New song held back", r.hold ? sec(r.hold) : "—"],
+  ];
+  if (r.policy !== "original" && r.policy !== "player") {
+    rows.push(["Voices handed over at", r.handover.map((h,i) =>
+      `V${i+1} ${h == null ? "—" : (h - r.door).toFixed(2) + " s"}`).join("  ")]);
+    rows.push(["Notes lost", `old ${r.old_notes_lost}, new ${r.new_notes_lost}`]);
+  }
+  $("facts").innerHTML = rows.map(([a,b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("");
+}
+
+$("audio").addEventListener("timeupdate", () => {
+  const h = document.getElementById("head");
+  if (h && shown) {
+    const px = x(shown.window_start + $("audio").currentTime);
+    h.setAttribute("x1", px); h.setAttribute("x2", px);
+  }
+});
+$("pairs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  pair = PAIRS[+b.dataset.i]; play();
+});
+$("policies").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  policy = b.dataset.p; play();
+});
+["door","load","stall"].forEach(id => $(id).addEventListener("input", marks));
+["door","seed","load","stall","chip"].forEach(id => $(id).addEventListener("change", play));
+marks();
+</script>
+<script src="/curate_games.js" data-into="#gameSel"></script>
+</body>
+</html>

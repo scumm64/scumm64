@@ -1,0 +1,510 @@
+{
+ "source_patches": [
+  {
+   "tag": "recipe editorial",
+   "desc": "Intro title swap. SC_044 shows the Lucasfilm screen (room 1 background), then cuts to room 2 for a second (camera 160, empty sky) and re-enters room 1 to set object 152 (the LOOM logo) to state 1. On a PC both loads are instant; on the C64 the player sees black, sky, black, the Lucasfilm screen again, then the logo drawn over it. Patch: delay(60) at 0x0231 becomes delay(120) (the same two seconds the detour took, spent on the Lucasfilm screen) followed by a jump +11 to setState(152,1) at 0x0243, so the logo is drawn over the Lucasfilm screen in place. The skipped loadRoom(2)/setCameraAt/delay/loadRoom(1)/setCameraAt bytes stay as dead code (same length, no offsets move).",
+   "file": "LF_002/SC_044.dmp",
+   "find_hex": "2e3c0000720232a0002e3c0000720132a000",
+   "replace_hex": "2e780000180b00a0002e3c0000720132a000",
+   "count": 1
+  },
+  {
+   "tag": "recipe editorial",
+   "desc": "Intro swans. Room 1 LS_210 flies seven swans (actors 3-9, costume 164) through the LOOM logo and waits on the last (WaitForActor(9)). SCUMM64 draws and walks at most four figures here (two NPC slots + Loom's painted extras A/B); swans 7-9 got no walker, their walks landed at once, WaitForActor(9) returned at the start and the scene cut before the swans reached the letters. Patch: putActorInRoom(7,1) at 0x7B becomes a jump +0x30 to the wait at 0xAE (the 7/8/9 launches are skipped, left as dead code), and the wait becomes WaitForActor(6), the last swan that flies. The cleanup loop still parks 3..9.",
+   "file": "LF_001/RO/scripts/LS_210.dmp",
+   "find_hex": "2d07010107080146001e073c0040008080802d0801010808014b001e083c0054008080802d09010109080145001e093c003c00ae0109",
+   "replace_hex": "1830000107080146001e073c0040008080802d0801010808014b001e083c0054008080802d09010109080145001e093c003c00ae0106",
+   "count": 1
+  },
+  {
+   "tag": "recipe editorial",
+   "desc": "Intro swans vs sparkles. When the LOOM logo appears SC_044 starts SC_113/SC_114 (two twinkling star sparkles, actors 10/11, re-put every 12 frames) and then LS_210 (the swans). On the C64 the two sparkles hold both NPC sprite slots, so the swans never keep a slot or a walker and LS_210 ends at once. Patch: run the swans first and start the sparkles after LS_210 ends: delay(60); startScript(210); wait for it; startScript(113); startScript(114) -- the same 23 bytes at 0x0248, the wait loop's jump keeps its -10 offset. The sparkles still twinkle in room 2's sky (they are put in VAR_ROOM).",
+   "file": "LF_002/SC_044.dmp",
+   "find_hex": "0a71ff0a72ff2e3c00000ad2ff80680000d2280000f6ff",
+   "replace_hex": "2e3c00000ad2ff80680000d2280000f6ff0a71ff0a72ff",
+   "count": 1
+  },
+  {
+   "tag": "recipe editorial",
+   "desc": "Intro pointer. SC_044 hides the cursor at its first instruction, but its beginOverride comes only at 0x0124. Until then SCUMM64's free-play backstop (handle_input.s step 2: no cutscene and no override -> restore the last positive cursor state, for MI1's unmatched intro SoftOff) puts the pointer back, and it stayed on for the whole intro. Patch: the two breakHere at 0x011D (just before VAR_OVERRIDE = 0; beginOverride; also the MT-32 branch's jump target) become CursorHide, so the hide and the override start in one script slice and the backstop never sees the gap. Needs handle_input.s step 8 to hide under an override (same commit).",
+   "file": "LF_002/SC_044.dmp",
+   "find_hex": "80801a050000005801",
+   "replace_hex": "2c021a050000005801",
+   "count": 1
+  },
+  {
+   "tag": "recipe editorial",
+   "desc": "Room 20 workers stop beside Bobbin on the ramp instead of on him (curational drift). LS_208 walks worker 2 to Bobbin's x +-24 at Bobbin's y and worker 3 to within 24 px of him (walkActorToActor). Room 20's walk areas are thin lines: the floor (y 98-102) joins Bobbin's spot at the lens (292,128) only through a diagonal ramp, so any target beside him at his y is off every box and the walk ends on the nearest box point, which is Bobbin's own (VICE: Bobbin x 146, both workers x 144, game px). Patch: the whole script becomes walkActorTo(2,260,116) and walkActorTo(3,236,107), two points spaced along the ramp below him, then the original WaitForActor/faceActor tail.",
+   "file": "LF_020/RO/scripts/LS_208.dmp",
+   "expect_hex": "4d0000004c53d0430040020043014001002302400100c4004001400d009a004001403a00401800180a009a004001405a004018007e02004002400d030118ae010209020100ae010309030100a0",
+   "file_hex": "220000004c53d01e02040174001e03ec006b00ae010209020100ae010309030100a0"
+  },
+  {
+   "tag": "recipe editorial",
+   "desc": "Room 20 workers' scene without the pointer. LS_207's cutscene keeps the cursor on, so the extra NPC sprite slot B (the pointer's sprites) never opens, and with both workers and the 'Hit it, Flute' sparkles on screen one worker lost his sprite. Patch: the two breakHere at 0x002A (inside the cutscene, before the workers turn to Bobbin) become CursorHide; handle_input.s hides the pointer while its state is <= 0 in a cutscene, and the free-play backstop shows it again after endCutscene.",
+   "file": "LF_020/RO/scripts/LS_207.dmp",
+   "find_hex": "8011021180801102f9",
+   "replace_hex": "801102112c021102f9",
+   "count": 1
+  },
+  {
+   "tag": "recipe editorial",
+   "desc": "Intro swan actor 5: one of the three breakHere after its walkActorTo moves between putActor and walkActorTo in room 1 LS_210. With the pointer hidden the swans 5/6 are drawn by Loom's painted extras (npc_extra.s); drain_putact only reserves a painter (xn_takes), the painter takes the actor on a later pass, and a walk started in the same slice as the put found no painter and landed at once (xn_walk_start), so WaitForActor(6) returned and the logo scene cut after ~1 s. Same length, same launch spacing. Engine gap: a painted actor's put+walk in one slice; this patch avoids it for the intro only.",
+   "file": "LF_001/RO/scripts/LS_210.dmp",
+   "find_hex": "2d05010105080147001e053c004400808080",
+   "replace_hex": "2d0501010508014700801e053c0044008080",
+   "count": 1
+  },
+  {
+   "tag": "recipe editorial",
+   "desc": "Intro swan actor 6: one of the three breakHere after its walkActorTo moves between putActor and walkActorTo in room 1 LS_210. With the pointer hidden the swans 5/6 are drawn by Loom's painted extras (npc_extra.s); drain_putact only reserves a painter (xn_takes), the painter takes the actor on a later pass, and a walk started in the same slice as the put found no painter and landed at once (xn_walk_start), so WaitForActor(6) returned and the logo scene cut after ~1 s. Same length, same launch spacing. Engine gap: a painted actor's put+walk in one slice; this patch avoids it for the intro only.",
+   "file": "LF_001/RO/scripts/LS_210.dmp",
+   "find_hex": "2d0601010608014a001e063c005000808080",
+   "replace_hex": "2d0601010608014a00801e063c0050008080",
+   "count": 1
+  },
+  {
+   "tag": "recipe editorial",
+   "desc": "Room 20: no sparkle on Bobbin in the bell teleport LS_200. It runs at both ends of the workers' scene (SC_057 arrival, SC_058 departure) with both workers on screen as sprites: the sparkle (actor 5, CO_004) is a third NPC sprite and took a worker's slot (test VICE: slot 1 = actor 5 for ~4 s at the departure). Patch: putActorInRoom(5,20); putActor(5,292,129) -> putActorInRoom(5,0); Local[3] = 0; breakHere. The put itself must go: SCUMM64 treats room 0 like 'never placed' (drain_putact.s), so a put of a room-0 actor still bound a slot. Local[3] is the script's loop counter, set before its next use. The beam (actor 4, planted) still plays; ringing that bell in normal play loses its sparkle too.",
+   "file": "LF_020/RO/scripts/LS_200.dmp",
+   "find_hex": "2d0514010524018100",
+   "replace_hex": "2d05001a0340000080",
+   "count": 1
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_008/SC_046.dmp",
+   "find_hex": "14ff00a4003000018c0f54686520626f",
+   "replace_hex": "14ff003f013000018c0f54686520626f",
+   "count": 1,
+   "desc": "Close-up text off the face: Hetchel's close-up (hood on the left), room 67. print(255,[Pos(164,48),...]) \"The boy must be told...\" is centred on x=164 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 164 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_008/SC_046.dmp",
+   "find_hex": "14ff00a40038000f486973207461",
+   "replace_hex": "14ff003f0138000f486973207461",
+   "count": 1,
+   "desc": "Close-up text off the face: Hetchel's close-up (hood on the left), room 67. print(255,[Pos(164,56),...]) \"His talent awakens!...\" is centred on x=164 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 164 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_008/SC_046.dmp",
+   "find_hex": "14ff00a40030000f536f6f6e2068",
+   "replace_hex": "14ff003f0130000f536f6f6e2068",
+   "count": 1,
+   "desc": "Close-up text off the face: Hetchel's close-up (hood on the left), room 67. print(255,[Pos(164,48),...]) \"Soon he will wield...\" is centred on x=164 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 164 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_022/SC_108.dmp",
+   "find_hex": "14ff00a0002000018b0f496e64656564",
+   "replace_hex": "14ff003f012000018b0f496e64656564",
+   "count": 1,
+   "desc": "Close-up text off the face: Master Goodmold's close-up (hood on the left), room 56. print(255,[Pos(160,32),...]) \"Indeed. Behold the...\" is centred on x=160 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 160 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_022/SC_108.dmp",
+   "find_hex": "14ff00980018000f546872656520",
+   "replace_hex": "14ff003f0118000f546872656520",
+   "count": 1,
+   "desc": "Close-up text off the face: Master Goodmold's close-up (hood on the left), room 56. print(255,[Pos(152,24),...]) \"Three centuries ago,...\" is centred on x=152 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 152 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_022/SC_108.dmp",
+   "find_hex": "14ff00a00018000f466f7274756e",
+   "replace_hex": "14ff003f0118000f466f7274756e",
+   "count": 1,
+   "desc": "Close-up text off the face: Master Goodmold's close-up (hood on the left), room 56. print(255,[Pos(160,24),...]) \"Fortunately, the...\" is centred on x=160 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 160 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_028/SC_075.dmp",
+   "find_hex": "14ff00ac002000018e0f496e63696e65",
+   "replace_hex": "14ff003f012000018e0f496e63696e65",
+   "count": 1,
+   "desc": "Close-up text off the face: the dragon's close-up (head on the left), room 79. print(255,[Pos(172,32),...]) \"Incinerate you?...\" is centred on x=172 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 172 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_028/SC_075.dmp",
+   "find_hex": "14ff00ac0020000f4c697374656e",
+   "replace_hex": "14ff003f0120000f4c697374656e",
+   "count": 1,
+   "desc": "Close-up text off the face: the dragon's close-up (head on the left), room 79. print(255,[Pos(172,32),...]) \"Listen, sweetie....\" is centred on x=172 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 172 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_028/SC_075.dmp",
+   "find_hex": "14ff00ac0020000f54686f736520",
+   "replace_hex": "14ff003f0120000f54686f736520",
+   "count": 1,
+   "desc": "Close-up text off the face: the dragon's close-up (head on the left), room 79. print(255,[Pos(172,32),...]) \"Those little tongues...\" is centred on x=172 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 172 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_028/SC_109.dmp",
+   "find_hex": "14ff0098002000018e0f546869732070",
+   "replace_hex": "14ff003f012000018e0f546869732070",
+   "count": 1,
+   "desc": "Close-up text off the face: the dragon's close-up (head on the left), room 79. print(255,[Pos(152,32),...]) \"This pile is SAD...\" is centred on x=152 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 152 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_028/SC_109.dmp",
+   "find_hex": "14ff00980010000f5468656e2077",
+   "replace_hex": "14ff003f0110000f5468656e2077",
+   "count": 1,
+   "desc": "Close-up text off the face: the dragon's close-up (head on the left), room 79. print(255,[Pos(152,16),...]) \"Then wouldn't you know?...\" is centred on x=152 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 152 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_028/SC_109.dmp",
+   "find_hex": "14ff00980010000f446964206d61",
+   "replace_hex": "14ff003f0110000f446964206d61",
+   "count": 1,
+   "desc": "Close-up text off the face: the dragon's close-up (head on the left), room 79. print(255,[Pos(152,16),...]) \"Did manage to save one...\" is centred on x=152 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 152 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_034/SC_098.dmp",
+   "find_hex": "14ff008c001800018b0f57656c6c2c20",
+   "replace_hex": "14ff003f011800018b0f57656c6c2c20",
+   "count": 1,
+   "desc": "Close-up text off the face: Rusty's close-up (face on the left), room 57. print(255,[Pos(140,24),...]) \"Well, Bobbin, old buddy,...\" is centred on x=140 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 140 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_034/SC_098.dmp",
+   "find_hex": "14ff008c0018000f492066696775",
+   "replace_hex": "14ff003f0118000f492066696775",
+   "count": 1,
+   "desc": "Close-up text off the face: Rusty's close-up (face on the left), room 57. print(255,[Pos(140,24),...]) \"I figure, +Hey! So what?...\" is centred on x=140 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 140 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_034/SC_098.dmp",
+   "find_hex": "14ff008c0018000f546865206b69",
+   "replace_hex": "14ff003f0118000f546865206b69",
+   "count": 1,
+   "desc": "Close-up text off the face: Rusty's close-up (face on the left), room 57. print(255,[Pos(140,24),...]) \"The kid forgets to...\" is centred on x=140 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 140 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_056/SC_068.dmp",
+   "find_hex": "14ff00a0003000018b0f4775696c6420",
+   "replace_hex": "14ff003f013000018b0f4775696c6420",
+   "count": 1,
+   "desc": "Close-up text off the face: Master Goodmold's close-up (hood on the left), room 56. print(255,[Pos(160,48),...]) \"Guild of Weavers?...\" is centred on x=160 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 160 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_056/SC_068.dmp",
+   "find_hex": "14ff009c0020000f492073656520",
+   "replace_hex": "14ff003f0120000f492073656520",
+   "count": 1,
+   "desc": "Close-up text off the face: Master Goodmold's close-up (hood on the left), room 56. print(255,[Pos(156,32),...]) \"I see now why your...\" is centred on x=156 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 156 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos."
+  },
+  {
+   "tag": "recipe editorial",
+   "file": "LF_056/SC_068.dmp",
+   "find_hex": "14ff00a00018000f437279737461",
+   "replace_hex": "14ff003f0118000f437279737461",
+   "count": 1,
+   "desc": "Close-up text off the face: Master Goodmold's close-up (hood on the left), room 56. print(255,[Pos(160,24),...]) \"Crystalgard's wisdom...\" is centred on x=160 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 160 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_056/SC_068.dmp",
+   "find_hex": "14ff00a00038000f43616e207468",
+   "replace_hex": "14ff003f0138000f43616e207468",
+   "count": 1,
+   "desc": "Close-up text off the face: Master Goodmold's close-up (hood on the left), room 56. print(255,[Pos(160,56),...]) \"Can this be true?...\" is centred on x=160 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 160 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_056/SC_068.dmp",
+   "find_hex": "14ff00a0003000018b0f5377616e733f",
+   "replace_hex": "14ff003f013000018b0f5377616e733f",
+   "count": 1,
+   "desc": "Close-up text off the face: Master Goodmold's close-up (hood on the left), room 56. print(255,[Pos(160,48),...]) \"Swans?...\" is centred on x=160 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 160 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_056/SC_068.dmp",
+   "find_hex": "14ff00a00030000f546865206369",
+   "replace_hex": "14ff003f0130000f546865206369",
+   "count": 1,
+   "desc": "Close-up text off the face: Master Goodmold's close-up (hood on the left), room 56. print(255,[Pos(160,48),...]) \"The city's been so...\" is centred on x=160 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 160 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_056/SC_068.dmp",
+   "find_hex": "14ff009c0020000f486f77657665",
+   "replace_hex": "14ff003f0120000f486f77657665",
+   "count": 1,
+   "desc": "Close-up text off the face: Master Goodmold's close-up (hood on the left), room 56. print(255,[Pos(156,32),...]) \"However, our Guild...\" is centred on x=156 (v3 keeps Center() in the text slot); SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 156 -> 319: centred on the last column and clamped to end by column 40 (seg_place), i.e. right-justified against the screen edge, clear of the face. Same length; the next print outside the close-up sets its own Pos."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_009/SC_101.dmp",
+   "find_hex": "14ff00a8002800018a0f4d79",
+   "replace_hex": "14ff003f012800018a0f4d79",
+   "count": 1,
+   "desc": "Close-up text moved right (cart 2): Chaos's close-up, room 59, his face across the middle of the screen (no side is clear; the right was chosen). print(255,[Pos(168,40),...]) \"My informants told...\" is centred on x=168, over his face. Pos x 168 -> 319: right-justified against the screen edge (seg_place), as the other close-ups. Same length."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_009/SC_101.dmp",
+   "find_hex": "14ff00a00028000f44657374",
+   "replace_hex": "14ff003f0128000f44657374",
+   "count": 1,
+   "desc": "Close-up text moved right (cart 2): Chaos's close-up, room 59, his face across the middle of the screen (no side is clear; the right was chosen). print(255,[Pos(160,40),...]) \"Destiny has been kind,...\" is centred on x=160, over his face. Pos x 160 -> 319: right-justified against the screen edge (seg_place), as the other close-ups. Same length."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_009/SC_101.dmp",
+   "find_hex": "14ff00a00028000f496e2072",
+   "replace_hex": "14ff003f0128000f496e2072",
+   "count": 1,
+   "desc": "Close-up text moved right (cart 2): Chaos's close-up, room 59, his face across the middle of the screen (no side is clear; the right was chosen). print(255,[Pos(160,40),...]) \"In return, you will be...\" is centred on x=160, over his face. Pos x 160 -> 319: right-justified against the screen edge (seg_place), as the other close-ups. Same length."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_009/SC_101.dmp",
+   "find_hex": "14ff00a80038000f416e7974",
+   "replace_hex": "14ff003f0138000f416e7974",
+   "count": 1,
+   "desc": "Close-up text moved right (cart 2): Chaos's close-up, room 59, his face across the middle of the screen (no side is clear; the right was chosen). print(255,[Pos(168,56),...]) \"Anything less will...\" is centred on x=168, over his face. Pos x 168 -> 319: right-justified against the screen edge (seg_place), as the other close-ups. Same length."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_051/SC_104.dmp",
+   "find_hex": "14ff00a8003000018a0f4e6f",
+   "replace_hex": "14ff003f013000018a0f4e6f",
+   "count": 1,
+   "desc": "Close-up text moved right (cart 2): Chaos's close-up, room 59, his face across the middle of the screen (no side is clear; the right was chosen). print(255,[Pos(168,48),...]) \"None of us can pass...\" is centred on x=168, over his face. Pos x 168 -> 319: right-justified against the screen edge (seg_place), as the other close-ups. Same length."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_051/SC_104.dmp",
+   "find_hex": "14ff00a80028000f596f7572",
+   "replace_hex": "14ff003f0128000f596f7572",
+   "count": 1,
+   "desc": "Close-up text moved right (cart 2): Chaos's close-up, room 59, his face across the middle of the screen (no side is clear; the right was chosen). print(255,[Pos(168,40),...]) \"Your pious meddling...\" is centred on x=168, over his face. Pos x 168 -> 319: right-justified against the screen edge (seg_place), as the other close-ups. Same length."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_051/SC_104.dmp",
+   "find_hex": "14ff00cc0040000f2e2e2e20",
+   "replace_hex": "14ff003f0140000f2e2e2e20",
+   "count": 1,
+   "desc": "Close-up text moved right (cart 2): Chaos's close-up, room 59, his face across the middle of the screen (no side is clear; the right was chosen). print(255,[Pos(204,64),...]) \"... MINE!...\" is centred on x=204, over his face. Pos x 204 -> 319: right-justified against the screen edge (seg_place), as the other close-ups. Same length."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_009/SC_047.dmp",
+   "find_hex": "14ff0098003000018c0f5765",
+   "replace_hex": "14ff003f013000018c0f5765",
+   "count": 1,
+   "desc": "Close-up text off the face: Hetchel as a cygnet, room 81, in SC_047 (her tent scene, cart 1, started from room 9). From 'We can embrace it' on she is at the LEFT edge (putActor(10,0,143), facing into the room; on the two earlier shots she stands at x 319 and the lines are already at x 20-32). On cart 1 she is a planted row with a mirrored spot partner at x 0 (actor_animations.json room 81 actor 10). print(255,[Pos(152,48),...]) \"We can embrace it....\" is centred on x=152; SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 152 -> 319: right-justified against the screen edge (seg_place), clear of the face, as the cart 1 close-ups. Same length."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_009/SC_047.dmp",
+   "find_hex": "14ff008c0018000f54686520",
+   "replace_hex": "14ff003f0118000f54686520",
+   "count": 1,
+   "desc": "Close-up text off the face: Hetchel as a cygnet, room 81, in SC_047 (her tent scene, cart 1, started from room 9). From 'We can embrace it' on she is at the LEFT edge (putActor(10,0,143), facing into the room; on the two earlier shots she stands at x 319 and the lines are already at x 20-32). On cart 1 she is a planted row with a mirrored spot partner at x 0 (actor_animations.json room 81 actor 10). print(255,[Pos(140,24),...]) \"The swan has rescued the...\" is centred on x=140; SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 140 -> 319: right-justified against the screen edge (seg_place), clear of the face, as the cart 1 close-ups. Same length."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_009/SC_047.dmp",
+   "find_hex": "14ff00980028000f596f7527",
+   "replace_hex": "14ff003f0128000f596f7527",
+   "count": 1,
+   "desc": "Close-up text off the face: Hetchel as a cygnet, room 81, in SC_047 (her tent scene, cart 1, started from room 9). From 'We can embrace it' on she is at the LEFT edge (putActor(10,0,143), facing into the room; on the two earlier shots she stands at x 319 and the lines are already at x 20-32). On cart 1 she is a planted row with a mirrored spot partner at x 0 (actor_animations.json room 81 actor 10). print(255,[Pos(152,40),...]) \"You've already found...\" is centred on x=152; SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 152 -> 319: right-justified against the screen edge (seg_place), clear of the face, as the cart 1 close-ups. Same length."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_009/SC_047.dmp",
+   "find_hex": "14ff00980028000f5069636b",
+   "replace_hex": "14ff003f0128000f5069636b",
+   "count": 1,
+   "desc": "Close-up text off the face: Hetchel as a cygnet, room 81, in SC_047 (her tent scene, cart 1, started from room 9). From 'We can embrace it' on she is at the LEFT edge (putActor(10,0,143), facing into the room; on the two earlier shots she stands at x 319 and the lines are already at x 20-32). On cart 1 she is a planted row with a mirrored spot partner at x 0 (actor_animations.json room 81 actor 10). print(255,[Pos(152,40),...]) \"Pick up the Elder's...\" is centred on x=152; SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 152 -> 319: right-justified against the screen edge (seg_place), clear of the face, as the cart 1 close-ups. Same length."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_009/SC_047.dmp",
+   "find_hex": "14ff008c0028000f596f7520",
+   "replace_hex": "14ff003f0128000f596f7520",
+   "count": 1,
+   "desc": "Close-up text off the face: Hetchel as a cygnet, room 81, in SC_047 (her tent scene, cart 1, started from room 9). From 'We can embrace it' on she is at the LEFT edge (putActor(10,0,143), facing into the room; on the two earlier shots she stands at x 319 and the lines are already at x 20-32). On cart 1 she is a planted row with a mirrored spot partner at x 0 (actor_animations.json room 81 actor 10). print(255,[Pos(140,40),...]) \"You won't be able to...\" is centred on x=140; SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 140 -> 319: right-justified against the screen edge (seg_place), clear of the face, as the cart 1 close-ups. Same length."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_009/SC_047.dmp",
+   "find_hex": "14ff00940028000f4173206c",
+   "replace_hex": "14ff003f0128000f4173206c",
+   "count": 1,
+   "desc": "Close-up text off the face: Hetchel as a cygnet, room 81, in SC_047 (her tent scene, cart 1, started from room 9). From 'We can embrace it' on she is at the LEFT edge (putActor(10,0,143), facing into the room; on the two earlier shots she stands at x 319 and the lines are already at x 20-32). On cart 1 she is a planted row with a mirrored spot partner at x 0 (actor_animations.json room 81 actor 10). print(255,[Pos(148,40),...]) \"As long as the distaff...\" is centred on x=148; SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 148 -> 319: right-justified against the screen edge (seg_place), clear of the face, as the cart 1 close-ups. Same length."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_034/SC_085.dmp",
+   "find_hex": "14ff00a0002800018e0f5765",
+   "replace_hex": "14ff003f012800018e0f5765",
+   "count": 1,
+   "desc": "Close-up text off the face (cart 2): the smiths' close-up (both faces on the left: actors 10 and 11 at x 45 and 30), room 52. print(255,[Pos(160,40),...]) \"Weavers, huh?...\" is centred on x=160; SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 160 -> 319: right-justified against the screen edge (seg_place), clear of the face, as the cart 1 close-ups. Same length."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_034/SC_085.dmp",
+   "find_hex": "14ff00a00028000f4d792072",
+   "replace_hex": "14ff003f0128000f4d792072",
+   "count": 1,
+   "desc": "Close-up text off the face (cart 2): the smiths' close-up (both faces on the left: actors 10 and 11 at x 45 and 30), room 52. print(255,[Pos(160,40),...]) \"My real name is...\" is centred on x=160; SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 160 -> 319: right-justified against the screen edge (seg_place), clear of the face, as the cart 1 close-ups. Same length."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_034/SC_085.dmp",
+   "find_hex": "14ff00a00030000f49276d20",
+   "replace_hex": "14ff003f0130000f49276d20",
+   "count": 1,
+   "desc": "Close-up text off the face (cart 2): the smiths' close-up (both faces on the left: actors 10 and 11 at x 45 and 30), room 52. print(255,[Pos(160,48),...]) \"I'm supposed to be...\" is centred on x=160; SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 160 -> 319: right-justified against the screen edge (seg_place), clear of the face, as the cart 1 close-ups. Same length."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_047/SC_100.dmp",
+   "find_hex": "14ff0098002800018b0f596f",
+   "replace_hex": "14ff003f012800018b0f596f",
+   "count": 1,
+   "desc": "Close-up text off the face (cart 2): Hetchel's swan close-up, first visit (the figures on the left: actors 4 and 5 at x 40 and 8; on the second visit they stand at x 112/144 and the lines are already at x 24), room 61. print(255,[Pos(152,40),...]) \"You saw me clearly, then...\" is centred on x=152; SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 152 -> 319: right-justified against the screen edge (seg_place), clear of the face, as the cart 1 close-ups. Same length."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_047/SC_100.dmp",
+   "find_hex": "14ff00980028000f4f6e6365",
+   "replace_hex": "14ff003f0128000f4f6e6365",
+   "count": 1,
+   "desc": "Close-up text off the face (cart 2): Hetchel's swan close-up, first visit (the figures on the left: actors 4 and 5 at x 40 and 8; on the second visit they stand at x 112/144 and the lines are already at x 24), room 61. print(255,[Pos(152,40),...]) \"Once a year, I managed...\" is centred on x=152; SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 152 -> 319: right-justified against the screen edge (seg_place), clear of the face, as the cart 1 close-ups. Same length."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_047/SC_100.dmp",
+   "find_hex": "14ff00980028000f596f7520",
+   "replace_hex": "14ff003f0128000f596f7520",
+   "count": 1,
+   "desc": "Close-up text off the face (cart 2): Hetchel's swan close-up, first visit (the figures on the left: actors 4 and 5 at x 40 and 8; on the second visit they stand at x 112/144 and the lines are already at x 24), room 61. print(255,[Pos(152,40),...]) \"You are wondering why...\" is centred on x=152; SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 152 -> 319: right-justified against the screen edge (seg_place), clear of the face, as the cart 1 close-ups. Same length."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_047/SC_100.dmp",
+   "find_hex": "14ff00900038000f466f7220",
+   "replace_hex": "14ff003f0138000f466f7220",
+   "count": 1,
+   "desc": "Close-up text off the face (cart 2): Hetchel's swan close-up, first visit (the figures on the left: actors 4 and 5 at x 40 and 8; on the second visit they stand at x 112/144 and the lines are already at x 24), room 61. print(255,[Pos(144,56),...]) \"For that is who I am....\" is centred on x=144; SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 144 -> 319: right-justified against the screen edge (seg_place), clear of the face, as the cart 1 close-ups. Same length."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_047/SC_100.dmp",
+   "find_hex": "14ff00900020000f496e206c",
+   "replace_hex": "14ff003f0120000f496e206c",
+   "count": 1,
+   "desc": "Close-up text off the face (cart 2): Hetchel's swan close-up, first visit (the figures on the left: actors 4 and 5 at x 40 and 8; on the second visit they stand at x 112/144 and the lines are already at x 24), room 61. print(255,[Pos(144,32),...]) \"In life, I was Lady...\" is centred on x=144; SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 144 -> 319: right-justified against the screen edge (seg_place), clear of the face, as the cart 1 close-ups. Same length."
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "file": "LF_047/SC_100.dmp",
+   "find_hex": "14ff00900038000f49277665",
+   "replace_hex": "14ff003f0138000f49277665",
+   "count": 1,
+   "desc": "Close-up text off the face (cart 2): Hetchel's swan close-up, first visit (the figures on the left: actors 4 and 5 at x 40 and 8; on the second visit they stand at x 112/144 and the lines are already at x 24), room 61. print(255,[Pos(144,56),...]) \"I've missed you ... my s...\" is centred on x=144; SCUMM64's 8-px glyph cells make the lines about 1.3x wider than Loom's font, so they spread across the face. Pos x 144 -> 319: right-justified against the screen edge (seg_place), clear of the face, as the cart 1 close-ups. Same length."
+  },
+  {
+   "tag": "recipe editorial",
+   "desc": "Room 23 shepherds without the sparkle. LS_202 (the shepherds surrounding Bobbin) puts the sparkle, actor 6 in CO_004, on each shepherd as it turns from outline to solid; on the C64 it showed far too late. Patch: putActorInRoom(6,23) at 0x7F becomes putActorInRoom(6,0); the putActor/animateCostume after it act on an actor outside the room, and the scene's waits are unchanged.",
+   "file": "LF_023/RO/scripts/LS_202.dmp",
+   "find_hex": "2d0617610603400440",
+   "replace_hex": "2d0600610603400440",
+   "count": 1
+  },
+  {
+   "tag": "recipe editorial",
+   "desc": "Room 23 shepherds without the sparkle, the leaving half: LS_219 sparkles each shepherd before it walks off. putActorInRoom(6,23) at 0x24 becomes putActorInRoom(6,0).",
+   "file": "LF_023/RO/scripts/LS_219.dmp",
+   "find_hex": "2d0617610602400340",
+   "replace_hex": "2d0600610602400340",
+   "count": 1
+  },
+  {
+   "tag": "recipe editorial",
+   "desc": "Room 23 shepherds planted throughout. LS_225 dresses a shepherd in CO_092, the white outline it walks in and out in, before LS_221..224 make it solid (CO_064). On the C64 each shepherd then switched between an outline sprite and its planted CO_064 figure, at two sizes. Patch: Costume(92) becomes Costume(64), so the shepherds are solid, planted figures the whole time; their walks land at once (planted actors have no sprite), so each appears at its place in the circle and leaves from it.",
+   "file": "LF_023/RO/scripts/LS_225.dmp",
+   "find_hex": "930040015c8b",
+   "replace_hex": "93004001408b",
+   "count": 1
+  },
+  {
+   "tag": "recipe editorial",
+   "desc": "Room 23 shepherd 3 stays an actor. Between his lines the game draws shepherd 3 as room object 426 (LS_228: putActorInRoom(3,0); setState(426,1)) and LS_227 swaps the actor back in to talk. On the C64 drawing that object erases the planted shepherd 2 in front of him (their cells overlap). Patch: putActorInRoom(3,0) becomes putActorInRoom(3,23) and setState(426,1) becomes setState(426,0): shepherd 3 stays planted at (92,92) until LS_216 walks him off.",
+   "file": "LF_023/RO/scripts/LS_228.dmp",
+   "find_hex": "2d030001035c005c0007aa0101",
+   "replace_hex": "2d031701035c005c0007aa0100",
+   "count": 1
+  },
+  {
+   "tag": "recipe editorial",
+   "desc": "Room 23 dragon spot pinned. When Bobbin plays Terror at the shepherds, LS_210 takes the ego's position (Local[2]/[3] = getActorX/Y(1)), puts the sparkle there and the dragon (CO_076) at +3,-5, and puts Bobbin back there afterwards. The dragon is a planted figure, which has one fixed place, so the position becomes a constant: (118,122), on the path through the shepherds' circle (walkbox 3). Played from elsewhere, Bobbin transforms there and stays there.",
+   "file": "LF_023/RO/scripts/LS_210.dmp",
+   "find_hex": "430240010023034001002d0b00",
+   "replace_hex": "1a024076001a03407a002d0b00",
+   "count": 1
+  }
+ ]
+}

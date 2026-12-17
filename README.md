@@ -1,0 +1,115 @@
+# SCUMM64
+
+<p align="center">
+  <img src="https://github.com/scumm64/scumm64/releases/download/media/mi1-ega.gif" width="380" alt="The Secret of Monkey Island running on a Commodore 64: the intro and the Scumm Bar">
+  <img src="https://github.com/scumm64/scumm64/releases/download/media/loom-ega.gif" width="380" alt="Loom running on a Commodore 64: the opening, to the Elders leaving as swans">
+</p>
+<p align="center">
+  <img src="https://github.com/scumm64/scumm64/releases/download/media/mi2-dos.png" width="188" alt="Monkey Island 2 on a Commodore 64: the Woodtick bridge">
+  <img src="https://github.com/scumm64/scumm64/releases/download/media/zak-towns.png" width="188" alt="Zak McKracken on a Commodore 64: Zak's apartment">
+  <img src="https://github.com/scumm64/scumm64/releases/download/media/indy3-ega.png" width="188" alt="Indiana Jones and the Last Crusade on a Commodore 64">
+  <img src="https://github.com/scumm64/scumm64/releases/download/media/indy4-dos.png" width="188" alt="Indiana Jones and the Fate of Atlantis on a Commodore 64: the opening">
+</p>
+
+SCUMM64 runs LucasArts SCUMM adventure games on a **Commodore 64** with an
+**EasyFlash** cartridge. It is a custom C64 virtual machine that follows the
+SCUMM v3–v5 script dialects, plus the converters that turn a game's original
+files into cartridge data.
+
+Every game is a complete conversion of the original: its own scripts, rooms,
+costumes and music, re-encoded for the C64 and spread over several
+cartridges. When you reach the end of one cartridge, the game saves to disk
+and asks for the next.
+
+## Status
+
+This table is the one place that says how far each game is; the other
+documents link here. "Vanilla" is the converter-defaults build
+(`make VANILLA=1`); a "recipe" is the curated layer on top of it (see
+[Vanilla and recipes](#vanilla-and-recipes)).
+
+| Game | `GAME=` | SCUMM | Vanilla playable | Recipe (curated) | Carts | Notes |
+|---|---|---|---|---|---|---|
+| The Secret of Monkey Island (EGA) | `mi1-ega` | v4 | yes, end to end | complete (`reference`, Italian `it`) | 3 | **Content-complete.** |
+| Loom (EGA) | `loom-ega` | v3 | yes, end to end | complete (`reference`); German `de`: a test build ([plan](docs/plans/plan_loom_german.md)) | 2 | **Content-complete.** |
+| Monkey Island 2: LeChuck's Revenge (DOS) | `mi2-dos` | v5 | yes, end to end | partial (`reference`) | 4 (Scabb, Phatt, Booty, Finale) | Only the Scabb cart plays music, still to be curated. Open: two Part III light effects, Look at on some carried items. [Plan](docs/plans/plan_mi2_hub_carts.md). |
+| Zak McKracken (FM-Towns) | `zak-towns` | v3 | yes, in playtest | started (`reference`: backgrounds, the C64 sound table) | 3 (San Francisco, world, Mars) | Silent for now: the sounds will come from the C64 original ([plan](docs/plans/plan_zak_sound_table.md)). [Plan](docs/plans/plan_zak_fmtowns_v3.md). |
+| Indiana Jones and the Last Crusade (EGA) | `indy3-ega` | v3 | no: test carts show the first act's rooms | started (`reference`: one background) | test carts only | [Plan](docs/plans/plan_indy3_ega_v3.md). |
+| Indiana Jones and the Fate of Atlantis (DOS floppy) | `indy4-dos` | v5 | no: the opening, and New York on a test cart | started (`reference`: panel font, backgrounds) | test carts only | [Plan](docs/plans/plan_indy4_dos_v5.md). |
+
+Known, deliberate differences from the original games are listed in
+[docs/known_limitations.md](docs/known_limitations.md).
+
+## No game data here
+
+Like ScummVM, this repository ships only the engine, the converters and the
+toolchain. To build a cartridge you need **your own copy** of the original
+game. Everything game-specific is extracted from it at build time.
+
+The unpacker recognises the supported releases by checksum
+(`extract.inputs` in `data/<game>/game.json`) and refuses others, with the
+checksum it saw; [docs/getting_started.md](docs/getting_started.md) lists
+them per game.
+
+## Quick start
+
+On Linux, from the repository root, the same for every game (`GAME=` from the
+table above):
+
+```bash
+cd src
+make GAME=mi1-ega check-prereqs                                   # what to install
+make GAME=mi1-ega unpack UNPACK_ARGS="--src /path/to/your/files"  # your original disks
+make GAME=mi1-ega derived                                         # convert
+make GAME=mi1-ega                                                 # -> build/mi1-ega/cart1.crt
+make GAME=mi1-ega CART=cart2                                      # the other cartridges
+```
+
+Each game's files, releases and cartridges are in
+[docs/getting_started.md](docs/getting_started.md), section 6.
+
+To skip `--src` on every unpack, put `{"source_local": "/path/to/your/files"}`
+in `data/<game>/local.json` (git-ignored).
+
+Full walk-through, prerequisites and troubleshooting:
+**[docs/getting_started.md](docs/getting_started.md)**.
+
+## Playing
+
+- **Emulator:** VICE 3.x (`x64sc`) with EasyFlash support:
+  `x64sc -cartcrt build/mi1-ega/cart1.crt`. For saving and for the
+  cartridge changes, attach a disk image: `-8 saves.d64`.
+- **Real hardware:** a PAL or NTSC C64 with an EasyFlash cartridge and a
+  disk drive for saves. Write each `.crt` to its EasyFlash with your usual
+  flashing tool.
+
+## Vanilla and recipes
+
+A build is your input, plus SCUMM64's port profile (what it needs to run the
+game at all), plus a stack of **recipes**: curation such as hand-drawn fonts,
+sprite animations planted into backgrounds, palettes and music arrangements.
+
+```bash
+make VANILLA=1 derived && make VANILLA=1                       # converter defaults only
+make RECIPES="reference it" derived && make RECIPES="reference it"   # Italian
+make WITHOUT=room25-cannibals derived && make WITHOUT=room25-cannibals
+```
+
+A recipe is a directory of decision files and assets; the format is in
+**[docs/recipes.md](docs/recipes.md)**.
+
+## Documentation
+
+[docs/getting_started.md](docs/getting_started.md) takes you from your
+original disks to a cartridge; [CONTRIBUTING.md](CONTRIBUTING.md) has the
+project rules. [docs/README.md](docs/README.md) indexes every document.
+
+## License
+
+SCUMM64 is free software, licensed under the
+[GNU General Public License v3.0 or later](LICENSE). Parts come from other
+projects (ScummVM, zx02, png2prg); see [THIRD_PARTY.md](THIRD_PARTY.md).
+
+SCUMM64 is a fan project. It is not affiliated with or endorsed by
+LucasArts, Lucasfilm, Disney or the ScummVM project. The game titles and
+characters are trademarks of their respective owners.

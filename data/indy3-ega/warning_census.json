@@ -1,0 +1,245 @@
+{
+ "_comment": [
+  "Converter warning census (Loom plan M2.13 gate, tools/checks/check_warning_census.py) for Indy3.",
+  "Every diagnostic from a full conversion (global scripts + every converted room) must match a bucket; counts and sites are exact.",
+  "Authored from `check_warning_census.py --propose` on the act-1 room set (S4); extend as rooms are added."
+ ],
+ "buckets": [
+  {
+   "id": "room_not_on_cart",
+   "match": "skipping (put_actor_in_room|load_room|load_room_with_ego)\\(.*room not in rooms_dir",
+   "milestone": "S4",
+   "reason": "The act-1 room set: scripts reach rooms not converted yet. Dropped at build time; gone as rooms are added.",
+   "count": 0,
+   "sites": []
+  },
+  {
+   "id": "recursive_start_collapse",
+   "match": "recursive startScript\\(global \\d+\\)",
+   "milestone": "M7",
+   "reason": "OP_START_GLOBAL has no recursive variant (SC_56 x2 goon escort, SC_68, SC_132 ...): instances collapse. Same bucket as Loom's; a recursive start op is M7 work.",
+   "count": 38,
+   "sites": [
+    "SC_034",
+    "SC_048",
+    "SC_058",
+    "SC_065",
+    "SC_067",
+    "SC_073",
+    "SC_112",
+    "SC_117",
+    "SC_121",
+    "SC_131",
+    "room 82",
+    "room 9"
+   ]
+  },
+  {
+   "id": "setclass_actor_other",
+   "match": "setClass\\((?:[1-9]|1[0-2]),\\[\\d+\\]\\) DROPPED",
+   "milestone": "M2",
+   "reason": "Other actor classes set by scripts (13, 141 on actor 10 ...): no storage bit; census item for class_alloc.",
+   "count": 15,
+   "sites": [
+    "SC_118",
+    "room 23",
+    "room 3",
+    "room 34",
+    "room 35",
+    "room 38",
+    "room 71",
+    "room 82"
+   ]
+  },
+  {
+   "id": "setclass_var_obj",
+   "match": "setClass\\(var-obj",
+   "milestone": "M2",
+   "reason": "Variable-object setClass: no storage path; 34 sites game-wide on the runtime fallback.",
+   "count": 4,
+   "sites": [
+    "SC_117",
+    "room 26",
+    "room 39"
+   ]
+  },
+  {
+   "id": "get_actor_x_in_expr",
+   "match": "get_actor_x in expression with non-empty eval stack",
+   "milestone": "S3",
+   "reason": "getActorX inside an expression with operands already pushed (plan §2a: 'getActorX in expressions deferred').",
+   "count": 6,
+   "sites": [
+    "SC_036",
+    "SC_039",
+    "SC_040"
+   ]
+  },
+  {
+   "id": "get_actor_width",
+   "match": "get_actor_width",
+   "milestone": "M7",
+   "reason": "getActorWidth has no SCUMM64 op (fights / biplane).",
+   "count": 5,
+   "sites": [
+    "SC_002",
+    "SC_056"
+   ]
+  },
+  {
+   "id": "save_load_game",
+   "match": "save_load_game",
+   "milestone": "M9",
+   "reason": "saveLoadGame: the room-14 save screen is replaced by the F5 menu (plan M9).",
+   "count": 5,
+   "sites": [
+    "SC_009",
+    "room 14"
+   ]
+  },
+  {
+   "id": "stop_object_script",
+   "match": "stop_object_script",
+   "milestone": "M2",
+   "reason": "No VM op yet (plan M2); 7 sites, none in act 1.",
+   "count": 7,
+   "sites": [
+    "SC_049",
+    "room 37",
+    "room 54"
+   ]
+  },
+  {
+   "id": "put_actor_at_object_var",
+   "match": "putActorAtObject\\(.., <var obj>\\)",
+   "milestone": "M2",
+   "reason": "Variable object: not known at build time.",
+   "count": 2,
+   "sites": [
+    "SC_034",
+    "SC_056"
+   ]
+  },
+  {
+   "id": "put_actor_at_object_no_walk",
+   "match": "putActorAtObject\\(.., \\d+\\) — no walk position in rooms_dir",
+   "milestone": "S4",
+   "reason": "Target object's room not converted yet; ScummVM's not-in-play fallback.",
+   "count": 0,
+   "sites": []
+  },
+  {
+   "id": "actor_ops_nonliteral",
+   "match": "actor_ops drop sub=",
+   "milestone": "M7",
+   "reason": "ActorOps with variable operands (Elevation/WalkSpeed from vars).",
+   "count": 3,
+   "sites": [
+    "SC_058",
+    "SC_060",
+    "room 23"
+   ]
+  },
+  {
+   "id": "string_ops_var_slot",
+   "match": "string_ops loadString with var slot",
+   "milestone": "M2",
+   "reason": "loadString(var): string_slots census item (patches.json).",
+   "count": 2,
+   "sites": [
+    "SC_009",
+    "room 14"
+   ]
+  },
+  {
+   "id": "oor_jump_clamp",
+   "match": "OOR jump target",
+   "milestone": "M2",
+   "reason": "Out-of-range jump targets in three scripts (room 7 and two globals): the reader decodes dead tails; harmless clamp, to audit.",
+   "count": 6,
+   "sites": [
+    "room 17",
+    "room 2",
+    "room 7"
+   ]
+  },
+  {
+   "id": "setclass_object_unmapped",
+   "match": "setClass\\(\\d+,\\[\\d+\\]\\) DROPPED",
+   "milestone": "M2",
+   "reason": "Object classes set by scripts but never tested (402.7, 117.6): class_alloc gives bits to set-AND-tested pairs only; synthetic_class_remap is empty for Indy3 (census item).",
+   "count": 8,
+   "sites": [
+    "SC_047",
+    "room 2",
+    "room 24",
+    "room 27",
+    "room 62"
+   ]
+  },
+  {
+   "id": "actor_ops_skipped_oc",
+   "match": "actor_ops skipped in OC",
+   "milestone": "M2",
+   "reason": "actorOps sub-operations in object handlers the converter does not model; to audit (rooms past M2, converted since the census was written).",
+   "count": 33,
+   "sites": [
+    "room 15",
+    "room 23",
+    "room 25",
+    "room 39",
+    "room 51",
+    "room 52",
+    "room 53",
+    "room 58",
+    "room 61",
+    "room 63"
+   ]
+  },
+  {
+   "id": "oc_op_not_modelled",
+   "match": "DROPPED \\w+ at .* not modelled in OC handlers",
+   "milestone": "M2",
+   "reason": "face_actor, walk_actor_to_actor and delay_variable in object handlers, not modelled; to audit.",
+   "count": 8,
+   "sites": [
+    "room 25",
+    "room 33",
+    "room 37",
+    "room 55",
+    "room 71",
+    "room 77"
+   ]
+  },
+  {
+   "id": "get_string_width",
+   "match": "get_string_width",
+   "milestone": "M2",
+   "reason": "get_string_width in an expression: no MI64 equivalent yet; to audit.",
+   "count": 4,
+   "sites": [
+    "room 14"
+   ]
+  },
+  {
+   "id": "set_var_range_dropped",
+   "match": "DROPPED set_var_range at .* operand not representable",
+   "milestone": "M2",
+   "reason": "setVarRange with an operand MI64 bytecode cannot carry (room 63 car door); to audit.",
+   "count": 4,
+   "sites": [
+    "room 71"
+   ]
+  },
+  {
+   "id": "leading_stop_adjusted",
+   "match": "leading STOP\\(s\\), entry point adjusted",
+   "milestone": "M2",
+   "reason": "A local script starting with STOP: the entry point moves past it; to audit.",
+   "count": 1,
+   "sites": [
+    "room 14"
+   ]
+  }
+ ]
+}

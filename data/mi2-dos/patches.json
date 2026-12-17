@@ -1,0 +1,483 @@
+{
+  "_comment": [
+    "MI2 converter patches (docs/archive/plan_mi2_boot_slice.md). M1 skeleton: every section game_config.section() requires is declared; PROVISIONAL ones are revisited at M3."
+  ],
+  "source_patches": [
+    {
+      "file": "LF_004/SC_024.dmp",
+      "expect_hex": "4900000053434801400100340014ff0f2000607f3309011a80484700cb0011001a32003f011a6b00010060006200180d001a320000001a6b000000f200401807002c023309021a80a0",
+      "file_hex": "4600000053434801400100150014ff0f2000607f1a320000001a6b000000f20040a02c02808080801a200004001a32003f011a6b0001006000ed01000040d201002c012c03a0",
+      "desc": "The close-up viewer (docs/plans/plan_mi2_hub_carts.md 10.2): SC_024(room, 1) snapshots the game with saveLoad(1, 26), shows a picture room, and SC_024(Var[102], 2) restores it with saveLoad(2, 26); SCUMM64 has no RAM snapshot, so a close-up never came back. Rewritten: mode 1 freezes the scripts and loads the room as before; mode 2 waits four ticks for the caller to end its cutscene (room 95's entry, room 80's), unfreezes, puts the ego back in Var[102] (the room SC_007 noted on the way out) and follows him, which reloads that room with him where he stood (no close-up room moves him), then shows the cursor and input. It also sets VAR_VERB_SCRIPT back to 4, as every room's exit script does: the close-up rooms 80 and 95 point it at their own LS_200 and leave the restore to saveLoad, so after a close-up every click went to a script the room does not have and the game ignored the player (map piece in room 55); a room whose entry script sets its own value sets it again on the reload. Room-local scripts restart from the room's entry instead of resuming. Retire when SCUMM64 has a RAM snapshot."
+    },
+    {
+      "file": "LF_033/RO/objects/0354_*/OC.dmp",
+      "expect_hex": "500000004f436201000000000000000000001a0848005b420000404040404040404040404040404040404040404040404040404040404040404040404040404040009a2e01220200d80fff072b000000",
+      "file_hex": "c80000004f436201000000000000000000001a0848005b420000404040404040404040404040404040404040404040404040404040404040404040404040404040009a2e0122020048230201004100d80f497427732061207469636b657420746f20736f6d65206369726375732073686f772e20205468652060466574747563696e692042726f74686572732e600000d80f605468726565206461797320616e642054776f206e696768747320617420466162756c6f757320486f6f6b2049736c616e6421600000",
+      "desc": "The prize ticket's Look at (object 354, won in room 33 on Phatt, carried to every island): the original prints getString(43), which room 33's LS_209 fills by Var[547] (1 circus ticket, 2 Hook Island weekend). The string store is not saved and is cleared at boot, so after a cart swap or a load Guybrush said nothing (and 43 is the first string the 112 B store evicts). The handler now prints the same line itself by the saved Var[547]: if (Var[547] == 1) the circus line, else the Hook Island line, both copied byte for byte from LS_209. The handler is the file's last, so only the size word and its own bytes change. docs/plans/plan_mi2_hub_carts.md 5.5."
+    },
+    {
+      "file": "LF_060/RO/scripts/LS_207.dmp",
+      "find_hex": "d40040686f6c6500",
+      "replace_hex": "1805008080808080",
+      "count": 1,
+      "desc": "Big tree (room 60): LS_207, run on entry, renames every hole 668..673: plank/oar/reinforced oar when one is in it, else hole. The hole call is replaced by a jump over it (filler breakHeres, never run). On entry an empty hole already has its own name (a room change drops room objects' renames; a load restores the saved ones), and the six renames overflowed MI2's 255 B setObjectName table, which carried items fill (game/name_override.s): the holes evicted each other and a planted plank showed as 'hole'. Retire with a bigger table, or one that treats a rename to the object's own name as a removal."
+    },
+    {
+      "file": "LF_080/RO/scripts/EN.dmp",
+      "find_hex": "1a00402a00",
+      "replace_hex": "1a00400800",
+      "count": 1,
+      "desc": "Bone song (room 80): the verse block's x, Local[0] = 42 -> 8. In the proportional UI font (game.json ui_font) the longest line, \"The head bone is connected to the head bone.\", is 156 fat px: from x 42 (cell 5) it ran 16 px off the right edge, from x 8 (cell 1) it ends at 160. The verse headers and lines all use Local[0]."
+    },
+    {
+      "file": "LF_027/SC_048.dmp",
+      "find_hex": "1108ff1108f5",
+      "replace_hex": "1108f51108ff",
+      "count": 1,
+      "desc": "Phatt arrest (room 27): the guard's animateCostume(8,255) stop then (8,245) turn, swapped to turn then stop. SCUMM64 keeps one pending stop and a later animate in the same tick clears it (vm_rom.c OP_ANIMCOSTUME), so the guard walked to the end of the path (x 14) and the ego, clamped at x 16, never passed him: the getActorX(ego) < Local[1] loop hung. Same effect as the original order: he turns and stands. Retire when a stop survives a later animate (docs/known_limitations.md)."
+    },
+    {
+      "file": "LF_004/SC_001.dmp",
+      "find_hex": "480040000013003303",
+      "replace_hex": "480040ff7f13003303",
+      "count": 1,
+      "desc": "Skip SC_130 (room 108: the copy-protection wheel and difficulty choice). 'if (Local[0] == 0)' becomes 'if (Local[0] == 32767)': same length, still decodes. Local[0] stays 0, so SC_1 goes on to SC_92 in regular mode (Bit[567] and Var[98] are already 0)."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "055f04020200",
+      "replace_hex": "055f04020000",
+      "count": 1,
+      "desc": "Credits picture 1119: state 2 is its all-background erase image; .objimg has one image per object, so erase with state 0."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "056004020200",
+      "replace_hex": "056004020000",
+      "count": 1,
+      "desc": "Credits picture 1120: state 2 is its all-background erase image; .objimg has one image per object, so erase with state 0."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "056104020200",
+      "replace_hex": "056104020000",
+      "count": 1,
+      "desc": "Credits picture 1121: state 2 is its all-background erase image; .objimg has one image per object, so erase with state 0."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "055c04020200",
+      "replace_hex": "055c04020000",
+      "count": 1,
+      "desc": "Credits picture 1116: state 2 is its all-background erase image; .objimg has one image per object, so erase with state 0."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "055d04020200",
+      "replace_hex": "055d04020000",
+      "count": 1,
+      "desc": "Credits picture 1117: state 2 is its all-background erase image; .objimg has one image per object, so erase with state 0."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "055e04020200",
+      "replace_hex": "055e04020000",
+      "count": 1,
+      "desc": "Credits picture 1118: state 2 is its all-background erase image; .objimg has one image per object, so erase with state 0."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "056204020200",
+      "replace_hex": "056204020000",
+      "count": 1,
+      "desc": "Credits picture 1122: state 2 is its all-background erase image; .objimg has one image per object, so erase with state 0."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "056304020200",
+      "replace_hex": "056304020000",
+      "count": 1,
+      "desc": "Credits picture 1123: state 2 is its all-background erase image; .objimg has one image per object, so erase with state 0."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "056404020200",
+      "replace_hex": "056404020000",
+      "count": 1,
+      "desc": "Credits picture 1124: state 2 is its all-background erase image; .objimg has one image per object, so erase with state 0."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "056b04020200",
+      "replace_hex": "056b04020000",
+      "count": 1,
+      "desc": "Credits picture 1131: state 2 is its all-background erase image; .objimg has one image per object, so erase with state 0."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "056c04020200",
+      "replace_hex": "056c04020000",
+      "count": 1,
+      "desc": "Credits picture 1132: state 2 is its all-background erase image; .objimg has one image per object, so erase with state 0."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "056d04020200",
+      "replace_hex": "056d04020000",
+      "count": 1,
+      "desc": "Credits picture 1133: state 2 is its all-background erase image; .objimg has one image per object, so erase with state 0."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "056804020200",
+      "replace_hex": "056804020000",
+      "count": 1,
+      "desc": "Credits picture 1128: state 2 is its all-background erase image; .objimg has one image per object, so erase with state 0."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "056904020200",
+      "replace_hex": "056904020000",
+      "count": 1,
+      "desc": "Credits picture 1129: state 2 is its all-background erase image; .objimg has one image per object, so erase with state 0."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "056a04020200",
+      "replace_hex": "056a04020000",
+      "count": 1,
+      "desc": "Credits picture 1130: state 2 is its all-background erase image; .objimg has one image per object, so erase with state 0."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "056504020200",
+      "replace_hex": "056504020000",
+      "count": 1,
+      "desc": "Credits picture 1125: state 2 is its all-background erase image; .objimg has one image per object, so erase with state 0."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "056604020200",
+      "replace_hex": "056604020000",
+      "count": 1,
+      "desc": "Credits picture 1126: state 2 is its all-background erase image; .objimg has one image per object, so erase with state 0."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "056704020200",
+      "replace_hex": "056704020000",
+      "count": 1,
+      "desc": "Credits picture 1127: state 2 is its all-background erase image; .objimg has one image per object, so erase with state 0."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "2c0e01000001b30001b200ff",
+      "replace_hex": "3f1000880000c7009f000080",
+      "count": 1,
+      "desc": "Credits: the previous text block is erased by a palette fade the C64 cannot do. This CursorCommand (charset colours, dropped by the converter) becomes drawBox(16,136,199,159,0) over that block + breakHere."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "2c0e010000015f00015e00ff",
+      "replace_hex": "3f0800200000cf007f000080",
+      "count": 1,
+      "desc": "Credits: the previous text block is erased by a palette fade the C64 cannot do. This CursorCommand (charset colours, dropped by the converter) becomes drawBox(8,32,207,127,0) over that block + breakHere."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "2c0e01000001b50001b400ff",
+      "replace_hex": "3f48003800001f0167000080",
+      "count": 1,
+      "desc": "Credits: the previous text block is erased by a palette fade the C64 cannot do. This CursorCommand (charset colours, dropped by the converter) becomes drawBox(72,56,287,103,0) over that block + breakHere."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "2c0e010000016100016000ff",
+      "replace_hex": "3f58002000002f017f000080",
+      "count": 1,
+      "desc": "Credits: the previous text block is erased by a palette fade the C64 cannot do. This CursorCommand (charset colours, dropped by the converter) becomes drawBox(88,32,303,127,0) over that block + breakHere."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "2c0e01000001b70001b600ff",
+      "replace_hex": "3f00006800001f01bf000080",
+      "count": 1,
+      "desc": "Credits: the previous text block is erased by a palette fade the C64 cannot do. This CursorCommand (charset colours, dropped by the converter) becomes drawBox(0,104,287,191,0) over that block + breakHere."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "2c0e01000001b90001b800ff",
+      "replace_hex": "3f880018000027012f000080",
+      "count": 1,
+      "desc": "Credits: the previous text block is erased by a palette fade the C64 cannot do. This CursorCommand (charset colours, dropped by the converter) becomes drawBox(136,24,295,47,0) over that block + breakHere."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "2c0e01000001bb0001ba00ff",
+      "replace_hex": "3f10003000002f015f000080",
+      "count": 1,
+      "desc": "Credits: the previous text block is erased by a palette fade the C64 cannot do. This CursorCommand (charset colours, dropped by the converter) becomes drawBox(16,48,303,95,0) over that block + breakHere."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "2c0e010000016300016200ff",
+      "replace_hex": "3f00002000003f0177000080",
+      "count": 1,
+      "desc": "Credits: the previous text block is erased by a palette fade the C64 cannot do. This CursorCommand (charset colours, dropped by the converter) becomes drawBox(0,32,319,119,0) over that block + breakHere."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "2c0e01000001bd0001bc00ff",
+      "replace_hex": "3f48006000003701a7000080",
+      "count": 1,
+      "desc": "Credits: the previous text block is erased by a palette fade the C64 cannot do. This CursorCommand (charset colours, dropped by the converter) becomes drawBox(72,96,311,167,0) over that block + breakHere."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "2c0e010000016700016600ff",
+      "replace_hex": "3f18007800002f019f000080",
+      "count": 1,
+      "desc": "Credits: the previous text block is erased by a palette fade the C64 cannot do. This CursorCommand (charset colours, dropped by the converter) becomes drawBox(24,120,303,159,0) over that block + breakHere."
+    },
+    {
+      "file": "LF_103/SC_052.dmp",
+      "find_hex": "2c0e01000001bf0001be00ff",
+      "replace_hex": "3f3800280000af003f000080",
+      "count": 1,
+      "desc": "Credits: the previous text block is erased by a palette fade the C64 cannot do. This CursorCommand (charset colours, dropped by the converter) becomes drawBox(56,40,175,63,0) over that block + breakHere."
+    },
+    {
+      "file": "LF_004/SC_001.dmp",
+      "find_hex": "1a55020100",
+      "replace_hex": "1a55020000",
+      "count": 1,
+      "desc": "Var[597] = 0: the scripts' own no-music timing. At 1 they poll the running sound (always done here, soundKludge is dropped) and skip the fallback delay, so SC_93's Part One title flashed for 2 s instead of delay(300)."
+    },
+    {
+      "file": "LF_079/RO/scripts/LS_211.dmp",
+      "find_hex": "ac034001a60081180202ff5a03400700840440034011003a03400c00",
+      "replace_hex": "ac034001530081180202ff5a03400400840440034011003a03400600",
+      "count": 1,
+      "desc": "Room 79 (torture chamber), the spit's bounce off the pan onto Wally: LS_211 waits until the spit's x is inside [166 + Var[536] - 5, 166 + Var[536] + 7] (Var[536] = Wally's sway). 166/7/12 are SCUMM px against getActorX(9) in SCUMM64 half px, so the window was never reached and the cutscene hung. Halved: 83, +4, -6 (the sway stays in SCUMM px: a pixel or two wider, re-tested every frame)."
+    }
+  ],
+  "stateful_pins": {"objects": [667, 674, 302, 303, 304], "id_runs": [[667, 674], [302, 304]], "_note": "Each id_runs entry gets one consecutive block of compact ids (gen_object_defs_wholegame.assign_shared_ids). 667 is the ground below room 60's holes 668..673; LS_205/LS_206 step Var[163] through that run and order it (Local[0] < 668, Local[1]++), and LS_201 reads the state of the hole next to the clicked one (673 + 1 = 674). 302..304 are the three library books: rooms 21, 28, 30 and 43 step through them by owner, order them (302 < id < 305) and index array 334 by id - 302. 305 is only their bound in those scripts (object_literals maps it to 302's id + 3); it needs no id of its own, and Phatt has no id to spare."},
+  "class_pins": [
+    {"obj": 266, "class": 5, "var": 45, "bit": 15,
+     "_note": "Phatt fisherman (room 28): LS_201 grants class 5 (person) when Guybrush takes the fishing bet, and SC_022 (Give hover) / SC_002 (Give dispatch) test it through a variable object, so class_alloc never gave the pair a runtime bit and the grant was dropped: he never showed as a Give target. Pinned to the first slot past the last allocated one, so no other pair's bit moves."},
+    {"obj": 182, "class": 19, "var": 46, "bit": 0, "_note": "Scabb crypt coffins (room 18): Look at marks the coffin as read (LS_200 setClass(Local[1],[19])) and Open (LS_201) requires the mark (classOfIs(Local[1],[19])), both through a variable object, so class_alloc never gave the pairs a runtime bit: the mark was dropped and every coffin answered 'I'm not opening up one of these without good reason!'. Pinned to the next free slots after the fisherman, so no other pair's bit moves."},
+    {"obj": 183, "class": 19, "var": 46, "bit": 1},
+    {"obj": 184, "class": 19, "var": 46, "bit": 2},
+    {"obj": 185, "class": 19, "var": 46, "bit": 3},
+    {"obj": 186, "class": 19, "var": 46, "bit": 4},
+    {"obj": 169, "class": 6, "var": 46, "bit": 5, "_note": "Scabb graves (room 17): reading a tombstone (LS_201 setClass(VAR_ME,[6]), a variable object) marks it, and the graves 173/174 test 169/170 to pick their digging line; the mark had no runtime bit."},
+    {"obj": 170, "class": 6, "var": 46, "bit": 6},
+    {"obj": 30, "class": 6, "var": 46, "bit": 7, "_note": "Locks set by name but tested only through a variable object. Door 30 (Scabb beach shack, room 4): Rapp's key (198) clears class 6 and runs Open, which is SC_025's classOfIs(Local[0],[6]); with no runtime bit the unlock was dropped and the door stayed locked. Archways 731/732 (LeChuck's fortress, room 72): set by room 71 EN and swapped by room 72 LS_202 through Local[0]/Local[1], tested there through Local[0]."},
+    {"obj": 731, "class": 6, "var": 46, "bit": 8},
+    {"obj": 732, "class": 6, "var": 46, "bit": 9}
+  ],
+  "static_object_classes": {
+    "_note": "build_class_table.py: classes baked into an object's ROM row. Only for a class a script grants once and never takes back, through a variable object class_alloc cannot key, that matters only after the grant. Jojo (89): his pickup (room 9 LS_223) runs setClass(VAR_ME, [130, 5]); class 2 is the 'use on' preposition SC_008 walks, so without it Use Jojo never asked for a second object (pump). The 5-clear (person) is left out: it only affects Jojo in the inventory, where nothing tests it.",
+    "89": [2]
+  },
+  "global_script_replacements": {},
+  "global_script_patches": [],
+  "global_script_appends": [
+    {"script": 97, "unless": ["phatt_boot", "booty_boot", "finale_boot"], "anchor_hex": "0a1406006217", "count": 1, "_note": "Hub travel (docs/plans/plan_mi2_hub_carts.md 4), as MI1's seams: a trip off this cart saves to slot 9, verifies with a probe, and asks for the other cart. Var[95]/[96] save mailbox, Var[97] the destination. Each cart compares against its own island's map object.", "messages": ["Please put a formatted save disk in drive 8.", "Your game has been saved.", "Insert the cartridge for that island, then switch your C64 off and on."], "code": [10, 20, 6, 0, 98, 23, 11, 0, 16, 13, 3, 32, 4, {"to_hex": "62d062cf6a"}, 11, 0, 21, 97, 104, 16, 255, 0, 21, 96, 16, 137, 0, 10, 97, 16, 13, 3, 32, 16, 9, 0, 29, 44, 21, 95, 128, 10, 96, 16, 255, 0, 32, 4, {"jr": 41}, 10, 96, 3, {"jr": 66}, 80, {"msg": 0}, 174, 1, 46, 150, 0, 24, {"jr": 20}, 16, 255, 0, 21, 96, 16, 201, 0, 10, 97, 16, 13, 3, 32, 16, 9, 0, 29, 44, 21, 95, 128, 10, 96, 16, 255, 0, 32, 4, {"jr": 87}, 10, 96, 4, {"jr": 56}, 64, 80, {"msg": 1}, 174, 1, 80, {"msg": 2}, 174, 1, 46, 30, 0, 24, {"jr": 107}], "desc": "Scabb cart: SC_97 prologue"},
+    {"script": 97, "unless": ["phatt_boot", "booty_boot", "finale_boot"], "anchor_hex": "0a94038300", "count": 1, "_note": "docs/plans/plan_mi2_hub_carts.md 3.1: the 'meanwhile' scenes SC_103..106 play in LeChuck's rooms 68/70/72/73/74, which Phatt and Booty carry and Scabb does not. SC_97 plays Var[533]'s scene on whatever cart the sail lands on; on Scabb this jumps over that block (LDG Var[533]; JZ ... to the if (Bit[366]) after it), so the scene stays pending in Var[533], rides the next trip's save and plays on Phatt or Booty. Before this the first map piece's scene played on Booty with no room: a black screen.", "messages": [], "code": [24, {"to_hex": "0ad21040000103"}], "desc": "Scabb cart: SC_97 meanwhile-scene gate"},
+    {"script": 97, "when": "booty_boot", "anchor_hex": "0a94038300", "count": 1, "_note": "As the Scabb gate (above), for the scenes whose rooms Booty has no room for: Booty carries 68, 72 (pseudo 130) and 73, so it plays SC_103 and SC_105 and leaves SC_104 (dock 70) and SC_106 (office 74) pending for Phatt, which carries all five rooms.", "messages": [], "code": [10, 148, 16, 103, 0, 32, 4, {"after_anchor": 1}, 10, 148, 16, 105, 0, 32, 4, {"after_anchor": 1}, 24, {"to_hex": "0ad21040000103"}], "desc": "Booty cart: SC_97 meanwhile-scene gate"},
+    {"script": 97, "when": "phatt_boot", "anchor_hex": "0a1406006217", "count": 1, "messages": ["Please put a formatted save disk in drive 8.", "Your game has been saved.", "Insert the cartridge for that island, then switch your C64 off and on."], "code": [10, 20, 6, 0, 98, 23, 11, 0, 16, 15, 3, 32, 4, {"to_hex": "62d062cf6a"}, 11, 0, 21, 97, 104, 16, 255, 0, 21, 96, 16, 137, 0, 10, 97, 16, 13, 3, 32, 16, 9, 0, 29, 44, 21, 95, 128, 10, 96, 16, 255, 0, 32, 4, {"jr": 41}, 10, 96, 3, {"jr": 66}, 80, {"msg": 0}, 174, 1, 46, 150, 0, 24, {"jr": 20}, 16, 255, 0, 21, 96, 16, 201, 0, 10, 97, 16, 13, 3, 32, 16, 9, 0, 29, 44, 21, 95, 128, 10, 96, 16, 255, 0, 32, 4, {"jr": 87}, 10, 96, 4, {"jr": 56}, 64, 80, {"msg": 1}, 174, 1, 80, {"msg": 2}, 174, 1, 46, 30, 0, 24, {"jr": 107}], "desc": "Phatt cart: SC_97 prologue"},
+    {"script": 1, "when": "phatt_boot", "anchor_hex": "0b0010000021", "count": 1, "_note": "Phatt boot (docs/plans/plan_mi2_hub_carts.md 7.1, 9): past SC_1's setup, state-only load of the travel save in slot 9. Loaded: delete it ($29: the trip is used up), back on the map (SC_110 sails across it; room 82's entry saves the verbs and its exit restores them) and resume the voyage. 'No device' (a drive still waking, or none): print, wait, retry. Anything else: the boot load menu ($10, load row only); after a load the saved room is pending, so start what SC_16(2) restarts (SC_9 inventory, SC_22 hover/sentence loop) and stop. Source with labels: tools/games/mi2_handshakes.py.", "messages": ["Switch on disk drive 8, then wait a moment."], "code": [16, 255, 0, 21, 96, 16, 105, 0, 21, 95, 128, 10, 96, 16, 255, 0, 32, 4, {"jr": 10}, 10, 96, 3, {"jr": 74}, 10, 96, 16, 1, 0, 32, 3, {"jr": 44}, 80, {"msg": 0}, 174, 1, 46, 150, 0, 24, {"jr": 0}, 16, 255, 0, 21, 96, 16, 16, 0, 21, 95, 128, 10, 96, 16, 255, 0, 32, 4, {"jr": 54}, 10, 96, 4, {"jr": 44}, 43, 9, 43, 22, 160, 104, 16, 255, 0, 21, 96, 16, 41, 0, 21, 95, 128, 10, 96, 16, 255, 0, 32, 4, {"jr": 85}, 48, 82, 255, 255, 255, 255, 10, 97, 21, 20, 16, 0, 0, 21, 21, 16, 0, 0, 21, 97, 98, 97, 43, 97, 160], "desc": "Phatt cart: SC_1 handshake"},
+    {"script": 97, "when": "booty_boot", "anchor_hex": "0a1406006217", "count": 1, "messages": ["Please put a formatted save disk in drive 8.", "Your game has been saved.", "Insert the cartridge for that island, then switch your C64 off and on."], "code": [10, 20, 6, 0, 98, 23, 11, 0, 16, 14, 3, 32, 4, {"to_hex": "62d062cf6a"}, 11, 0, 21, 97, 104, 16, 255, 0, 21, 96, 16, 137, 0, 10, 97, 16, 13, 3, 32, 16, 9, 0, 29, 44, 21, 95, 128, 10, 96, 16, 255, 0, 32, 4, {"jr": 41}, 10, 96, 3, {"jr": 66}, 80, {"msg": 0}, 174, 1, 46, 150, 0, 24, {"jr": 20}, 16, 255, 0, 21, 96, 16, 201, 0, 10, 97, 16, 13, 3, 32, 16, 9, 0, 29, 44, 21, 95, 128, 10, 96, 16, 255, 0, 32, 4, {"jr": 87}, 10, 96, 4, {"jr": 56}, 64, 80, {"msg": 1}, 174, 1, 80, {"msg": 2}, 174, 1, 46, 30, 0, 24, {"jr": 107}], "desc": "Booty cart: SC_97 prologue"},
+    {"script": 1, "when": "booty_boot", "anchor_hex": "0b0010000021", "count": 1, "_note": "Booty boot (docs/plans/plan_mi2_hub_carts.md 7.1, 9): past SC_1's setup, state-only load of the travel save in slot 9. Loaded: delete it ($29: the trip is used up), back on the map (SC_110 sails across it; room 82's entry saves the verbs and its exit restores them) and resume the voyage. 'No device' (a drive still waking, or none): print, wait, retry. Anything else: the boot load menu ($10, load row only); after a load the saved room is pending, so start what SC_16(2) restarts (SC_9 inventory, SC_22 hover/sentence loop) and stop. Source with labels: tools/games/mi2_handshakes.py.", "messages": ["Switch on disk drive 8, then wait a moment."], "code": [16, 255, 0, 21, 96, 16, 105, 0, 21, 95, 128, 10, 96, 16, 255, 0, 32, 4, {"jr": 10}, 10, 96, 3, {"jr": 74}, 10, 96, 16, 1, 0, 32, 3, {"jr": 44}, 80, {"msg": 0}, 174, 1, 46, 150, 0, 24, {"jr": 0}, 16, 255, 0, 21, 96, 16, 16, 0, 21, 95, 128, 10, 96, 16, 255, 0, 32, 4, {"jr": 54}, 10, 96, 4, {"jr": 44}, 43, 9, 43, 22, 160, 104, 16, 255, 0, 21, 96, 16, 41, 0, 21, 95, 128, 10, 96, 16, 255, 0, 32, 4, {"jr": 85}, 48, 82, 255, 255, 255, 255, 10, 97, 21, 20, 16, 0, 0, 21, 21, 16, 0, 0, 21, 97, 98, 97, 43, 97, 160], "desc": "Booty cart: SC_1 handshake"},
+    {"script": 1, "when": "finale_boot", "anchor_hex": "0b0010000021", "count": 1, "_note": "Finale boot (docs/plans/plan_mi2_hub_carts.md 10.2): past SC_1's setup, state-only load of the Part III seam's travel save in slot 9. Loaded and bound for the Finale (Var[97] = 99): delete it ($29), re-record the class-24 bits Finale objects share with island-only objects (each to its own DOBJ starting value), start SC_9 and SC_22 as SC_16(2) does and play SC_050 (the Part III card and the crate's arrival at LeChuck's). A save bound elsewhere, or anything but 'no device': the boot load menu ($10). 'No device': print, wait, retry. A boot parameter (the developers' warp codes, tools/emulator/boot_warp.py) falls back into SC_1, so Part 4 can be reached directly. Source with labels: tools/games/mi2_handshakes.py.", "messages": ["Switch on disk drive 8, then wait a moment."], "code": [11, 0, 16, 0, 0, 33, 3, {"jr": 18}, 11, 0, 16, 0, 0, 33, 24, {"after_anchor": 1}, 16, 255, 0, 21, 96, 16, 105, 0, 21, 95, 128, 10, 96, 16, 255, 0, 32, 4, {"jr": 28}, 10, 96, 3, {"jr": 62}, 10, 96, 16, 1, 0, 32, 3, {"jr": 926}, 80, {"msg": 0}, 174, 1, 46, 150, 0, 24, {"jr": 18}, 10, 97, 16, 99, 0, 32, 3, {"jr": 926}, 104, 16, 255, 0, 21, 96, 16, 41, 0, 21, 95, 128, 10, 96, 16, 255, 0, 32, 4, {"jr": 82}, 16, 0, 0, 21, 97, 7, 29, 4, 255, 7, 32, 4, 255, 7, 203, 0, 255, 7, 50, 4, 255, 7, 196, 0, 255, 7, 135, 4, 255, 7, 26, 0, 1, 50, 26, 15, 7, 35, 0, 0, 50, 35, 15, 7, 57, 0, 0, 50, 57, 15, 7, 161, 0, 0, 50, 161, 15, 7, 27, 0, 0, 50, 27, 15, 7, 40, 0, 0, 50, 40, 15, 7, 41, 0, 0, 50, 41, 15, 7, 42, 0, 0, 50, 42, 15, 7, 43, 0, 0, 50, 43, 15, 7, 44, 0, 0, 50, 44, 15, 7, 46, 0, 0, 50, 46, 15, 7, 91, 0, 0, 50, 91, 15, 7, 92, 0, 1, 50, 92, 15, 7, 47, 0, 0, 50, 47, 15, 7, 94, 0, 0, 50, 94, 15, 7, 48, 0, 0, 50, 48, 15, 7, 58, 0, 0, 50, 58, 15, 7, 162, 0, 1, 50, 162, 15, 7, 163, 0, 1, 50, 163, 15, 7, 164, 0, 1, 50, 164, 15, 7, 70, 0, 0, 50, 70, 15, 7, 59, 0, 0, 50, 59, 15, 7, 165, 0, 0, 50, 165, 15, 7, 60, 0, 0, 50, 60, 15, 7, 61, 0, 0, 50, 61, 15, 7, 62, 0, 0, 50, 62, 15, 7, 63, 0, 0, 50, 63, 15, 7, 103, 0, 0, 50, 103, 15, 7, 64, 0, 0, 50, 64, 15, 7, 65, 0, 0, 50, 65, 15, 7, 67, 0, 0, 50, 67, 15, 7, 69, 0, 0, 50, 69, 15, 7, 71, 0, 0, 50, 71, 15, 7, 72, 0, 0, 50, 72, 15, 7, 182, 0, 0, 50, 182, 15, 7, 199, 0, 0, 50, 199, 15, 7, 22, 0, 0, 50, 22, 15, 7, 23, 0, 0, 50, 23, 15, 7, 87, 0, 0, 50, 87, 15, 7, 88, 0, 0, 50, 88, 15, 7, 90, 0, 0, 50, 90, 15, 7, 100, 0, 0, 50, 100, 15, 7, 108, 0, 0, 50, 108, 15, 7, 120, 0, 0, 50, 120, 15, 7, 121, 0, 0, 50, 121, 15, 7, 131, 0, 0, 50, 131, 15, 7, 144, 0, 0, 50, 144, 15, 7, 166, 0, 0, 50, 166, 15, 7, 167, 0, 0, 50, 167, 15, 7, 168, 0, 0, 50, 168, 15, 7, 169, 0, 0, 50, 169, 15, 7, 170, 0, 0, 50, 170, 15, 7, 171, 0, 0, 50, 171, 15, 7, 172, 0, 0, 50, 172, 15, 7, 173, 0, 0, 50, 173, 15, 7, 174, 0, 0, 50, 174, 15, 7, 175, 0, 0, 50, 175, 15, 7, 176, 0, 0, 50, 176, 15, 7, 177, 0, 0, 50, 177, 15, 7, 178, 0, 0, 50, 178, 15, 7, 200, 0, 0, 50, 200, 15, 7, 201, 0, 0, 50, 201, 15, 7, 202, 0, 0, 50, 202, 15, 7, 203, 0, 0, 50, 203, 15, 7, 125, 0, 0, 50, 125, 15, 7, 126, 0, 0, 50, 126, 15, 7, 127, 0, 0, 50, 127, 15, 7, 204, 0, 0, 50, 204, 15, 7, 205, 0, 0, 50, 205, 15, 7, 206, 0, 0, 50, 206, 15, 7, 207, 0, 0, 50, 207, 15, 7, 208, 0, 0, 50, 208, 15, 7, 209, 0, 0, 50, 209, 15, 7, 136, 0, 0, 50, 136, 15, 7, 210, 0, 0, 50, 210, 15, 7, 211, 0, 0, 50, 211, 15, 7, 212, 0, 0, 50, 212, 15, 7, 213, 0, 0, 50, 213, 15, 7, 214, 0, 0, 50, 214, 15, 7, 215, 0, 0, 50, 215, 15, 7, 216, 0, 0, 50, 216, 15, 7, 217, 0, 0, 50, 217, 15, 7, 218, 0, 0, 50, 218, 15, 7, 219, 0, 0, 50, 219, 15, 7, 220, 0, 0, 50, 220, 15, 7, 221, 0, 0, 50, 221, 15, 7, 222, 0, 0, 50, 222, 15, 7, 223, 0, 0, 50, 223, 15, 7, 224, 0, 0, 50, 224, 15, 7, 153, 0, 0, 50, 153, 15, 7, 154, 0, 0, 50, 154, 15, 7, 155, 0, 0, 50, 155, 15, 7, 156, 0, 0, 50, 156, 15, 7, 157, 0, 0, 50, 157, 15, 7, 225, 0, 0, 50, 225, 15, 7, 226, 0, 0, 50, 226, 15, 7, 227, 0, 0, 50, 227, 15, 7, 228, 0, 0, 50, 228, 15, 7, 180, 0, 0, 50, 180, 15, 7, 181, 0, 0, 50, 181, 15, 7, 183, 0, 0, 50, 183, 15, 7, 184, 0, 0, 50, 184, 15, 7, 185, 0, 0, 50, 185, 15, 7, 186, 0, 0, 50, 186, 15, 7, 187, 0, 0, 50, 187, 15, 7, 188, 0, 0, 50, 188, 15, 7, 189, 0, 0, 50, 189, 15, 7, 191, 0, 0, 50, 191, 15, 7, 192, 0, 0, 50, 192, 15, 7, 193, 0, 0, 50, 193, 15, 7, 194, 0, 0, 50, 194, 15, 7, 195, 0, 0, 50, 195, 15, 7, 196, 0, 0, 50, 196, 15, 7, 197, 0, 0, 50, 197, 15, 43, 9, 43, 22, 43, 50, 160, 16, 255, 0, 21, 96, 16, 16, 0, 21, 95, 128, 10, 96, 16, 255, 0, 32, 4, {"jr": 936}, 10, 96, 4, {"jr": 926}, 43, 9, 43, 22, 160], "desc": "Finale cart: SC_1 handshake"},
+    {"script": 50, "unless": ["phatt_boot", "booty_boot", "finale_boot"], "anchor_hex": "0a1406001003", "count": 1, "desc": "Scabb cart: SC_050 Part III seam", "_note": "docs/plans/plan_mi2_hub_carts.md 10.2: SC_050 (started by room 20's LS_211 once the crate leaves the swamp) is the Part III card and the crate's arrival at LeChuck's, all on the Finale cart. On Scabb its first bytes jump here: Var[97] = 99 (bound for the Finale; Phatt/Booty treat it as a trip that is not theirs, re-save it and ask for another cart), save to slot 9, verify with a probe, then ask for the Finale cartridge and wait. The Finale's SC_1 handshake loads it and plays SC_050 from the start (it takes no args). Source with labels: tools/games/mi2_handshakes.py.", "messages": ["Please put a formatted save disk in drive 8.", "Your game has been saved.", "Part III continues on the Finale cartridge. Insert it, then switch your C64 off and on."], "code": [104, 50, 200, 0, 50, 22, 0, 50, 23, 0, 50, 27, 0, 50, 136, 0, 16, 99, 0, 21, 97, 16, 255, 0, 21, 96, 16, 137, 0, 21, 95, 128, 10, 96, 16, 255, 0, 32, 4, {"jr": 31}, 10, 96, 3, {"jr": 56}, 80, {"msg": 0}, 174, 1, 46, 150, 0, 24, {"jr": 21}, 16, 255, 0, 21, 96, 16, 201, 0, 21, 95, 128, 10, 96, 16, 255, 0, 32, 4, {"jr": 66}, 10, 96, 4, {"jr": 21}, 64, 80, {"msg": 1}, 174, 1, 80, {"msg": 2}, 174, 1, 46, 30, 0, 24, {"jr": 90}]},
+    {"script": 153, "when": "finale_boot", "anchor_hex": "ae01a0", "count": 1, "desc": "Finale cart: LeChuck's tunnel encounter window", "_note": "SC_153 is LeChuck's line when he catches Guybrush in the Dinky tunnels (room 93); SC_154 teleports Guybrush as soon as it ends, and the line is the player's only window to act (the voodoo doll). By ScummVM's timing (60 + len * VAR_CHARINC, VAR_CHARINC = 3 from SC_001's text speed 6) that is about 3 s; it proved too short to make a selection. After the line: delay(180), about 3 s more, the player still free to act.", "messages": [], "code": [174, 1, 46, 180, 0, 160]},
+    {"script": 1, "unless": ["phatt_boot", "booty_boot", "finale_boot"], "anchor_hex": "0b0010000021", "count": 1, "desc": "Scabb cart: SC_1 handshake", "_note": "Boot (docs/plans/plan_mi2_hub_carts.md 7.1, 9): probe slot 0, where a trip to Scabb saves. A drive still waking answers 'no device', so retry that for a few seconds (Var[97] counts, it is 0 at boot); still no device: back into SC_1, a new game. A trip: state-only load, delete slot 0 ($20) so the next power-on is not the same trip, and resume the voyage, as on Phatt. Anything else (no disk, no file, another game's save): the boot load menu with New game ($11). New game (answer 9) falls back into SC_1; a load starts SC_9 and SC_22 as SC_16(2) does and stops. The anchor's own bytes are replayed before falling back. Source with labels: tools/games/mi2_handshakes.py.", "code": [16, 255, 0, 21, 96, 16, 192, 0, 21, 95, 128, 10, 96, 16, 255, 0, 32, 4, {"jr": 10}, 10, 96, 16, 1, 0, 32, 3, {"jr": 52}, 10, 97, 16, 4, 0, 34, 3, {"jr": 172}, 10, 97, 16, 1, 0, 27, 21, 97, 46, 60, 0, 24, {"jr": 0}, 10, 96, 4, {"jr": 128}, 16, 255, 0, 21, 96, 16, 96, 0, 21, 95, 128, 10, 96, 16, 255, 0, 32, 4, {"jr": 67}, 10, 96, 4, {"jr": 172}, 104, 16, 255, 0, 21, 96, 16, 32, 0, 21, 95, 128, 10, 96, 16, 255, 0, 32, 4, {"jr": 93}, 48, 82, 255, 255, 255, 255, 10, 97, 21, 20, 16, 0, 0, 21, 21, 16, 0, 0, 21, 97, 98, 97, 43, 97, 160, 16, 0, 0, 21, 97, 16, 255, 0, 21, 96, 16, 17, 0, 21, 95, 128, 10, 96, 16, 255, 0, 32, 4, {"jr": 143}, 10, 96, 16, 9, 0, 32, 4, {"jr": 172}, 10, 96, 4, {"jr": 133}, 43, 9, 43, 22, 160, 16, 0, 0, 21, 97, 11, 0, 16, 0, 0, 33, 24, {"after_anchor": 1}]}
+  ],
+  "global_script_adopt": [],
+  "global_map": {
+    "_note": "Input of tools/convert/gen_global_map.py, which writes global_map.json (global_remap, indexed_array_map, bit_remap, bit window). Facts here were read from the scripts: docs/plans/plan_mi2_hub_carts.md section 5.6.",
+    "dead_scripts": [128, 129, 130, 131, 132, 133, 134, 135, 136, 142],
+    "_dead_scripts_note": "Copy protection in LFL 108; the SC_1 patch never starts it.",
+    "dead_ranges": {"1": [2522, 6707]},
+    "_dead_ranges_note": "SC_1's debug warp table: only reached with a boot parameter.",
+    "engine_var_limit": 100,
+    "first_free_slot": 55,
+    "low_free_slots": [10, 15, 16, 17, 18, 26, 40, 41, 46, 47],
+    "_first_free_slot_note": "Below 55 stay the v5 engine vars, used or not. low_free_slots: of those, the ones no script and no engine source touches (audited 2026-11-05: direct $CCxx uses are 0-7, 9, 14, 19, 20, 22-24, 32, 33; hooks 28-31; declared 37, 38, 52-54).",
+    "reserved_slots": [95, 96, 97, 252, 253, 254],
+    "_reserved_slots_note": "For the hub carts: save request, save result, travel destination (docs/plans/plan_mi2_hub_carts.md). 254: locals_in_globals, room 60's dance. 252, 253: single_holder_classes.",
+    "spare_slots": 0,
+    "_spare_slots_note": "Margin kept free in the table for new roles. Was 3; 248/249 went to global_space.int_scratch, 245 to global_space.string_choice.",
+    "pinned": {"20": 125, "21": 126, "71": 71},
+    "_pinned_note": "VAR_VIRT_MOUSE_X/Y: the engine's mouse mirror. 71 (VAR_GAME_LOADED): only the original SC_024 read it, and the close-up source patch drops that read; pinned so its slot is not handed to a moved scalar, which would shift 50 globals and break saves.",
+    "zero_vars": [],
+    "_zero_vars_note": "Var[22] (VAR_ROOM_RESOURCE) was here, read as 0; it moved to sink_vars (2026-11-22).",
+    "sink_vars": [8, 22, 24, 42, 43, 57, 76],
+    "_sink_vars_note": "Interpreter settings SC_1 writes and nothing in SCUMM64 reads: actor count, cutscene, restart, pause and talk-stop keys. Plus Var[22], VAR_ROOM_RESOURCE (22 itself is an arg staging slot): it shares their slot because nothing reads them and SC_1 writes them only at boot, before the first room change, after which the engine writes the loaded room there (game.json dialect.room_resource). SC_080 (the horn) chooses its line by it; read as 0 every room got 'I don't think I should use it indoors.'",
+    "dropped_vars": [469, 470, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480],
+    "_dropped_vars_note": "Read only by SetPalColor, which is dropped.",
+    "bit_arrays": {"5": 16, "16": 17, "211": 17, "228": 15, "243": 16, "311": 8, "407": 104, "615": 77, "770": 18},
+    "_bit_arrays_note": "Extents of Bit[base+i]. 5+actor; 16+dialogue row; 211/228/243+getRandom(16/14/15) room 56; 311+0..7 room 34; 407+room or getRandom(99)+1 (SC_85, SC_64); 615+0..76 room 85; 770+ SC_164.",
+    "table_arrays": {"160": 14},
+    "_table_arrays_note": "Var[160+i] stays in the table: i reaches 13 (SC_5) and scripts use these 371 times as plain scratch.",
+    "ram_arrays": [
+      {"start": 134, "words": 9},
+      {"start": 178, "words": 9},
+      {"start": 252, "words": 13},
+      {"start": 285, "words": 13, "bases": [285, 291]},
+      {"start": 312, "words": 5},
+      {"start": 330, "words": 8, "bases": [330, 334]},
+      {"start": 356, "words": 48, "bases": [356, 361, 367, 371]},
+      {"start": 406, "words": 48},
+      {"start": 499, "words": 5},
+      {"start": 553, "words": 18}
+    ],
+    "unmapped_bases": [571],
+    "_unmapped_bases_note": "Var[571+i]: SC_141's music table, dropped with its sound calls.",
+    "ram_regions": [
+      {"addr": "0x170A", "bytes": 32},
+      {"addr": "0x1DB0", "bytes": 48},
+      {"addr": "0x190E", "bytes": 98},
+      {"addr": "0x4171", "bytes": 512}
+    ],
+    "_ram_regions_note": "Below $8000, so Bank 17 reads them. MI1's insult pool, its three small arrays, and str29_buf past MI2's 14 B for the bones code (string 46) are idle in MI2. The last is reserved in MAIN after VMSTATE, only as far as used."
+  },
+  "global_constants": {
+    "_comment": "Unmapped SCUMM globals > 255 read as a constant (tools/convert/scumm2mi64/util.py _global_constants); none for this game."
+  },
+  "verb_remap": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 4,
+    "5": 5,
+    "6": 6,
+    "7": 7,
+    "8": 8,
+    "9": 9,
+    "10": 10,
+    "11": 11
+  },
+  "global_remap": {
+    "_note": "Generated: global_map.json overrides this section."
+  },
+  "indexed_array_map": {
+    "_note": "Generated: global_map.json overrides this section."
+  },
+  "synthetic_class_remap": {
+    "_note": "PROVISIONAL empty (Loom's choice). Indy3's sentence model is MI1-like (prepositions 129-132 in SC_096, VAR_SENTENCE_SCRIPT 2); whether MI1's synthetic tier applies is an M2 census question."
+  },
+  "dynamic_classes": {
+    "_note": "MI1's corroding-mug mechanism; Indy3 has none.",
+    "ram_base": "0x1DF7",
+    "obj_base": 0,
+    "obj_count": 0,
+    "class_bits": {}
+  },
+  "preposition_overlay": {
+    "_note": "PROVISIONAL: no runtime-mutated preposition classes known yet (MI1 has eight objects).",
+    "globals": []
+  },
+  "class_alloc": {
+    "var_tested_promote": {
+      "enabled": false,
+      "exclude_classes": [
+        24
+      ]
+    },
+    "retired_bits": [],
+    "game_max_bit": 799,
+    "extra_gaps": []
+  },
+  "global_registry": {
+    "_note": "No baseline collisions; Indy3 has no MI1-style safe puzzle (empty range).",
+    "baseline_remap_collisions": [],
+    "safe_puzzle_slots": [
+      0,
+      0
+    ]
+  },
+  "startobject_inline": [],
+  "dialogue_bridge": {
+    "_note": "MI2's SC_14/SC_32 have MI1's shape with renumbered globals (MI1 193/228/229 -> 175/176/177, same verbs 120..128, 109/110 and SC_32).",
+    "begin_script": 32,
+    "click_var": 175,
+    "commit_var": 100,
+    "rowcalc_var": 176,
+    "reply_var": 177,
+    "choice_verb_base": 120,
+    "page_up_verb": 109,
+    "page_down_verb": 110,
+    "sentence_chain_script": 4
+  },
+  "closeup_startscript_to_room": {},
+  "global_script_setstate": {},
+  "name_var_escapes": {},
+  "string_slots": {
+    "_note": "PROVISIONAL: no byte-array string slot yet (null = setStringChar/getStringChar dropped). Indy3 fills string 7 in SC_1 and builds strings in the diary/IQ code: census.",
+    "byte_array_slot": null,
+    "_store_note": "SCUMM string slots kept in the engine's string store (112 B packed after VMSTATE's MAIN globals, vm_main_state.s vm_str_store; it shared str29_buf with the $190E globals until 2026-11-20; oldest dropped first; not in the save vector). LOADSTR_LIT on one of these also keeps it, getString(slot) in a message reads it back ($05 template escape), copyString between two of them is OP_STR_COPY. The slots the converted messages read (map 41, casino 34/43/45, alley 34/39, tree 47/48, cards 41/42) and their copy sources (31, 32, 35).",
+    "store": [31, 32, 34, 35, 39, 41, 42, 43, 45, 47, 48],
+    "_choice_note": "A slot only ever loaded with one of a few fixed literals: loadString stores the literal's number (1..N; any other text 0) in global_space.string_choice, getStringChar reads the letter from a table generated into Bank 17 (game_limits.inc GAME_STR_CHOICE_TABLE). Saved in one table word instead of a 14-word string. String 46: SC_088 picks the bone-dance code on Booty; room 60 LS_212, room 72 LS_201/205 and room 80 EN read it. SC_128's boot \"XX\" -> 0; SC_130/136 (copy-protection dial, room 108) setStringChar it, dropped as before.",
+    "choice": {"slot": 46, "values": ["HRLPAHRLPAHRL.", "PAHLPAHRLAHRP.", "LHPRAHLPAHRPA.", "AHRLPAHRPLHPR.", "HRPAHRLPAHRPL.", "RLPHRLAHRLPAH.", "LPARLPHRLAHRP.", "RAHLPARLPHRLA."]}
+  },
+  "startscript_coord_args": {},
+  "verb_delete_text": {"11": "Walk to"},
+  "literal_compare_no_remap": {
+    "_comment": "Locals that never hold an object id. Literals below max_objects need no entry (limits.compact_identity); these compare against values above it. SC_052 Local[8] = VAR_SOUNDRESULT, SC_100 Local[0] = the parrot text's screen x.",
+    "SC_052": [8],
+    "SC_100": [0]
+  },
+  "maze_oracle": {},
+  "walkbox_layout_scripts": {},
+  "single_holder_classes": {
+    "_comment": "Class to global naming the one object in that class. Room 60: 22 = the hole holding the oar, 23 = the reinforced oar; one of each item exists.",
+    "22": 252,
+    "23": 253
+  },
+  "objid_globals": {
+    "_comment": "Room 60: Var[163]/[164] are Guybrush's position in the hole run 667..673, compared with Local[0] by order. Room 19 (Rapp's coffin, SC_099): Var[522] is the crypt coffin SC_089 picked, compared against the pool coffins 182..186 (ls.py compares pool ids for these globals).",
+    "60": [163, 164],
+    "19": [522]
+  },
+  "object_literals": {
+    "_comment": "Room 17 (graves): the tombstones 169..172 pass VAR_ME to LS_201, which compares it with raw ids (pool on Scabb). Rooms whose objects pass their own number as a LITERAL argument (the woodshop, room 15) compare raw on both sides and must NOT be listed. Room 21 (voodoo shack shelf): LS_210 answers Pick up on the jars 217..226 by comparing the clicked jar (a script argument) with raw ids; on Scabb they are pool objects, so the display model 219 never triggered 'That's just a display model!' (Bit[550]) and the Ash-2-Life conversation never opened. Room 19 (Rapp's coffin close-up): LS_202, the close-up's sentence script, sends the ashes 191..193 and the coffin 194..196 on to SC_002 and anything else back to the crypt; they are pool objects on Scabb, so the raw compares never matched. Room 60: the ground and holes. LS_205 assigns 667 and stores it in Var[163], LS_207 seeds a loop at 668, LS_208 computes (671 - 1). Also the planks 685..689: LS_208's tidy-up (skip/end) and LS_209 seed `Local[0] = 685` and setOwner it up to < 689; the seed stayed raw while the bound was remapped (689 -> 157 on Booty), one pass on a non-object. The cursor rule must not remap these again (ls.py _objlit_done). Rooms 21/28/30/43: the library books, as owner-walk seeds (Local[3] = 302), bounds (< 305) and array-334 indexes (obj - 302); every 302..305 literal in those rooms' local scripts is an object or that bound. An entry {lit, as, plus} maps lit to as's id + plus (a run's end bound). Object operands are left to their handlers. Room 18 (the crypt): the five coffins 182..186 are pool objects and every 182..186 literal in its scripts is one of them (LS_200/LS_201 compare the clicked coffin, which arrives as its runtime id; LS_202 passes 183; SC_089 stores the picked one in Var[522] as 183 or 182 + n). Room 48 (Booty's antique shop): LS_211's sale maps the display item to the carried one, `Local[0] == 525 -> Local[3] = 552; pickupObject(Local[3])`, for 547 plate, 548 wreath, 549 hat, 550 hub cap, 551 pen, 552 horn. The carried items are remapped (552 -> 146); stored as plain numbers, every purchase picked up an id with no object, and the bought item never reached the inventory. Room 79 (the torture chamber): LS_211 stores the spit's bounce target as Local[6] = 770 (balloon) or 772 (pan) and later tests Local[6] == 772, which converted as the pan's Finale id; the stored literal stayed raw, so the spit never bounced off the pan.",
+    "60": [667, 668, 669, 670, 671, 672, 673, 685, 686, 687, 688, 689],
+    "21": [302, 303, 304, {"lit": 305, "as": 302, "plus": 3}, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226],
+    "28": [302, 303, 304, {"lit": 305, "as": 302, "plus": 3}],
+    "30": [302, 303, 304, {"lit": 305, "as": 302, "plus": 3}],
+    "43": [302, 303, 304, {"lit": 305, "as": 302, "plus": 3}],
+    "18": [182, 183, 184, 185, 186],
+    "17": [169, 170, 171, 172],
+    "19": [191, 192, 193, 194, 195, 196],
+    "48": [547, 548, 549, 550, 551, 552], "79": [770, 772]
+  },
+  "sound_only_stubs": ["50.LS_212", "SC_141"],
+  "_sound_only_stubs_note": "Music sequencers that poll the sound result (Var[56]) in a loop with no yield: without iMUSE it stays 0 and the VM spins inside one tick. 50.LS_212: Stan's shop. SC_141: LeChuck's dock, started by SC_050 after the crate; it froze the end of the Part III opening.",
+  "locals_in_globals": {
+    "_comment": "room.script: local to global; a global below 256 no script uses, kept in global_map.reserved_slots. Room 60's bone dance: 336 animateCostume(Local[6]) at 8 bytes instead of 4 kept the room past its 16 KB of scripts.",
+    "60.LS_212": {"6": 254}
+  },
+  "anim_throttle": {
+    "enabled": false,
+    "default_ticks": 18,
+    "ticks": {},
+    "exclude": []
+  },
+  "literal_compare_pool_remap": {
+    "_comment": "see mi1-ega: locals holding an object id that maps to a pool id; none here"
+  },
+  "prologue_free_scripts": {
+    "_note": "Global scripts whose locals the ENGINE writes, so their argument prologue is gated on SCRIPT_ARGS_FLAG, as MI1 and Indy3: 2 = VAR_SENTENCE_SCRIPT's target (verb_dispatch.s writes Local[0..2] = verb/objA/objB from the doSentence mailbox), 3 = the chainScript target (SC_2's chainScript(3,[Local[0],Local[1]])). Without it the prologue overwrites them with stale Global[20..22] and every sentence does nothing.",
+    "2": 3,
+    "3": 2
+  },
+  "scumm_unit_x_scripts": {
+    "_comment": "Scripts whose variable walkActorTo/putActor x holds a SCUMM-scale value, converted by a runtime OP_XSCALE (scumm2mi64/ls.py _SCUMM_X_SCRIPTS; key room:script, a global script's room is its LF_ dir). 4:4 = SC_4, the input script: an empty-space click copies VAR_VIRT_MOUSE_X/Y (SCUMM px, engine-written) to Var[73]/[74] and walks the ego there (walkActorTo(VAR_EGO,Var[73],Var[74])); 4:2 = SC_2, the sentence script, walks to the same Var[73]/[74] for walk-to-mouse objects. Unscaled, the ego walked to DOUBLE the clicked x: on Phatt's mansion path (room 41) every click toward the mansion ran him the other way. These three walks are the scripts' only variable-x walk/put sites; findObject/actorFromPos read VAR_VIRT_MOUSE directly and halve on the engine side.",
+    "scripts": ["4:4", "4:2"]
+  },
+  "_global_remap_note": "Whole game: tools/convert/gen_global_map.py, from the global_map section.",
+  "label_no_bg": {"_note": "Room:script pairs whose print(254) labels draw with no black cell background (colour bit 7, gfx/proptext.s keeps the picture: it moves the cell's colour-RAM pixels to a pair value the cell does not use and gives colour RAM to the text). Only for plain backgrounds; a dithered one swallows the text (previewed: rooms 63 and 84 stay black).", "scripts": [], "_scripts_note": "80:EN (the bone song) was tried: its dithered parchment swallows the text, so it keeps the black cells until the parchment is redrawn plain (as MI1 rooms 63/84)."}
+}

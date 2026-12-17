@@ -1,0 +1,66 @@
+{
+  "_doc": "Replay facts for tools/emulator/replay_record.py / replay_play.py / replay_state.py: test configuration, moved out of game.json (plan_vanilla_and_recipes.md M4). Read only by the replay tooling, never by the engine or the converters.",
+  "_note": "Read ONLY by the replay tooling (tools/emulator/replay_record.py, replay_play.py, replay_state.py), never by the engine. Var numbers are SCUMM's (Loom remaps only 20/21/24, patches.json).",
+  "event_model": "input",
+  "boot_wait_rooms": [
+    69
+  ],
+  "boot_inputs": [
+    {
+      "area": 2,
+      "code": 0,
+      "mode": 0,
+      "cur": [
+        184,
+        120
+      ]
+    }
+  ],
+  "_boot_inputs_note": "played in a boot_wait_room before an anchor is restored: STANDARD on the proficiency screen. The boot then visits room 1, whose LS_211 binds the distaff's image verbs -- verbs are not saved, so an anchor restored without that visit has no distaff (plan_loom_ega_v3.md M10). The anchor overwrites the difficulty and the draft table afterwards",
+  "_boot_wait_rooms_note": "the proficiency screen: the boot waits here for a click with its prompt up as a message, so replay_play's reach_interactive accepts it as interactive",
+  "progress_words": [
+    {
+      "name": "draft_learned",
+      "var": 50,
+      "count": 16,
+      "stride": 2,
+      "mask": 8192,
+      "_note": "Var[50+2d] & $2000: draft d is in the book (SC_25). ScummVM gfx_gui.cpp draws the drafts from exactly these words"
+    },
+    {
+      "name": "draft_cast",
+      "var": 50,
+      "count": 16,
+      "stride": 2,
+      "mask": 16384,
+      "_note": "Var[50+2d] & $4000: draft d has been cast at least once (SC_34); the F note unlocks once Opening, Straw Into Gold and Dyeing all are"
+    },
+    {
+      "name": "note",
+      "var": 122,
+      "level": true,
+      "last": 8,
+      "_note": "Var[122]: notes the ego can play (3 at start; SC_29 raises it)"
+    }
+  ],
+  "handover_vars": [
+    {
+      "name": "draft table",
+      "first": 50,
+      "count": 32,
+      "_note": "Var[50..81]: the 16 draft words, rolled per playthrough by room 1 LS_211 (all but Opening). A recording's anchor carries them, so a single recording always replays its own roll; at a chain hand-over the next recording's table (and its learned/cast flags) is taken from its anchor"
+    }
+  ],
+  "snapshot_vars": {
+    "_note": "SC_6's double-click state: Var[105] = a click is pending, Var[12] = ticks since it (a second click counts while <= 40), Var[110]/[111] = its position (6 px / 3 px tolerance); Var[122] = notes the ego can play (3 at start, SC_29 raises it)",
+    "click_pending": 105,
+    "click_timer": 12,
+    "click_x": 110,
+    "click_y": 111,
+    "notes_known": 122
+  },
+  "world_click_areas": [
+    2
+  ],
+  "_world_click_areas_note": "SC_5 area 2 = a scene click; Loom reads the click's ROOM position from the mouse globals (Var[223]/[224]). replay_play.dispatch_input aims it at the recorded room position through the live camera. Without it, cart 2 event 298 in room 36 landed 36 units short (camera behind a lagging ego) and never reached the room 37 exit."
+}

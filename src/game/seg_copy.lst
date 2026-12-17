@@ -1,0 +1,196 @@
+ca65 V2.18 - Ubuntu 2.19-1
+Main file   : game/seg_copy.s
+Current file: game/seg_copy.s
+
+000000r 1               ; game/seg_copy.s — Assembly segment copy with inline variable substitution
+000000r 1               ;
+000000r 1               ; Replaces the C copy loop in rom_bmptext_segment().
+000000r 1               ; Copies from source to BMPTEXT_STR_BUF, handling:
+000000r 1               ;   - Stop at 0x00, 0xFF, 0xFE
+000000r 1               ;   - Word wrap at space after 25 chars (if more non-space text follows)
+000000r 1               ;   - 0x01 escape: substitute VM global value as decimal digits
+000000r 1               ;
+000000r 1               ; This performs substitution at COPY TIME so the variable value is captured
+000000r 1               ; immediately (same VM tick as the STG that set it), avoiding race conditions
+000000r 1               ; with other VM slots that might overwrite the global before render time.
+000000r 1               
+000000r 1               .export _seg_copy_src
+000000r 1               
+000000r 1               BMPTEXT_STR_BUF = $0334
+000000r 1               BUF_MAX         = 47            ; BMPTEXT_STR_MAX - 1
+000000r 1               VM_GLOBALS      = $CC20
+000000r 1               
+000000r 1               ; Working RAM ($09DE-$09E6) — safe during copy (before ROM call)
+000000r 1               SEG_DST_IDX   = $09DE          ; destination buffer index
+000000r 1               SEG_SRC_IDX   = $09DF          ; source bytes consumed (returned)
+000000r 1               SEG_TMP       = $09E0          ; current character
+000000r 1               SEG_VAL_LO    = $09E1          ; 16-bit variable value
+000000r 1               SEG_VAL_HI    = $09E2
+000000r 1               SEG_DIGIT     = $09E3          ; current digit count for repeated subtraction
+000000r 1               SEG_STARTED   = $09E4          ; leading-zero suppression flag
+000000r 1               
+000000r 1               ; ZP pointers (safe: no ROM trampoline active during copy)
+000000r 1               ZP_SRC        = $FB             ; source message pointer
+000000r 1               ZP_VAR        = $22             ; temp pointer for VM global lookup
+000000r 1               
+000000r 1               .segment "CODE"
+000000r 1               
+000000r 1               ; u8 __fastcall__ seg_copy_src(u16 src_addr)
+000000r 1               ;
+000000r 1               ; Input:  A = lo byte, X = hi byte of source pointer (src + offset)
+000000r 1               ; Output: A = number of source bytes consumed, X = 0
+000000r 1               ;         BMPTEXT_STR_BUF filled and null-terminated
+000000r 1               ;
+000000r 1               _seg_copy_src:
+000000r 1  85 FB                sta ZP_SRC
+000002r 1  86 FC                stx ZP_SRC+1
+000004r 1               
+000004r 1  A9 00                lda #0
+000006r 1  8D DF 09             sta SEG_SRC_IDX
+000009r 1  8D DE 09             sta SEG_DST_IDX
+00000Cr 1               
+00000Cr 1               @loop:
+00000Cr 1                       ; Buffer full?
+00000Cr 1  AD DE 09             lda SEG_DST_IDX
+00000Fr 1  C9 2F                cmp #BUF_MAX
+000011r 1  90 03                bcc @not_full
+000013r 1  4C rr rr             jmp @done
+000016r 1               @not_full:
+000016r 1               
+000016r 1                       ; Read source byte
+000016r 1  AC DF 09             ldy SEG_SRC_IDX
+000019r 1  B1 FB                lda (ZP_SRC),y
+00001Br 1  8D E0 09             sta SEG_TMP
+00001Er 1               
+00001Er 1                       ; Stop conditions: 0x00, 0xFE, 0xFF
+00001Er 1  F0 1F                beq @stop               ; 0x00 = end
+000020r 1  C9 FE                cmp #$FE
+000022r 1  B0 1B                bcs @stop               ; >= 0xFE covers 0xFE and 0xFF
+000024r 1               
+000024r 1                       ; Variable escape?
+000024r 1  C9 01                cmp #$01
+000026r 1  F0 2C                beq @escape
+000028r 1               
+000028r 1                       ; Word wrap: space after 25+ chars with more text following
+000028r 1  C9 20                cmp #$20
+00002Ar 1  D0 16                bne @copy_byte
+00002Cr 1  AD DF 09             lda SEG_SRC_IDX
+00002Fr 1  C9 19                cmp #25
+000031r 1  90 0F                bcc @copy_byte          ; i < 25, just copy
+000033r 1                       ; Peek at next byte
+000033r 1  AC DF 09             ldy SEG_SRC_IDX
+000036r 1  C8                   iny
+000037r 1  B1 FB                lda (ZP_SRC),y
+000039r 1  F0 04                beq @stop               ; next = null → stop here
+00003Br 1  C9 20                cmp #$20
+00003Dr 1  F0 03                beq @copy_byte          ; next = space → don't wrap yet
+00003Fr 1                       ; Non-space text follows → word wrap here
+00003Fr 1  4C rr rr     @stop:  jmp @done
+000042r 1               
+000042r 1               @copy_byte:
+000042r 1  AD E0 09             lda SEG_TMP
+000045r 1  AE DE 09             ldx SEG_DST_IDX
+000048r 1  9D 34 03             sta BMPTEXT_STR_BUF,x
+00004Br 1  EE DE 09             inc SEG_DST_IDX
+00004Er 1  EE DF 09             inc SEG_SRC_IDX
+000051r 1  4C rr rr             jmp @loop
+000054r 1               
+000054r 1               ; -----------------------------------------------------------------------
+000054r 1               ; Escape handler: 0x01 <var_idx> → substitute decimal digits
+000054r 1               ; -----------------------------------------------------------------------
+000054r 1               @escape:
+000054r 1  EE DF 09             inc SEG_SRC_IDX         ; skip 0x01
+000057r 1  AC DF 09             ldy SEG_SRC_IDX
+00005Ar 1  B1 FB                lda (ZP_SRC),y          ; read var_idx
+00005Cr 1  EE DF 09             inc SEG_SRC_IDX         ; skip var_idx
+00005Fr 1               
+00005Fr 1                       ; Compute VM global address: $CC20 + var_idx * 2
+00005Fr 1  0A                   asl a                   ; A = (var_idx*2) & $FF, C = overflow
+000060r 1  A8                   tay                     ; Y = offset lo
+000061r 1  A9 CC                lda #>VM_GLOBALS        ; $CC
+000063r 1  69 00                adc #0                  ; + carry from ASL
+000065r 1  85 23                sta ZP_VAR+1
+000067r 1  98                   tya
+000068r 1  18                   clc
+000069r 1  69 20                adc #<VM_GLOBALS        ; + $20
+00006Br 1  85 22                sta ZP_VAR
+00006Dr 1  90 02                bcc :+
+00006Fr 1  E6 23                inc ZP_VAR+1
+000071r 1               :
+000071r 1                       ; Read 16-bit value
+000071r 1  A0 00                ldy #0
+000073r 1  B1 22                lda (ZP_VAR),y
+000075r 1  8D E1 09             sta SEG_VAL_LO
+000078r 1  C8                   iny
+000079r 1  B1 22                lda (ZP_VAR),y
+00007Br 1  8D E2 09             sta SEG_VAL_HI
+00007Er 1               
+00007Er 1                       ; Convert to decimal digits and write to buffer
+00007Er 1  A9 00                lda #0
+000080r 1  8D E4 09             sta SEG_STARTED
+000083r 1               
+000083r 1  A2 00                ldx #0                  ; power-of-10 table index
+000085r 1               @pow_loop:
+000085r 1  A9 00                lda #0
+000087r 1  8D E3 09             sta SEG_DIGIT
+00008Ar 1               
+00008Ar 1               @sub_loop:
+00008Ar 1  38                   sec
+00008Br 1  AD E1 09             lda SEG_VAL_LO
+00008Er 1  FD rr rr             sbc @pow10_lo,x
+000091r 1  A8                   tay
+000092r 1  AD E2 09             lda SEG_VAL_HI
+000095r 1  FD rr rr             sbc @pow10_hi,x
+000098r 1  90 0C                bcc @sub_done           ; borrow: value < power
+00009Ar 1  8D E2 09             sta SEG_VAL_HI
+00009Dr 1  8C E1 09             sty SEG_VAL_LO
+0000A0r 1  EE E3 09             inc SEG_DIGIT
+0000A3r 1  4C rr rr             jmp @sub_loop
+0000A6r 1               
+0000A6r 1               @sub_done:
+0000A6r 1  AD E3 09             lda SEG_DIGIT
+0000A9r 1  D0 05                bne @emit_digit
+0000ABr 1  AD E4 09             lda SEG_STARTED
+0000AEr 1  F0 14                beq @skip_digit
+0000B0r 1               
+0000B0r 1               @emit_digit:
+0000B0r 1  AD E3 09             lda SEG_DIGIT
+0000B3r 1  18                   clc
+0000B4r 1  69 30                adc #$30                ; PETSCII '0'
+0000B6r 1  AC DE 09             ldy SEG_DST_IDX
+0000B9r 1  99 34 03             sta BMPTEXT_STR_BUF,y
+0000BCr 1  EE DE 09             inc SEG_DST_IDX
+0000BFr 1  A9 01                lda #1
+0000C1r 1  8D E4 09             sta SEG_STARTED
+0000C4r 1               
+0000C4r 1               @skip_digit:
+0000C4r 1  E8                   inx
+0000C5r 1  E0 04                cpx #4
+0000C7r 1  D0 BC                bne @pow_loop
+0000C9r 1               
+0000C9r 1                       ; Ones digit (always emit)
+0000C9r 1  AD E1 09             lda SEG_VAL_LO
+0000CCr 1  18                   clc
+0000CDr 1  69 30                adc #$30
+0000CFr 1  AC DE 09             ldy SEG_DST_IDX
+0000D2r 1  99 34 03             sta BMPTEXT_STR_BUF,y
+0000D5r 1  EE DE 09             inc SEG_DST_IDX
+0000D8r 1               
+0000D8r 1  4C rr rr             jmp @loop
+0000DBr 1               
+0000DBr 1               ; Powers of 10 (embedded in CODE, readable from RAM)
+0000DBr 1  10 E8 64 0A  @pow10_lo: .byte <10000, <1000, <100, <10
+0000DFr 1  27 03 00 00  @pow10_hi: .byte >10000, >1000, >100, >10
+0000E3r 1               
+0000E3r 1               ; -----------------------------------------------------------------------
+0000E3r 1               @done:
+0000E3r 1                       ; Null-terminate buffer
+0000E3r 1  AE DE 09             ldx SEG_DST_IDX
+0000E6r 1  A9 00                lda #0
+0000E8r 1  9D 34 03             sta BMPTEXT_STR_BUF,x
+0000EBr 1               
+0000EBr 1                       ; Return source bytes consumed
+0000EBr 1  AD DF 09             lda SEG_SRC_IDX
+0000EEr 1  A2 00                ldx #0                  ; high byte = 0 (cc65 u8 return)
+0000F0r 1  60                   rts
+0000F0r 1               

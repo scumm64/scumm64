@@ -1,0 +1,20 @@
+#!/bin/bash
+# Wrapper for ScummPacker (Laurence Dougal Myers' Python-2 SCUMM unpacker).
+# PROVENANCE DOCUMENTATION ONLY — nothing in the build invokes this. It
+# records how data/unpacked/ was originally extracted from the MI1 EGA
+# originals: `scummpacker -g MI1EGA -u -i <dir with DISK01-04.LEC + LFLs>
+# -o data/unpacked`.
+#
+# Reproducibility status:
+# - unpacked/ -> cart IS reproducible: proven by the 2026-06-08 audit
+#   (regenerate_rooms.sh + verify_room_repro.py).
+# - LEC -> unpacked/ has NOT been re-run since the original extraction and
+#   cannot be today: python2 is not installed, and even a clean re-run would
+#   miss the 30 derived RO/zplane.png files that convert_room.py prefers
+#   (audit doc, "Caveat" section).
+# - The original checkout dir (jestar_jokin-scummpacker-0c5b5a8dc079) is gone;
+#   path below points at the surviving ~/Downloads/scummpacker checkout.
+# - ScummPacker has no Loom EGA (v3old) profile; Loom EGA uses scummrp
+#   instead (~/Downloads/scummtr/build/bin/scummrp -g loom).
+SCUMMPACKER_DIR="$HOME/Downloads/scummpacker/src"
+python2 "$SCUMMPACKER_DIR/scummpacker.py" "$@"

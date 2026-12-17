@@ -1,0 +1,147 @@
+{
+  "_doc": "Replay facts for tools/emulator/replay_record.py / replay_play.py / replay_state.py: test configuration, moved out of game.json (plan_vanilla_and_recipes.md M4). Read only by the replay tooling, never by the engine or the converters.",
+  "_note": "Read ONLY by the replay tooling (tools/emulator/replay_record.py, replay_play.py, replay_state.py), never by the engine. Declares the progress the object/inventory yardstick cannot see, and the facts the replayer needs to play this game's STATE-BUILT menus by policy instead of by recorded index. Script references are MI1's SCUMM globals/bits, in the dialect numbering the converter uses.",
+  "progress_bits": [
+    {
+      "name": "insult",
+      "bit_base": 140,
+      "first": 1,
+      "last": 33,
+      "_note": "Bit[140+i] = insult i learned: SC_080 sets it when an opponent uses it on the ego (1..16 pirates, 17..33 the Sword Master). SCORED up to 16 (score_last): her insults are set only as she throws them during her own fight, so how many you absorb is a side effect of how long she needed to beat -- one run read one short and the extra-encounter rule re-challenged her. The policy still reads the full range (her insults are attack candidates). SC_157 lists the learned ones (minus the used-this-fight Bit[181+i]) for the attack menu.",
+      "score_last": 16
+    },
+    {
+      "name": "retort",
+      "bit_base": 222,
+      "first": 1,
+      "last": 16,
+      "_note": "Bit[222+i] = retort i learned: SC_079 sets it when a pirate answers insult i. SC_158 lists the learned ones for the answer menu."
+    },
+    {
+      "_note": "Scoring: COUNT per range (replay_state.progress_shortfall), not the exact set -- which insult a pirate throws is random, so the recorded set is one draw."
+    }
+  ],
+  "reroll_rooms": [
+    {
+      "_note": "Melee store (room 30): the entry script rolls Var[100] = RAND(3) % 4 and on 0 the storekeeper is OUT (LS_208: actor 11 removed, obj 408 untouchable, sign 125 and bell 224 switched). One entry in four, and the replay's RNG is not the recording's, so the part-1 chain diverged at the storekeeper talk (event 142) whenever the roll differed. tools/emulator/replay_play.py compares branch_objs against the recording on entry and, while they differ, leaves by leave_obj and re-fires the recorded entry commit, up to max_tries. Object ids are compact ids (as in the recordings).",
+      "room": 30,
+      "branch_objs": [
+        125,
+        224
+      ],
+      "leave_obj": 121,
+      "walk_verb": 10,
+      "max_tries": 8
+    }
+  ],
+  "commit_waits": [
+    {
+      "_note": "Scumm Bar kitchen door (room 28, obj 114 = SCUMM 323). Walk-to goes through the room's verb script: LS_203 refuses it with the cook's 'Hey! Don't go into the kitchen!' (LS_215) while he is in the bar with getActorX(6) > 310, and obj_114's walk-to enters only while the door is open (the cook shuts it behind him when he goes back in). Where he wandered is LS_216's getRandomNr, which the replay does not reproduce, so about one part-1 run in five found him by the door. tools/emulator/replay_play.py runs frames before that walk-to until the door is open AND the cook is out of the room or at x <= 310. Object ids are compact ids (as in the recordings).",
+      "room": 28,
+      "obj": 114,
+      "verb": 10,
+      "obj_state": 1,
+      "actor": 6,
+      "actor_x_max": 310,
+      "max_frames": 12000
+    }
+  ],
+  "maze": {
+    "_note": "Hell maze (room 39): the layout and the cave-mouth teleport are getRandomNr-driven, so a recorded click path is not replayable; tools/emulator/replay_play.py PLAYS the maze instead -- it reads the cave LS_206 picked for the navigator's head (SCUMM global 163 = SCUMM64 Var[183]; LS_206 runs at entry and after each half-layout restart), clicks that hotspot, and repeats until the maze is left for exit_room. Object ids are the converter's compact ids (as in the recordings); the hotspot geometry comes from the room's objects.json.",
+    "room": 39,
+    "exit_room": 70,
+    "target_var": 163,
+    "head_obj": 108,
+    "use_verb": 8,
+    "caves": [
+      149,
+      150,
+      151,
+      152,
+      538,
+      539,
+      905,
+      906
+    ],
+    "seams": [
+      905,
+      906
+    ],
+    "max_steps": 40
+  },
+  "dynamic_menu": {
+    "_note": "The insult sword fight (SC_087's loop; SC_071 scores, Var[350] exchanges win). A menu whose msg ids are all MSG_ID_DYNAMIC lists either the learned INSULTS (SC_157 -> SC_072; the ego's turn: Var[287] == Var[268]) or the learned RETORTS (SC_158 -> SC_086; the opponent's turn: Var[287] == Var[269]). Option k carries its item index in Var[165+1+k] (SC_072/SC_086: Var[165+Var[164]], Var[164] counting from 1). The opponent's insult to answer is Var[239]. The answers that beat insult i are string 29's chars 3i..3i+2 (SC_087 builds it at fight start, SC_084 checks it, 0 = none) - read live from the engine's str29 buffer, never transcribed. The page arrows the engine registers ($0304/$0305) slide the script's window by ONE entry (Var[237]/Var[238] -+= 1).",
+    "option_item_base": 165,
+    "option_item_offset": 1,
+    "_numbering_note": "Every var here is SCUMM numbering; the tools resolve it through patches.json global_remap (287 -> SCUMM64 Var[215], 268 -> 133, 269 -> 197, indexed base 165 -> 208 so option k is Var[209+k]). Never write SCUMM64 slot numbers here.",
+    "fight_mode_var": 284,
+    "fight_modes": {
+      "3": "by_turn",
+      "2": "answer",
+      "1": "attack",
+      "_note": "SC_087 branches on Var[284]: 3 = pirates (whose turn it is alternates on Var[287] after every exchange), 2 = the Sword Master (SC_058; SC_080/SC_076/SC_078 only: the ego only ever ANSWERS, Var[287] is stale there and read 8), 1 = the ego only attacks (SC_070's default)."
+    },
+    "turn_var": 287,
+    "ego_var": 268,
+    "opponent_var": 269,
+    "prompt_var": 239,
+    "answers": {
+      "string_buf_symbol": "_str29_buf",
+      "stride": 3,
+      "max_item": 37
+    },
+    "modes": {
+      "answer": {
+        "turn": "opponent",
+        "items": "retort",
+        "fallback_items": [
+          17,
+          20
+        ],
+        "_note": "When no learned retort answers Var[239], any option loses the exchange alike; 17..20 are the defaults every list carries ('Oh yeah?' ...). 21 = 'I give up, you win!' ENDS the fight (SC_076) - never pick it."
+      },
+      "attack": {
+        "turn": "ego",
+        "items": "insult",
+        "used_bits": 181,
+        "fallback_items": [
+          34,
+          36
+        ],
+        "prefer": [
+          {
+            "opponent_is": 5,
+            "items": [
+              17,
+              33
+            ],
+            "_note": "The Sword Master (actor 5) cannot answer her own insults: SC_079 'That's not fair' sets Var[240] = -1 and SC_081 scores the exchange for the ego."
+          },
+          {
+            "items": [
+              1,
+              16
+            ],
+            "answer_unlearned": true,
+            "_note": "A pirate who answers insult i teaches retort i (SC_079 Bit[222+i]); throw the ones whose retorts are still unknown."
+          },
+          {
+            "items": [
+              1,
+              33
+            ]
+          }
+        ],
+        "_note": "Bit[181+i] = insult i used this fight (SC_077/SC_080 set, SC_087 clears) - SC_157 drops those from the list. 34..36 are the default insults every list carries (they teach nothing and lose, SC_081); 37 = 'I give up, you win!' ENDS the fight (SC_077) - never pick it."
+      }
+    }
+  },
+  "handover_vars": [
+    {
+      "name": "safe combination",
+      "first": 220,
+      "count": 4,
+      "_note": "The storekeeper's safe: room 30 LS_205 draws 1+getRandomNr(3) into Var[220..223] when he opens it (prep work), the player reads the combination off his pushes/pulls and replays it in the coda (LS_202 compares the push/pull run lengths with Var[220+Var[225]]). A chain's live game draws its own, so at a hand-over these take the next recording's anchor values when they differ (replay_play logs each one). Nothing else in the game reads them."
+    }
+  ]
+}

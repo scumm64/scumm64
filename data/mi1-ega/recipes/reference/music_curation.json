@@ -1,0 +1,421 @@
+{
+  "comment": [
+    "Music curation, written by tools/curation/music_curate.py.",
+    "Schema: tools/audio/music_curation.py.  One entry per sound id; a track",
+    "without an entry uses the automatic downmix."
+  ],
+  "tracks": {
+    "100": {
+      "voices": {
+        "V1": [
+          1,
+          0
+        ],
+        "V2": [
+          0,
+          2
+        ],
+        "V3": [
+          3,
+          2
+        ]
+      },
+      "removed": {},
+      "channels": {},
+      "chords": "top"
+    },
+    "101": {
+      "voices": {
+        "V1": [
+          0,
+          3
+        ],
+        "V2": [
+          3,
+          2
+        ],
+        "V3": [
+          3,
+          2
+        ]
+      },
+      "removed": {
+        "3": [
+          0,
+          1,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          12,
+          14,
+          30,
+          32,
+          34
+        ]
+      },
+      "channels": {},
+      "chords": "top"
+    },
+    "102": {
+      "voices": {
+        "V1": [
+          1,
+          4
+        ],
+        "V2": [
+          2
+        ],
+        "V3": [
+          0,
+          4
+        ]
+      },
+      "removed": {
+        "4": [
+          42,
+          43,
+          44,
+          45,
+          49,
+          52,
+          54,
+          55,
+          60,
+          61,
+          72,
+          73,
+          74,
+          80
+        ]
+      },
+      "channels": {
+        "0": {
+          "arp": true
+        },
+        "1": {
+          "arp": true
+        }
+      },
+      "chords": "top"
+    },
+    "103": {
+      "voices": {
+        "V1": [
+          0
+        ],
+        "V2": [
+          0
+        ],
+        "V3": [
+          0
+        ]
+      },
+      "removed": {},
+      "channels": {},
+      "chords": "top"
+    },
+    "108": {
+      "voices": {
+        "V1": [
+          2
+        ],
+        "V2": [
+          0
+        ],
+        "V3": [
+          1,
+          5,
+          3,
+          4
+        ]
+      },
+      "removed": {},
+      "channels": {},
+      "chords": "last"
+    },
+    "109": {
+      "voices": {
+        "V1": [
+          3
+        ],
+        "V2": [
+          2
+        ],
+        "V3": [
+          1,
+          5,
+          7,
+          0,
+          4,
+          6
+        ]
+      },
+      "removed": {},
+      "channels": {
+        "2": {
+          "waveform": "triangle"
+        },
+        "4": {
+          "arp": true
+        },
+        "6": {
+          "arp": true
+        }
+      },
+      "chords": "top"
+    },
+    "110": {
+      "voices": {
+        "V1": [
+          0,
+          3,
+          8
+        ],
+        "V2": [
+          2,
+          3,
+          1,
+          9
+        ],
+        "V3": [
+          3,
+          1,
+          11,
+          12
+        ]
+      },
+      "removed": {
+        "1": [
+          62
+        ]
+      },
+      "channels": {
+        "0": {
+          "arp": true
+        },
+        "2": {
+          "arp": true
+        },
+        "8": {
+          "waveform": "triangle",
+          "adsr": [
+            0,
+            0,
+            6,
+            9
+          ],
+          "vibrato": true,
+          "soft": true
+        },
+        "9": {
+          "waveform": "pulse",
+          "adsr": [
+            0,
+            0,
+            6,
+            9
+          ],
+          "vibrato": true,
+          "pwm": true,
+          "soft": true
+        },
+        "11": {
+          "velocity": [
+            2,
+            9.0,
+            3,
+            8
+          ]
+        },
+        "12": {
+          "waveform": "triangle",
+          "adsr": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "velocity": [
+            0,
+            7.7857,
+            2,
+            14
+          ]
+        }
+      },
+      "chords": "top",
+      "derived": {
+        "8": {
+          "of": 2,
+          "from": 0,
+          "until": 14730,
+          "lo": 0,
+          "hi": 47,
+          "len": null,
+          "cut": true
+        },
+        "9": {
+          "of": 2,
+          "from": 0,
+          "until": 14730,
+          "lo": 48,
+          "hi": 127,
+          "len": null,
+          "cut": true
+        },
+        "10": {
+          "of": 0,
+          "from": 0,
+          "until": 14730,
+          "lo": 0,
+          "hi": 127,
+          "len": null,
+          "cut": false
+        },
+        "11": {
+          "of": 3,
+          "from": 0,
+          "until": 14730,
+          "lo": 0,
+          "hi": 127,
+          "len": null,
+          "cut": false
+        },
+        "12": {
+          "of": 6,
+          "from": 0,
+          "until": 14730,
+          "lo": 0,
+          "hi": 127,
+          "len": 43,
+          "cut": false
+        }
+      },
+      "notes": "Intro (up to ch0's pedal release, 20.7 s): ch2's bass and top line on their own voices, quiet, with vibrato; ch6's pulses with the melody; ch0's held chord dropped. Pick 3a."
+    },
+    "111": {
+      "voices": {
+        "V1": [
+          2
+        ],
+        "V2": [
+          0
+        ],
+        "V3": [
+          1
+        ]
+      },
+      "removed": {},
+      "channels": {
+        "0": {
+          "arp": true
+        },
+        "5": {
+          "arp": true
+        }
+      },
+      "chords": "top"
+    },
+    "112": {
+      "voices": {
+        "V1": [
+          2,
+          3
+        ],
+        "V2": [
+          1,
+          3
+        ],
+        "V3": [
+          3
+        ]
+      },
+      "removed": {},
+      "channels": {},
+      "chords": "top"
+    },
+    "113": {
+      "voices": {
+        "V1": [
+          2
+        ],
+        "V2": [
+          3
+        ],
+        "V3": [
+          1
+        ]
+      },
+      "removed": {},
+      "channels": {
+        "3": {
+          "waveform": "pulse",
+          "adsr": [
+            0,
+            0,
+            8,
+            8
+          ]
+        }
+      },
+      "chords": "top"
+    },
+    "115": {
+      "voices": {
+        "V1": [
+          1,
+          0
+        ],
+        "V2": [
+          2,
+          1,
+          0
+        ],
+        "V3": [
+          0,
+          1
+        ]
+      },
+      "removed": {},
+      "channels": {},
+      "chords": "top"
+    },
+    "117": {
+      "voices": {
+        "V1": [
+          1,
+          2,
+          0
+        ],
+        "V2": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "V3": [
+          1,
+          2,
+          0,
+          3
+        ]
+      },
+      "removed": {
+        "2": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "channels": {},
+      "chords": "top"
+    }
+  }
+}

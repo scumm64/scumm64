@@ -1,0 +1,340 @@
+{
+  "id": "indy3-ega",
+  "title": "Indiana Jones and the Last Crusade (EGA, DOS)",
+  "scumm_version": 3,
+  "scummvm_class": "ScummEngine_v3old",
+  "graphics": "ega",
+  "x_scale": 0.5,
+  "ego": {
+    "costume": 1,
+    "stand_anim": 6,
+    "_note": "PROVISIONAL (M1). SC_1 / SC_8 / SC_073 set actor 1 to costume 1 (Indy in suit) and room 6 to 43 or 2 (travel clothes, SC_091). stand_anim follows MI1's convention; verify both when the actor pipeline runs (plan M4/M7)."
+  },
+  "ui_personality": "indy3",
+  "_ui_personality_note": "src/game/pers/indy3/: the generic text-verb personality (toward a script-owned interface), started as a copy of pers/mi1 with every MI1 fact replaced by the verb table: every labelled On verb drawn at its SetXY, inventory rows (name-var verbs 101..106) at theirs, the sentence line 100 as SC_016's template, clicks = SC_004's (area 1, verb) / (area 2) protocol. Folding it and pers/mi1 into engine core is the step after it proves out.",
+  "ui_strip": "engine",
+  "_ui_strip_note": "engine: Indy3's strip is TEXT verbs whose state lives in the verb table (SC_096 New/SetXY/On, SC_021 saveVerbs/restoreVerbs, SC_012 for the inventory rows), so the engine draws it from the table exactly as for MI1: cleared when a cutscene starts or a room loads, redrawn after UI_RESTORE_DELAY quiet frames (game.c), repainted on VERB_DIRTY (pers/indy3 ui_verbs_changed). 'script' is Loom's model (the scripts paint the strip themselves with glyphs, boxes and image verbs); with it nothing ever called ui_draw here and the strip stayed black (first boot).",
+  "text": {
+    "_note": "v3 has no automatic word wrap (ScummVM addLinebreaks is version > 3): the converter breaks lines over 40 cells at the last space that fits, as for Loom. charinc_var: SC_118 sets VAR_CHARINC (Var[37]) = 9 - Var[66]. position 'pos': honour Pos/Center/Left on slot-0 prints.",
+    "wrap_column": 40,
+    "charinc_var": 37,
+    "position": "pos"
+  },
+  "object_scan": {
+    "backend": "reader",
+    "talk_verb": 13,
+    "give_fallback_verb": 3,
+    "_note": "gen_object_defs_wholegame.py's script scan with the dialect reader (0 desyncs). Verb 13 = 'Talk' and 3 = 'Give' (SC_096's grid; the same ids as MI1's 13/3 grid verbs). PROVISIONAL: whether Indy3's SC_002 needs MI1's give-to dispatch target (MI1 uses 80) is an M2 census question."
+  },
+  "input_script_fallback": 0,
+  "_input_script_fallback_note": "Global script ui_send_scumm_input runs when VAR_VERB_SCRIPT (Var[32]) is 0 or names a missing room-local script; 0 = none, as ScummVM's runInputScript. Indy3's SC_1 sets 8 (intro) and SC_119 sets 4 (play); the viewer stub sets 4.",
+  "inventory_script_var": 34,
+  "_inventory_script_var_note": "VAR_INVENTORY_SCRIPT (Var[34]; SC_118 sets 12): the engine runs it after an owner change, as ScummVM's runInventoryScript.",
+  "room_hooks": {
+    "_note": "Room-change hook scripts (plan M3.4): the engine runs VAR_EXIT_SCRIPT/EXIT_SCRIPT2/ENTRY_SCRIPT/ENTRY_SCRIPT2 like ScummVM's startScene. SC_118 sets ENTRY_SCRIPT 5, ENTRY_SCRIPT2 6, EXIT_SCRIPT 7 (SC_007 keeps Var[112] = previous room etc.). walkto_obj_var = VAR_WALKTO_OBJ (Var[38]), set during a loadRoomWithEgo room change and zeroed after the entry hooks, as o5_loadRoomWithEgo does. No ported globals.",
+    "walkto_obj_var": 38
+  },
+  "verb_slots": {
+    "_note": "SCUMM verb id -> verb-table slot map (plan M3.2). Indy3's scripts name 40 verbs (VerbOps scan): the 14-verb grid 1..14 (SC_096: Open .. Never mind), 32 Travel + 33/34 To Indy/To Henry, 90..92 (room 6's travel menu), 100 (the sentence line) and 101..108 (inventory rows + arrows, SC_012), 119..125 (dialogue choices, SC_018), 129..132 (prepositions). 4 arrays x 40 = 160 of the table's 215 bytes. labels: none yet (Indy3's labels need a packed label store, 40 > 32).",
+    "ranges": [
+      [
+        1,
+        14
+      ],
+      [
+        32,
+        34
+      ],
+      [
+        90,
+        92
+      ],
+      [
+        100,
+        108
+      ],
+      [
+        119,
+        125
+      ],
+      [
+        129,
+        132
+      ]
+    ],
+    "image_verbs": false,
+    "labels": [
+      [
+        1,
+        14
+      ],
+      [
+        32,
+        34
+      ],
+      [
+        100,
+        100
+      ],
+      [
+        107,
+        108
+      ],
+      [
+        129,
+        132
+      ]
+    ],
+    "_labels_note": "Text-verb labels: the first range is the clickable grid (SC_096: 14 verbs in 5 columns x 3 rows, SetXY x 0/48/104/176/256, y 152/160/168), then Travel / To Indy / To Henry (32..34, SC_096), the sentence line 100 (SC_096 places it at (0,144), SC_016 names it getVerb(Var[59]) getName(Var[60]) getVerb(Var[62]) getName(Var[61])), the inventory arrows 107/108 (glyph texts \\x01\\x02 / \\x03\\x04) and the prepositions 129..132 = 24 of the 32-label store. NOT labelled yet: room 6's travel menu 90..92 (LS_200: 'To Henry's House', 'To the Plane to Venice' ... are over the 15-character label store; they need a packed label pool). The inventory rows 101..106 are Text(getName(Var[83+i])) name-var labels (no store). Dialogue choices 119..125 are M6.4 (decision Q3).",
+    "save_restore": true,
+    "_save_restore_note": "saveVerbs/restoreVerbs/deleteVerbs (0xAB) are lowered to OP_SAVE_VERBS and the engine keeps each verb's save id (ScummVM VerbSlot::saveid) in the high nibble of its hi-colour byte (tools/build/gen_game_limits.py GAME_VERB_SAVE_RESTORE; vm_rom.c). SC_021 hides the interface around cutscenes (SC_022/023 = the cutscene hooks, save/restore 1..125 under id 2), SC_9 under id 4, the inventory under id 5, room 6's travel menu under id 6 (its EN Text()s 90..92 then saves them and LS_200 New()s the live menu; SCUMM64 has one slot per verb, so New replaces the saved state and the EX restore is a no-op there). MI1's nine sites stay dropped (its engine hides the strip itself; enabling them is replay-gated), Loom has none."
+  },
+  "text_verb_ui": {
+    "_note": "Ids the text-verb personality (src/game/pers/indy3) draws and clicks: SC_096's sentence line 100, inventory rows 101..106 (2 columns of 19 cells, x 0 / 168), arrows 107/108.",
+    "sentence_verb": 100,
+    "inv_first_verb": 101,
+    "inv_rows": 6,
+    "inv_cols": 19,
+    "inv_up_verb": 107,
+    "inv_down_verb": 108
+  },
+  "spawn_fallbacks": {
+    "_note": "Dev-aid ego spawn positions for a room load arriving with (0,0) spawn coords. Indy3: none yet.",
+    "rooms": []
+  },
+  "carts": [
+    {
+      "id": "viewer",
+      "description": "Room-viewer cart (plan S4 / M4.5): boots the viewer_boot global blob, whose SC_1 is a stub (patches.json global_script_replacements[1], when viewer_boot) = SC_1's own init bytes + startScript(118) (the actor and engine-var wiring) + SC_1's own arrival in room 73 (the locker room, where play starts) + VAR_VERB_SCRIPT 4 + cursor/userput on. Any other room a script asks for is refused by game_change_room. audio:false (M8); heed the audio:false sound-table trap.",
+      "global_blob": "global_scripts_viewerboot",
+      "audio": false,
+      "rooms": [
+        {
+          "scumm_id": 73,
+          "dir": "room_073_room073",
+          "bank": 0,
+          "type": "wide",
+          "name": "room073",
+          "mask_bpr": 30
+        }
+      ]
+    },
+    {
+      "id": "tour",
+      "description": "Room-tour cart (plan S4 / M4.5, visual check): like the viewer, but its global_scripts_tourboot SC_1 stub (patches.json global_script_replacements[1], when tour_boot) cycles the ego through the eight act-1 rooms (73, 1, 2, 3, 4, 6, 7, 9), delay(1200) each (~27 s), forever; the spawn is SC_1's own spot in room 73 and the centre of the largest unflagged walkbox elsewhere. Rooms a room's scripts ask for that are not on the cart are refused. audio:false.",
+      "global_blob": "global_scripts_tourboot",
+      "audio": false,
+      "rooms": [
+        {
+          "scumm_id": 73,
+          "dir": "room_073_room073",
+          "bank": 0,
+          "type": "wide",
+          "name": "room073",
+          "mask_bpr": 30
+        },
+        {
+          "scumm_id": 1,
+          "dir": "room_001_room001",
+          "bank": 0,
+          "type": "wide",
+          "name": "room001",
+          "mask_bpr": 60
+        },
+        {
+          "scumm_id": 2,
+          "dir": "room_002_room002",
+          "bank": 0,
+          "type": "single",
+          "name": "room002"
+        },
+        {
+          "scumm_id": 3,
+          "dir": "room_003_room003",
+          "bank": 0,
+          "type": "single",
+          "name": "room003"
+        },
+        {
+          "scumm_id": 4,
+          "dir": "room_004_room004",
+          "bank": 0,
+          "type": "single",
+          "name": "room004"
+        },
+        {
+          "scumm_id": 6,
+          "dir": "room_006_room006",
+          "bank": 0,
+          "type": "wide",
+          "name": "room006",
+          "mask_bpr": 36
+        },
+        {
+          "scumm_id": 7,
+          "dir": "room_007_room007",
+          "bank": 0,
+          "type": "wide",
+          "name": "room007",
+          "mask_bpr": 30
+        },
+        {
+          "scumm_id": 9,
+          "dir": "room_009_room009",
+          "bank": 0,
+          "type": "wide",
+          "name": "room009",
+          "mask_bpr": 40
+        }
+      ]
+    }
+  ],
+  "gscript_first_bank": 34,
+  "_gscript_first_bank_note": "Engine cart layout (global scripts start at EF bank 34, as for MI1 and Loom); PROVISIONAL until the M4/S7 cart manifest. Read by tools/build/build_global_scripts.py.",
+  "extract": {
+    "tool": "tools/unpack/unpack_v3.py",
+    "inputs": {
+      "indy3-ega-en": {
+        "00.LFL": "5fbe557049892eb4b709d90916ec97ca",
+        "lang": "en"
+      }
+    },
+    "invocation": "make GAME=indy3-ega unpack  (= python3 tools/unpack/unpack_v3.py --game indy3-ega [--src DIR] [--check-scummrp DUMP])",
+    "source_hint": "00.lfl (index) + nn.lfl per-room files (XOR 0xFF) + 99.lfl / 98.lfl charsets 0 / 1 (plain); SCUMM v3old GF_OLD_BUNDLE. Names are lowercase in this copy. 00.lfl md5 5fbe557049892eb4b709d90916ec97ca = ScummVM 'indy3' EGA EN DOS v1.0 (room 64 has the bad width 1793).",
+    "reproducible": "yes: deterministic; data/indy3-ega/unpacked/ is NOT committed (regenerate it).",
+    "verified": "2026-10-16: 88 rooms, 928 objects (626 images), 232 local + 131 global scripts, 100 costumes (2114 pictures), 72 sounds (all with AdLib), 2 charsets, 0 stale index entries, 0 MT-32 variants. Every code block decodes with `descumm -3 -n` except the junk local script LS_203 of room 14 (save screen).",
+    "scummrp_note": "scummrp 0.6.0 supports `-g indy3` (EGA). Use it only as a cross-check (--check-scummrp), as for Loom."
+  },
+  "boot_vars": {
+    "_note": "Values ScummVM resetScummVars seeds for a v3 DOS game (vars.cpp setSoundCardVarToCurrentConfig / setVideoModeVarToCurrentConfig): AdLib = 3, EGA = 13. The scripts test VAR_SOUNDCARD == 2 (15 sites) and VAR_VIDEOMODE == 4 (CGA, 19 sites). VAR_MACHINE_SPEED (Var[6], M3.4, PROVISIONAL on taste): the intro benchmarks it (room 76 LS_201: ticks of VAR_TMR_1 across one frame; more = slower PC) and 36 sites branch on it in three bands: <= 150 fast (extra ambient startScripts in room EN scripts, intro extras), > 150 (SC_111 stops fight-side animations, SC_066 skips a sound), > 260 slow (LF_073 LS_200-202 draw their object static and stop, VAR_CAMERA_FAST_X = 1 = camera cuts instead of pans). 200 picks the middle band: no optional extras for the C64's budget, but animations and camera pans kept. The intro's assignment is patched out (patches.json source_patches) so this seed survives; SCUMM64 does not tick the timers (script_timers).",
+    "vars": [
+      {
+        "var": 1,
+        "value": 1,
+        "name": "VAR_EGO",
+        "why": "actor 1 (Indy) is the player character at boot; SC_1 sets it too. Declared so the engine gets VAR_EGO_ADDR (game_limits): pickups take Var[VAR_EGO] as owner and printEgo speaks as Var[VAR_EGO] (plan M5: Henry is actor 2 while he is ego; cutscenes swap in 3/6/7/8/10)."
+      },
+      {
+        "var": 48,
+        "value": 3,
+        "name": "VAR_SOUNDCARD",
+        "why": "AdLib; scripts test == 2"
+      },
+      {
+        "var": 49,
+        "value": 13,
+        "name": "VAR_VIDEOMODE",
+        "why": "EGA; scripts test == 4 (CGA) 19 times"
+      },
+      {
+        "var": 6,
+        "value": 200,
+        "name": "VAR_MACHINE_SPEED",
+        "why": "middle band: skip optional extras (> 150), keep animations and camera pans (<= 260); see _note"
+      }
+    ]
+  },
+  "_lights_note": "lights() is lowered to Var[9] = a (docs/archive/plan_lights.md). Catacombs rooms 47/60/66 use the flashlight (12), room 73's switch toggles 0/11. ScummVM drawFlashlight: 7x7 strips, no centre offset outside Loom v3. Engine rendering is plan Phase 6.",
+  "lights": {
+    "flashlight": [
+      7,
+      7
+    ],
+    "flash_offset": [
+      0,
+      0
+    ]
+  },
+  "script_timers": {
+    "_note": "VAR_TMR_1..3 = Var[11..13] (plan M3.3). Indy3 reads VAR_TMR_1 only in the intro benchmark (room 76 LS_201, patched out, see boot_vars) and VAR_TMR_2 in rooms 78/82 (the Zeppelin/airport timers, past the act-1 slice); Var[41] (the copy-protection seed) is never ticked either. count 0 as for MI1; revisit when rooms 78/82 convert.",
+    "first_var": 11,
+    "count": 0
+  },
+  "dialect": {
+    "_note": "Per-game operand rules ScummVM keys on GID_INDY3 (non-Mac), not on the version; read by tools/lib/scumm_reader.py (ScummV5Reader.DIALECT_FLAGS) and tools/checks/check_reader_parity.py. wait_no_subop: 0xAE is WaitForMessage with no sub-op byte (script_v5.cpp o5_wait, 525 sites). actor_xy_byte: getActorX/Y 0x43/C3/23/A3 take a var-or-byte actor (o5_getActorX/Y). descumm_flags: descumm's Indy3 mode, which applies the same two rules (plain -3 desyncs on them). wait_for_actor_waits: v3's own 0x3B waitForActor waits while the actor moves (ScummVM o3_waitForActor, Indy3 only; a NOP in Loom); converter-side (scumm2mi64/game_config.dialect_flag), lowered to the same VM wait as the 0xAE sub-op. 0x4C waitForSentence is lowered for every v3 game.",
+    "wait_no_subop": true,
+    "actor_xy_byte": true,
+    "descumm_flags": [
+      "-n"
+    ],
+    "wait_for_actor_waits": true
+  },
+  "dialect_notes": [
+    "Same engine profile as Loom EGA (ScummEngine_v3old, flags 0): container, opcode table, costume/graphics/sound formats; every v3 rule in data/loom-ega/game.json dialect_notes applies.",
+    "Indy3-only operand rules (ScummVM GID_INDY3 checks; reader desync hazard, plan M0): 0xAE wait has NO sub-op byte (= WaitForMessage); getActorX/Y 0x43/C3/23/A3 take a BYTE actor; 0x3B/BB waitForActor really waits (a NOP in Loom); 0x4C waitForSentence.",
+    "0x67/E7 is getStringWidth (script_v5.cpp), not setState (4 uses).",
+    "Engine vars from SC_1: VAR_EGO 1, VAR_VERB_SCRIPT 8 (intro) then 4 (SC_119), VAR_SENTENCE_SCRIPT 2, VAR_INVENTORY_SCRIPT 12, VAR_CUTSCENEEXIT_KEY 27, VAR_PAUSE_KEY 32, VAR_RESTART_KEY 322.",
+    "Normal view SetScreen(16,144): a 128-px room under a 16-px text band; 59 of 88 rooms are 128 px high (plan M3.1, §2a).",
+    "Copy protection = room 92's Grail-diary quiz, entered from SC_1 and SC_8; a failure sets Bit[1508] (demo mode: no save, no flight to Venice). Bypass by patch (plan §2a, M2.7).",
+    "Henry (actor 2) is playable mid-game: verbs 33/34 'To Indy'/'To Henry' -> SC_002 sets VAR_EGO = verb - 32 (plan M5)."
+  ],
+  "limits": {
+    "_note": "PROVISIONAL: max_objects 229: room 17's EN walks SCUMM ids 229..238 and an id-walk must not straddle max_objects, while the VM local-frame map at $1FD0 caps obj_state at 238 slots; with per-cart ids (object_ids) 229 holds 71 stable + a cart's locals comfortably. Otherwise MI1's engine capacities, as Loom's were at its M2; tools/build/gen_game_limits.py generates src/game/game_limits.{h,inc} from these at build time. Object capacities are measured at M4 (928 objects / 626 images unpacked; compact ids = setState targets + persistent drawObjects, see Loom's M4.4). max_inventory: Indy3 has a real inventory (SC_012 window of 6 via Var[83..88]); 80 = ScummVM _numInventory, the original capacity.",
+    "_object_ids_note": "per_cart (plan M4.4): the compact obj_state space is split into STABLE ids [compact_id_base, GAME_STABLE_OBJECTS), one id for the whole game (pickupable objects, objects referenced by a script outside their home room, stateful_pins, objects whose room is on more than one cart), and CART-LOCAL ids [GAME_STABLE_OBJECTS, max_objects), reused by every cart for its own rooms' remaining stateful objects (object_defs.json id_by_cart; their whole-game id is a pool id). The seam's state-only load keeps the stable range and clears the local range; SAVE_MAP_HASH covers the stable range only. Indy3 measures 281 stateful objects (71 stable: 41 pickupable + 48 global-referenced), far over the 238-slot ceiling, and is played forward act by act, so cart-local state is never needed again once a cart is left. A per_cart game must be built with CART=.",
+    "object_ids": "per_cart",
+    "compact_id_base": 20,
+    "max_objects": 229,
+    "obj_state_core": 229,
+    "obj_ext_state_slots": 0,
+    "max_inventory": 80,
+    "visible_inv": 6,
+    "_saveload_vars_note": "0 = the script-facing save/load var-mailbox is DISABLED (saveload.s compiles the check out). gen_game_limits.py requires mailbox globals >= 54 and Indy3 has none free there (check_global_space --propose: only Var[255], the engine's print capture). The act-1 slice defers saves anyway (plan §2a: room 14's save screen is replaced by the F5 menu at M9); when M9 needs the mailbox, either relax the >= 54 rule for a game whose engine-var range is verified unreferenced (13/27/40/41 are) or free two high slots.",
+    "saveload_req_var": 0,
+    "saveload_res_var": 0,
+    "_local_frames_note": "SCUMM Local[7..max_local] live in a pool of local_frames frames of 2*(max_local-6) bytes each, $1D46-$1D9F (90 B; docs/archive/plan_vm_high_locals.md). Indy3's top local is 15 (SC_89, the flight-map route), so a frame is 18 B and 5 fit exactly. Scripts with Local[7+]: SC_2, 4, 9, 25, 35, 36, 56, 63, 88, 89, 110, 119, 131, 132 and room 70 LS_202; worst co-activity in act 1 is SC_2 + SC_4 + SC_56 x2 (SC_073's goon escort) = 4. A full pool makes the started script wait at its OP_LOCALS, not crash.",
+    "max_local": 15,
+    "local_frames": 5
+  },
+  "global_space": {
+    "_note": "PROVISIONAL (M2 start; to let the converter run). Indy3 uses 209 of Var[0..255] (tools/checks/check_global_space.py, raw ids; descumm's v3 var NAMES are not ScummVM's: it prints Var[41] as VAR_TALK_ACTOR), so the roles go where its scripts never reach: Var[96..97] (above the inventory arrays at 82/83, whose indices stop at 6: SC_004 verb-101, SC_012 loop to 6, SC_018, room 25 LS_200), Var[189], Var[240], Var[254], and engine-var numbers Indy3 never references and the SCUMM64 engine never addresses (10, 13, 16, 17, 18, 27, 39, 40, 44, 45, 46, 47; grep for $CCxx in src/ -- Var[3] is NOT free, the engine writes it). Var[39..41] are timers the ORIGINAL engine ticks for Indy3 DOS (ScummVM scumm.cpp:3001); only Var[41] is read (room 92's copy-protection random seed, patched out), so 39..41 are free and SCUMM64 need not tick them. Bits alias Var[89..95] exactly (base 0). global_remap moves 20/21/22/24 to 46/47/98/15. Pinned (plan_vm_high_locals.md step 5): arg_overflow [17, 18] (SC_89 takes 7 args, SC_132 6; scumm2mi64/high_locals.global_arg_overflow); class_bits [254, 44, 45] (class_alloc needs 45 runtime bits: 22 in Var[254] + the Bit[1530..1535] tail, so two more globals). Left: 13, 27, 40, 41 (Var[31] is VAR_EXIT_SCRIPT2: the room hooks read it; Var[255] is the engine's print capture; nothing >= 54 is free, see limits.saveload_*).",
+    "bit_vars": {
+      "base": 0,
+      "window": [
+        89,
+        96
+      ]
+    },
+    "class_bits": [
+      254,
+      44,
+      45
+    ],
+    "conv_scratch": [
+      96,
+      97
+    ],
+    "arg_staging": [
+      20,
+      25
+    ],
+    "script_args_flag": 39,
+    "dialogue_slot": 189,
+    "verb_mailbox": 240,
+    "mouse_mirror": [
+      46,
+      47
+    ],
+    "cursor_state": 10,
+    "userput": 16,
+    "arg_overflow": [
+      17,
+      18
+    ],
+    "print_capture": 255,
+    "_print_capture_note": "Engine-private print-time %d snapshot (see MI1's note). Indy3's scripts never touch Var[255] (check_global_space).",
+    "int_scratch": [
+      40
+    ],
+    "_int_scratch_note": "A print's getInt(Local[n]) / getName(Local[n]) local, copied here just before the print (message templates; without a slot the converter refuses printEgo's getName(Local[3]) at 0x00EC). Var[40]: one of the 'Left' slots above, an original-engine timer Indy3 never reads."
+  },
+  "sentence_vars": {
+    "_note": "Indy3's OWN live sentence globals: SC_004 does doSentence(Var[59],Var[60],Var[61]). The other roles are PROVISIONAL null: whether Indy3 has an 'awaiting second object' flag, a post-action default verb (MI1 SC_011's reset) or a hover-object global is an M2 census question -- and the reset may not be wanted at all if Indy3's converted SC_2 runs its own cleanup. Var[107..111]/180/181 are ordinary Indy3 variables (room 24 EN, SC_121, SC_60...): the engine must NOT write them.",
+    "verb": 59,
+    "obj1": 60,
+    "obj2": 61,
+    "awaiting": null,
+    "default_verb": null,
+    "hover_obj": null,
+    "remembered_verb": null
+  }
+}

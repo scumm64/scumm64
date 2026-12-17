@@ -1,0 +1,178 @@
+{
+  "_comment": [
+    "Converter warning census (docs/plans/plan_zak_fmtowns_v3.md M2), checked by tools/checks/check_warning_census.py.",
+    "Every diagnostic from a full Zak conversion (global scripts + every room) must match a bucket; counts and sites are exact.",
+    "When a fix retires warnings, lower the count / drop the sites in the same commit. Buckets are tried in order; first match wins."
+  ],
+  "buckets": [
+    {
+      "id": "setclass_no_storage",
+      "match": "setClass\\(.*DROPPED — class \\d+ has no storage bit",
+      "milestone": "M7",
+      "reason": "Classes with no runtime bit (all harmless): 5 = 133 on actors is baked statically (actor_classes_from_scripts; only actor 10 leaving room 8 clears it); 23 = 151 is never tested; class 1 on the lights 455/465 clears a bit DOBJ never sets.",
+      "count": 28,
+      "sites": [
+        "SC_007",
+        "room 10",
+        "room 17",
+        "room 27",
+        "room 33",
+        "room 38",
+        "room 4",
+        "room 41",
+        "room 42",
+        "room 44",
+        "room 8"
+      ]
+    },
+    {
+      "id": "setclass_var_object",
+      "match": "setClass\\(var-obj",
+      "milestone": "M7",
+      "reason": "setClass on a variable object with no storage path. The one left is harmless: room 4 EN sets class 23 on the ego, which nothing tests. SC_075 and SC_129 were ported to literal ids (VAR_ME in a global script).",
+      "count": 1,
+      "sites": [
+        "room 4"
+      ]
+    },
+    {
+      "id": "actor_operand_ram",
+      "match": "(walk_actor_to|put_actor) at SCUMM offset .* dropped: operand not resolvable",
+      "milestone": "M2",
+      "reason": "Room 3's Var[316] is both room 8's RAM-array base and room 3's actor id: stage RAM operands through a scratch slot (converter), then drop this bucket.",
+      "count": 3,
+      "sites": [
+        "room 3"
+      ]
+    },
+    {
+      "id": "save_load_game",
+      "match": "DROPPED save_load_game",
+      "milestone": "M9",
+      "reason": "The scripted save room (room 50) is not kept; SCUMM64's own save UI replaces it (plan 1.5).",
+      "count": 6,
+      "sites": [
+        "SC_169",
+        "room 50"
+      ]
+    },
+    {
+      "id": "closest_obj_actor",
+      "match": "DROPPED get_closest_obj_actor",
+      "milestone": "M7",
+      "reason": "getClosestObjActor (rooms 12/13): no MI64 opcode yet.",
+      "count": 4,
+      "sites": [
+        "room 12",
+        "room 13",
+        "room 8"
+      ]
+    },
+    {
+      "id": "width_queries",
+      "match": "get_string_width|get_actor_width",
+      "milestone": "M7",
+      "reason": "getStringWidth / getActorWidth: no MI64 opcode yet.",
+      "count": 4,
+      "sites": [
+        "room 50"
+      ]
+    },
+    {
+      "id": "loadstring_var_slot",
+      "match": "string_ops loadString with var slot",
+      "milestone": "M7",
+      "reason": "String resources with a variable slot.",
+      "count": 2,
+      "sites": [
+        "SC_169",
+        "room 50"
+      ]
+    },
+    {
+      "id": "put_actor_at_var_object",
+      "match": "putActorAtObject\\(\\.\\., <var obj>\\)",
+      "milestone": "M7",
+      "reason": "putActorAtObject with a variable object.",
+      "count": 2,
+      "sites": [
+        "SC_165"
+      ]
+    },
+    {
+      "id": "indexed_base_overflow_guess",
+      "match": "indexed base \\d+ may overflow globals",
+      "milestone": "M2",
+      "reason": "The converter's +8 guess for SC_001/002's Var[249+i]/Var[251+i]; the audited extents stop below 254 (patches.json global_map.table_arrays).",
+      "count": 2,
+      "sites": [
+        "SC_001"
+      ]
+    },
+    {
+      "id": "load_room_with_ego_var",
+      "match": "skipping load_room_with_ego",
+      "milestone": "M5",
+      "reason": "loadRoomWithEgo with a RAM-array room operand.",
+      "count": 1,
+      "sites": [
+        "room 32"
+      ]
+    },
+    {
+      "id": "getname_in_print",
+      "match": "runtime placeholder printed as literal text",
+      "milestone": "M3",
+      "reason": "getName(Var[50]/[55]) in talk prints is not templated on this path: decide dialect print_getname (MI2) at the interface milestone.",
+      "count": 7,
+      "sites": [
+        "SC_074",
+        "SC_077",
+        "room 10",
+        "room 4",
+        "room 7"
+      ]
+    },
+    {
+      "id": "leading_stop",
+      "match": "leading STOP\\(s\\), entry point adjusted",
+      "milestone": "M2",
+      "reason": "A local script that opens with stopObjectCode bytes; entry point adjusted (informational).",
+      "count": 1,
+      "sites": [
+        "room 50"
+      ]
+    },
+    {
+      "id": "oc_face_actor",
+      "match": "DROPPED face_actor at .* not modelled in OC handlers",
+      "milestone": "M7",
+      "reason": "faceActor inside an object handler (room 4's counter door).",
+      "count": 1,
+      "sites": [
+        "room 4"
+      ]
+    },
+    {
+      "id": "oc_actor_ops_skipped",
+      "match": "actor_ops skipped in OC",
+      "milestone": "M7",
+      "reason": "ActorOps sub-ops with variable values inside object handlers (rooms 11, 26).",
+      "count": 3,
+      "sites": [
+        "room 11",
+        "room 26"
+      ]
+    },
+    {
+      "id": "sc171_missing",
+      "match": "DROPPED startScript\\(171\\) in OC",
+      "milestone": "-",
+      "reason": "Permanent: there is no SC_171 in Zak; ScummVM ignores this call too (script_v5.cpp:2917, room 25 object 426).",
+      "count": 1,
+      "sites": [
+        "room 25"
+      ]
+    }
+  ]
+}

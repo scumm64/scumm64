@@ -1,0 +1,27 @@
+# Built from the original game files, never committed (docs/archive/plan_vanilla_and_recipes.md
+# M5).  `make GAME=mi1-ega unpack` restores unpacked/ from your own disks
+# (tools/unpack/unpack_v4.py); `make GAME=mi1-ega derived` rebuilds the rest
+# (tools/build/rebuild_derived.py, steps in provenance.json "rebuild").
+/unpacked/
+/rooms/
+/global_scripts/
+/orphan/
+/sid/sfx/
+/limb_compositor/
+/ir/sounds/
+/animation_catalog.json
+/actor_config.json
+/object_defs.json
+/class_bit_map.json
+/prep_overlay.json
+/pseudorooms.json
+/position_targets.json
+/box_matrix_rooms.json
+/walkbox_layouts.json
+# Retired or scratch (provenance.json class "junk"): the script IR (gone since
+# M2), MIDI experiments.
+/ir/global/
+/ir/rooms/
+/ir/objects/
+/midi/
+/.derived_stack

@@ -1,0 +1,221 @@
+{
+ "_note": "Every converter diagnostic for MI2 belongs to a bucket (tools/checks/check_warning_census.py). Ratchet down in the commit that fixes one; a new kind of loss fails regenerate_scripts.sh.",
+ "buckets": [
+  {
+   "id": "room_not_on_cart",
+   "match": "skipping (put_actor_in_room|load_room|load_room_with_ego)\\(.*room not in rooms_dir",
+   "milestone": "whole game",
+   "reason": "Room loads whose room is not converted at all: only room 108 (copy protection, SC_130, never started). Every other room is converted since the Finale work (docs/plans/plan_mi2_hub_carts.md 10); a load of a converted room that is not on the running cart is refused at run time by game_change_room's off-cart guard. Room 93's Dinky exits (88/90/91/92) are reachable only from pseudo 160..164, which Phatt never enters.",
+   "count": 1,
+   "sites": [
+    "SC_130"
+   ]
+  },
+  {
+   "id": "object_not_on_cart",
+   "match": "putActorAtObject\\(.*(no walk position|object id not known)",
+   "milestone": "whole game",
+   "reason": "putActorAtObject with a variable object: SC_027/SC_040/SC_154, room 72 (LeChuck's hall) and the jungle rooms 96..98. The walk-to position is skipped. Finale sites not reviewed.",
+   "count": 7,
+   "sites": [
+    "SC_027",
+    "SC_040",
+    "SC_154",
+    "room 72",
+    "room 96",
+    "room 97",
+    "room 98"
+   ]
+  },
+  {
+   "id": "global_above_255",
+   "match": "DROPPED \\w+ at .*SCUMM Global\\[",
+   "milestone": "never",
+   "reason": "Copy protection only: the SC_1 patch never starts these scripts, so global_map.json gives their variables no home. Every other global has one.",
+   "count": 37,
+   "sites": [
+    "SC_130",
+    "SC_134",
+    "SC_135"
+   ]
+  },
+  {
+   "id": "set_class_no_bit",
+   "match": "setClass\\(\\d+,\\[.*DROPPED .* no storage bit",
+   "milestone": "M6b",
+   "reason": "Classes with no runtime bit; review per room: some are puzzle state (class 1..4 prepositions, 6, 32). Booty rooms 47..66 not yet reviewed. Room 93: setClass(3,[136]) in the light switch's VAR_DEBUGMODE branch. Finale rooms, not reviewed: 71/72 class 6 on the passage doors 731/732, 85 and 87 class 2 on the matches 232 / bag 231 / 1047, 91 classes 1..4 on 841/870/871.",
+   "count": 101,
+   "sites": [
+    "SC_001",
+    "SC_046",
+    "SC_121",
+    "SC_146",
+    "SC_154",
+    "room 14",
+    "room 21",
+    "room 27",
+    "room 29",
+    "room 39",
+    "room 47",
+    "room 49",
+    "room 51",
+    "room 57",
+    "room 59",
+    "room 66",
+    "room 7",
+    "room 8",
+    "room 85",
+    "room 87",
+    "room 9",
+    "room 91",
+    "room 93"
+   ]
+  },
+  {
+   "id": "set_class_var_obj",
+   "match": "setClass\\(var-obj",
+   "milestone": "M4",
+   "reason": "Variable-object setClass: room 72 (LeChuck's hall, Local[0]/Local[1] objects) and the sites listed. Not reviewed.",
+   "count": 36,
+   "sites": [
+    "SC_063",
+    "room 9"
+   ]
+  },
+  {
+   "id": "embedded_expr_op",
+   "match": "unsupported embedded opcode in expression|get_actor_elevation in expression",
+   "milestone": "inventory",
+   "reason": "Ops inside Exprmode, outside the slice; get_actor_facing in room 7. Room 48 (Booty) get_actor_room, not yet reviewed.",
+   "count": 11,
+   "sites": [
+    "SC_002",
+    "SC_027",
+    "SC_100",
+    "SC_159",
+    "room 18",
+    "room 20",
+    "room 48",
+    "room 7"
+   ]
+  },
+  {
+   "id": "actor_ops_var",
+   "match": "actor_ops drop sub=",
+   "milestone": "M4",
+   "reason": "Non-literal costume: room 5 EX restores the ego from Var[160]; room 4 sets Costume(1) itself. Booty rooms 45, 47, 64, 66 not yet reviewed. Room 79: a non-literal costume (not reviewed).",
+   "count": 2,
+   "sites": [
+    "SC_004",
+    "room 79"
+   ]
+  },
+  {
+   "id": "verb_ops_drop",
+   "match": "verb_ops drop sub=",
+   "milestone": "inventory",
+   "reason": "SetToObject icon verbs (SC_9, SC_51); no image verbs yet.",
+   "count": 2,
+   "sites": [
+    "SC_021"
+   ]
+  },
+  {
+   "id": "get_actor_width",
+   "match": "DROPPED get_actor_width",
+   "milestone": "M4",
+   "reason": "SC_2 Give-range check.",
+   "count": 2,
+   "sites": [
+    "SC_002",
+    "SC_027"
+   ]
+  },
+  {
+   "id": "recursive_start",
+   "match": "recursive (var-form )?startScript",
+   "milestone": "M4",
+   "reason": "Reviewed against MI1 behaviour only when those scripts run.",
+   "count": 12,
+   "sites": [
+    "SC_022",
+    "SC_048",
+    "SC_052",
+    "room 14",
+    "room 15",
+    "room 8"
+   ]
+  },
+  {
+   "id": "message_truncated",
+   "match": "message truncated",
+   "milestone": "M4",
+   "reason": "Outside the slice. The census files them under the next script the log names (SC_064 since 2026-11-19; the same two messages).",
+   "count": 2,
+   "sites": [
+    "SC_064"
+   ]
+  },
+  {
+   "id": "walk_actor_to_actor",
+   "match": "DROPPED walk_actor_to_actor",
+   "milestone": "M4",
+   "reason": "Room 7, Largo: a variable distance; review with the scene.",
+   "count": 1,
+   "sites": [
+    "room 13"
+   ]
+  },
+  {
+   "id": "get_actor_scale",
+   "match": "DROPPED get_actor_scale",
+   "milestone": "M4",
+   "reason": "Room 21: scale copied to a helper actor; no runtime scale yet.",
+   "count": 1,
+   "sites": [
+    "room 20"
+   ]
+  },
+  {
+   "id": "ls_leading_stop",
+   "match": "leading STOP",
+   "milestone": "M4",
+   "reason": "Harmless: entry point adjusted.",
+   "count": 1,
+   "sites": [
+    "room 21"
+   ]
+  },
+  {
+   "id": "dropped_expression_phatt",
+   "match": "DROPPED expression at LS_2\\d\\d\\.dmp offset \\d+: operand not representable",
+   "milestone": "Phatt cart",
+   "reason": "New with the Phatt rooms (casino 33, alley 34), not yet reviewed: docs/plans/plan_mi2_hub_carts.md.",
+   "count": 5,
+   "sites": [
+    "room 33",
+    "room 34"
+   ]
+  },
+  {
+   "id": "copy_protection_strings",
+   "match": "copyString\\(43, None\\)|runtime placeholder printed as literal text: '\\{getString\\((31|47|48)\\)\\}'",
+   "milestone": "whole game",
+   "reason": "SC_130, copy protection: never started (patches.json object_cart_plan.unreachable_scripts). New with message templates phase 2, which reports getString placeholders. 4 -> 3: one left-aligned label became a template (game.json dialect label_var_pos).",
+   "count": 3,
+   "sites": [
+    "SC_130"
+   ]
+  },
+  {
+   "id": "copy_string_unstored",
+   "match": "copyString\\(\\d+, \\d+\\) at SCUMM offset .* dropped: not two string_slots\\.store slots",
+   "milestone": "Finale strings",
+   "reason": "Room 79 (LeChuck's torture room) copies slots 31/32 into 33/36/37/38, which are not in the string store (plan section 5.5: room 79 fills 33, 36..38 itself). Needs those slots in string_slots.store before Part 3's dance plays.",
+   "count": 4,
+   "sites": [
+    "room 79"
+   ]
+  }
+ ]
+}

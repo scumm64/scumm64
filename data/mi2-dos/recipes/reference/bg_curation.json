@@ -1,0 +1,69 @@
+{
+  "defaults": {},
+  "rooms": {
+    "1": {
+      "palette": "PALette",
+      "colorspace": "rgb",
+      "brightness": 1.5,
+      "saturation": 0.95,
+      "bgcolor": "auto"
+    },
+    "2": {
+      "palette": "PALette",
+      "colorspace": "yuv",
+      "dither_radius": 14,
+      "bgcolor": "auto"
+    },
+    "3": {
+      "palette": "PALette",
+      "colorspace": "oklab"
+    },
+    "4": {
+      "palette": "PALette",
+      "colorspace": "oklab",
+      "dither_mode": "none"
+    },
+    "5": {
+      "palette": "PALette",
+      "colorspace": "rgb",
+      "bgcolor": "auto"
+    },
+    "6": {
+      "palette": "PALette",
+      "colorspace": "oklab",
+      "dither_mode": "none"
+    },
+    "7": {
+      "palette": "PALette",
+      "colorspace": "oklab",
+      "dither_mode": "none"
+    },
+    "8": {
+      "palette": "PALette",
+      "colorspace": "oklab",
+      "dither_mode": "bayer8x8",
+      "contrast": 1.25
+    },
+    "10": {
+      "bgcolor": "auto"
+    },
+    "11": {
+      "palette": "PALette",
+      "colorspace": "rgb",
+      "bgcolor": "auto"
+    },
+    "12": {
+      "palette": "PALette",
+      "colorspace": "rgb",
+      "dither_radius": 31,
+      "bgcolor": "auto"
+    },
+    "14": {
+      "palette": "PALette",
+      "colorspace": "oklab",
+      "dither_radius": 10,
+      "contrast": 1.1,
+      "bgcolor": "auto"
+    }
+  }
+}

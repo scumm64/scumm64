@@ -1,0 +1,45 @@
+{
+  "_comment": "How make derived (tools/build/rebuild_derived.py) rebuilds Loom's derived data: the default steps (rooms, scripts, sound effects) plus the planted-figure steps, whose recipe overrides refer to the rows the catalog adds. No file classes yet, so tools/checks/verify_repro.py does not run on Loom.",
+  "rebuild": [
+    {
+      "name": "rooms",
+      "_why": "room views, masks, walkboxes, objects and object images; the scripts step reads the room dirs",
+      "run": "bash tools/build/regenerate_rooms.sh"
+    },
+    {
+      "name": "scripts",
+      "_why": "global scripts, then every room's scripts, then object_defs.json",
+      "run": "bash tools/build/regenerate_scripts.sh"
+    },
+    {
+      "name": "sfx",
+      "_why": "the sound effects, rendered from the original sound resources",
+      "run": "python3 tools/audio/render_sfx_stream.py --emit-all data/loom-ega/unpacked --out-dir data/loom-ega/sid/sfx"
+    },
+    {
+      "name": "actor_config",
+      "_why": "Loom's actor_config.json is drafted, not committed; the budget and the catalog read it",
+      "run": "python3 tools/graphics/gen_actor_config.py"
+    },
+    {
+      "name": "anim_budget",
+      "_why": "each costume's measured animation cost: the catalog refuses UNMEASURED or STALE rows",
+      "run": "python3 tools/curation/measure_anim_budget.py --csv data/loom-ega/part1_anim_budget.csv"
+    },
+    {
+      "name": "catalog_pre",
+      "_why": "the catalog the re-bake reads (the planted rows the recipe overrides refer to)",
+      "run": "python3 tools/curation/gen_animation_catalog.py"
+    },
+    {
+      "name": "rebake",
+      "_why": "room images with the planted figures baked in (half the cores by default, --jobs)",
+      "run": "python3 tools/graphics/rebake_room_images.py --apply --force"
+    },
+    {
+      "name": "catalog",
+      "_why": "the catalog again, over the re-baked images",
+      "run": "python3 tools/curation/gen_animation_catalog.py"
+    }
+  ]
+}

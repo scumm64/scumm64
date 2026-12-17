@@ -1,0 +1,16 @@
+{
+  "_doc": "Replay facts for tools/emulator/replay_record.py / replay_play.py / replay_state.py: test configuration, not the game's port profile (plan_vanilla_and_recipes.md M4). Read only by the replay tooling, never by the engine or the converters.",
+  "_note": "MI2's UI personality (src/game/pers/mi2) hands every click to SC_4 through ui_send_scumm_input -- verbs (area 1, verb id), inventory slots (area 1, verbs 200..207) and scene clicks (area 2; SC_22 finds the object from the mouse globals) -- so the input model fits as it does Loom's. The default 'ui' model does not: it reads and pokes MI1's sentence globals Var[107..110] (MI2 keeps them at 108..111), and the replayer's verb key accepts only verbs 1..12. Record and replay on `make GAME=mi2-dos CART=<cart> DEBUG_STEP=1 DEBUG_RNG=1`; replay with --step-gate --frame-indexed. Checked on the part1 cart (verb, scene, inventory and walk clicks; anchor restore after the opening credits).",
+  "event_model": "input",
+  "boot_ready": [
+    {
+      "bit": 782,
+      "value": 0,
+      "_note": "SC_16(1) hides the verbs and inventory (saveVerbs) and stops the hover script SC_22, setting Bit[782]; SC_16's restore clears it and restarts SC_22. SC_52 (opening credits) calls SC_16(1) first and has a gap between its two overrides that looks interactive in room 109; an anchor restored there has no inventory verbs and no hover script, and SC_52 then carries on to the campfire (room 5) mid-replay. Not before the player has the UI back."
+    }
+  ],
+  "world_click_areas": [
+    2
+  ],
+  "_world_click_areas_note": "SC_4 area 2 = a scene click, whose meaning is the room position (SC_22's findObject / the walk target read the mouse globals). replay_play.dispatch_input aims those at the recorded room position through the live camera, which a state anchor does not restore."
+}
