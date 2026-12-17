@@ -274,7 +274,7 @@ def write_psid(out_path: str, tune_bin: bytes, load_addr: int,
     header[0x16:0x16 + len(name_b)] = name_b
     author_b = b"SCUMM64 SID downmix"
     header[0x36:0x36 + len(author_b)] = author_b
-    released_b = b"2026 Anthropic / mi64"
+    released_b = b"2026 SCUMM64"
     header[0x56:0x56 + len(released_b)] = released_b
     # Flags: bit 1 = MUS data (no), bits 2-3 = clock (1=PAL), bits 4-5 = SID model (any)
     flags = (1 << 2)

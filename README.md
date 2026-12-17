@@ -104,6 +104,12 @@ A recipe is a directory of decision files and assets; the format is in
 original disks to a cartridge; [CONTRIBUTING.md](CONTRIBUTING.md) has the
 project rules. [docs/README.md](docs/README.md) indexes every document.
 
+## How it was made
+
+SCUMM64 was written with extensive help from AI coding assistants
+(Anthropic's Claude), under the author's direction and testing: design
+decisions, curation and every playtest are human.
+
 ## License
 
 SCUMM64 is free software, licensed under the

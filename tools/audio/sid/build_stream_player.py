@@ -44,7 +44,7 @@ def write_psid(out_path, tune_bin, name):
     header[0x16:0x16 + len(nb)] = nb
     author = b"SCUMM64 stream core roundtrip"
     header[0x36:0x36 + len(author)] = author
-    released = b"2026 Anthropic / mi64"
+    released = b"2026 SCUMM64"
     header[0x56:0x56 + len(released)] = released
     struct.pack_into(">H", header, 0x76, 1 << 2)        # PAL
     with open(out_path, "wb") as f:
