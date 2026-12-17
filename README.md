@@ -106,9 +106,9 @@ project rules. [docs/README.md](docs/README.md) indexes every document.
 
 ## How it was made
 
-SCUMM64 was written with extensive help from AI coding assistants
-(Anthropic's Claude), under the author's direction and testing: design
-decisions, curation and every playtest are human.
+SCUMM64 was written with extensive help from AI coding assistants, under
+the author's direction and testing: design decisions, curation and every
+playtest are human.
 
 ## License
 
