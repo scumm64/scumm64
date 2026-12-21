@@ -753,8 +753,12 @@ svc_glyph:
         lda     g_x+1
         sbc     g_bits
         sta     g_x+1
-        bpl     @draw
-        lda     #0              ; clamp at the left edge
+        bmi     @clamp
+        lda     g_x             ; even x: a glyph's doubled pixel pairs (the
+        and     #$FE            ; recipe's label_font_glyphs) then halve onto
+        sta     g_x             ; whole fat pixels; odd x draws them bold
+        jmp     @draw
+@clamp: lda     #0              ; clamp at the left edge
         sta     g_x
         sta     g_x+1
 @draw:  lda     #0
@@ -764,7 +768,34 @@ svc_glyph:
         rts
 :       jsr     fetch_glyph
         pha                     ; width
-        lda     #0
+        sta     g_fx2           ; (drawBox's byte, free here: the bg pass bound)
+        lda     GLY_FLAGS       ; flag 4: black behind the glyph's advance
+        and     #4
+        beq     @ink
+        lda     g_col
+        pha
+        lda     #0              ; C64 black
+        sta     g_col
+        sta     g_r
+@brow:  lda     g_r
+        clc
+        adc     g_y
+        cmp     #200
+        bcs     @bnext
+        sta     g_py
+        ldx     #0
+@bpx:   cpx     g_fx2
+        bcs     @bnext
+        jsr     plot_sx
+        inx
+        bne     @bpx            ; always
+@bnext: inc     g_r
+        lda     g_r
+        cmp     #8
+        bne     @brow
+        pla
+        sta     g_col
+@ink:   lda     #0
         sta     g_r
 @row:   ldx     g_r
         lda     g_rows,x
@@ -779,26 +810,7 @@ svc_glyph:
         ldx     #0              ; X = pixel 0..7
 @px:    asl     g_bits
         bcc     @npx
-        txa                     ; sx = g_x + X, fat x = sx >> 1
-        clc
-        adc     g_x
-        sta     g_fx
-        lda     g_x+1
-        adc     #0
-        cmp     #>320
-        bcc     :+
-        bne     @npx            ; >= 512
-        lda     g_fx
-        cmp     #<320
-        bcs     @npx
-        lda     #1
-:       lsr
-        ror     g_fx
-        txa
-        pha
-        jsr     plot
-        pla
-        tax
+        jsr     plot_sx
 @npx:   inx
         cpx     #8
         bne     @px
@@ -813,6 +825,31 @@ svc_glyph:
         bcc     @chr
         inc     g_x+1
         bne     @chr            ; always
+
+; plot_sx — plot SCUMM pixel x = g_x + X on row g_py (fat x = x >> 1;
+; nothing at x >= 320).  Keeps X.
+plot_sx:
+        txa
+        clc
+        adc     g_x
+        sta     g_fx
+        lda     g_x+1
+        adc     #0
+        cmp     #>320
+        bcc     :+
+        bne     @off            ; >= 512
+        lda     g_fx
+        cmp     #<320
+        bcs     @off
+        lda     #1
+:       lsr
+        ror     g_fx
+        txa
+        pha
+        jsr     plot
+        pla
+        tax
+@off:   rts
 
 ; next_char — A = text[g_i++] (PETSCII names mapped back to ASCII), Z=1 at
 ; the terminator.

@@ -1,0 +1,7 @@
+{
+ "_doc": "Recipe overlay on the port profile's game.json (GamePaths.manifest deep-merges it).",
+ "label_font": {
+  "_name_background_note": "The selected object's name under its icon (SC_007/SC_008 print(254) getName) draws on black: each glyph's whole advance is cleared first (glyph_print.py GLYPH_FLAG_BG, game/ui_verbimg.s svc_glyph). The original draws it over the icon with no background.",
+  "name_background": true
+ }
+}

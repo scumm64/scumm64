@@ -12,7 +12,9 @@ a game that sets game.json "label_font" gets this lowering instead:
     OP_PRINT_GLYPH flags len text[len]
 
 flags bit 0 = Center() (x is the string's centre), bit 1 = getName (text is
-empty; the object id is the extra push).  text is raw charset codes, at most
+empty; the object id is the extra push), bit 2 = a black background behind
+each glyph's whole advance (game.json label_font.name_background: object
+names only; the original draws them over the icon with no background).  text is raw charset codes, at most
 GLYPH_TEXT_MAX bytes so the whole instruction sits inside the script window
 (vm_slot_helpers.s gscript_check_refill guarantees 12 bytes past the PC).
 The VM pops, stages and MAINCALLs the renderer (game/ui_verbimg.s
@@ -35,12 +37,21 @@ from .opcodes import OP_LDI, OP_LDG, OP_LDL, OP_PRINT_GLYPH, OP_DRAW_BOX
 
 GLYPH_FLAG_CENTER = 0x01
 GLYPH_FLAG_NAME = 0x02
+GLYPH_FLAG_BG = 0x04
 
 # opcode + flags + len + text must fit the 12 bytes the window guarantees
 # past the PC (refill when 20 of 32 bytes are consumed).
 GLYPH_TEXT_MAX = 9
 
 _NAME_TOKEN = re.compile(r'^\{getNameVar\((\w+):(\d+)\)\}$')
+
+
+def _name_background() -> bool:
+    """game.json label_font.name_background (a recipe knob): object names
+    draw on black."""
+    from scumm2mi64 import game_config
+    return bool(game_config.GamePaths().manifest().get('label_font', {})
+                .get('name_background'))
 
 
 class LabelDefaults:
@@ -130,6 +141,8 @@ def lower_label_print(conv, inst, classify, defaults):
     flags = GLYPH_FLAG_CENTER if center else 0
     if m:
         flags |= GLYPH_FLAG_NAME
+        if _name_background():
+            flags |= GLYPH_FLAG_BG
         body = b''
         obj_ref = {'type': m.group(1), 'id': int(m.group(2))}
     else:

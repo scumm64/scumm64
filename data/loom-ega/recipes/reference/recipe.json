@@ -13,10 +13,12 @@
  "layers_on": [],
  "files": {
   "music_curation": "music_curation.json",
-  "source_patches": "source_patches.json"
+  "source_patches": "source_patches.json",
+  "game": "game.json"
  },
  "_note": "Created for the Loom music curation (plan_loom_ega_v3.md M8): written by tools/curation/music_curate.py through GamePaths.recipe_write_path, read by gen_snd_tracks.py through recipe_file. Loom had no recipe stack, so the curation saved before the M6 move (data/loom-ega/music_curation.json, track 31) was no longer read; it moved here.",
  "assets": {
-  "font/panel": "ui_font.txt"
+  "font/panel": "ui_font.txt",
+  "font/label+": "label_font_glyphs.txt"
  }
 }

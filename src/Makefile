@@ -288,7 +288,7 @@ LIMB_COMP_DECL = $(call recipe_file,limb_compositor.json)
 # changes, and the targets that read optional inputs depend on it.
 # The recipe stack is written in too, so switching it rebuilds the same targets.
 OPT_INPUTS = global_map.json prep_overlay.json sid/sfx/sfx_manifest.json
-OPT_RECIPE_INPUTS = limb_compositor.json music_curation.json music_downmix.json ui_font_glyphs.txt sprite_retouch.json
+OPT_RECIPE_INPUTS = limb_compositor.json music_curation.json music_downmix.json ui_font_glyphs.txt label_font_glyphs.txt sprite_retouch.json
 OPT_INPUTS_LIST = .optional_inputs.$(GAME)
 $(OPT_INPUTS_LIST): FORCE
 	@{ echo "stack $(RECIPE_STACK)"; \
@@ -822,7 +822,7 @@ $(LC_ROM): lc/lc_bank.s lc/lc_ram.inc lc/lc_bank.cfg $(GAME_LIMITS)
 # manual-step version of this was forgotten every time.
 # sprite_retouch.json: the curator's pixel edits to sprite frames, applied
 # where render_costume packs every frame (docs/sprite_retouch.md).
-$(TARGET): $(call recipe_file,sprite_retouch.json) $(OPT_INPUTS_LIST) $(GAME_PRG) $(STARTUP_ROML) $(STARTUP_ROMH) $(ACTOR_ROM) $(SCROLL_ROM) $(VM_ROM) $(BMPTEXT_ROM) $(SND_ROM) snd/snd_parts.json $(ALL_ROOM_FILES) $(NAME_BANK) $(GLOBAL_SCRIPTS_BIN) $(UNION_BLOB_FILES) $(PRUNED_GSCRIPTS) $(PSEUDOROOMS_JSON) $(GAME_MANIFEST) $(TOOLS_DIR)/build/build_crt.py $(BANK_SHADOW_OK) $(TOOLS_DIR)/graphics/tall_sprites.py $(TOOLS_DIR)/build/normalize_crt.py $(ORPHAN_BUNDLE) $(LIMB_COMP) $(if $(LIMB_COMP),$(LC_ROM),)
+$(TARGET): $(call recipe_file,sprite_retouch.json) $(call recipe_file,label_font_glyphs.txt) $(OPT_INPUTS_LIST) $(GAME_PRG) $(STARTUP_ROML) $(STARTUP_ROMH) $(ACTOR_ROM) $(SCROLL_ROM) $(VM_ROM) $(BMPTEXT_ROM) $(SND_ROM) snd/snd_parts.json $(ALL_ROOM_FILES) $(NAME_BANK) $(GLOBAL_SCRIPTS_BIN) $(UNION_BLOB_FILES) $(PRUNED_GSCRIPTS) $(PSEUDOROOMS_JSON) $(GAME_MANIFEST) $(TOOLS_DIR)/build/build_crt.py $(BANK_SHADOW_OK) $(TOOLS_DIR)/graphics/tall_sprites.py $(TOOLS_DIR)/build/normalize_crt.py $(ORPHAN_BUNDLE) $(LIMB_COMP) $(if $(LIMB_COMP),$(LC_ROM),)
 	python3 $(TOOLS_DIR)/build/build_crt.py --game $(GAME) $(if $(CART),--cart $(CART),) --hitail-window $(HITAIL_CAP) --output $(TARGET)
 	python3 $(TOOLS_DIR)/build/normalize_crt.py $(TARGET) $(TARGET).norm
 	mv -f $(TARGET).norm $(TARGET)

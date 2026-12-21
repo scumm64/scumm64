@@ -2318,6 +2318,38 @@ def patch_objimg_v3_pointers(blobs, table_place):
                     f"placed — unpatched table pointer would corrupt the erase")
 
 
+def _label_font_glyphs(font, n):
+    """Lay the top recipe's label_font_glyphs.txt over the label charset.
+
+    The label renderer (game/ui_verbimg.s svc_glyph) puts SCUMM pixel x on
+    fat pixel x>>1, so neighbouring pixels of the original 320-px charset
+    merge.  The glyph file is in ui_font.txt's format (gen_ui_font.parse_font),
+    drawn in fat pixels: each one is doubled here, so the halving gives it
+    back exactly.  A glyph row holds 8 SCUMM pixels: at most 4 fat pixels of
+    ink.  Codes the file does not name keep the charset's own glyph."""
+    path = GamePaths().recipe_file('label_font_glyphs.txt')
+    if not path.exists():
+        return font
+    sys.path.insert(0, str(TOOLS / 'graphics'))
+    import gen_ui_font
+    font = bytearray(font)
+    for idx, (bits, adv, width) in gen_ui_font.parse_font(str(path)).items():
+        code = gen_ui_font.index_to_code(idx)
+        if code >= n:
+            raise ValueError(f"{path}: code {code:#x} is past the charset's {n} glyphs")
+        if width > 4:
+            raise ValueError(f"{path}: glyph {code:#x}: a label glyph has at most 4 fat px of ink")
+        font[6 + code] = adv * 2
+        for r, b in enumerate(bits):
+            row = 0
+            for k in range(4):
+                if b & (0x80 >> k):
+                    row |= 0xC0 >> (2 * k)
+            font[6 + n + 8 * code + r] = row
+    print(f"Label font: {path.name} over the charset")
+    return bytes(font)
+
+
 def _subtract_range(gaps, bank, start, end):
     """Remove the byte range [start,end) of `bank` from the gap list."""
     out = []
@@ -7064,6 +7096,7 @@ def main():
             raise ValueError(f"{_ch_path}: not an 8-px v3 charset "
                              f"({_fn} chars, height {_font[5]}, {len(_font)} B)")
         _font = _font[:6 + _fn + 8 * _fn]
+        _font = _label_font_glyphs(_font, _fn)
         _fw, _fp, _leftover, _fsk = pack_pool([('FONT', _font)], _leftover)
         if _fsk:
             raise ValueError("label font: no gap for the charset")
