@@ -161,8 +161,10 @@ save. Cart 2 hands over to cart 3 (Part Four) the same way ("Part Three is
 complete! Insert cartridge three, then switch your C64 off and on to
 continue.").
 
-**Recipes:** `reference` (the default) and `it` (Italian, on top of
-`reference`; see section 8).
+**Recipes:** none in this repository for now. The project's curation
+(`reference`, and `it` for Italian on top of it) is finished but held back
+([README](../README.md#monkey-island-1-the-curation-is-held-back)), so
+`make` builds the vanilla version.
 
 ### Loom (`loom-ega`)
 
@@ -344,15 +346,18 @@ plus a stack of **recipes**:
 ```bash
 make derived && make                                 # the reference recipe (default)
 make VANILLA=1 derived && make VANILLA=1             # no recipe: converter defaults only
-make RECIPES="reference it" derived && make RECIPES="reference it"   # Italian, see below
-make WITHOUT=room25-cannibals derived && make WITHOUT=room25-cannibals
+make RECIPES="reference de" derived && make RECIPES="reference de"   # German, see below
+make WITHOUT=<item> derived && make WITHOUT=<item>
 ```
 
-(These are Monkey Island 1 commands; add `GAME=<id>` for another game.)
+(These are Loom commands: add `GAME=loom-ega`, or `GAME=<id>` for another
+game.)
 
-- `VANILLA=1` builds the game as the converters see it, with no curation.
-  For Monkey Island 1 that means a drafted panel font, uncurated palettes
-  and plain sprites.
+- `VANILLA=1` builds the game as the converters see it, with no curation:
+  a drafted panel font, uncurated palettes and plain sprites. A recipe
+  named in `RECIPES=` that the game does not have is skipped, so Monkey
+  Island 1, whose recipes are held back for now, builds the vanilla
+  version either way.
 - `WITHOUT=<item>` leaves out one curation item (a planted figure, say) and
   everything it spans. `python3 tools/lib/recipe.py items` lists them.
 - Each setting can also come from the environment (`SCUMM64_VANILLA`,
@@ -375,17 +380,18 @@ match; `make derived` rebuilds it.
 
 ### Monkey Island 1 in Italian
 
-Unpack the Italian files and add the `it` recipe on top of the reference:
+Unpack the Italian files and build as usual:
 
 ```bash
 make unpack UNPACK_ARGS="--src /path/to/italian/files"
-make RECIPES="reference it" derived
-make RECIPES="reference it"
+make derived
+make
 ```
 
-The `it` recipe adds the accented letters to the panel font and the verb
-wording that fits the C64 panel (`data/mi1-ega/recipes/it/`). Without it the
-Italian text still builds, with accents folded to plain letters.
+The Italian text builds with its accents folded to plain letters. The `it`
+recipe, which adds the accented letters to the panel font and verb wording
+that fits the C64 panel, is held back with the rest of the Monkey Island 1
+curation ([README](../README.md#monkey-island-1-the-curation-is-held-back)).
 
 ### Loom in German
 

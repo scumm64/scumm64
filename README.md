@@ -30,12 +30,12 @@ documents link here. "Vanilla" is the converter-defaults build
 
 | Game | `GAME=` | SCUMM | Vanilla playable | Recipe (curated) | Carts | Notes |
 |---|---|---|---|---|---|---|
-| The Secret of Monkey Island (EGA) | `mi1-ega` | v4 | yes, end to end | complete (`reference`, Italian `it`) | 3 | **Content-complete.** |
 | Loom (EGA) | `loom-ega` | v3 | yes, end to end | complete (`reference`); German `de`: a test build ([plan](docs/plans/plan_loom_german.md)) | 2 | **Content-complete.** |
 | Monkey Island 2: LeChuck's Revenge (DOS) | `mi2-dos` | v5 | yes, end to end | partial (`reference`) | 4 (Scabb, Phatt, Booty, Finale) | Only the Scabb cart plays music, still to be curated. Open: two Part III light effects, Look at on some carried items. [Plan](docs/plans/plan_mi2_hub_carts.md). |
 | Zak McKracken (FM-Towns) | `zak-towns` | v3 | yes, in playtest | started (`reference`: backgrounds, the C64 sound table) | 3 (San Francisco, world, Mars) | Silent for now: the sounds will come from the C64 original ([plan](docs/plans/plan_zak_sound_table.md)). [Plan](docs/plans/plan_zak_fmtowns_v3.md). |
 | Indiana Jones and the Last Crusade (EGA) | `indy3-ega` | v3 | no: test carts show the first act's rooms | started (`reference`: one background) | test carts only | [Plan](docs/plans/plan_indy3_ega_v3.md). |
 | Indiana Jones and the Fate of Atlantis (DOS floppy) | `indy4-dos` | v5 | no: the opening, and New York on a test cart | started (`reference`: panel font, backgrounds) | test carts only | [Plan](docs/plans/plan_indy4_dos_v5.md). |
+| The Secret of Monkey Island (EGA) | `mi1-ega` | v4 | yes, end to end | complete, [held back for now](#monkey-island-1-the-curation-is-held-back) | 3 | **Content-complete.** |
 
 Known, deliberate differences from the original games are listed in
 [docs/known_limitations.md](docs/known_limitations.md).
@@ -90,13 +90,28 @@ game at all), plus a stack of **recipes**: curation such as hand-drawn fonts,
 sprite animations planted into backgrounds, palettes and music arrangements.
 
 ```bash
-make VANILLA=1 derived && make VANILLA=1                       # converter defaults only
-make RECIPES="reference it" derived && make RECIPES="reference it"   # Italian
-make WITHOUT=room25-cannibals derived && make WITHOUT=room25-cannibals
+make GAME=loom-ega VANILLA=1 derived && make GAME=loom-ega VANILLA=1       # converter defaults only
+make GAME=loom-ega RECIPES="reference de" derived && make GAME=loom-ega RECIPES="reference de"   # German
+make GAME=loom-ega WITHOUT=<item> derived && make GAME=loom-ega WITHOUT=<item>   # leave out one item
 ```
 
 A recipe is a directory of decision files and assets; the format is in
 **[docs/recipes.md](docs/recipes.md)**.
+
+### Monkey Island 1: the curation is held back
+
+The Monkey Island 1 EGA curation (the `reference` recipe and the Italian
+`it` recipe on top of it) is finished, but it is not in this repository
+for now. Another team is preparing their own Commodore 64 version of
+Monkey Island, and we agreed to wait for it. The recipe will be published
+here after their release.
+
+Until then, Monkey Island 1 builds as the vanilla version: the whole game
+plays from start to end, but only with the converters' own font, palettes,
+default sprites, non-curated music, and none of the planted animations.
+
+The story behind this decision is in
+[Ask me about Loom on the C64](https://jamez.it/blog/2026/12/21/ask-me-about-loom-on-the-c64/).
 
 ## Documentation
 

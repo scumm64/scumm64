@@ -99,8 +99,8 @@ read the last built cart. Whole-game replays are described in
     `object_overrides.json`, `convert.json` + `post_patches/`,
     `regenerate_scripts.sh` / `regenerate_rooms.sh` (thin; per-game regen).
   - **recipes** (curation, the active stack only): `recipes/<name>/`;
-    `reference` is the default, `it` adds the Italian font glyphs and
-    wording. Read through `GamePaths` (`recipe_file`, `manifest()`,
+    `reference` is the default; a language recipe such as Loom's `de`
+    adds the font glyphs and wording on top of it. Read through `GamePaths` (`recipe_file`, `manifest()`,
     `ui_font_path()`, `actor_obj_map()`); GUIs write to the top recipe.
   - **derived** (`make derived`, untracked): `rooms/`, `global_scripts/`,
     `orphan/`, `object_defs.json`, `actor_config.json`,

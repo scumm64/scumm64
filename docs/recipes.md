@@ -26,7 +26,7 @@ unnecessary.
 ## 2. The stack
 
 ```
-make RECIPES="reference it"      # lowest first; default "reference"
+make RECIPES="reference de"      # lowest first; default "reference"
 make VANILLA=1                   # no recipes at all
 make WITHOUT="slug1 slug2"       # leave curation items out
 ```
@@ -70,12 +70,12 @@ decisions here".
 ```json
 {
  "schema": 1,
- "id": "it",
- "title": "MI1 EGA Italian: the release's own text drawn with its accents",
+ "id": "de",
+ "title": "Loom EGA German: the release's own text drawn with its umlauts",
  "authors": ["..."],
- "version": "2026.11.17",
- "game": "mi1-ega",
- "applies_to": ["mi1-ega-it"],
+ "version": "2026.12.08",
+ "game": "loom-ega",
+ "applies_to": ["loom-ega-de"],
  "layers_on": ["reference"],
  "files": {"source_patches": "source_patches.json"},
  "assets": {"font/panel+": "ui_font_glyphs.txt"}
