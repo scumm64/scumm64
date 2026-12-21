@@ -7,7 +7,10 @@
 # draws $60 as one: `Bucky` = "Bucky").
 # Loom: '+' and '/' are the opening and closing double quotes (Loom's
 # charset 0 draws them so: +The Shore of Wonder./ reads "The Shore of
-# Wonder."); no Loom message prints either character literally.
+# Wonder."); no Loom message prints either character literally.  ']' and '|' are the
+# two halves of the trademark sign: Loom's charset draws ']' '^' so (Loom]^ =
+# Loom(TM), the intro's manual line), and a source patch turns that '^', which
+# the converter reads as a wait marker, into '|'.
 
 : space adv=2
 .
@@ -620,14 +623,14 @@
 ...
 
 : ]
-##
-.#
-.#
-.#
-.#
-.#
-##
-..
+###
+.#.
+.#.
+...
+...
+...
+...
+...
 
 : ^
 .#.
@@ -930,14 +933,14 @@
 .....
 
 : |
-#
-#
-#
-#
-#
-#
-#
-#
+#...#
+##.##
+#.#.#
+.....
+.....
+.....
+.....
+.....
 
 : }
 .####

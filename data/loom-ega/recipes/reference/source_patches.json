@@ -505,6 +505,69 @@
    "find_hex": "430240010023034001002d0b00",
    "replace_hex": "1a024076001a03407a002d0b00",
    "count": 1
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "desc": "Trademark sign in the intro's manual line. Loom's charset draws ']' '^' as the two halves of the trademark sign (Loom]^ manual = Loom(TM) manual), but the converter reads '^' as SCUMM64's wait marker, so the M was lost. '^' becomes '|', which no Loom message uses and the reference ui_font.txt draws as the M (']' is the T). Same length.",
+   "file": "LF_069/RO/scripts/LS_202.dmp",
+   "find_hex": "5d5e206d616e75616c",
+   "replace_hex": "5d7c206d616e75616c",
+   "count": 1
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "desc": "Trademark sign in the intro's manual line. Loom's charset draws ']' '^' as the two halves of the trademark sign (Loom]^ manual = Loom(TM) manual), but the converter reads '^' as SCUMM64's wait marker, so the M was lost. '^' becomes '|', which no Loom message uses and the reference ui_font.txt draws as the M (']' is the T). Same length.",
+   "file": "LF_069/RO/scripts/LS_203.dmp",
+   "find_hex": "5d5e206d616e75616c",
+   "replace_hex": "5d7c206d616e75616c",
+   "count": 1
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "desc": "Trademark sign in the the intro copyright line (]^ & >* 1990 LucasArts). Loom's charset draws ']' '^' as the two halves of the trademark sign, but the converter reads '^' as SCUMM64's wait marker, so the M was lost. '^' becomes '|', which no Loom message uses and the reference ui_font.txt draws as the M (']' is the T). Same length.",
+   "file": "LF_002/SC_044.dmp",
+   "find_hex": "5d5e2026203e2a",
+   "replace_hex": "5d7c2026203e2a",
+   "count": 1
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "desc": "Trademark sign in the the credits copyright line (]^ & >* 1990 LucasArts). Loom's charset draws ']' '^' as the two halves of the trademark sign, but the converter reads '^' as SCUMM64's wait marker, so the M was lost. '^' becomes '|', which no Loom message uses and the reference ui_font.txt draws as the M (']' is the T). Same length.",
+   "file": "LF_002/RO/scripts/LS_221.dmp",
+   "find_hex": "5d5e2026203e2a",
+   "replace_hex": "5d7c2026203e2a",
+   "count": 1
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "desc": "Trademark sign in the credits line A Lucasfilm Games]^ Production. Loom's charset draws ']' '^' as the two halves of the trademark sign, but the converter reads '^' as SCUMM64's wait marker, so the M was lost. '^' becomes '|', which no Loom message uses and the reference ui_font.txt draws as the M (']' is the T). Same length.",
+   "file": "LF_002/RO/scripts/LS_219.dmp",
+   "find_hex": "47616d65735d5e",
+   "replace_hex": "47616d65735d7c",
+   "count": 1
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "desc": "Trademark sign in the credits line AdLib]^ Soundtrack. Loom's charset draws ']' '^' as the two halves of the trademark sign, but the converter reads '^' as SCUMM64's wait marker, so the M was lost. '^' becomes '|', which no Loom message uses and the reference ui_font.txt draws as the M (']' is the T). Same length.",
+   "file": "LF_002/RO/scripts/LS_209.dmp",
+   "find_hex": "41644c69625d5e",
+   "replace_hex": "41644c69625d7c",
+   "count": 1
+  },
+  {
+   "tag": "recipe editorial",
+   "applies_to": ["loom-ega-en"],
+   "desc": "Trademark sign in the version line (LOOM]^ 1.1). Loom's charset draws ']' '^' as the two halves of the trademark sign, but the converter reads '^' as SCUMM64's wait marker, so the M was lost. '^' becomes '|', which no Loom message uses and the reference ui_font.txt draws as the M (']' is the T). Same length.",
+   "file": "LF_001/SC_005.dmp",
+   "find_hex": "4c4f4f4d5d5e",
+   "replace_hex": "4c4f4f4d5d7c",
+   "count": 1
   }
  ]
 }
