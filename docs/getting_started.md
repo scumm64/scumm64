@@ -29,7 +29,7 @@ what is missing and how to install it. It checks:
 | cc65 (`cl65`, `ca65`, `ld65`) | the engine | `apt install cc65` |
 | `descumm` (ScummVM tools) | script disassembly cross-checks | `apt install scummvm-tools` |
 | ImageMagick (`convert`) | image conversion | `apt install imagemagick` |
-| Python 3 with Pillow and numpy | every converter | `pip install pillow numpy` |
+| Python 3 with Pillow, numpy and py65 | every converter (py65: the sound effects) | `pip install pillow numpy py65` |
 | retropixels (Node.js) | room, object and actor image conversion | `cd tools && npm install` |
 | `tools/third_party/png2prg` | C64 bitmap encoding | `bash tools/third_party/png2prg_build/build.sh` (needs docker; png2prg 1.12 with a determinism patch) |
 | `tools/third_party/zx02` | compression | committed (x86-64 Linux build of [dmsc/zx02](https://github.com/dmsc/zx02)); elsewhere `bash tools/third_party/zx02_build/build.sh` (needs a C compiler) |

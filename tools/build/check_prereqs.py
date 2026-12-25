@@ -32,7 +32,8 @@ def check(game):
         cmd(c, "install cc65 (e.g. apt install cc65)")
     cmd("descumm", "install the ScummVM tools (descumm; e.g. apt install scummvm-tools)")
     cmd("convert", "install ImageMagick (apt install imagemagick)")
-    for mod, fix in (("PIL", "pip install pillow"), ("numpy", "pip install numpy")):
+    for mod, fix in (("PIL", "pip install pillow"), ("numpy", "pip install numpy"),
+                     ("py65", "pip install py65")):  # py65: tools/audio/sid2stream.py (make derived, sfx)
         rows.append((importlib.util.find_spec(mod) is not None, f"python: {mod}", fix))
     cmd("retropixels", "cd tools && npm install (retropixels is a local npm install)",
         path=ROOT / "tools" / "node_modules" / ".bin" / "retropixels")
