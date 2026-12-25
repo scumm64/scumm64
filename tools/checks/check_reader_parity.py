@@ -45,7 +45,7 @@ from game_paths import GamePaths  # noqa: E402
 from scumm_reader import (descumm_flags, make_reader, oc_handlers,  # noqa: E402
                           scumm_version)
 
-DESCUMM = "/usr/games/descumm"
+from toolpath import DESCUMM  # noqa: E402
 _OFF_RE = re.compile(r"^\s*\[([0-9A-F]{4})\]", re.M)
 
 

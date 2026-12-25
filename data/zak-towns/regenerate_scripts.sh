@@ -58,7 +58,7 @@ done_n=0
 # Rooms run in parallel (REGEN_JOBS, default half the CPU cores): each room's
 # conversion writes only that room's files.  Output is printed, and the shared
 # log written, in room order, so a run reads as a serial one would.
-REGEN_JOBS="${REGEN_JOBS:-$(( $(nproc) / 2 ))}"; [ "$REGEN_JOBS" -ge 1 ] 2>/dev/null || REGEN_JOBS=1
+REGEN_JOBS="${REGEN_JOBS:-$(( $(getconf _NPROCESSORS_ONLN) / 2 ))}"; [ "$REGEN_JOBS" -ge 1 ] 2>/dev/null || REGEN_JOBS=1
 REGEN_ST=$(mktemp -d); export REGEN_ST
 regen_one_scripts() {
     local d="$1"

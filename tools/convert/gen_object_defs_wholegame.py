@@ -34,7 +34,7 @@ from pathlib import Path
 sys.path.insert(0, str(TOOLS))
 from game_paths import GamePaths, default_game
 
-DESCUMM = "/usr/games/descumm"
+from toolpath import DESCUMM  # noqa: E402
 POOL_BASE = 40000   # non-stateful scumm<MAX_OBJECTS -> POOL_BASE+scumm
 
 # SC_002's GIVE dispatch only fires verb 80 on a target that passes

@@ -65,7 +65,9 @@ case "$OUT_DIR" in
     *)  OUT_ABS="$ROOT/$OUT_DIR" ;;
 esac
 
-mapfile -t ROOM_IDS < <(printf '%s\n' $BOOT_SLICE_ROOMS)
+# (no mapfile: macOS /bin/bash is 3.2)
+ROOM_IDS=()
+while IFS= read -r _line; do ROOM_IDS+=("$_line"); done < <(printf '%s\n' $BOOT_SLICE_ROOMS)
 [ "${#ROOM_IDS[@]}" -gt 0 ] || { echo "FATAL: no LF_NNN rooms under $UNPACKED" >&2; exit 1; }
 
 fail=0
@@ -73,7 +75,7 @@ done_n=0
 # Rooms run in parallel (REGEN_JOBS, default half the CPU cores): each room's
 # conversion writes only that room's files.  Output is printed, and the shared
 # log written, in room order, so a run reads as a serial one would.
-REGEN_JOBS="${REGEN_JOBS:-$(( $(nproc) / 2 ))}"; [ "$REGEN_JOBS" -ge 1 ] 2>/dev/null || REGEN_JOBS=1
+REGEN_JOBS="${REGEN_JOBS:-$(( $(getconf _NPROCESSORS_ONLN) / 2 ))}"; [ "$REGEN_JOBS" -ge 1 ] 2>/dev/null || REGEN_JOBS=1
 REGEN_ST=$(mktemp -d); export REGEN_ST
 regen_one_room() {
     local nnn="$1"

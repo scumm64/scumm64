@@ -53,7 +53,7 @@ VERB_NAMES = {
 }
 
 # Path to descumm binary
-DESCUMM_PATH = '/usr/games/descumm'
+from toolpath import DESCUMM as DESCUMM_PATH  # noqa: E402
 
 
 class ObjectScript:

@@ -94,14 +94,16 @@ esac
 # The (room_id, dir_suffix) work list: every room dir the build needs
 # (game.json carts + extra_room_dirs, plus any existing dir; tools/lib/room_dirs.py),
 # so a fresh tree without room dirs converts every room too.
-mapfile -t ROOM_DIRS < <(SCUMM64_GAME=mi1-ega python3 tools/lib/room_dirs.py)
+# (no mapfile: macOS /bin/bash is 3.2)
+ROOM_DIRS=()
+while IFS= read -r _line; do ROOM_DIRS+=("$_line"); done < <(SCUMM64_GAME=mi1-ega python3 tools/lib/room_dirs.py)
 
 fail=0
 done_n=0
 # Rooms run in parallel (REGEN_JOBS, default half the CPU cores): each room's
 # conversion writes only that room's files.  Output is printed, and the shared
 # log written, in room order, so a run reads as a serial one would.
-REGEN_JOBS="${REGEN_JOBS:-$(( $(nproc) / 2 ))}"; [ "$REGEN_JOBS" -ge 1 ] 2>/dev/null || REGEN_JOBS=1
+REGEN_JOBS="${REGEN_JOBS:-$(( $(getconf _NPROCESSORS_ONLN) / 2 ))}"; [ "$REGEN_JOBS" -ge 1 ] 2>/dev/null || REGEN_JOBS=1
 REGEN_ST=$(mktemp -d); export REGEN_ST
 regen_one_room() {
     local d="$1"
