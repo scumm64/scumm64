@@ -32,7 +32,7 @@ what is missing and how to install it. It checks:
 | Python 3 with Pillow and numpy | every converter | `pip install pillow numpy` |
 | retropixels (Node.js) | room, object and actor image conversion | `cd tools && npm install` |
 | `tools/third_party/png2prg` | C64 bitmap encoding | `bash tools/third_party/png2prg_build/build.sh` (needs docker; png2prg 1.12 with a determinism patch) |
-| `tools/third_party/zx02` | compression | committed (x86-64 Linux build of [dmsc/zx02](https://github.com/dmsc/zx02)); elsewhere `bash tools/third_party/zx02_build/build.sh` (needs a C compiler) |
+| `tools/third_party/zx02` | compression | built by `make` from the vendored [dmsc/zx02](https://github.com/dmsc/zx02) source (needs a C compiler) |
 
 It also checks that `data/<id>/unpacked/` exists, and tells you what to
 unpack if it does not.
@@ -47,7 +47,6 @@ python3 -m venv .venv && .venv/bin/pip install pillow numpy   # Homebrew's Pytho
 export PATH="$PWD/.venv/bin:$PATH"                            # in every shell you build from
 (cd tools && npm install)
 bash tools/third_party/png2prg_build/build.sh                 # needs Docker (Docker Desktop or colima)
-bash tools/third_party/zx02_build/build.sh                    # the committed zx02 is a Linux binary
 ```
 
 Then use `gmake` wherever this guide says `make`: macOS ships GNU Make 3.81,

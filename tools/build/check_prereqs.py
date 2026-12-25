@@ -15,6 +15,7 @@ import importlib.util
 import json
 import os
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -24,8 +25,17 @@ ROOT = ROOT
 def check(game):
     rows = []      # (ok, what, fix)
 
+    def runs(path):
+        """True when the file executes here: a binary built for another
+        platform (say a Linux one on macOS) exists but cannot run."""
+        try:
+            subprocess.run([str(path)], stdin=subprocess.DEVNULL, capture_output=True, timeout=10)
+            return True
+        except (OSError, subprocess.TimeoutExpired):
+            return False
+
     def cmd(name, fix, path=None):
-        found = (Path(path).is_file() and os.access(path, os.X_OK)) if path else shutil.which(name)
+        found = (Path(path).is_file() and os.access(path, os.X_OK) and runs(path)) if path else shutil.which(name)
         rows.append((bool(found), name if not path else str(Path(path).relative_to(ROOT)), fix))
 
     for c in ("cl65", "ca65", "ld65"):
@@ -37,7 +47,7 @@ def check(game):
     cmd("retropixels", "cd tools && npm install (retropixels is a local npm install)",
         path=ROOT / "tools" / "node_modules" / ".bin" / "retropixels")
     cmd("png2prg", "bash tools/third_party/png2prg_build/build.sh", path=ROOT / "tools" / "third_party/png2prg")
-    cmd("zx02", "tools/third_party/zx02 is committed (x86-64 Linux); restore it with git checkout tools/third_party/zx02, or build it: bash tools/third_party/zx02_build/build.sh",
+    cmd("zx02", "make builds it from tools/third_party/zx02_src (needs a C compiler); by hand: bash tools/third_party/zx02_build/build.sh",
         path=ROOT / "tools" / "third_party/zx02")
 
     base = ROOT / "data" / game

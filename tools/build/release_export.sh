@@ -36,7 +36,7 @@ check "decompiled scripts"                  grep -rIl --include='*.txt' -E '^\[[
 check "files over 1 MB"                     find . -type f -size +1M
 check "private files (.gitattributes export-ignore)"  find . -maxdepth 2 \( -name CLAUDE.md -o -path ./docs/history \)
 check "links into the private docs/history"         grep -rIl "docs/history/" --exclude=release_export.sh .
-echo "binaries (expected: tools/third_party/zx02, tools/third_party/dzx02):"
+echo "binaries (expected: none):"
 find . -type f -exec sh -c 'for f; do grep -Iq . "$f" 2>/dev/null || [ ! -s "$f" ] || echo "    $f"; done' _ {} +
 
 if [ $bad -ne 0 ]; then echo "export: fix the blockers in the private repo, commit, and export again"; exit 1; fi

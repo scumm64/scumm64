@@ -136,6 +136,8 @@ data/*/music_previews/
 # --- third-party tools, installed or built locally (make check-prereqs) ---
 tools/node_modules/
 tools/third_party/png2prg
+tools/third_party/zx02
+tools/third_party/dzx02
 
 # Per-machine settings: where your own original game files live
 # ({"source_local": "~/path/to/game"}; read by the unpack tools when no --src is given).
