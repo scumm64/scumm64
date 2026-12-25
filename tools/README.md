@@ -23,7 +23,7 @@ loading `toolpath.py`, which puts every folder below on `sys.path` and names
 | `emulator/` | Driving VICE: `vice_monitor` / `vice_proxy` / `vice_drive`, the replay recorder and player (`replay_*`), `boot_warp`, savegame tools, trace dumps. |
 | `perf/` | Measuring: the `perf_*` samplers and profilers, VM dispatch and opcode censuses, `code_cost` (bytes per C function), `memmap`. |
 | `games/` | Helpers for one game: `mi2_handshakes`, `mi2_save_tool`, `zak_seams`. |
-| `third_party/` | External programs: the committed `zx02` / `dzx02` binaries and their build script, png2prg's build script (and its binary once built). |
+| `third_party/` | External programs: the vendored ZX02 source (`make` builds `zx02` / `dzx02` from it) and png2prg's build script (and its binary once built). |
 | `tests/` | The test suite: `cd tools && python3 -m pytest tests`. |
 
 `package.json` holds the Node.js dependency (retropixels): `cd tools && npm install`.

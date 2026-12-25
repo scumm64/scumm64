@@ -9,7 +9,7 @@ from other projects and keep their own licenses.
 | Path | Origin | License |
 |---|---|---|
 | `src/util/dzx0.s` | 6502 ZX02 decompressor, based on `zx02-optim.asm` from [dmsc/zx02](https://github.com/dmsc/zx02) by Daniel Serpell | MIT |
-| `tools/third_party/zx02`, `tools/third_party/dzx02` | ZX02 compressor and decompressor binaries (x86-64 Linux) built from [dmsc/zx02](https://github.com/dmsc/zx02), unmodified; `tools/third_party/zx02_build/build.sh` rebuilds them | MIT |
+| `tools/third_party/zx02_src/` | ZX02 compressor and decompressor source from [dmsc/zx02](https://github.com/dmsc/zx02) by Daniel Serpell (commit `7ffa0e78`), unmodified; `make` builds `tools/third_party/zx02` and `dzx02` from it | MIT; the parts from ZX0 by Einar Saukas are BSD-3-Clause (`LICENSE.zx0`) |
 | `tools/audio/imuse_player/` | iMUSE sequencer ported from [ScummVM](https://www.scummvm.org/) (`engines/scumm/imuse/`) | GPL-3.0-or-later |
 | `tools/audio/adlib_music_render.py` | port of ScummVM's `engines/scumm/players/player_ad.cpp` | GPL-3.0-or-later |
 | `calc_movement_factor` in `src/gfx/walkbox_asm.s` | port of ScummVM's `Actor::calcMovementFactor()` (`engines/scumm/actor.cpp`) | GPL-3.0-or-later |

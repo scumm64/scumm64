@@ -538,12 +538,18 @@ BOX_MATRIX_JSON = $(GAME_DATA)/box_matrix_rooms.json
 # tree gets a list of what to install / extract instead of the first tool's
 # stack trace.
 PREREQ_OK = .prereqs.$(GAME).ok
-$(PREREQ_OK): $(TOOLS_DIR)/build/check_prereqs.py
+ZX02_BIN = $(TOOLS_DIR)/third_party/zx02 $(TOOLS_DIR)/third_party/dzx02
+$(PREREQ_OK): $(TOOLS_DIR)/build/check_prereqs.py $(ZX02_BIN)
 	python3 $(TOOLS_DIR)/build/check_prereqs.py --game $(GAME) -q
 	@touch $@
 
-check-prereqs:
+check-prereqs: $(ZX02_BIN)
 	python3 $(TOOLS_DIR)/build/check_prereqs.py --game $(GAME)
+
+# The ZX02 compressor, built from the vendored source on first use (any
+# platform with a C compiler; tools/third_party/zx02_build/README.md).
+$(ZX02_BIN) &: $(wildcard $(TOOLS_DIR)/third_party/zx02_src/*.c $(TOOLS_DIR)/third_party/zx02_src/*.h)
+	bash $(TOOLS_DIR)/third_party/zx02_build/build.sh
 
 # A game that seeds the persist overlay at boot (game.json
 # limits.object_state_bits_boot) takes the seed slots from the persist
@@ -900,7 +906,7 @@ test-all: test test-bytecode
 UNPACK_ARGS ?=
 # Rebuild every derived file of the game from inputs + decisions, in order
 # (steps in data/<game>/provenance.json; docs/archive/plan_vanilla_and_recipes.md M1).
-derived:
+derived: $(ZX02_BIN)
 	cd .. && python3 tools/build/rebuild_derived.py --game $(GAME)
 
 # A slot's current value in its external format (plan M7):
