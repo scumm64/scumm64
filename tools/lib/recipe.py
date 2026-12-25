@@ -109,7 +109,10 @@ def cmd_check(gp):
                 if e.get("tag", "port") == "port"]
     port = [e for e in port_all if sp.applies(e, iid)]
     counts = collections.Counter()
-    # The port profile's own entries first (they are applied in every build).
+    # The port profile's own entries first (they are applied in every build),
+    # chained per file like the build: a later entry may match bytes an
+    # earlier one wrote (Loom's SC_106).
+    port_state = {}                 # path -> bytes after the entries applied so far
     for i, e in enumerate(port_all):
         hits = list(gp.unpacked.glob(f"DISK*/LE/{e['file']}"))
         if not sp.applies(e, iid):
@@ -118,8 +121,9 @@ def cmd_check(gp):
             outcome = "stale"           # the build stops on a dead pattern
         else:
             try:
-                for h in hits:
-                    sp._apply(h.read_bytes(), e, e["file"])
+                new = {h: sp._apply(port_state.get(h, h.read_bytes()), e, e["file"])
+                       for h in hits}
+                port_state.update(new)
                 outcome = "applies"
             except SystemExit:
                 outcome = "stale"

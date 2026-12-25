@@ -428,10 +428,14 @@ def identify(src, inputs, input_id=None):
     if input_id and found and input_id != found:
         raise SystemExit(f"--input-id {input_id}: {src} is the known input {found}")
     if not found and not input_id and inputs:
+        # The index file the known releases are fingerprinted by (000.LFL for
+        # MI1, 00.LFL for the v3 games).
+        idx = next((k.upper() for facts in inputs.values() for k in facts
+                    if k.upper().endswith(('.LFL', '.LEC'))), '000.LFL')
         raise SystemExit(
             f"{src} is not a release this port profile knows (game.json "
-            f"extract.inputs: {', '.join(inputs)}; 000.LFL md5 "
-            f"{md5.get('000.LFL')}).  Pass --input-id NEW to unpack it as a new "
+            f"extract.inputs: {', '.join(inputs)}; {idx} md5 "
+            f"{md5.get(idx)}).  Pass --input-id NEW to unpack it as a new "
             f"variant: every recipe entry then reports whether it applies.")
     return found or input_id, md5
 

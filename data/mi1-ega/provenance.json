@@ -26,7 +26,8 @@
     "walkbox_layouts.json",
     "ir/sounds/**",
     "object_defs.json",
-    "actor_config.json"
+    "actor_config.json",
+    "part1_anim_budget.csv"
    ]
   },
   "input": {
@@ -40,12 +41,11 @@
    "globs": []
   },
   "no_generator": {
-   "_doc": "Nothing regenerates these, and a vanilla build cannot start without them (plan M1 item 6, M4).  part1_anim_budget.csv: a measurement from tools/curation/measure_anim_budget.py --csv as of 2026-06-25; the tool's CSV columns have changed since and gen_animation_catalog.py still reads the old ones (c64_distinct_frames, c64_sprite_bytes), so nothing regenerates this file today.",
+   "_doc": "Nothing regenerates these, and a vanilla build cannot start without them (plan M1 item 6, M4).",
    "globs": [
     "actor_obj_map.json",
     "scumm_scan.json",
-    "sid/tracks.json",
-    "part1_anim_budget.csv"
+    "sid/tracks.json"
    ]
   },
   "decision": {
@@ -140,6 +140,11 @@
    "name": "actor_config",
    "_why": "actor_config.json is derived (plan M4): the mined draft + actor_overrides.json (curation; a vanilla build drops it) + actor_pins.json (values frozen from the hand-maintained file, applied in every build).  Before the catalog, which reads it.",
    "run": "python3 tools/graphics/gen_actor_config.py"
+  },
+  {
+   "name": "anim_budget",
+   "_why": "each costume's sprite-frame cost, the table gen_animation_catalog.py reads (part1_anim_budget.csv is git-ignored, so a fresh clone has none).  After actor_config, before the catalog; the same step as Loom's.",
+   "run": "python3 tools/curation/measure_anim_budget.py --game mi1-ega --csv data/mi1-ega/part1_anim_budget.csv"
   },
   {
    "name": "catalog_pre",
