@@ -235,7 +235,8 @@ def _descumm(script):
     """descumm -5 over the script wrapped in a block header (SCRP, or LSCR +
     id byte), so its [offsets] equal ScummV5Reader's code offsets.  (-u, the
     headerless mode, mis-decodes the first instruction and shifts offsets.)"""
-    exe = shutil.which("descumm") or ("/usr/games/descumm" if os.path.exists("/usr/games/descumm") else None)
+    from toolpath import DESCUMM
+    exe = DESCUMM if os.path.exists(DESCUMM) else None
     if not exe:
         return None
     if script.kind == "local":

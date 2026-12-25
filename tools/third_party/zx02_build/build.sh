@@ -19,7 +19,9 @@ trap 'rm -rf "$WORK"' EXIT
 
 git clone --quiet "$REPO" "$WORK/src"
 git -C "$WORK/src" checkout --quiet "$COMMIT"
-make -s -C "$WORK/src" >/dev/null
+# upstream rules.mak needs GNU make >= 3.82 (macOS ships 3.81; Homebrew installs gmake)
+MAKE_BIN="$(command -v gmake || echo make)"
+"$MAKE_BIN" -s -C "$WORK/src" >/dev/null
 BUILT="$WORK/src/build"
 
 if [ "${1:-}" = "--check" ]; then

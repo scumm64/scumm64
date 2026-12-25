@@ -18,7 +18,7 @@ scripts run on every cart.
 Variable targets (loadRoomWithEgo(Var[314], Var[315], ...)) are listed
 separately with --var: the census cannot resolve them.
 
-Read-only: needs `make unpack` and descumm (/usr/games/descumm).
+Read-only: needs `make unpack` and descumm (on PATH, or /usr/games/descumm).
 """
 import sys as _sys, pathlib as _pathlib  # tools/ layout: tools/toolpath.py
 _sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1]))
@@ -34,7 +34,7 @@ from pathlib import Path
 sys.path.insert(0, str(TOOLS))
 from game_paths import GamePaths  # noqa: E402
 
-DESCUMM = '/usr/games/descumm'
+from toolpath import DESCUMM  # noqa: E402
 ROOM_OPS = [
     # v3 loadRoomWithEgo(obj, room, x, y); v4/v5 dumps show (obj, room)
     (re.compile(r'loadRoomWithEgo\((?:[^,()]+),(\d+)[,)]'), 'loadRoomWithEgo'),

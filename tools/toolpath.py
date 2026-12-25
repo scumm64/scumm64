@@ -13,6 +13,7 @@ A tool starts with
 after which `import game_paths` (lib/), `import render_costume` (graphics/)
 and the rest work from any folder.  A module name is unique across tools/.
 """
+import shutil
 import sys
 from pathlib import Path
 
@@ -28,6 +29,11 @@ SEARCH = [TOOLS / d for d in FOLDERS] + [TOOLS]
 for _p in reversed(SEARCH):
     if str(_p) not in sys.path:
         sys.path.insert(1, str(_p))
+
+
+# descumm (ScummVM tools): wherever PATH has it (Homebrew: /opt/homebrew/bin),
+# else Debian's /usr/games, which is not on a non-login PATH.
+DESCUMM = shutil.which("descumm") or "/usr/games/descumm"
 
 
 def tool(*parts):

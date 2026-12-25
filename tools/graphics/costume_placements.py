@@ -1226,7 +1226,7 @@ def _actor_id(node):
     return None
 
 
-_DESCUMM = '/usr/games/descumm'
+from toolpath import DESCUMM as _DESCUMM  # noqa: E402
 _VAR_ANIM_CACHE = {}
 
 

@@ -168,3 +168,6 @@ mi64.sav*
 *.d64
 .pytest_cache/
 monitor.log
+
+# Python virtual environment (docs/getting_started.md, macOS)
+.venv/

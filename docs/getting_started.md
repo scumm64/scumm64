@@ -37,6 +37,22 @@ what is missing and how to install it. It checks:
 It also checks that `data/<id>/unpacked/` exists, and tells you what to
 unpack if it does not.
 
+### macOS
+
+Tested on Apple Silicon with Homebrew:
+
+```bash
+brew install make cc65 scummvm-tools imagemagick node vice
+python3 -m venv .venv && .venv/bin/pip install pillow numpy   # Homebrew's Python refuses a global pip install
+export PATH="$PWD/.venv/bin:$PATH"                            # in every shell you build from
+(cd tools && npm install)
+bash tools/third_party/png2prg_build/build.sh                 # needs Docker (Docker Desktop or colima)
+bash tools/third_party/zx02_build/build.sh                    # the committed zx02 is a Linux binary
+```
+
+Then use `gmake` wherever this guide says `make`: macOS ships GNU Make 3.81,
+and the Makefile needs 4.3 or later.
+
 To play the result you need a C64 emulator with EasyFlash support (VICE 3.x,
 `x64sc`) or a real C64 with an EasyFlash cartridge, plus a disk drive (or a
 disk image) for saves and cartridge changes.
