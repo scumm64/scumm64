@@ -317,7 +317,10 @@ CART_NAME = $(if $(CART),$(CART),cart1)
 # which come before the stamp's own rule, used to see it EMPTY.  Switching
 # GAME then kept the other game's game_limits.* (a Loom cart linked MI1's UI
 # personality).  See the stamp rule below for what it does.
-CART_STAMP = .cart_stamp_$(GAME)_$(CART_NAME)
+# Keyed on CART, not CART_NAME: a goal without CART= (make derived) generates
+# game_limits.* for the first cart, and sharing the cart1 stamp kept those for
+# a later `make` of the default cart (Loom: viewer's OG bank in cart1).
+CART_STAMP = .cart_stamp_$(GAME)_$(or $(CART),none)
 # The cart's orphan object-script bundle (rule further down).  Defined up here
 # for the same reason: the room table lists it as a prerequisite, and defined
 # at its rule it expanded EMPTY there, so a cart that does not prune its

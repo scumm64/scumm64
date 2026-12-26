@@ -53,8 +53,8 @@ them per game.
 
 ## Quick start
 
-On Linux, from the repository root, the same for every game (`GAME=` from the
-table above):
+On Linux, or on Windows under WSL2 (Ubuntu 24.04), from the repository
+root, the same for every game (`GAME=` from the table above):
 
 ```bash
 cd src
