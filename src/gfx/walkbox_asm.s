@@ -762,27 +762,11 @@ walk_find_box_hinted:
         lda PARAM_RESULT
         cmp (ZP_PTR1_LO),y
         bcs _walk_find_box_impl            ; NO_BOX or out of range
-        ldy #WD_BOXES_LO                   ; ZP_PTR2 = &boxes[hint]
-        lda (ZP_PTR1_LO),y
-        sta ZP_PTR2_LO
-        iny
-        lda (ZP_PTR1_LO),y
-        sta ZP_PTR2_HI
         ldx PARAM_RESULT
         jsr box_locked_path                ; a locked stored box: ask the scan,
         bmi _walk_find_box_impl            ;   which prefers an open one
         ldx PARAM_RESULT
-        beq @feb_test
-@feb_add:
-        clc
-        lda ZP_PTR2_LO
-        adc #BOX_SIZE
-        sta ZP_PTR2_LO
-        bcc :+
-        inc ZP_PTR2_HI
-:       dex
-        bne @feb_add
-@feb_test:
+        jsr walkbox_ptr
         jsr point_in_box
         bne @feb_hit
         lda PARAM_X_LO                     ; same odd-x retry as find_box
@@ -1080,6 +1064,36 @@ point_in_box:
 @pib_outside:
         ldx pib_saved_x
         lda #0
+        rts
+
+; ============================================================================
+; walkbox_ptr - ZP_PTR2 = &boxes[X], ZP_PTR1 = the walkdata.
+; Preserves X; clobbers A, Y.
+; ============================================================================
+walkbox_ptr:
+        lda WALKDATA_PTR_LO
+        sta ZP_PTR1_LO
+        lda WALKDATA_PTR_HI
+        sta ZP_PTR1_HI
+        ldy #WD_BOXES_LO
+        lda (ZP_PTR1_LO),y
+        sta ZP_PTR2_LO
+        iny
+        lda (ZP_PTR1_LO),y
+        sta ZP_PTR2_HI
+        txa
+        beq @wp_done
+        tay
+@wp_add:
+        clc
+        lda ZP_PTR2_LO
+        adc #BOX_SIZE
+        sta ZP_PTR2_LO
+        bcc :+
+        inc ZP_PTR2_HI
+:       dey
+        bne @wp_add
+@wp_done:
         rts
 
 ; ============================================================================
@@ -2983,33 +2997,10 @@ _walk_start_impl:
         ldx orig_end_box
         cpx #MAX_WALKBOXES
         bcs @adj_done           ; orig was NO_BOX (target outside rooms)
-        ; Compute pointer to orig_end_box's walkbox (walkdata base + x*13)
         lda WALKDATA_PTR_LO
         ora WALKDATA_PTR_HI
         beq @adj_done
-        lda WALKDATA_PTR_LO
-        sta ZP_PTR1_LO
-        lda WALKDATA_PTR_HI
-        sta ZP_PTR1_HI
-        ldy #WD_BOXES_LO
-        lda (ZP_PTR1_LO),y
-        sta ZP_PTR2_LO
-        iny
-        lda (ZP_PTR1_LO),y
-        sta ZP_PTR2_HI
-        ; Advance ZP_PTR2 by x*13 to reach orig_end_box's entry.
-@adj_add_size:
-        cpx #0
-        beq @adj_ptr_done
-        clc
-        lda ZP_PTR2_LO
-        adc #BOX_SIZE
-        sta ZP_PTR2_LO
-        bcc :+
-        inc ZP_PTR2_HI
-:       dex
-        bne @adj_add_size
-@adj_ptr_done:
+        jsr walkbox_ptr         ; orig_end_box's walkbox
         ; Check the adjacency entries; if any equals start_end_box, mark.
         ldy #BOX_ADJ0
 @adj_check:
@@ -3101,8 +3092,10 @@ _walk_start_impl:
 @use_crossing:
         ; Normal: crossing point between first two boxes
         ; Set reference = actor position (half-scale X, full-scale Y)
+        lda saved_actor_x_hi
+        lsr a                   ; x bit 8 -> carry
         lda saved_actor_x_lo
-        lsr a
+        ror a
         sta crossing_cx
         lda saved_actor_y_lo
         sta crossing_cy
@@ -3195,23 +3188,8 @@ get_crossing_point:
         sta crossing_boxes_hi
 
         ; Box A bounds
-        lda crossing_boxes_lo
-        sta ZP_PTR2_LO
-        lda crossing_boxes_hi
-        sta ZP_PTR2_HI
         ldx crossing_box_a
-        beq @got_box_a
-@add_a:
-        clc
-        lda ZP_PTR2_LO
-        adc #BOX_SIZE
-        sta ZP_PTR2_LO
-        lda ZP_PTR2_HI
-        adc #0
-        sta ZP_PTR2_HI
-        dex
-        bne @add_a
-@got_box_a:
+        jsr walkbox_ptr
         jsr get_quad_bounds
         lda tmp_min_x
         sta cross_a_min_x
@@ -3223,23 +3201,8 @@ get_crossing_point:
         sta cross_a_max_y
 
         ; Box B bounds
-        lda crossing_boxes_lo
-        sta ZP_PTR2_LO
-        lda crossing_boxes_hi
-        sta ZP_PTR2_HI
         ldx crossing_box_b
-        beq @got_box_b
-@add_b:
-        clc
-        lda ZP_PTR2_LO
-        adc #BOX_SIZE
-        sta ZP_PTR2_LO
-        lda ZP_PTR2_HI
-        adc #0
-        sta ZP_PTR2_HI
-        dex
-        bne @add_b
-@got_box_b:
+        jsr walkbox_ptr
         jsr get_quad_bounds
 
         ; Overlap
@@ -3561,8 +3524,10 @@ _walk_update_impl:
 
 @set_next_waypoint:
         ; Set reference = actor position (half-scale X, full-scale Y)
+        lda PARAM_X_HI
+        lsr a                   ; x bit 8 -> carry
         lda PARAM_X_LO
-        lsr a
+        ror a
         sta crossing_cx
         lda PARAM_Y_LO
         sta crossing_cy
@@ -3620,6 +3585,24 @@ _walk_update_impl:
         jsr calc_movement_factor
 
 @still_walking:
+        ; The last leg runs straight to the target, so no waypoint marks the
+        ; crossing into the target's box: take that box as the walker's as
+        ; soon as it contains him, as ScummVM's actorWalkStep does.  Left on
+        ; the box before it, a click during the leg routed from THERE, and he
+        ; walked back to the edge he had already crossed before going on.
+        ldx WS_PATH_INDEX
+        inx
+        cpx WS_PATH_LEN
+        bne @sw_done            ; not the last leg
+        lda WS_PATH-1,x         ; path[index]: the target's box
+        cmp WS_CURRENT_BOX
+        beq @sw_done            ; already in it (or no box at all)
+        tax
+        jsr walkbox_ptr
+        jsr point_in_box        ; preserves X
+        beq @sw_done
+        stx WS_CURRENT_BOX
+@sw_done:
         lda #1
         sta PARAM_RESULT
         rts
