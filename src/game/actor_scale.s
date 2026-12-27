@@ -231,7 +231,8 @@ box_flags_raw:
         asl     a
         asl     a
         asl     a
-        adc     ptr1            ; C clear: box < 64 keeps the add above in range
+        clc                     ; the last asl leaves box bit 4 in C
+        adc     ptr1
         sta     ptr1
         bcc     :+
         inc     ptr1+1
