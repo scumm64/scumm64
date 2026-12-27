@@ -1,5 +1,14 @@
 # SCUMM64
 
+**LucasArts adventure games from the PC, ported to the Commodore 64.**
+
+*Loom*, *The Secret of Monkey Island*, *Monkey Island 2* and the two
+*Indiana Jones* adventures came out for PCs and 16-bit computers between
+1989 and 1992. None of them was ever released for the C64. SCUMM64 brings
+them to it: a machine from 1982 with a 1 MHz processor and 64 KB of memory,
+plus a cartridge. Some already play from start to finish, others are in
+progress: see [Status](#status).
+
 <p align="center">
   <img src="https://github.com/scumm64/scumm64/releases/download/media/mi1-ega.gif" width="380" alt="The Secret of Monkey Island running on a Commodore 64: the intro and the Scumm Bar">
   <img src="https://github.com/scumm64/scumm64/releases/download/media/loom-ega.gif" width="380" alt="Loom running on a Commodore 64: the opening, to the Elders leaving as swans">
@@ -11,15 +20,32 @@
   <img src="https://github.com/scumm64/scumm64/releases/download/media/indy4-dos.png" width="188" alt="Indiana Jones and the Fate of Atlantis on a Commodore 64: the opening">
 </p>
 
-SCUMM64 runs LucasArts SCUMM adventure games on a **Commodore 64** with an
-**EasyFlash** cartridge. It is a custom C64 virtual machine that follows the
-SCUMM v3–v5 script dialects, plus the converters that turn a game's original
-files into cartridge data.
+## What it does
 
-Every game is a complete conversion of the original: its own scripts, rooms,
-costumes and music, re-encoded for the C64 and spread over several
-cartridges. When you reach the end of one cartridge, the game saves to disk
-and asks for the next.
+LucasArts wrote these games in **SCUMM**, its own scripting system: a game
+is a set of data files (rooms, characters, scripts, music), and a small
+program, the interpreter, plays them. That is how
+[ScummVM](https://www.scummvm.org) runs them on modern computers. SCUMM64
+brings the same idea to the C64, in two parts:
+
+- **An engine for the C64**, written for this project, that runs the
+  games' scripts: walking, dialogue, puzzles, inventory, cutscenes, saving.
+- **Converters**, run on your own computer, that read your copy of the
+  original PC game and turn it into C64 cartridge images.
+
+So these are not remakes. The puzzles, dialogue and rooms
+come from the original game files, re-encoded for the C64.
+A game is too big for one cartridge, so it is spread over several. When you
+reach the end of one, the game saves to disk and asks for the next.
+
+**The exception is Zak McKracken**, which did come out on the C64, in 1988.
+The version here is the later FM-Towns one, a 256-colour remake for a
+Japanese computer, which the C64 never had.
+
+**What you need:** your own copy of a game (none is included, see
+[below](#no-game-data-here)), a Linux, Windows (WSL2) or macOS computer to
+convert it, and a C64 with an [EasyFlash](docs/easyflash.md) cartridge, or
+an emulator such as [VICE](https://vice-emu.sourceforge.io).
 
 ## Status
 
