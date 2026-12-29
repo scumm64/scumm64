@@ -235,6 +235,28 @@ def prune_adjacency_by_layout(adj_lists, num_boxes, room_id):
     return pruned
 
 
+def rewind_boxes(boxes, room_id):
+    """Reverse the corner order of the boxes game.json rewind_boxes lists.
+
+    SCUMM's containment test (compareSlope) is one-sided, so a box wound the
+    wrong way contains no point: an actor in it has no walkbox and walks
+    straight to any click.  ScummVM hides that by remembering the actor's box.
+    """
+    from game_paths import GamePaths
+    listed = GamePaths().manifest().get("rewind_boxes", {}).get(str(int(room_id)), [])
+    for i in listed:
+        if i >= len(boxes):
+            raise ValueError(f"rewind_boxes: room {room_id} has no box {i}")
+        b = boxes[i]
+        c = [b[k] for k in ("ul", "ur", "lr", "ll")]
+        area = sum(c[j][0] * c[(j + 1) % 4][1] - c[(j + 1) % 4][0] * c[j][1]
+                   for j in range(4))
+        if area >= 0:
+            raise ValueError(f"rewind_boxes: room {room_id} box {i} is not "
+                             f"wound backwards")
+        b["ur"], b["ll"] = b["ll"], b["ur"]
+
+
 def convert_walkboxes(bx_path: Path, x_scale: float, y_max: int = GAME_AREA_Y_MAX,
                       room_id: int = 0) -> list:
     """Convert BX.dmp to walkboxes.json format."""
@@ -322,6 +344,8 @@ def convert_walkboxes(bx_path: Path, x_scale: float, y_max: int = GAME_AREA_Y_MA
                 if i != j and boxes_overlap(box, boxes[j]):
                     adjacent.add(j)
             box['adjacent'] = sorted(adjacent)[:8]
+
+    rewind_boxes(boxes, room_id)
 
     # Convert to JSON format with scaling
     # X is scaled by x_scale (SCUMM 0-319 → C64 game 0-159)
