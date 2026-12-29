@@ -1512,6 +1512,10 @@ box_locked_path:
 
 boxmatrix_rooms:
         GAME_BOXMATRIX_ROOMS
+.if GAME_WALK_SNAP
+walk_snap_rooms:
+        GAME_WALK_SNAP_ROOMS
+.endif
 
 ; ============================================================================
 ; walk_snap_impl - Snap to nearest walkable
@@ -1654,7 +1658,13 @@ _walk_snap_impl:
         dey
         lda (ZP_PTR2_LO),y      ; partner.x
         cmp snap_px
-        bne @snap_edge_done     ; slanted — endpoints only (old behaviour)
+.if GAME_WALK_SNAP
+        beq :+
+        jmp @snap_slanted
+:
+.else
+        bne @snap_edge_done     ; slanted — endpoints only
+.endif
         ; Vertical edge (x0 == x1): project scaled_y onto [y0,y1], keep x.
         lda snap_py
         cmp snap_dx
@@ -1697,6 +1707,57 @@ _walk_snap_impl:
 
 @done:
         rts
+
+.if GAME_WALK_SNAP
+        ; Slanted edge: halve it towards the nearer end, scoring each middle.
+        ; It starts from this corner as the nearer one; a line box has the
+        ; same edge again from its other end.
+@snap_slanted:
+        sta sl_far_x
+        lda snap_dx
+        sta sl_far_y
+        lda snap_px
+        sta sl_near_x
+        lda snap_py
+        sta sl_near_y
+        lda sl_dist             ; the corner's, from candidate 1
+        sta sl_near_dist
+        ldy #6
+@sl_loop:
+        clc
+        lda sl_near_x
+        adc sl_far_x
+        ror a
+        sta snap_px
+        clc
+        lda sl_near_y
+        adc sl_far_y
+        ror a
+        sta snap_py
+        jsr snap_score
+        lda sl_dist
+        cmp sl_near_dist
+        bcs @sl_far
+        sta sl_near_dist        ; the middle is nearer: near -> far, middle -> near
+        lda sl_near_x
+        sta sl_far_x
+        lda sl_near_y
+        sta sl_far_y
+        lda snap_px
+        sta sl_near_x
+        lda snap_py
+        sta sl_near_y
+        bcc @sl_next            ; always
+@sl_far:
+        lda snap_px
+        sta sl_far_x
+        lda snap_py
+        sta sl_far_y
+@sl_next:
+        dey
+        bne @sl_loop
+        jmp @snap_edge_done
+.endif
 
 ; ---------------------------------------------------------------------------
 ; snap_score — score the candidate in snap_px/snap_py against snap_best_*.
@@ -1742,6 +1803,9 @@ snap_score:
 @ss_over:
         lda #$FF
 @ss_test:
+.if GAME_WALK_SNAP
+        sta sl_dist
+.endif
         cmp snap_best_dist
         bcs @ss_done
         sta snap_best_dist
@@ -1843,6 +1907,14 @@ aabb_dist_lo      = $03EE        ; dx, then dx+dy accumulator (lo)
 aabb_dist_hi      = $03EF
 aabb_best_dist_lo = $03F0
 aabb_best_dist_hi = $03F1
+; Slanted-edge scratch of _walk_snap_impl: the same bytes, as neither routine
+; runs inside the other.
+sl_far_x          = aabb_box_count
+sl_far_y          = aabb_bx
+sl_near_x         = aabb_by
+sl_near_y         = aabb_dist_lo
+sl_near_dist      = aabb_dist_hi
+sl_dist           = aabb_best_dist_lo
 ; Save slots for the shared bounds temps tmp_min/max_* ($03D1-$03D4). The
 ; getDist path (vm_queries.s) stashes pos_a (thing_a) at $03D2-$03D4 and reads it
 ; back AFTER calling rom_walk_snap; get_quad_bounds writes those same bytes, so
@@ -2771,17 +2843,8 @@ _walk_start_impl:
         jsr _walk_snap_impl     ; PARAM_X/Y moved; PARAM_RESULT = its box
 @dest_done:
 
-        ; Store final destination
-        lda PARAM_X_LO
-        sta WS_FINAL_X_LO
-        lda PARAM_X_HI
-        sta WS_FINAL_X_HI
-        lda PARAM_Y_LO
-        sta WS_FINAL_Y_LO
-        lda PARAM_Y_HI
-        sta WS_FINAL_Y_HI
         lda PARAM_RESULT
-        sta start_end_box
+        jsr set_walk_dest
 
         ; ScummVM Actor::startWalkActor: an actor with _ignoreBoxes never has
         ; its destination pulled into a walkbox — adjustXYToBeInBox is skipped
@@ -2898,12 +2961,7 @@ _walk_start_impl:
 
 @different_boxes:
         ; Find path between boxes
-        lda start_start_box
-        sta PARAM_A
-        lda start_end_box
-        sta PARAM_B
-        jsr _walk_find_path_impl
-        lda PARAM_RESULT
+        jsr find_walk_path
         beq @bfs_failed
         jmp @path_ok
 @bfs_failed:
@@ -2940,6 +2998,27 @@ _walk_start_impl:
         lda orig_end_box
         cmp #NO_BOX
         bne @snap_target
+.if GAME_WALK_SNAP
+        ; Rooms in game.json walk_snap_rooms do as SCUMM does (Actor::
+        ; adjustXYToBeInBox): the target becomes the nearest point ON a box,
+        ; reached by the path.  Where the boxes are lines (Loom's cliff path)
+        ; the straight walk below flies over the scenery.
+        ldy #0
+@ws_scan:
+        lda walk_snap_rooms,y
+        beq @ws_unlisted            ; 0 terminator
+        iny
+        cmp ACTOR_ROOM_TABLE
+        bne @ws_scan
+        jsr _walk_snap_impl
+        lda PARAM_RESULT
+        jsr set_walk_dest
+        jsr find_walk_path
+        bne :+
+        jmp @give_up_walk
+:       jmp @path_ok
+@ws_unlisted:
+.endif
         ; find_box missed. Ask target_near_locked_box for the box
         ; neighbourhood: bit 1 = near a locked box, bit 0 = near an unlocked
         ; box.  Locked-near (B2, room-85 house just past box 42's edge)
@@ -2964,7 +3043,8 @@ _walk_start_impl:
 :       and #3                      ; any other unreachable-open bit changes nothing
         cmp #1                      ; 1 == unlocked-near, no lock nearby
         bne @snap_target            ; 0 (nothing near), 2 (lock near), 3 (both) → snap
-        jmp @direct_walk            ; exactly 1 → direct walk to target
+        ; Exactly 1: straight to the target, as for the Scumm-Bar door above.
+        jmp @direct_walk
 @snap_target:
         jsr walk_snap_to_reachable
         lda PARAM_RESULT
@@ -2972,15 +3052,7 @@ _walk_start_impl:
         bne @snap_ok
         jmp @give_up_walk
 @snap_ok:
-        sta start_end_box
-        lda PARAM_X_LO
-        sta WS_FINAL_X_LO
-        lda PARAM_X_HI
-        sta WS_FINAL_X_HI
-        lda PARAM_Y_LO
-        sta WS_FINAL_Y_LO
-        lda PARAM_Y_HI
-        sta WS_FINAL_Y_HI
+        jsr set_walk_dest
         ; Walk is truncated: ego will stop short of the original target.
         ; Game.c suppresses verb dispatch on truncated walks.
         lda #1
@@ -3016,12 +3088,7 @@ _walk_start_impl:
         sta _walk_arrived_adj
 @adj_done:
         ; Re-run BFS to the now-guaranteed-reachable end box.
-        lda start_start_box
-        sta PARAM_A
-        lda start_end_box
-        sta PARAM_B
-        jsr _walk_find_path_impl
-        lda PARAM_RESULT
+        jsr find_walk_path
         bne @path_ok
 @give_up_walk:
         ; Nothing reachable or safety net — do not walk.
@@ -3118,14 +3185,7 @@ _walk_start_impl:
         jmp @activate
 
 @set_waypoint_final:
-        lda WS_FINAL_X_LO
-        sta WS_WAYPOINT_X_LO
-        lda WS_FINAL_X_HI
-        sta WS_WAYPOINT_X_HI
-        lda WS_FINAL_Y_LO
-        sta WS_WAYPOINT_Y_LO
-        lda WS_FINAL_Y_HI
-        sta WS_WAYPOINT_Y_HI
+        jsr waypoint_final
         jmp @activate
 
 @direct_walk:
@@ -3139,14 +3199,7 @@ _walk_start_impl:
         lda #NO_BOX
         sta WS_CURRENT_BOX
         sta WS_PATH
-        lda WS_FINAL_X_LO
-        sta WS_WAYPOINT_X_LO
-        lda WS_FINAL_X_HI
-        sta WS_WAYPOINT_X_HI
-        lda WS_FINAL_Y_LO
-        sta WS_WAYPOINT_Y_LO
-        lda WS_FINAL_Y_HI
-        sta WS_WAYPOINT_Y_HI
+        jsr waypoint_final
         lda #1
         sta WS_PATH_LEN
         lda #0
@@ -3168,6 +3221,42 @@ _walk_start_impl:
         jsr calc_movement_factor
         lda #1
         sta WS_ACTIVE
+        rts
+
+; set_walk_dest - the walk ends at PARAM_X/Y, in box A.
+set_walk_dest:
+        sta start_end_box
+        lda PARAM_X_LO
+        sta WS_FINAL_X_LO
+        lda PARAM_X_HI
+        sta WS_FINAL_X_HI
+        lda PARAM_Y_LO
+        sta WS_FINAL_Y_LO
+        lda PARAM_Y_HI
+        sta WS_FINAL_Y_HI
+        rts
+
+; waypoint_final - the next waypoint is the walk's end.
+waypoint_final:
+        lda WS_FINAL_X_LO
+        sta WS_WAYPOINT_X_LO
+        lda WS_FINAL_X_HI
+        sta WS_WAYPOINT_X_HI
+        lda WS_FINAL_Y_LO
+        sta WS_WAYPOINT_Y_LO
+        lda WS_FINAL_Y_HI
+        sta WS_WAYPOINT_Y_HI
+        rts
+
+; find_walk_path - path from start_start_box to start_end_box.
+; A = its length, Z set = none.
+find_walk_path:
+        lda start_start_box
+        sta PARAM_A
+        lda start_end_box
+        sta PARAM_B
+        jsr _walk_find_path_impl
+        lda PARAM_RESULT
         rts
 
 ; ============================================================================
@@ -3511,14 +3600,7 @@ _walk_update_impl:
 
 @walk_to_final:
         ; Set waypoint to final destination
-        lda WS_FINAL_X_LO
-        sta WS_WAYPOINT_X_LO
-        lda WS_FINAL_X_HI
-        sta WS_WAYPOINT_X_HI
-        lda WS_FINAL_Y_LO
-        sta WS_WAYPOINT_Y_LO
-        lda WS_FINAL_Y_HI
-        sta WS_WAYPOINT_Y_HI
+        jsr waypoint_final
         jsr calc_movement_factor
         jmp @still_walking
 
@@ -3573,14 +3655,7 @@ _walk_update_impl:
         beq @snw_factor         ; point junction: walk through it
 @snw_final:
         ; Last segment - use final destination as waypoint
-        lda WS_FINAL_X_LO
-        sta WS_WAYPOINT_X_LO
-        lda WS_FINAL_X_HI
-        sta WS_WAYPOINT_X_HI
-        lda WS_FINAL_Y_LO
-        sta WS_WAYPOINT_Y_LO
-        lda WS_FINAL_Y_HI
-        sta WS_WAYPOINT_Y_HI
+        jsr waypoint_final
 @snw_factor:
         jsr calc_movement_factor
 

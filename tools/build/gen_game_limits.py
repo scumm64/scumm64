@@ -1258,6 +1258,14 @@ def main():
     bmr_rows = '\n'.join(f"    .byte {r:3d}    ; room {r}" for r in bmr)
     bmr_rows = (bmr_rows + '\n' if bmr_rows else '') + "    .byte 0      ; end"
 
+    # game.json "walk_snap_rooms": rooms where a walk to a point just off the
+    # boxes goes to the nearest point on them (gfx/walkbox_asm.s @bfs_failed).
+    wsr = sorted(set(gp.manifest().get('walk_snap_rooms', {}).get('rooms', [])))
+    if any(not (1 <= r <= 254) for r in wsr):
+        sys.exit(f"gen_game_limits: walk_snap_rooms out of range: {wsr}")
+    wsr_rows = '\n'.join(f"    .byte {r:3d}    ; room {r}" for r in wsr)
+    wsr_rows = (wsr_rows + '\n' if wsr_rows else '') + "    .byte 0      ; end"
+
     h = out_dir / 'game_limits.h'
     h.write_text(f"""/* {banner} */
 #ifndef GAME_LIMITS_H
@@ -1758,6 +1766,13 @@ PREP_OVERLAY_SYN_SHIFT = {prep_syn_shift}
 ;; Derived from the IR by tools/unpack/extract_box_matrix_rooms.py.
 .macro GAME_BOXMATRIX_ROOMS
 {bmr_rows}
+.endmacro
+;; Rooms where a walk to a point just off the walkboxes goes to the nearest
+;; point on them instead of straight there (game.json walk_snap_rooms),
+;; 0-terminated.  GAME_WALK_SNAP = 0 compiles the test out.
+GAME_WALK_SNAP = {len(wsr)}
+.macro GAME_WALK_SNAP_ROOMS
+{wsr_rows}
 .endmacro
 
 ;; Script timers (game.json "script_timers"; plan M3.3): frame_clock_tick adds

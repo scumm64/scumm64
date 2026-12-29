@@ -164,3 +164,34 @@ def test_crossing_point_past_x_255(rom):
     w.place(380, 138)
     w.click(390, 112)
     assert min(w.walk()) >= 380
+
+
+def test_walk_snap_room_keeps_to_the_path(rom):
+    # game.json walk_snap_rooms: a line box down, then a slanted one to the
+    # right.  The click is above the slanted one, so straight there cuts the bend.
+    text = open(os.path.join(SRC, "game", "game_limits.inc")).read()
+    macro = text.split(".macro GAME_WALK_SNAP_ROOMS", 1)[1].split(".endmacro", 1)[0]
+    room = int(macro.split(".byte", 1)[1].split(";", 1)[0])
+    if not room:
+        pytest.skip("the last built game lists no walk_snap_rooms")
+
+    def line(x1, y1, x2, y2, adj):
+        return bytes([x1 // 2, y1, x1 // 2, y1, x2 // 2, y2, x2 // 2, y2, 0]
+                     + (adj + [255] * 8)[:8])
+
+    boxes = [line(100, 40, 100, 100, [1]), line(100, 100, 200, 120, [0])]
+    for listed in (True, False):
+        w = Walker(rom, boxes)
+        w.mem[ACTOR_ROOM_TABLE] = room if listed else 255
+        w.place(100, 40)
+        w.click(180, 104)
+        cut = 0
+        while w.step():
+            if w.y < 90:
+                cut = max(cut, w.x - 100)
+        assert (cut <= 4) == listed             # down the line, or straight there
+        if listed:
+            assert 170 <= w.x <= 190            # on the line, not at its corner
+            assert abs(w.y - (100 + (w.x - 100) / 5)) <= 2
+        else:
+            assert (w.x, w.y) == (180, 104)
